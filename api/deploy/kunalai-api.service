@@ -1,0 +1,17 @@
+[Unit]
+Description=kunalai.in API
+After=network.target
+
+[Service]
+Type=simple
+User=kunalai
+Group=kunalai
+WorkingDirectory=/opt/kunalai-site/api
+EnvironmentFile=/opt/kunalai-site/api/.env
+ExecStart=/usr/bin/python3 /opt/kunalai-site/api/server.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

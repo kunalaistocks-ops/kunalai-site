@@ -81,9 +81,9 @@
 </div></header>
 
 <main class="art">
-<p class="s14">PRIVACY · LAST UPDATED 24 NOVEMBER 2026</p>
+<p class="s14">PRIVACY · LAST UPDATED 28 NOVEMBER 2026</p>
 <h1 class="art-h">What this site collects, and why</h1>
-<p class="art-by">Short version: the quiz and the Check work without giving me anything. I only get your details if you ask me to email you your results: for the quiz, your name and email; for the Human Line Check, your email and, if you pick them, your role and team size.</p>
+<p class="art-by">Short version: the quiz and the Check work without giving me anything. I only get your details if you ask me to email you your results: for the quiz, your name and email; for the Human Line Check, your email and, if you pick them, your role and team size. Signing in with LinkedIn, or asking me to write a prompt, is also optional and is described below. Both of those are switched off until the service is ready.</p>
 
 <div class="prose">
 <h2>Who I am</h2>
@@ -107,11 +107,18 @@
 <li>To stop hearing from me, reply "unsubscribe" to any email. To have your details deleted, email me and I'll remove them.</li>
 </ul>
 
+<h2>Sign in with LinkedIn</h2>
+<p>The prompt library can be used without an account. When sign-in is switched on, the first prompt you copy or open is free. To copy or open a second one, the site asks you to sign in with LinkedIn using OpenID Connect. LinkedIn then sends this site your LinkedIn member id, your name and your email address. I use those only to keep you signed in and to know the request is yours.</p>
+<p>The sign-in is handled by api.kunalai.in, a small service on a server I run in Mumbai. It stores the session in an httpOnly cookie in your browser for 30 days. I do not put your LinkedIn email into the public site or the git repository. I do not use this sign-in to post on your behalf, and I do not sell or share the profile. To delete it, email <a href="mailto:kunalai.in@gmail.com">kunalai.in@gmail.com</a> and I will drop the session record. This is separate from the LinkedIn measurement cookie below, which loads only if you accept cookies.</p>
+
+<h2>If you ask me to write a prompt</h2>
+<p>When that form is switched on, you can tell me an occasion, optional details and your email, and tick a box that lets me email you. I use that to write one prompt in the same shape as the rest of the library, email it to you, and publish the prompt as a page on kunalai.in. Your email and the raw details stay on the Mumbai server. The published page and the data file in the repository do not include your email. I keep the request for 24 months so I can answer a follow-up, then delete it. You can ask me to delete it sooner.</p>
+
 <h2>LinkedIn cookie (only if you say yes)</h2>
 <p>If you click Accept on the cookie notice, the site loads LinkedIn's Insight Tag. It lets me measure visits from LinkedIn and show What the AI!? to people who've visited this site, on LinkedIn. LinkedIn processes this under its own <a href="https://www.linkedin.com/legal/privacy-policy" target="_blank" rel="noopener">privacy policy</a>. If you click No thanks, it never loads. You can change your mind anytime using <a href="#" data-cookie-settings>Cookie settings</a>.</p>
 
 <h2>The services behind the site</h2>
-<p>Like most websites, the services that host and run this site may process basic technical information, such as your IP address, to deliver pages securely. This site is hosted on GitHub Pages and uses Google Fonts. The daily news section links to other publishers, whose sites have their own policies.</p>
+<p>Like most websites, the services that host and run this site may process basic technical information, such as your IP address, to deliver pages securely. This site is hosted on GitHub Pages and uses Google Fonts. The daily news section links to other publishers, whose sites have their own policies. Sign-in and prompt requests, when they are switched on, are handled by api.kunalai.in on a server in Mumbai.</p>
 
 <h2>How long I keep things</h2>
 <p>Email signups and emailed Check results, including your answers, role and team size, are kept for 24 months from when you submit them, then deleted. You can ask me to delete them sooner at any time, and unsubscribing stops all emails straight away. Anonymous quiz counts contain nothing that identifies you and are kept for 24 months to show trends over time.</p>
