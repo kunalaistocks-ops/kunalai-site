@@ -858,6 +858,7 @@ def write_sitemap(issues):
                ("/collections.html", "collections.html"), ("/favourites.html", "favourites.html")]
     library += [(f"/{p.name}", p.name) for p in sorted(ROOT.glob("collection-*.html"))]
     library += [(f"/{p.name}", p.name) for p in sorted(ROOT.glob("prompt-*.html"))]
+    library += [(f"/kai/{p.name}", f"kai/{p.name}") for p in sorted((ROOT / "kai").glob("KAI-*.html"))]
     urls = [(SITE + path, page_lastmod(rel, known)) for path, rel in SITEMAP_PAGES + library]
     LASTMOD_FILE.write_text(json.dumps(known, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     urls += [(f"{SITE}/newsletter/{i['slug']}.html", i["date"]) for i in issues if i.get("slug")]

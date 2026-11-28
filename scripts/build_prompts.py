@@ -554,5 +554,19 @@ def main():
     print("original life/work/business/learn", len(life), 2, 2, 1)
 
 
+def build_kai_bank():
+    """Build the 1,000-prompt bank. Does not rewrite the hand-built prompt pages."""
+    import importlib.util
+    path = Path(__file__).with_name("build_kai.py")
+    spec = importlib.util.spec_from_file_location("build_kai", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.main()
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    if "--kai" in sys.argv:
+        build_kai_bank()
+    else:
+        main()
