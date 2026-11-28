@@ -206,7 +206,7 @@ def retune_originals(cards_js):
 
 
 def img_url(photo, w):
-    return "https://images.unsplash.com/photo-" + photo + "?w=" + str(w) + "&q=75&auto=format&fit=crop"
+    return "/images/prompts/" + photo + ".jpg"
 
 
 def related_html(ids, by_id):
