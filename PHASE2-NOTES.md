@@ -12,14 +12,51 @@ Fill these in `api/.env` on the server. None of them belong in git.
 2. `LINKEDIN_CLIENT_ID` and `LINKEDIN_CLIENT_SECRET`: from the app below.
 3. `LINKEDIN_REDIRECT_URI`: `https://api.kunalai.in/auth/linkedin/callback`
 4. `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`: one model key. If both are set, OpenAI is used.
-5. `SMTP_USER`: `kunalai.in@gmail.com`
-6. `SMTP_PASSWORD`: a Gmail app password (Google Account, Security, 2-Step Verification, App passwords). Not the normal Gmail password.
-7. `SMTP_FROM`: `kunalai.in@gmail.com`
+5. `RESEND_API_KEY`: from Resend, after kunalai.in is verified (steps below). If this is empty, the request route says it is not configured and does not send.
+6. `MAIL_FROM`: defaults to `kunalai.in <prompts@kunalai.in>`.
+7. `MAIL_REPLY_TO`: `kunalai.in@gmail.com`.
 8. `GITHUB_TOKEN`: a fine-grained personal access token on GitHub, this repository only, Contents read and write. It commits new prompts to `main`.
 9. `GITHUB_REPO`: `kunalaistocks-ops/kunalai-site`
 10. `GITHUB_BRANCH`: `main`
 
 Also set `GATE_ENABLED=true` and `REQUESTS_ENABLED=true` in that same file when you are ready, then restart `kunalai-api`.
+
+## Verify kunalai.in in Resend
+
+Mail goes out through `https://api.resend.com/emails` as `kunalai.in <prompts@kunalai.in>`, with replies to `kunalai.in@gmail.com`. Verify the root domain `kunalai.in`. Verifying only a subdomain would not allow that from-address.
+
+1. Sign in at https://resend.com/domains and add the domain `kunalai.in`.
+2. Choose a region. Tokyo (`ap-northeast-1`) is the closest region Resend offers to Mumbai.
+3. Leave the Return-Path as the default `send.kunalai.in` unless you already use that name.
+4. Open the Records tab. Add every row it shows at the DNS host that serves kunalai.in (the nameservers a lookup of kunalai.in returns). Paste the values. The DKIM string is unique to this domain, so copy it from the tab rather than from this note. Do not change the apex MX that already receives mail. These records are on `send` and `resend._domainkey`.
+5. Match the shape on the Records tab.
+
+   If it shows TXT and MX:
+
+   - TXT `resend._domainkey` → the DKIM `p=...` value from the tab.
+   - TXT `send` → the SPF value from the tab (usually `v=spf1 include:amazonses.com ~all`).
+   - MX `send`, priority 10 → `feedback-smtp.ap-northeast-1.amazonses.com` when the region is Tokyo. The region in that host must be the region you picked. If your DNS panel appends `kunalai.in` onto the value, add a trailing dot: `feedback-smtp.ap-northeast-1.amazonses.com.`
+
+   If it shows CNAME records (domains added after August 2026):
+
+   - TXT `resend._domainkey` → the DKIM value from the tab.
+   - CNAME `send` → the host from the tab. DNS only. If the panel has a proxy switch, leave it off.
+   - CNAME `rsend` → the host from the tab. DNS only, not proxied.
+
+6. Add DMARC if `_dmarc.kunalai.in` does not already exist: a TXT record named `_dmarc` with value `v=DMARC1; p=none; rua=mailto:kunalai.in@gmail.com`.
+7. Wait until the domain status is verified. That is often about 15 minutes and can take up to 72 hours. Then create an API key and set `RESEND_API_KEY`. Until that key is set, prompt requests answer that email is not configured and nothing is sent.
+
+Check the records from a terminal once they should have propagated:
+
+```bash
+nslookup -type=TXT resend._domainkey.kunalai.in
+nslookup -type=TXT send.kunalai.in
+nslookup -type=MX send.kunalai.in
+nslookup -type=CNAME send.kunalai.in
+nslookup -type=CNAME rsend.kunalai.in
+```
+
+You want the same values the Records tab shows. Use the TXT and MX lookups for the older set, and the CNAME lookups when the tab shows CNAMEs.
 
 ## Create the LinkedIn app
 
@@ -45,4 +82,4 @@ Also set `GATE_ENABLED=true` and `REQUESTS_ENABLED=true` in that same file when 
 
 ## If something is missing
 
-The site keeps working. A missing LinkedIn key makes the sign-in link show "not configured yet" instead of sending people to LinkedIn. A missing model, Gmail or GitHub key makes the request form say the service is not configured, and it does not call a model or send mail.
+The site keeps working. A missing LinkedIn key makes the sign-in link show "not configured yet" instead of sending people to LinkedIn. A missing model, Resend or GitHub key makes the request form say the service is not configured, and it does not call a model or send mail.

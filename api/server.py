@@ -11,12 +11,10 @@ import hmac
 import json
 import os
 import re
-import smtplib
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from email.message import EmailMessage
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -257,22 +255,26 @@ def github_json(path):
 
 
 def send_mail(to, subject, body):
-    host = env("SMTP_HOST", "smtp.gmail.com")
-    port = int(env("SMTP_PORT", "587") or "587")
-    user = env("SMTP_USER", "kunalai.in@gmail.com")
-    password = env("SMTP_PASSWORD")
-    sender = env("SMTP_FROM", user or "kunalai.in@gmail.com")
-    if not password:
-        raise RuntimeError("no smtp password")
-    msg = EmailMessage()
-    msg["Subject"] = subject
-    msg["From"] = sender
-    msg["To"] = to
-    msg.set_content(body)
-    with smtplib.SMTP(host, port, timeout=30) as smtp:
-        smtp.starttls()
-        smtp.login(user, password)
-        smtp.send_message(msg)
+    key = env("RESEND_API_KEY")
+    if not key:
+        raise RuntimeError("no resend key")
+    payload = {
+        "from": env("MAIL_FROM", "kunalai.in <prompts@kunalai.in>"),
+        "to": [to],
+        "reply_to": env("MAIL_REPLY_TO", "kunalai.in@gmail.com"),
+        "subject": subject,
+        "text": body,
+    }
+    req = urllib.request.Request(
+        "https://api.resend.com/emails",
+        data=json.dumps(payload).encode(),
+        headers={
+            "Authorization": "Bearer " + key,
+            "Content-Type": "application/json",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=30) as res:
+        return json.loads(res.read().decode() or "{}")
 
 
 def rates():
@@ -381,7 +383,7 @@ class Handler(BaseHTTPRequestHandler):
                 "requests": flag("REQUESTS_ENABLED"),
                 "linkedin": bool(env("LINKEDIN_CLIENT_ID") and env("LINKEDIN_CLIENT_SECRET")),
                 "model": bool(env("OPENAI_API_KEY") or env("ANTHROPIC_API_KEY")),
-                "mail": bool(env("SMTP_PASSWORD")),
+                "mail": bool(env("RESEND_API_KEY")),
                 "github": bool(env("GITHUB_TOKEN")),
             })
             return
@@ -503,7 +505,7 @@ class Handler(BaseHTTPRequestHandler):
         if reason:
             self.send_json(400, {"error": reason})
             return
-        if not (env("OPENAI_API_KEY") or env("ANTHROPIC_API_KEY")) or not env("SMTP_PASSWORD") or not env("GITHUB_TOKEN") or not secret():
+        if not (env("OPENAI_API_KEY") or env("ANTHROPIC_API_KEY")) or not env("RESEND_API_KEY") or not env("GITHUB_TOKEN") or not secret():
             self.send_json(503, {"error": "Prompt requests are not configured yet."})
             return
         ip = self.headers.get("X-Forwarded-For", self.client_address[0]).split(",")[0].strip()
