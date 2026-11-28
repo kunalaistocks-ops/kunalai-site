@@ -975,6 +975,11 @@ def main():
     write_issue_pages(issues)
     write_feed(issues)
     write_llms_full(issues)
+    try:
+        import publish_requested
+        publish_requested.publish(ROOT)
+    except Exception as exc:
+        print("requested prompts:", exc)
     write_sitemap(issues)
     print(f"built {TODAY}: {len(news)} headlines, {len(issues)} newsletter issues, daily picks from {picks['source']}")
 

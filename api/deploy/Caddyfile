@@ -1,0 +1,5 @@
+# Install on the Lightsail box (public IP 65.2.212.237).
+# DNS: A record api.kunalai.in -> 65.2.212.237, then Caddy fetches a certificate.
+api.kunalai.in {
+	reverse_proxy 127.0.0.1:8787
+}

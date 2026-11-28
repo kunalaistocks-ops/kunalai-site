@@ -1133,6 +1133,8 @@ Kunal Mukherjee is a Human + AI Strategist for marketing and brand teams, based 
 - [Design a personal experiment for a retirement transition](https://kunalai.in/kai/KAI-0999.html): Design a personal experiment
 - [Design a personal experiment for a long-term personal goal](https://kunalai.in/kai/KAI-1000.html): Design a personal experiment
 <!-- /KAI-LIST -->
+<!-- REQUESTED-PROMPTS -->
+<!-- /REQUESTED-PROMPTS -->
 - [About Kunal Mukherjee](https://kunalai.in/about/): bio, career, disambiguation and short answers.
 - [The Human Line by Kunal Mukherjee](https://kunalai.in/human-line/): the five-factor score, the three zones, the rule above the score, worked examples.
 - [The Human Line Check](https://kunalai.in/check/): free 3-minute check. Ten marketing tasks, a Line profile (Line drawn, Line drifting or No line yet) and three fixes.
