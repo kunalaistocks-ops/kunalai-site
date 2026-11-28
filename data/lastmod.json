@@ -23,9 +23,57 @@
   "date": "2026-11-28",
   "sha": "4c8991549a64bae3c440edc0c85b7a58ccfe05f3"
  },
+ "collection-11.html": {
+  "date": "2026-11-28",
+  "sha": "4dd0a3407f4dc52167092a5c2d34037fa68724b0"
+ },
+ "collection-12.html": {
+  "date": "2026-11-28",
+  "sha": "dcd5f159b8e617254f49a73468b764ad0b2c0a27"
+ },
+ "collection-13.html": {
+  "date": "2026-11-28",
+  "sha": "2c37b117d46f75e8732d3e878bf2e1a3198df20b"
+ },
+ "collection-14.html": {
+  "date": "2026-11-28",
+  "sha": "8f93bc3500a2e8ad5b4a333d6f5d72b035fcd84e"
+ },
+ "collection-15.html": {
+  "date": "2026-11-28",
+  "sha": "a3ab50a31a40d77285c074f6f957517cd69d1670"
+ },
+ "collection-16.html": {
+  "date": "2026-11-28",
+  "sha": "a6e9d50d7cbd3fbc2d9ce56d11ca991c21e7cd44"
+ },
+ "collection-17.html": {
+  "date": "2026-11-28",
+  "sha": "f95c22968426574d7da7455ccd29bf1f674d1ff2"
+ },
+ "collection-18.html": {
+  "date": "2026-11-28",
+  "sha": "c23d427481acdf2317ad7dbc27e1b71c0b27b58a"
+ },
+ "collection-19.html": {
+  "date": "2026-11-28",
+  "sha": "6671bc1f45e65de8c4d5a65b9aafafd612149920"
+ },
  "collection-2.html": {
   "date": "2026-11-28",
   "sha": "9460c7ba6c1dba0cbc5a7379c681c927a2066825"
+ },
+ "collection-20.html": {
+  "date": "2026-11-28",
+  "sha": "80ca6d88814c1c7d24567632890e5922b03910fa"
+ },
+ "collection-21.html": {
+  "date": "2026-11-28",
+  "sha": "848710a5cfb159a9d67d987763e88ae87120257d"
+ },
+ "collection-22.html": {
+  "date": "2026-11-28",
+  "sha": "3de37927903e4a1b0df4114065746d5184b05eb2"
  },
  "collection-3.html": {
   "date": "2026-11-28",
@@ -57,11 +105,11 @@
  },
  "collections.html": {
   "date": "2026-11-28",
-  "sha": "773245599b2aaec8c067b95ee1fc7bcb22a658fe"
+  "sha": "5428826e310c62160167cd44d10b4e27c684fcdd"
  },
  "explore.html": {
   "date": "2026-11-28",
-  "sha": "be9e72a5ffa4dbc2671146985931e2628bc1f3c0"
+  "sha": "2f3e1cd2e13936360e73f9f7be2d90952144d088"
  },
  "explore/index.html": {
   "date": "2026-11-24",
@@ -98,6 +146,4006 @@
  "jobs/index.html": {
   "date": "2026-11-24",
   "sha": "37987084a16b8705f3d0db59d977935f2206ac32"
+ },
+ "kai/KAI-0001.html": {
+  "date": "2026-11-28",
+  "sha": "c52a1b39c1c7ce34a89f76b35ed44f76c998256f"
+ },
+ "kai/KAI-0002.html": {
+  "date": "2026-11-28",
+  "sha": "95ad2b69bc008ebe7fda3c2388046e68166b9174"
+ },
+ "kai/KAI-0003.html": {
+  "date": "2026-11-28",
+  "sha": "1bf0219ad9f7ba07ad6cec76f06845fabb3cb2f0"
+ },
+ "kai/KAI-0004.html": {
+  "date": "2026-11-28",
+  "sha": "913424234ffcd3ed646032653ce1b98cec1c7e5b"
+ },
+ "kai/KAI-0005.html": {
+  "date": "2026-11-28",
+  "sha": "d23f4110fd47d2acd8da884aba60d45f8be4ce25"
+ },
+ "kai/KAI-0006.html": {
+  "date": "2026-11-28",
+  "sha": "37e51d2bb473af2a570b08b07b5960cc9d6bd4ef"
+ },
+ "kai/KAI-0007.html": {
+  "date": "2026-11-28",
+  "sha": "3f89d0d1868a95f38713b70e2111cff49c3fd801"
+ },
+ "kai/KAI-0008.html": {
+  "date": "2026-11-28",
+  "sha": "181b7d1d0f1e1d8084459a4d054a041e098fd0ef"
+ },
+ "kai/KAI-0009.html": {
+  "date": "2026-11-28",
+  "sha": "43daacc37498096493ce8dc5128efb8a9de496aa"
+ },
+ "kai/KAI-0010.html": {
+  "date": "2026-11-28",
+  "sha": "f3a868c6ab17a4b2b3b720708cf534e9196dc456"
+ },
+ "kai/KAI-0011.html": {
+  "date": "2026-11-28",
+  "sha": "101db8e8628e027dbf2704afe216187a68a616e8"
+ },
+ "kai/KAI-0012.html": {
+  "date": "2026-11-28",
+  "sha": "2be73b23fdf7564d60e3a87213310bc428f67e09"
+ },
+ "kai/KAI-0013.html": {
+  "date": "2026-11-28",
+  "sha": "477ebeb9697c730bb8b88322cb2c9732992963b4"
+ },
+ "kai/KAI-0014.html": {
+  "date": "2026-11-28",
+  "sha": "f0e2a5515a8258f2c0a805a6033a52bd73c6608a"
+ },
+ "kai/KAI-0015.html": {
+  "date": "2026-11-28",
+  "sha": "fd686a92f220dc47c911b0fc8c7af7399507d75a"
+ },
+ "kai/KAI-0016.html": {
+  "date": "2026-11-28",
+  "sha": "d171571a5ca93ffd3c60352152bbef991be79a17"
+ },
+ "kai/KAI-0017.html": {
+  "date": "2026-11-28",
+  "sha": "0d38de0d44c6ddb6e14b9cf19a057b1ab77eaa2f"
+ },
+ "kai/KAI-0018.html": {
+  "date": "2026-11-28",
+  "sha": "33eeb03bd99fcd203aa7da0446210d33c055169f"
+ },
+ "kai/KAI-0019.html": {
+  "date": "2026-11-28",
+  "sha": "50f30b1fd86927420592bf4278dad479a017a07b"
+ },
+ "kai/KAI-0020.html": {
+  "date": "2026-11-28",
+  "sha": "dcb3741a88560617e7d855c80c0ea2f72aa79928"
+ },
+ "kai/KAI-0021.html": {
+  "date": "2026-11-28",
+  "sha": "5ff65f136594c0a39e26cd87603179791cde7464"
+ },
+ "kai/KAI-0022.html": {
+  "date": "2026-11-28",
+  "sha": "1fcbd4e4680be468d48d4b24cdad740a5cbc6530"
+ },
+ "kai/KAI-0023.html": {
+  "date": "2026-11-28",
+  "sha": "b09c228aa2cfd3e07d7e2e62450b21d1e4270550"
+ },
+ "kai/KAI-0024.html": {
+  "date": "2026-11-28",
+  "sha": "2702ade91efcf1647cd0b79105d99f5745fd069d"
+ },
+ "kai/KAI-0025.html": {
+  "date": "2026-11-28",
+  "sha": "78cb6e1e65ffff98907e1ec27ff6543a534295a7"
+ },
+ "kai/KAI-0026.html": {
+  "date": "2026-11-28",
+  "sha": "f0a941ee7879d6adbabb9e7845c0b2b0be77e4c0"
+ },
+ "kai/KAI-0027.html": {
+  "date": "2026-11-28",
+  "sha": "415a6d41342f85528a28b5debb455806ee4869cd"
+ },
+ "kai/KAI-0028.html": {
+  "date": "2026-11-28",
+  "sha": "1a5149fa66da3ea010ed748b660fccac1b5a8908"
+ },
+ "kai/KAI-0029.html": {
+  "date": "2026-11-28",
+  "sha": "80541944f01d725f04d4eccd2b8f2d06aedc25a1"
+ },
+ "kai/KAI-0030.html": {
+  "date": "2026-11-28",
+  "sha": "08488a560a16a14df52cc971daf2598a31448a12"
+ },
+ "kai/KAI-0031.html": {
+  "date": "2026-11-28",
+  "sha": "798a9356b1db9b8efc634b97ad0392b0e2afbbb7"
+ },
+ "kai/KAI-0032.html": {
+  "date": "2026-11-28",
+  "sha": "034bee45dd8e1c1bbb62b6a7773e34b69756d43e"
+ },
+ "kai/KAI-0033.html": {
+  "date": "2026-11-28",
+  "sha": "1e32a7233eeaac54b54ca855ac431f4f93111880"
+ },
+ "kai/KAI-0034.html": {
+  "date": "2026-11-28",
+  "sha": "457fb41d8c1e53c6cf49051a1809f6899b90bb8d"
+ },
+ "kai/KAI-0035.html": {
+  "date": "2026-11-28",
+  "sha": "d9a519577a87ebf3db157911222af891b547f172"
+ },
+ "kai/KAI-0036.html": {
+  "date": "2026-11-28",
+  "sha": "f0aae78bc67dd9658037305c6b0fe7e4da326961"
+ },
+ "kai/KAI-0037.html": {
+  "date": "2026-11-28",
+  "sha": "9882f13b9e496524fc5d8f1109302c91bab094d7"
+ },
+ "kai/KAI-0038.html": {
+  "date": "2026-11-28",
+  "sha": "4c12b25a011bb0a111a2cc31cbf85c43f2e8a0a0"
+ },
+ "kai/KAI-0039.html": {
+  "date": "2026-11-28",
+  "sha": "0a181ad93e124454adb77a96304785171a7ae9fa"
+ },
+ "kai/KAI-0040.html": {
+  "date": "2026-11-28",
+  "sha": "3c280ce5ce99490aeadd50fef3b1fe01b38f51c6"
+ },
+ "kai/KAI-0041.html": {
+  "date": "2026-11-28",
+  "sha": "a3e1936b619f83898e4159e799299caf63e27090"
+ },
+ "kai/KAI-0042.html": {
+  "date": "2026-11-28",
+  "sha": "1033db883d9555d5c696e0ae0083dbef80f58177"
+ },
+ "kai/KAI-0043.html": {
+  "date": "2026-11-28",
+  "sha": "5197d258c82619d8593f96b46c103d9e926ebb8c"
+ },
+ "kai/KAI-0044.html": {
+  "date": "2026-11-28",
+  "sha": "b4ebec46b1d368809a0bf39e535692130d1de1cb"
+ },
+ "kai/KAI-0045.html": {
+  "date": "2026-11-28",
+  "sha": "c5eef2931e7c0fb8f2459b0506b9644d6e565662"
+ },
+ "kai/KAI-0046.html": {
+  "date": "2026-11-28",
+  "sha": "5f3bfe1c7907b3d14f0efe25f78b763d905d4b18"
+ },
+ "kai/KAI-0047.html": {
+  "date": "2026-11-28",
+  "sha": "1d37e455a6b3fe4677e356d0d6c62027912258e4"
+ },
+ "kai/KAI-0048.html": {
+  "date": "2026-11-28",
+  "sha": "a52e70e1db518c6167b0b17b5e7a450b4f1fcc38"
+ },
+ "kai/KAI-0049.html": {
+  "date": "2026-11-28",
+  "sha": "083bd4bc03be17eb7177ec397ab4c4f38e45c77b"
+ },
+ "kai/KAI-0050.html": {
+  "date": "2026-11-28",
+  "sha": "29b92bdef3453ec25c1a4f36ea156349cfdea529"
+ },
+ "kai/KAI-0051.html": {
+  "date": "2026-11-28",
+  "sha": "42bd5f440cb5a1b1e8031adbda11fc8a34f20bc4"
+ },
+ "kai/KAI-0052.html": {
+  "date": "2026-11-28",
+  "sha": "617c8e7ff41e8820b76c021349078d48b8a7ff1e"
+ },
+ "kai/KAI-0053.html": {
+  "date": "2026-11-28",
+  "sha": "7373d95ea74a5dfaed103e54ba8e8c3950235aa8"
+ },
+ "kai/KAI-0054.html": {
+  "date": "2026-11-28",
+  "sha": "805e6275a2dce076045ae49779ef158be3dfb3cb"
+ },
+ "kai/KAI-0055.html": {
+  "date": "2026-11-28",
+  "sha": "54079ebe02bd0919ba5eb3950b37041ca44be8af"
+ },
+ "kai/KAI-0056.html": {
+  "date": "2026-11-28",
+  "sha": "58070f574203544ab880394052571b275f2564ce"
+ },
+ "kai/KAI-0057.html": {
+  "date": "2026-11-28",
+  "sha": "62c13149676c11408ba0bee02d2bb09cc78756ba"
+ },
+ "kai/KAI-0058.html": {
+  "date": "2026-11-28",
+  "sha": "9bf8847f8858da3f5fea19df9b3aff90645a8f93"
+ },
+ "kai/KAI-0059.html": {
+  "date": "2026-11-28",
+  "sha": "49eaee481bed28b96438c41c24d81eb50df3a0e4"
+ },
+ "kai/KAI-0060.html": {
+  "date": "2026-11-28",
+  "sha": "bf7c695cca484839e89251dfd844b0a03a4852e2"
+ },
+ "kai/KAI-0061.html": {
+  "date": "2026-11-28",
+  "sha": "1160a5d531c1471b8b360de7a59a390681c0cd56"
+ },
+ "kai/KAI-0062.html": {
+  "date": "2026-11-28",
+  "sha": "5508697692813a0204fe7414b27d8dd638160407"
+ },
+ "kai/KAI-0063.html": {
+  "date": "2026-11-28",
+  "sha": "9b3083f44a1860dd73ede9380fdb96e78038eebd"
+ },
+ "kai/KAI-0064.html": {
+  "date": "2026-11-28",
+  "sha": "1072d2bf326e2d5e0c533667780602b8ef700fc1"
+ },
+ "kai/KAI-0065.html": {
+  "date": "2026-11-28",
+  "sha": "c7308c7f213dc54586205fafdf683e8e320cff87"
+ },
+ "kai/KAI-0066.html": {
+  "date": "2026-11-28",
+  "sha": "7951404969800d8cfe55aed674443caccc590db2"
+ },
+ "kai/KAI-0067.html": {
+  "date": "2026-11-28",
+  "sha": "4b43ac375bb70f5ae5a70108e1fac60b50070f4a"
+ },
+ "kai/KAI-0068.html": {
+  "date": "2026-11-28",
+  "sha": "34616565d3b83bf85ec6f21fe6c046e2201ca2b7"
+ },
+ "kai/KAI-0069.html": {
+  "date": "2026-11-28",
+  "sha": "dff59eacad60c1de5217ecb31679166ac3441990"
+ },
+ "kai/KAI-0070.html": {
+  "date": "2026-11-28",
+  "sha": "92220886fb441b64b2bd5fda509a7b75aca71b5a"
+ },
+ "kai/KAI-0071.html": {
+  "date": "2026-11-28",
+  "sha": "93d0b9525a057cbf80040fc64deefd62f0ab6819"
+ },
+ "kai/KAI-0072.html": {
+  "date": "2026-11-28",
+  "sha": "0d9507ce20a1c14d966dce0e018a6663bc2f6bbf"
+ },
+ "kai/KAI-0073.html": {
+  "date": "2026-11-28",
+  "sha": "1a788eadac871fe262429c3b4947745663192e19"
+ },
+ "kai/KAI-0074.html": {
+  "date": "2026-11-28",
+  "sha": "a0ddc5fb050fe0eaa6e00b6b4d28b1a89dddf1a5"
+ },
+ "kai/KAI-0075.html": {
+  "date": "2026-11-28",
+  "sha": "7314bbeb076546c622b29ef4ebed3961d1ecc7b9"
+ },
+ "kai/KAI-0076.html": {
+  "date": "2026-11-28",
+  "sha": "5b2a13fa6bfa0e245ace5443d7dce41279edf805"
+ },
+ "kai/KAI-0077.html": {
+  "date": "2026-11-28",
+  "sha": "473fbf2ea0b14a82760d11fbb000641732900b91"
+ },
+ "kai/KAI-0078.html": {
+  "date": "2026-11-28",
+  "sha": "85b922c73d1f9f5bfed345efd08ad65385b00a45"
+ },
+ "kai/KAI-0079.html": {
+  "date": "2026-11-28",
+  "sha": "8b85089b66638ac014d1be7ee222777528929ea0"
+ },
+ "kai/KAI-0080.html": {
+  "date": "2026-11-28",
+  "sha": "87641164bce2f5c8d8f884ac2d5a4eb0f447c307"
+ },
+ "kai/KAI-0081.html": {
+  "date": "2026-11-28",
+  "sha": "344b0ec45eab1271d1fbdd4162544347dd8bcb54"
+ },
+ "kai/KAI-0082.html": {
+  "date": "2026-11-28",
+  "sha": "14395a0455fbce3c989beded899678d4ff6e0585"
+ },
+ "kai/KAI-0083.html": {
+  "date": "2026-11-28",
+  "sha": "efd46190f2bfa43f79d15721deae1a61bb909660"
+ },
+ "kai/KAI-0084.html": {
+  "date": "2026-11-28",
+  "sha": "074e2092994682215cc899a8fd9f6cc2a280ae32"
+ },
+ "kai/KAI-0085.html": {
+  "date": "2026-11-28",
+  "sha": "0a19368c44cce28f2e211749dd47a898874d2626"
+ },
+ "kai/KAI-0086.html": {
+  "date": "2026-11-28",
+  "sha": "20b77d98376df20d98d26e25a120b3857dc652d0"
+ },
+ "kai/KAI-0087.html": {
+  "date": "2026-11-28",
+  "sha": "3a89d130e67eff41afa56dff265a058aef39a1ed"
+ },
+ "kai/KAI-0088.html": {
+  "date": "2026-11-28",
+  "sha": "c95887e208f31930cdbe6942cb978c43a1f048cc"
+ },
+ "kai/KAI-0089.html": {
+  "date": "2026-11-28",
+  "sha": "289eeacca84b1c6af3ac561c0381eb4effcb08df"
+ },
+ "kai/KAI-0090.html": {
+  "date": "2026-11-28",
+  "sha": "981fbb5552487754b31b230cfcfa2d70674e1be6"
+ },
+ "kai/KAI-0091.html": {
+  "date": "2026-11-28",
+  "sha": "5b8c47ab466e28b17010ba1ca5434e563678e451"
+ },
+ "kai/KAI-0092.html": {
+  "date": "2026-11-28",
+  "sha": "0b63915bec319f573dedc71f9b3fd062f78dc3b6"
+ },
+ "kai/KAI-0093.html": {
+  "date": "2026-11-28",
+  "sha": "8b75f9c36a9793a3151bf6166be6e0d35e13dca0"
+ },
+ "kai/KAI-0094.html": {
+  "date": "2026-11-28",
+  "sha": "590f6e6ec77367f18097d6f3e68f493fad5e8577"
+ },
+ "kai/KAI-0095.html": {
+  "date": "2026-11-28",
+  "sha": "54b1e4e204dd0e37004c4be4da59f840555fb945"
+ },
+ "kai/KAI-0096.html": {
+  "date": "2026-11-28",
+  "sha": "0eb65ca1056c2c676edbd7f97189f223822b0b13"
+ },
+ "kai/KAI-0097.html": {
+  "date": "2026-11-28",
+  "sha": "9a6f2162ef799d07f60f4116c8ef5adf4ec317de"
+ },
+ "kai/KAI-0098.html": {
+  "date": "2026-11-28",
+  "sha": "87dc37a990de8ba3bcf79cbce5d217b513a1a64c"
+ },
+ "kai/KAI-0099.html": {
+  "date": "2026-11-28",
+  "sha": "9f11980a1a48b026651313d9d821d75a08086e00"
+ },
+ "kai/KAI-0100.html": {
+  "date": "2026-11-28",
+  "sha": "7eea4fbae89c8342206306f05f6ee00f5ada9c0f"
+ },
+ "kai/KAI-0101.html": {
+  "date": "2026-11-28",
+  "sha": "f9cf515f246fbfbcfa67e1d3ca8542edfc51e2db"
+ },
+ "kai/KAI-0102.html": {
+  "date": "2026-11-28",
+  "sha": "ced17d55fc20f70d27c37db1b55bf99a530f03ad"
+ },
+ "kai/KAI-0103.html": {
+  "date": "2026-11-28",
+  "sha": "be9c6c23ead717e2313b2d6fee8d4147e157de23"
+ },
+ "kai/KAI-0104.html": {
+  "date": "2026-11-28",
+  "sha": "fc073a6ab50c928e75cc14704aa5d2ac45785fc3"
+ },
+ "kai/KAI-0105.html": {
+  "date": "2026-11-28",
+  "sha": "873c7f363773cff1c62d5f7b3b6de5c745b4a5b6"
+ },
+ "kai/KAI-0106.html": {
+  "date": "2026-11-28",
+  "sha": "ed24ddc495529f6ac356ce752fd1b51017791747"
+ },
+ "kai/KAI-0107.html": {
+  "date": "2026-11-28",
+  "sha": "d13285a9761a36085a7fefc5277cb1977679e267"
+ },
+ "kai/KAI-0108.html": {
+  "date": "2026-11-28",
+  "sha": "ee30c678272025f50a5889d9ced99dbaed62928d"
+ },
+ "kai/KAI-0109.html": {
+  "date": "2026-11-28",
+  "sha": "6b0f1feb639d4319f9aa09fa6544bfedb7462dff"
+ },
+ "kai/KAI-0110.html": {
+  "date": "2026-11-28",
+  "sha": "8b67a7a9d22ccfd0f74764147ef1e110b7780cbe"
+ },
+ "kai/KAI-0111.html": {
+  "date": "2026-11-28",
+  "sha": "3a370bf66bbe3ee0650f116904b301a617208b93"
+ },
+ "kai/KAI-0112.html": {
+  "date": "2026-11-28",
+  "sha": "fcdebc3d7c6ac04bc925f59fe5721407a326d312"
+ },
+ "kai/KAI-0113.html": {
+  "date": "2026-11-28",
+  "sha": "64f483580ca02c50778a9756c440795c915ebe74"
+ },
+ "kai/KAI-0114.html": {
+  "date": "2026-11-28",
+  "sha": "e3a11043b6684a094ee572ea208e6e587fcbcbe0"
+ },
+ "kai/KAI-0115.html": {
+  "date": "2026-11-28",
+  "sha": "45682ab698628711497876c2bb78e82063c8db56"
+ },
+ "kai/KAI-0116.html": {
+  "date": "2026-11-28",
+  "sha": "ba4e4857314b17af030bb10411ba977b0e86e7cd"
+ },
+ "kai/KAI-0117.html": {
+  "date": "2026-11-28",
+  "sha": "62e00a72dc9768f63bcb5de5185af549d7869b51"
+ },
+ "kai/KAI-0118.html": {
+  "date": "2026-11-28",
+  "sha": "c231f4e18d7a82121d7b176040e8e3ddf066a2fd"
+ },
+ "kai/KAI-0119.html": {
+  "date": "2026-11-28",
+  "sha": "59546c41c4ac24005c2dc493037627f06842725d"
+ },
+ "kai/KAI-0120.html": {
+  "date": "2026-11-28",
+  "sha": "f14498fe84363b77e050ab0bd8e381ae1ec624ab"
+ },
+ "kai/KAI-0121.html": {
+  "date": "2026-11-28",
+  "sha": "bc2dc5969b61738fff759624b04b1e3db9499e82"
+ },
+ "kai/KAI-0122.html": {
+  "date": "2026-11-28",
+  "sha": "fd0252d0a660aad15881b66782ace43e6a6ba8fd"
+ },
+ "kai/KAI-0123.html": {
+  "date": "2026-11-28",
+  "sha": "68b2bf183501ddfdb9a12d68e71c7f52adca7f3d"
+ },
+ "kai/KAI-0124.html": {
+  "date": "2026-11-28",
+  "sha": "8329e543d290c0e575a2d1574618453b86f071fc"
+ },
+ "kai/KAI-0125.html": {
+  "date": "2026-11-28",
+  "sha": "c1750c11767e95265e4631a6c24ee3ffc030eacd"
+ },
+ "kai/KAI-0126.html": {
+  "date": "2026-11-28",
+  "sha": "94afd2020a872a451f891254bb5e4a358a21cf01"
+ },
+ "kai/KAI-0127.html": {
+  "date": "2026-11-28",
+  "sha": "ba5624c35954f44cbeac98f40909e7fffb11532a"
+ },
+ "kai/KAI-0128.html": {
+  "date": "2026-11-28",
+  "sha": "48ce79dafb404bf5116b381d39f9c22de056ac52"
+ },
+ "kai/KAI-0129.html": {
+  "date": "2026-11-28",
+  "sha": "56030323be8484991fdbf77a21e334f2c24cfff4"
+ },
+ "kai/KAI-0130.html": {
+  "date": "2026-11-28",
+  "sha": "5beef8b466b27e1b0b04ee3b75a15c15c7bbafa1"
+ },
+ "kai/KAI-0131.html": {
+  "date": "2026-11-28",
+  "sha": "5d396ecd364eafb05d693bcbb503bb218b682e1e"
+ },
+ "kai/KAI-0132.html": {
+  "date": "2026-11-28",
+  "sha": "dda58ca5870f1b1ffc57158b6a00d230aab0845d"
+ },
+ "kai/KAI-0133.html": {
+  "date": "2026-11-28",
+  "sha": "816c41085ebd8034ec94480a6ca2c0a06b3d3911"
+ },
+ "kai/KAI-0134.html": {
+  "date": "2026-11-28",
+  "sha": "d4e5709a2985df6e9c4b69f7c0fb8599cfe511a0"
+ },
+ "kai/KAI-0135.html": {
+  "date": "2026-11-28",
+  "sha": "0588ddc2e0b4bce206b2e4bdf2f37fb5d640e104"
+ },
+ "kai/KAI-0136.html": {
+  "date": "2026-11-28",
+  "sha": "b315d45434cf9aa7dfbfc08f2a7859b75131a46b"
+ },
+ "kai/KAI-0137.html": {
+  "date": "2026-11-28",
+  "sha": "1cba01dc6cda2857e3cd156914c78e04165de1a0"
+ },
+ "kai/KAI-0138.html": {
+  "date": "2026-11-28",
+  "sha": "dd3a562d87836d6f4050a4c4f0baa7ad9ce0b681"
+ },
+ "kai/KAI-0139.html": {
+  "date": "2026-11-28",
+  "sha": "00e626777b4edb2d83385078b20becb531c9bad5"
+ },
+ "kai/KAI-0140.html": {
+  "date": "2026-11-28",
+  "sha": "20f8a97ef4d66fbd5f1882862ce7de205039f48f"
+ },
+ "kai/KAI-0141.html": {
+  "date": "2026-11-28",
+  "sha": "4a173f86004b1622539b525139a23b911c879c53"
+ },
+ "kai/KAI-0142.html": {
+  "date": "2026-11-28",
+  "sha": "ecc347c2c2aa8479dd86e03501dc43cd68875357"
+ },
+ "kai/KAI-0143.html": {
+  "date": "2026-11-28",
+  "sha": "37fdbda7a8e6c466f958d0346f30ffd456906cff"
+ },
+ "kai/KAI-0144.html": {
+  "date": "2026-11-28",
+  "sha": "57be63e1d08e1941bf912e2da01da3cac776992d"
+ },
+ "kai/KAI-0145.html": {
+  "date": "2026-11-28",
+  "sha": "04e64f6afbbd931b70d9e011f947b7833bd3d0a1"
+ },
+ "kai/KAI-0146.html": {
+  "date": "2026-11-28",
+  "sha": "526013a3ba08380dde15338f92a36d1fc86ae840"
+ },
+ "kai/KAI-0147.html": {
+  "date": "2026-11-28",
+  "sha": "197c36650497b22acf9779886adb0ae66345d078"
+ },
+ "kai/KAI-0148.html": {
+  "date": "2026-11-28",
+  "sha": "29e38095e0bd48bec231164339f385f901527b54"
+ },
+ "kai/KAI-0149.html": {
+  "date": "2026-11-28",
+  "sha": "796f93a3d97c7e3e6269388f8c1a951c8af1866b"
+ },
+ "kai/KAI-0150.html": {
+  "date": "2026-11-28",
+  "sha": "c2f571e5a70fbeeed5822aae44a1ce4bb8fbe7a1"
+ },
+ "kai/KAI-0151.html": {
+  "date": "2026-11-28",
+  "sha": "1aa6b8f6f831ba5cd09baebc409c92c42ea6579f"
+ },
+ "kai/KAI-0152.html": {
+  "date": "2026-11-28",
+  "sha": "2bacb4dd6e424832fcd5de2f73d9cca06de86e9a"
+ },
+ "kai/KAI-0153.html": {
+  "date": "2026-11-28",
+  "sha": "422a82c5c8f643790ce870e8ac5742a99c0ca121"
+ },
+ "kai/KAI-0154.html": {
+  "date": "2026-11-28",
+  "sha": "3f6029ab0a9424ad7098531d9027230779a24453"
+ },
+ "kai/KAI-0155.html": {
+  "date": "2026-11-28",
+  "sha": "e98ff5821c2a9d87f59cc12eacecc5b9051d47a1"
+ },
+ "kai/KAI-0156.html": {
+  "date": "2026-11-28",
+  "sha": "458166662d0505d7ab2b43e4dee2cb98726ea59c"
+ },
+ "kai/KAI-0157.html": {
+  "date": "2026-11-28",
+  "sha": "d1382af741f8c0da885229cc7e6aaa687f1ad6e0"
+ },
+ "kai/KAI-0158.html": {
+  "date": "2026-11-28",
+  "sha": "bcd9f7ad1d74355e95bcde3cc556442e053ab2cf"
+ },
+ "kai/KAI-0159.html": {
+  "date": "2026-11-28",
+  "sha": "2f514cf52f77ce2a3b4e1bfa560fec4699301b1f"
+ },
+ "kai/KAI-0160.html": {
+  "date": "2026-11-28",
+  "sha": "d9f313bce784c47fe71540896a82ded15f6fa0ac"
+ },
+ "kai/KAI-0161.html": {
+  "date": "2026-11-28",
+  "sha": "e5f6089c957d6f4166700a8a81f3ea2933f0f590"
+ },
+ "kai/KAI-0162.html": {
+  "date": "2026-11-28",
+  "sha": "70f76aa63435415a48ee5f7fabc4baca63d583cc"
+ },
+ "kai/KAI-0163.html": {
+  "date": "2026-11-28",
+  "sha": "e71f5d3914d70305cbdf7819bc9855c99a6e454a"
+ },
+ "kai/KAI-0164.html": {
+  "date": "2026-11-28",
+  "sha": "d32b7675d218a2efe2fe71dd7ca6af46296ae1bb"
+ },
+ "kai/KAI-0165.html": {
+  "date": "2026-11-28",
+  "sha": "3d7a051ed9d7fc956778457eb63e0c8090c1a4b4"
+ },
+ "kai/KAI-0166.html": {
+  "date": "2026-11-28",
+  "sha": "f444aa0e87913f752803a2a8811cdedc0e4d05c5"
+ },
+ "kai/KAI-0167.html": {
+  "date": "2026-11-28",
+  "sha": "6333b93be30b8c4ee02a185936e53c4d9684930a"
+ },
+ "kai/KAI-0168.html": {
+  "date": "2026-11-28",
+  "sha": "1459b2a4032ba37eef78622ec04eda4abc6b2fb1"
+ },
+ "kai/KAI-0169.html": {
+  "date": "2026-11-28",
+  "sha": "90b7e1130f48f3f7fb5e10ed7f97a85039d07f9a"
+ },
+ "kai/KAI-0170.html": {
+  "date": "2026-11-28",
+  "sha": "41c5e233e51f849d85ebf385a12c34cf38858193"
+ },
+ "kai/KAI-0171.html": {
+  "date": "2026-11-28",
+  "sha": "7636fcd32d1b1d44cb3953577111f2c3212c9575"
+ },
+ "kai/KAI-0172.html": {
+  "date": "2026-11-28",
+  "sha": "5f4532e32d8b12a8aac5e76a2dad35be09287f61"
+ },
+ "kai/KAI-0173.html": {
+  "date": "2026-11-28",
+  "sha": "dcb827122f8d16fdd669bcf50dc1c3f0d174a066"
+ },
+ "kai/KAI-0174.html": {
+  "date": "2026-11-28",
+  "sha": "327fb9f9cfc2f2bcdb1dd0f1fa65c070d47a2500"
+ },
+ "kai/KAI-0175.html": {
+  "date": "2026-11-28",
+  "sha": "a9e0fc542db94561ed0f0e66659f909101d6d57d"
+ },
+ "kai/KAI-0176.html": {
+  "date": "2026-11-28",
+  "sha": "9c2be3864ab2333783a2decfa132c2b84b1ee79c"
+ },
+ "kai/KAI-0177.html": {
+  "date": "2026-11-28",
+  "sha": "12479496bce1e67640c925546fbd8c7abb52aafd"
+ },
+ "kai/KAI-0178.html": {
+  "date": "2026-11-28",
+  "sha": "acbcbd064387977a35181dced75475f54cbb6876"
+ },
+ "kai/KAI-0179.html": {
+  "date": "2026-11-28",
+  "sha": "7555325d72ff38db6442601861dabdd0c6423136"
+ },
+ "kai/KAI-0180.html": {
+  "date": "2026-11-28",
+  "sha": "6268b8963664de443630b8e52f241dc2883a6b12"
+ },
+ "kai/KAI-0181.html": {
+  "date": "2026-11-28",
+  "sha": "34eefe4e3906cfb1fb8818b957023cc2baad0f38"
+ },
+ "kai/KAI-0182.html": {
+  "date": "2026-11-28",
+  "sha": "4ee0e019586cf113a83f44dbbd79393abbc5623a"
+ },
+ "kai/KAI-0183.html": {
+  "date": "2026-11-28",
+  "sha": "c31bead715f2693c07c031ae3d2e6cf1d0da5a0b"
+ },
+ "kai/KAI-0184.html": {
+  "date": "2026-11-28",
+  "sha": "2d9928074aaf885cfb821d1b74a6aa56bbbd1d38"
+ },
+ "kai/KAI-0185.html": {
+  "date": "2026-11-28",
+  "sha": "c51dae6929ff80d6d3209dfc94deda3edf5e77b1"
+ },
+ "kai/KAI-0186.html": {
+  "date": "2026-11-28",
+  "sha": "d088906a96bb2c877221331cef9a0ebe6f9dfdbe"
+ },
+ "kai/KAI-0187.html": {
+  "date": "2026-11-28",
+  "sha": "7820b85e995e613487a3c349721b512926596487"
+ },
+ "kai/KAI-0188.html": {
+  "date": "2026-11-28",
+  "sha": "2e957586f548ac8130172893a2aac450080b78b3"
+ },
+ "kai/KAI-0189.html": {
+  "date": "2026-11-28",
+  "sha": "494810c618a809f19194742a01521a4d6a06e45d"
+ },
+ "kai/KAI-0190.html": {
+  "date": "2026-11-28",
+  "sha": "370d88d04c96c5796026e8e5c1c85279298695a4"
+ },
+ "kai/KAI-0191.html": {
+  "date": "2026-11-28",
+  "sha": "1aa2f130973ee9e1656dbd4fec4a43b89f8f6dab"
+ },
+ "kai/KAI-0192.html": {
+  "date": "2026-11-28",
+  "sha": "b14f6c68543b196e95e0ac5ac9af4e3afc79faa4"
+ },
+ "kai/KAI-0193.html": {
+  "date": "2026-11-28",
+  "sha": "bc19a3b6d621a583480ec8f22073748e5a81b977"
+ },
+ "kai/KAI-0194.html": {
+  "date": "2026-11-28",
+  "sha": "0638534a7ead3fbe7774f8b2989e53a74a46adf8"
+ },
+ "kai/KAI-0195.html": {
+  "date": "2026-11-28",
+  "sha": "cfc36c4f7fb048cb807ef8a336e12e646df8d506"
+ },
+ "kai/KAI-0196.html": {
+  "date": "2026-11-28",
+  "sha": "c2ce01de9d7db670081f358965a5a4c09d24867e"
+ },
+ "kai/KAI-0197.html": {
+  "date": "2026-11-28",
+  "sha": "a4f99fc766aa040e2e8e95a574374c918aabfa67"
+ },
+ "kai/KAI-0198.html": {
+  "date": "2026-11-28",
+  "sha": "adbe99619890b04936d11dca52e618f00f433b5c"
+ },
+ "kai/KAI-0199.html": {
+  "date": "2026-11-28",
+  "sha": "a4ddf7ef6a3237dbcc0e41219901d12ca7ab8a32"
+ },
+ "kai/KAI-0200.html": {
+  "date": "2026-11-28",
+  "sha": "6afd80865aad426c8fb573fdd8dcd4686d436529"
+ },
+ "kai/KAI-0201.html": {
+  "date": "2026-11-28",
+  "sha": "9bbe89670c65a03788ad30dd68e77273ea4d57bf"
+ },
+ "kai/KAI-0202.html": {
+  "date": "2026-11-28",
+  "sha": "106351713f318b7b643d6daa2936b1744a52580a"
+ },
+ "kai/KAI-0203.html": {
+  "date": "2026-11-28",
+  "sha": "b0e5bfbcfcadbb1d10c2022b98bea13d8622e9a2"
+ },
+ "kai/KAI-0204.html": {
+  "date": "2026-11-28",
+  "sha": "bdd277b81598000d12bd454f2a08bf1b8332f19f"
+ },
+ "kai/KAI-0205.html": {
+  "date": "2026-11-28",
+  "sha": "d314db9be189bedbf3cd7f54ea5f3bea022c0c2e"
+ },
+ "kai/KAI-0206.html": {
+  "date": "2026-11-28",
+  "sha": "0835f8191fd52c42ace514b76a1520eb6924e0b6"
+ },
+ "kai/KAI-0207.html": {
+  "date": "2026-11-28",
+  "sha": "cd0a3d1c18dd85b6b511300e4beb3a5ca57b8dfa"
+ },
+ "kai/KAI-0208.html": {
+  "date": "2026-11-28",
+  "sha": "948b4808d478f039d5853b0aa5e9d6e9c5215bff"
+ },
+ "kai/KAI-0209.html": {
+  "date": "2026-11-28",
+  "sha": "ba639408a0ee96f9ac3b1b6f9d5d84fe0a22439b"
+ },
+ "kai/KAI-0210.html": {
+  "date": "2026-11-28",
+  "sha": "eb00ef3f27005f328732259d130fd181c7819895"
+ },
+ "kai/KAI-0211.html": {
+  "date": "2026-11-28",
+  "sha": "03aee464fe08c127c18330026cfb8bc594996352"
+ },
+ "kai/KAI-0212.html": {
+  "date": "2026-11-28",
+  "sha": "f42cc448ce3a8c5ddf076109984396cc929951cd"
+ },
+ "kai/KAI-0213.html": {
+  "date": "2026-11-28",
+  "sha": "1f35de23908cc191f74cb6e5281b45491a32f50e"
+ },
+ "kai/KAI-0214.html": {
+  "date": "2026-11-28",
+  "sha": "1aad41041f92b38aafecb20ee2252ab848c41de0"
+ },
+ "kai/KAI-0215.html": {
+  "date": "2026-11-28",
+  "sha": "cbb50c09a76667312acd43e46983d80391ee46eb"
+ },
+ "kai/KAI-0216.html": {
+  "date": "2026-11-28",
+  "sha": "f1ce89e1bbcdddeb20a1b12b61b3b4b859497b03"
+ },
+ "kai/KAI-0217.html": {
+  "date": "2026-11-28",
+  "sha": "d6d29640a1fa77073d51a1675b363bb35f300ce5"
+ },
+ "kai/KAI-0218.html": {
+  "date": "2026-11-28",
+  "sha": "3f4009b27adc1109b5fe9b3a134351021b88abb1"
+ },
+ "kai/KAI-0219.html": {
+  "date": "2026-11-28",
+  "sha": "c9db9ac022663b519bd4dc536a77421c9cd79a4d"
+ },
+ "kai/KAI-0220.html": {
+  "date": "2026-11-28",
+  "sha": "4b182d0be4ba90214c956b32d1d2e742485b3908"
+ },
+ "kai/KAI-0221.html": {
+  "date": "2026-11-28",
+  "sha": "322d896fba3b032d4b81945ab6155cfa0f479558"
+ },
+ "kai/KAI-0222.html": {
+  "date": "2026-11-28",
+  "sha": "ccd987c7e265f21c97db7a6a224f0f393f650f52"
+ },
+ "kai/KAI-0223.html": {
+  "date": "2026-11-28",
+  "sha": "96ec1f62da93063dee70fdf899674604a0a130ab"
+ },
+ "kai/KAI-0224.html": {
+  "date": "2026-11-28",
+  "sha": "b43d36e80c45a9820e092fe2ae82aac39d9bbc4a"
+ },
+ "kai/KAI-0225.html": {
+  "date": "2026-11-28",
+  "sha": "67a7db3673eb1f3a5e91e00afe0f90e145934fcc"
+ },
+ "kai/KAI-0226.html": {
+  "date": "2026-11-28",
+  "sha": "5880ccdd53b066b8fa08c9ef55dafadd79993d3b"
+ },
+ "kai/KAI-0227.html": {
+  "date": "2026-11-28",
+  "sha": "20ab8dcb63c91b49639869eee09deb18e3c29635"
+ },
+ "kai/KAI-0228.html": {
+  "date": "2026-11-28",
+  "sha": "6d8a2437326db10edbcb19d55018394051a5d466"
+ },
+ "kai/KAI-0229.html": {
+  "date": "2026-11-28",
+  "sha": "9bdbc40d7100b6fe48a583a850251e9ca46cd69d"
+ },
+ "kai/KAI-0230.html": {
+  "date": "2026-11-28",
+  "sha": "378980716cbc7dc2b1a790d6eb47fac7747748e4"
+ },
+ "kai/KAI-0231.html": {
+  "date": "2026-11-28",
+  "sha": "aec07502b61ff002b15b71b22fa20a8a78bf76b3"
+ },
+ "kai/KAI-0232.html": {
+  "date": "2026-11-28",
+  "sha": "fff105fdf044835760ab4adda0541ea0ed4e91a0"
+ },
+ "kai/KAI-0233.html": {
+  "date": "2026-11-28",
+  "sha": "7aa5fc248a7a8f127b9ba886be7010e69bbc0d62"
+ },
+ "kai/KAI-0234.html": {
+  "date": "2026-11-28",
+  "sha": "7f1b17dd89d668baca38e9c87f8a855ac99eabd8"
+ },
+ "kai/KAI-0235.html": {
+  "date": "2026-11-28",
+  "sha": "f9625a579737994a5b111547abfcdeeef544039c"
+ },
+ "kai/KAI-0236.html": {
+  "date": "2026-11-28",
+  "sha": "987b5deee6a6cff142d8899c0d829b3cf021a050"
+ },
+ "kai/KAI-0237.html": {
+  "date": "2026-11-28",
+  "sha": "5dde8f9afad83829259068fa64cfc009dac27675"
+ },
+ "kai/KAI-0238.html": {
+  "date": "2026-11-28",
+  "sha": "c778a02f164e655e2b4e62a67f5b8f829fc0e4b3"
+ },
+ "kai/KAI-0239.html": {
+  "date": "2026-11-28",
+  "sha": "dc7f9c1d70dcca912c72819fdd07c2dd972f1788"
+ },
+ "kai/KAI-0240.html": {
+  "date": "2026-11-28",
+  "sha": "7acf3b76de754cb9fbb8d4aa72bf81c16c5d3284"
+ },
+ "kai/KAI-0241.html": {
+  "date": "2026-11-28",
+  "sha": "fe2223d03573e6c5175f9884bfece0667935e911"
+ },
+ "kai/KAI-0242.html": {
+  "date": "2026-11-28",
+  "sha": "d9e84f5b787aabf203f4bc915c7b79a91fc85670"
+ },
+ "kai/KAI-0243.html": {
+  "date": "2026-11-28",
+  "sha": "aefb4f56b03d2efb33feb4e6309bb75b6de3c01a"
+ },
+ "kai/KAI-0244.html": {
+  "date": "2026-11-28",
+  "sha": "145535c2f7cffa739a023787619194918f62e8ae"
+ },
+ "kai/KAI-0245.html": {
+  "date": "2026-11-28",
+  "sha": "ed0ca5facee888ca7b5305dfe9ebeec3b4250034"
+ },
+ "kai/KAI-0246.html": {
+  "date": "2026-11-28",
+  "sha": "a567e3c0515b80dc37ea4f2513ebea989c2cb35c"
+ },
+ "kai/KAI-0247.html": {
+  "date": "2026-11-28",
+  "sha": "8d4e6f4c0e27a76e2aa2118a6ef39f86be1b24b7"
+ },
+ "kai/KAI-0248.html": {
+  "date": "2026-11-28",
+  "sha": "2a8a6e86a6fea48b9e1ad8420e1d048663f7b54e"
+ },
+ "kai/KAI-0249.html": {
+  "date": "2026-11-28",
+  "sha": "d8cf02bafd9bd58c6b92df922435d04daafab529"
+ },
+ "kai/KAI-0250.html": {
+  "date": "2026-11-28",
+  "sha": "214f2a75785ee089e4cab6c96100ff99aad3962c"
+ },
+ "kai/KAI-0251.html": {
+  "date": "2026-11-28",
+  "sha": "578dc9f214add24ca9af74c0fef7d530a0c9a91d"
+ },
+ "kai/KAI-0252.html": {
+  "date": "2026-11-28",
+  "sha": "2e6e29c5bd28c42be4e12877ccf67136ef4f2088"
+ },
+ "kai/KAI-0253.html": {
+  "date": "2026-11-28",
+  "sha": "67edeaf1cccf9feb2fe609ef5ec524424b57f3bf"
+ },
+ "kai/KAI-0254.html": {
+  "date": "2026-11-28",
+  "sha": "3ccb3e626d952e8c15dd49f9d85dc13238fbda8c"
+ },
+ "kai/KAI-0255.html": {
+  "date": "2026-11-28",
+  "sha": "9e47e59c8197a6a36f6a99ddbf09af991682f949"
+ },
+ "kai/KAI-0256.html": {
+  "date": "2026-11-28",
+  "sha": "a5e9e75820cec09e56af60c83028616492461988"
+ },
+ "kai/KAI-0257.html": {
+  "date": "2026-11-28",
+  "sha": "95fc6d6ba49bcd396a4153b9e3e0bd89c7c4cbaa"
+ },
+ "kai/KAI-0258.html": {
+  "date": "2026-11-28",
+  "sha": "88385a29f15b9e1e056b4b0012d1033e1095cdaa"
+ },
+ "kai/KAI-0259.html": {
+  "date": "2026-11-28",
+  "sha": "f315f7fc82fa3dcc00980da1462892f3ebeb8a48"
+ },
+ "kai/KAI-0260.html": {
+  "date": "2026-11-28",
+  "sha": "ab84bff91c5f74ec129b283d484823fe5eabc2eb"
+ },
+ "kai/KAI-0261.html": {
+  "date": "2026-11-28",
+  "sha": "e18627dc064b55d6e050c4676287c0fa7bd2ade7"
+ },
+ "kai/KAI-0262.html": {
+  "date": "2026-11-28",
+  "sha": "2da569370e501f05ba2d17f670c8fdcf15625178"
+ },
+ "kai/KAI-0263.html": {
+  "date": "2026-11-28",
+  "sha": "8809341cbdc77f2ea965f0b1d766a2a25fa7e185"
+ },
+ "kai/KAI-0264.html": {
+  "date": "2026-11-28",
+  "sha": "c66a5193ef3f8e757f6569e2eaeab8dcb021596b"
+ },
+ "kai/KAI-0265.html": {
+  "date": "2026-11-28",
+  "sha": "36cec91af94ec51f40bc231d35a5985d9045d3c4"
+ },
+ "kai/KAI-0266.html": {
+  "date": "2026-11-28",
+  "sha": "d8bda2540a74762a846d71838f5b18e513f8b455"
+ },
+ "kai/KAI-0267.html": {
+  "date": "2026-11-28",
+  "sha": "2c9f3c3416b87ab215dd833b95ef3b2044b4d07c"
+ },
+ "kai/KAI-0268.html": {
+  "date": "2026-11-28",
+  "sha": "da95b82549956073283dfec9eb8611a3a6146305"
+ },
+ "kai/KAI-0269.html": {
+  "date": "2026-11-28",
+  "sha": "91df627ef9936f66a996ee0599bf8ce48c0bd1ea"
+ },
+ "kai/KAI-0270.html": {
+  "date": "2026-11-28",
+  "sha": "464db46336e7847c61afdeeae90ca1291b25b09a"
+ },
+ "kai/KAI-0271.html": {
+  "date": "2026-11-28",
+  "sha": "46cebde0473aeb5790f337481af7145cb6026b43"
+ },
+ "kai/KAI-0272.html": {
+  "date": "2026-11-28",
+  "sha": "5f27bc461a520e89ea003d8fd5ecadda06158b1d"
+ },
+ "kai/KAI-0273.html": {
+  "date": "2026-11-28",
+  "sha": "55faf5eb464b2b19d61acb9a0722a73392fece12"
+ },
+ "kai/KAI-0274.html": {
+  "date": "2026-11-28",
+  "sha": "c945ebafecf2ac675c51aeddacb978f7514b765d"
+ },
+ "kai/KAI-0275.html": {
+  "date": "2026-11-28",
+  "sha": "fe23feea69afacfc32893281ea8aa3d84973eef8"
+ },
+ "kai/KAI-0276.html": {
+  "date": "2026-11-28",
+  "sha": "8b5844889ad645f11427698513b0b1fc19f394a6"
+ },
+ "kai/KAI-0277.html": {
+  "date": "2026-11-28",
+  "sha": "a57d0d407fec102ac528311e7228a083d1a241cb"
+ },
+ "kai/KAI-0278.html": {
+  "date": "2026-11-28",
+  "sha": "83341a1d6fca6fa02d5046aacdaa8d42086cc422"
+ },
+ "kai/KAI-0279.html": {
+  "date": "2026-11-28",
+  "sha": "036aac7f7b2393955614df680309d9f299e9976f"
+ },
+ "kai/KAI-0280.html": {
+  "date": "2026-11-28",
+  "sha": "ad70fe90a6536dc5c7ad8f52d1df87e41204c7fa"
+ },
+ "kai/KAI-0281.html": {
+  "date": "2026-11-28",
+  "sha": "8867047966b5c410ace1c647d08da243b566cc40"
+ },
+ "kai/KAI-0282.html": {
+  "date": "2026-11-28",
+  "sha": "7dfec59aaac2f1d7eb384fd4b35ae7e5db78dae3"
+ },
+ "kai/KAI-0283.html": {
+  "date": "2026-11-28",
+  "sha": "d89ced807135a221f2e1ba8032699409e40fdffe"
+ },
+ "kai/KAI-0284.html": {
+  "date": "2026-11-28",
+  "sha": "bfee8254f1fe6bc191c49fb035316c43b21160be"
+ },
+ "kai/KAI-0285.html": {
+  "date": "2026-11-28",
+  "sha": "0ad108ced478306424b35b7181d0ede233c5d0e5"
+ },
+ "kai/KAI-0286.html": {
+  "date": "2026-11-28",
+  "sha": "d6beefbf43f403e020b0b8dc82849072fbcd5cb4"
+ },
+ "kai/KAI-0287.html": {
+  "date": "2026-11-28",
+  "sha": "873ad98ef1fda469dd1b8d75bc6ba667c3806a7a"
+ },
+ "kai/KAI-0288.html": {
+  "date": "2026-11-28",
+  "sha": "9851a984943bc991e0a998fb02c41243620f381d"
+ },
+ "kai/KAI-0289.html": {
+  "date": "2026-11-28",
+  "sha": "3aa64757128b2c7a18ede33874f82e05e408d658"
+ },
+ "kai/KAI-0290.html": {
+  "date": "2026-11-28",
+  "sha": "b51c301cdcb14ec9f73f7eeaf6f51a46ebb3081d"
+ },
+ "kai/KAI-0291.html": {
+  "date": "2026-11-28",
+  "sha": "ad4692152991cd41744fd49634a226ad8cb67334"
+ },
+ "kai/KAI-0292.html": {
+  "date": "2026-11-28",
+  "sha": "39c968fce1a94b3fde282619716a9746b43ce42e"
+ },
+ "kai/KAI-0293.html": {
+  "date": "2026-11-28",
+  "sha": "6003ba9f45ef9cec025ecd33ccde0a1c0dabdc5b"
+ },
+ "kai/KAI-0294.html": {
+  "date": "2026-11-28",
+  "sha": "bbd1d6c778791de9331b6c153c0424c2a3c0763b"
+ },
+ "kai/KAI-0295.html": {
+  "date": "2026-11-28",
+  "sha": "cef552cc1687b2ff0a97f63cfe59cbd5744edd72"
+ },
+ "kai/KAI-0296.html": {
+  "date": "2026-11-28",
+  "sha": "bbac5a7cd6b062f86fdb274ba28b00969a16c661"
+ },
+ "kai/KAI-0297.html": {
+  "date": "2026-11-28",
+  "sha": "89ca09ecd9816d9535b836847ff4c2250fd1cd3c"
+ },
+ "kai/KAI-0298.html": {
+  "date": "2026-11-28",
+  "sha": "feab24133d4ab7b0f051d70cb46c3c2c62eb89f8"
+ },
+ "kai/KAI-0299.html": {
+  "date": "2026-11-28",
+  "sha": "56f2e3b14a1ea20f1021511fea6a49a9054e5963"
+ },
+ "kai/KAI-0300.html": {
+  "date": "2026-11-28",
+  "sha": "c2f99d078bd18cd0134a22b88f7d263b8063e57c"
+ },
+ "kai/KAI-0301.html": {
+  "date": "2026-11-28",
+  "sha": "e1e6ff219b5c4d5270b824b4649faca07179c0e1"
+ },
+ "kai/KAI-0302.html": {
+  "date": "2026-11-28",
+  "sha": "570a6da50873f219d4c7d2484190e17547435498"
+ },
+ "kai/KAI-0303.html": {
+  "date": "2026-11-28",
+  "sha": "0db3dcdc13bcba79a6cdf803fc85fe70379c087d"
+ },
+ "kai/KAI-0304.html": {
+  "date": "2026-11-28",
+  "sha": "e65ce614b3250757b036ba83378e9474d0e89ca2"
+ },
+ "kai/KAI-0305.html": {
+  "date": "2026-11-28",
+  "sha": "61b642eb6d3f2568adcf4beea6c136ef6efefb26"
+ },
+ "kai/KAI-0306.html": {
+  "date": "2026-11-28",
+  "sha": "c5101e494a338a647d29d4af2110367188f77fe1"
+ },
+ "kai/KAI-0307.html": {
+  "date": "2026-11-28",
+  "sha": "557277ad3b2bcf28efe8ac09d48c4f7ee514f40e"
+ },
+ "kai/KAI-0308.html": {
+  "date": "2026-11-28",
+  "sha": "edd613f2af77f6d2ae71cd12a480a2bd55adfbfa"
+ },
+ "kai/KAI-0309.html": {
+  "date": "2026-11-28",
+  "sha": "34c3acb81658023b19f157f53955eb903ebd2281"
+ },
+ "kai/KAI-0310.html": {
+  "date": "2026-11-28",
+  "sha": "a2d3ea6d37108f23c3e25cc5dfb93f43310ef041"
+ },
+ "kai/KAI-0311.html": {
+  "date": "2026-11-28",
+  "sha": "dd0d06880542795d1c7c4d6b829e02d7f4702940"
+ },
+ "kai/KAI-0312.html": {
+  "date": "2026-11-28",
+  "sha": "69c0b0d405af730314f6f403ec26e40ba4ae0288"
+ },
+ "kai/KAI-0313.html": {
+  "date": "2026-11-28",
+  "sha": "fd8a234bdf10539968047b299e30b674bc0523ac"
+ },
+ "kai/KAI-0314.html": {
+  "date": "2026-11-28",
+  "sha": "e8f6bff6775828439bd270dfca25ffd63853b130"
+ },
+ "kai/KAI-0315.html": {
+  "date": "2026-11-28",
+  "sha": "7ff816cf26cbedfd2b77727f0cd2dfc4fd674e93"
+ },
+ "kai/KAI-0316.html": {
+  "date": "2026-11-28",
+  "sha": "e897a2e3da7cc8b9dd167b04552e68632f944ffb"
+ },
+ "kai/KAI-0317.html": {
+  "date": "2026-11-28",
+  "sha": "f1c85ea80f07d54572752d542dc40c2abf81a0f5"
+ },
+ "kai/KAI-0318.html": {
+  "date": "2026-11-28",
+  "sha": "322c4f3436cffb59a98f53779054c42dcb2fcda9"
+ },
+ "kai/KAI-0319.html": {
+  "date": "2026-11-28",
+  "sha": "1aaea35e1bcc10992669121af226e3c05d94a029"
+ },
+ "kai/KAI-0320.html": {
+  "date": "2026-11-28",
+  "sha": "4b8bd3a8b2bf37cef49955b488101e56ea6edf70"
+ },
+ "kai/KAI-0321.html": {
+  "date": "2026-11-28",
+  "sha": "83d36ea7ec9e4d03fe7135091d1455fc22798878"
+ },
+ "kai/KAI-0322.html": {
+  "date": "2026-11-28",
+  "sha": "21451edc582c702336bd7cc96ab9df000c7abc6a"
+ },
+ "kai/KAI-0323.html": {
+  "date": "2026-11-28",
+  "sha": "1c55787f54b8d297b3d1d1edcb9abc79fae4db17"
+ },
+ "kai/KAI-0324.html": {
+  "date": "2026-11-28",
+  "sha": "23a58b4e9f7ce9ef1ec0bff98bd99f190fede314"
+ },
+ "kai/KAI-0325.html": {
+  "date": "2026-11-28",
+  "sha": "0dc6704747e834ecb83caea3497089d08dc281e0"
+ },
+ "kai/KAI-0326.html": {
+  "date": "2026-11-28",
+  "sha": "7aec9d6b5f4b22006fd73ca5148cde78fe547d4e"
+ },
+ "kai/KAI-0327.html": {
+  "date": "2026-11-28",
+  "sha": "ee31125a6f201acd9566f8c704c1abd1c752af01"
+ },
+ "kai/KAI-0328.html": {
+  "date": "2026-11-28",
+  "sha": "5ec689d117aa53cfd3e34deaf902e2fd3d0f3827"
+ },
+ "kai/KAI-0329.html": {
+  "date": "2026-11-28",
+  "sha": "33a0ca4c78d4c0b4161a46c5bc9a9362e8705a1f"
+ },
+ "kai/KAI-0330.html": {
+  "date": "2026-11-28",
+  "sha": "b748f1ec56ccc38b1d689fda117c6d4428891fcf"
+ },
+ "kai/KAI-0331.html": {
+  "date": "2026-11-28",
+  "sha": "e71c93c6b753557af3b1bb3b5a151809181022b2"
+ },
+ "kai/KAI-0332.html": {
+  "date": "2026-11-28",
+  "sha": "437cc53726414395762c8a98701a9bc282964ce1"
+ },
+ "kai/KAI-0333.html": {
+  "date": "2026-11-28",
+  "sha": "93fec2f43f47b8b0ad241a81d13eb8c3fde3f2d1"
+ },
+ "kai/KAI-0334.html": {
+  "date": "2026-11-28",
+  "sha": "1bbbeeb3ff34afeeefe9904d32e6994f0f1ab9e6"
+ },
+ "kai/KAI-0335.html": {
+  "date": "2026-11-28",
+  "sha": "da02e64ddf97b7f1ad305ec8587f04b4ed043c0e"
+ },
+ "kai/KAI-0336.html": {
+  "date": "2026-11-28",
+  "sha": "9ae566b56556bad05036039e25a3b64290fa8c39"
+ },
+ "kai/KAI-0337.html": {
+  "date": "2026-11-28",
+  "sha": "394f04633283159631e3bb865e08fdbf73f778a9"
+ },
+ "kai/KAI-0338.html": {
+  "date": "2026-11-28",
+  "sha": "d963ca64b8d860cc4657bf77d8816b30e54bc7f7"
+ },
+ "kai/KAI-0339.html": {
+  "date": "2026-11-28",
+  "sha": "ed7eef9f48598f3666c5708ae5b42e17edcbe344"
+ },
+ "kai/KAI-0340.html": {
+  "date": "2026-11-28",
+  "sha": "18c9201a8374e34b9193d4ff8ae3f61688a4f7ad"
+ },
+ "kai/KAI-0341.html": {
+  "date": "2026-11-28",
+  "sha": "227c46eb57d835c2967463a859b47f37be6eb0fd"
+ },
+ "kai/KAI-0342.html": {
+  "date": "2026-11-28",
+  "sha": "fb1072a98a2498efbcfb57641e4e7a1a6b062668"
+ },
+ "kai/KAI-0343.html": {
+  "date": "2026-11-28",
+  "sha": "b69eb72804195bfbff277f9946d6823a4142bb09"
+ },
+ "kai/KAI-0344.html": {
+  "date": "2026-11-28",
+  "sha": "0fb207b6c4f16cf32b3ea6d1a88e506b77db4499"
+ },
+ "kai/KAI-0345.html": {
+  "date": "2026-11-28",
+  "sha": "099ccad100929f5f98709fbe8268549debf509a7"
+ },
+ "kai/KAI-0346.html": {
+  "date": "2026-11-28",
+  "sha": "b0c9077899347576e420198c1d55e62f5e0de7e4"
+ },
+ "kai/KAI-0347.html": {
+  "date": "2026-11-28",
+  "sha": "9b539c557098b2f39ae2986db3a1d1b424a62027"
+ },
+ "kai/KAI-0348.html": {
+  "date": "2026-11-28",
+  "sha": "6983489d7532fb4c75bfd2fe9f609512916afd55"
+ },
+ "kai/KAI-0349.html": {
+  "date": "2026-11-28",
+  "sha": "35293fc8b4a13536c6abba02c486466ec7505490"
+ },
+ "kai/KAI-0350.html": {
+  "date": "2026-11-28",
+  "sha": "795a97a0d9c73ce4b80578de224f54d853b9fe8c"
+ },
+ "kai/KAI-0351.html": {
+  "date": "2026-11-28",
+  "sha": "b7af95d4787bd78732bf238a9eb16a944d4a833b"
+ },
+ "kai/KAI-0352.html": {
+  "date": "2026-11-28",
+  "sha": "585c30ee83e8e84e1913f9ae3e790c8acbd9bb6f"
+ },
+ "kai/KAI-0353.html": {
+  "date": "2026-11-28",
+  "sha": "f5a0a97ce027207ba89b6a2dc7bef568bac1f36d"
+ },
+ "kai/KAI-0354.html": {
+  "date": "2026-11-28",
+  "sha": "5cd9446e7e34ac77c2ff4642924d47debd62c191"
+ },
+ "kai/KAI-0355.html": {
+  "date": "2026-11-28",
+  "sha": "43912592121e1cc7b340ae23c0ade1a0718279a4"
+ },
+ "kai/KAI-0356.html": {
+  "date": "2026-11-28",
+  "sha": "d18226e3edb32909173f47aac28cf8d9a77c1acd"
+ },
+ "kai/KAI-0357.html": {
+  "date": "2026-11-28",
+  "sha": "6b1084e4b0a898576bf88b298ece29b0eca32aa4"
+ },
+ "kai/KAI-0358.html": {
+  "date": "2026-11-28",
+  "sha": "0d589b6a52230e025221a044251f357b2108226c"
+ },
+ "kai/KAI-0359.html": {
+  "date": "2026-11-28",
+  "sha": "d9e3bdb1b03cf4f3b0ccc1c16b17f31523e1e378"
+ },
+ "kai/KAI-0360.html": {
+  "date": "2026-11-28",
+  "sha": "960d2f812cbfa06c5064e68fbcf8960173f787d3"
+ },
+ "kai/KAI-0361.html": {
+  "date": "2026-11-28",
+  "sha": "4e026f3bfd426f64e9b878939e47c881087f7f08"
+ },
+ "kai/KAI-0362.html": {
+  "date": "2026-11-28",
+  "sha": "9176b25411bcbb5708516e8a2c4b13909a837978"
+ },
+ "kai/KAI-0363.html": {
+  "date": "2026-11-28",
+  "sha": "1b6d396846a19de82c826938a5c4d19ea7df10d7"
+ },
+ "kai/KAI-0364.html": {
+  "date": "2026-11-28",
+  "sha": "3a0dd4c2d89c6aa850f295dc3c5d07a2ce56a8c0"
+ },
+ "kai/KAI-0365.html": {
+  "date": "2026-11-28",
+  "sha": "85dec8f0658787b1e3eb124c79f25bd6afe642db"
+ },
+ "kai/KAI-0366.html": {
+  "date": "2026-11-28",
+  "sha": "a79ea109563a38bf4f82abde56eeea3b1baeeafb"
+ },
+ "kai/KAI-0367.html": {
+  "date": "2026-11-28",
+  "sha": "7071f84517eb7584a12cb7d6e3a3835c0f054c7c"
+ },
+ "kai/KAI-0368.html": {
+  "date": "2026-11-28",
+  "sha": "f655a2ba3621805d04db99e7cf712f77e396cef6"
+ },
+ "kai/KAI-0369.html": {
+  "date": "2026-11-28",
+  "sha": "6e39484eaf5f7707dc03b52e035c6edce3d3d496"
+ },
+ "kai/KAI-0370.html": {
+  "date": "2026-11-28",
+  "sha": "aca191ecea463a65216c929d9314a17818ec6b65"
+ },
+ "kai/KAI-0371.html": {
+  "date": "2026-11-28",
+  "sha": "00060f9f1a078ea25686afcf24af98abd5398b59"
+ },
+ "kai/KAI-0372.html": {
+  "date": "2026-11-28",
+  "sha": "1eadb737d2ac28c3e873c3c9a71cf12b70554073"
+ },
+ "kai/KAI-0373.html": {
+  "date": "2026-11-28",
+  "sha": "d4d42a5b5cada2d6f7284bc219aeaca510fa7645"
+ },
+ "kai/KAI-0374.html": {
+  "date": "2026-11-28",
+  "sha": "8583b7c369dc0e0be40b55bacfba3be52c5a5b47"
+ },
+ "kai/KAI-0375.html": {
+  "date": "2026-11-28",
+  "sha": "bf433ec81fee81be502b9446cce3a4f783d4c2a2"
+ },
+ "kai/KAI-0376.html": {
+  "date": "2026-11-28",
+  "sha": "450accf41628bbc1dd7540b9031cecbe396af5cd"
+ },
+ "kai/KAI-0377.html": {
+  "date": "2026-11-28",
+  "sha": "8a79c9b3c3f1e8f62125c5a955e772b6dae8b716"
+ },
+ "kai/KAI-0378.html": {
+  "date": "2026-11-28",
+  "sha": "947265c1c65f49169cf8e98c55344b8f631c22d0"
+ },
+ "kai/KAI-0379.html": {
+  "date": "2026-11-28",
+  "sha": "169785fe831c370d0f6810937e3a49c4416a7581"
+ },
+ "kai/KAI-0380.html": {
+  "date": "2026-11-28",
+  "sha": "ae90939110f5120d9f5952fea7faa5ce2686f972"
+ },
+ "kai/KAI-0381.html": {
+  "date": "2026-11-28",
+  "sha": "d2e11478aa539acb17349057d548bc0911202b54"
+ },
+ "kai/KAI-0382.html": {
+  "date": "2026-11-28",
+  "sha": "948fb44ce048cc422f3d1a564c587a4e3b7b5a56"
+ },
+ "kai/KAI-0383.html": {
+  "date": "2026-11-28",
+  "sha": "8002c876105329e0e69a502c92ac1015bffab94b"
+ },
+ "kai/KAI-0384.html": {
+  "date": "2026-11-28",
+  "sha": "e1c09fd36e286a1b80646a012f791b572aad1af1"
+ },
+ "kai/KAI-0385.html": {
+  "date": "2026-11-28",
+  "sha": "3bf96d2cb668ce29b4fdadfa0fc168d01a960a56"
+ },
+ "kai/KAI-0386.html": {
+  "date": "2026-11-28",
+  "sha": "864e9b6d82d6bfb6c0845e638b81a737b73fd958"
+ },
+ "kai/KAI-0387.html": {
+  "date": "2026-11-28",
+  "sha": "fe42c34511c974debf97f7ddd74c03c0cc104ad3"
+ },
+ "kai/KAI-0388.html": {
+  "date": "2026-11-28",
+  "sha": "cf38d27a9a47315cf688d7b67901bfa82be1019d"
+ },
+ "kai/KAI-0389.html": {
+  "date": "2026-11-28",
+  "sha": "f602bd3380c37535334e64be39ca835e1e9bf037"
+ },
+ "kai/KAI-0390.html": {
+  "date": "2026-11-28",
+  "sha": "aaa476bc517d899094f8e24394afcd1d460ddb39"
+ },
+ "kai/KAI-0391.html": {
+  "date": "2026-11-28",
+  "sha": "afaa228e7b107cbf4ca2e85ddbd90fcb32a5e2d6"
+ },
+ "kai/KAI-0392.html": {
+  "date": "2026-11-28",
+  "sha": "39698eaf3d4c564fa8358a61a1b50ec57c1d145d"
+ },
+ "kai/KAI-0393.html": {
+  "date": "2026-11-28",
+  "sha": "ce10dd5ae581b707bcbeb14dc7d055ea7e5b68c8"
+ },
+ "kai/KAI-0394.html": {
+  "date": "2026-11-28",
+  "sha": "1d913aa4595a7d470701fe4fd75ca73cdf8e2dbe"
+ },
+ "kai/KAI-0395.html": {
+  "date": "2026-11-28",
+  "sha": "327e85881310d71a5f708d4c97e884ae63c2dfb1"
+ },
+ "kai/KAI-0396.html": {
+  "date": "2026-11-28",
+  "sha": "31368f47765fb2772cf7b46dabd0fce82e455547"
+ },
+ "kai/KAI-0397.html": {
+  "date": "2026-11-28",
+  "sha": "75bd49b60cf064d65e8b84021b3d33cbc5283bac"
+ },
+ "kai/KAI-0398.html": {
+  "date": "2026-11-28",
+  "sha": "02fbe67e35c1aacfeb62d46fc6397616310945ac"
+ },
+ "kai/KAI-0399.html": {
+  "date": "2026-11-28",
+  "sha": "01509ccddda3d5e14eefcffe4af0ae3b3015a579"
+ },
+ "kai/KAI-0400.html": {
+  "date": "2026-11-28",
+  "sha": "a7a6027fd9975a09b400ac9624306bc363a0cffa"
+ },
+ "kai/KAI-0401.html": {
+  "date": "2026-11-28",
+  "sha": "418b6d31f5af896ac5d084986af4be01b533de94"
+ },
+ "kai/KAI-0402.html": {
+  "date": "2026-11-28",
+  "sha": "f9b3789104074a36c50412f18bfb054467a1e4bd"
+ },
+ "kai/KAI-0403.html": {
+  "date": "2026-11-28",
+  "sha": "b307c3de69ce096873b7b8c1997b00f6a4a6ba8e"
+ },
+ "kai/KAI-0404.html": {
+  "date": "2026-11-28",
+  "sha": "7310b101a76dbf82f0708b7fbf62ab89f96455fb"
+ },
+ "kai/KAI-0405.html": {
+  "date": "2026-11-28",
+  "sha": "b0dab3f097e9b5e472c82f9960cbc7f774c7b4a5"
+ },
+ "kai/KAI-0406.html": {
+  "date": "2026-11-28",
+  "sha": "6ed2bfc73749f42cf97c081a16935319e7d008f0"
+ },
+ "kai/KAI-0407.html": {
+  "date": "2026-11-28",
+  "sha": "9d0d1b35df3c1536cb29f1361d67ed2810e55d0d"
+ },
+ "kai/KAI-0408.html": {
+  "date": "2026-11-28",
+  "sha": "fbfe08b4b39ad8fc3ef8da1c197c94433d9a0204"
+ },
+ "kai/KAI-0409.html": {
+  "date": "2026-11-28",
+  "sha": "7e3968a7e0e936ff95f54790712e66e4687cb366"
+ },
+ "kai/KAI-0410.html": {
+  "date": "2026-11-28",
+  "sha": "274e2525438d5901d5ac5189e36b416f0ca80063"
+ },
+ "kai/KAI-0411.html": {
+  "date": "2026-11-28",
+  "sha": "a1fb7f09015d7c292f5fb7878898a4994a72cfa5"
+ },
+ "kai/KAI-0412.html": {
+  "date": "2026-11-28",
+  "sha": "3c524b87f16f567f6b6425bd257b1435333b0c50"
+ },
+ "kai/KAI-0413.html": {
+  "date": "2026-11-28",
+  "sha": "d8cc8c14de91e0ad57dbc0326326ac6f977b4ecf"
+ },
+ "kai/KAI-0414.html": {
+  "date": "2026-11-28",
+  "sha": "27a9a8a86e017655f0e8d93fe85bee8717b0a42f"
+ },
+ "kai/KAI-0415.html": {
+  "date": "2026-11-28",
+  "sha": "12015258cf6b2f53d03f1ad51636f9c534de7c42"
+ },
+ "kai/KAI-0416.html": {
+  "date": "2026-11-28",
+  "sha": "f409edaa5d76b0d603a9ba5e3ed1ca93d6b0d560"
+ },
+ "kai/KAI-0417.html": {
+  "date": "2026-11-28",
+  "sha": "8c2268034c122119e2da12769161512c164b336a"
+ },
+ "kai/KAI-0418.html": {
+  "date": "2026-11-28",
+  "sha": "09b07178db1bce39177c1c631f8af6739b1155c0"
+ },
+ "kai/KAI-0419.html": {
+  "date": "2026-11-28",
+  "sha": "b71680c339b49a04ce881dc0733c39a300d89074"
+ },
+ "kai/KAI-0420.html": {
+  "date": "2026-11-28",
+  "sha": "65a7b64fb2f00ec4412fc346038281b8a1075cbd"
+ },
+ "kai/KAI-0421.html": {
+  "date": "2026-11-28",
+  "sha": "ed7b7a408c80c550a7ad14566a843dd6361cec95"
+ },
+ "kai/KAI-0422.html": {
+  "date": "2026-11-28",
+  "sha": "2e3bef30ccad12f176b51729dbe8ad633b33f318"
+ },
+ "kai/KAI-0423.html": {
+  "date": "2026-11-28",
+  "sha": "11a7fabe8f93a432536e12253fe561adb324dc64"
+ },
+ "kai/KAI-0424.html": {
+  "date": "2026-11-28",
+  "sha": "24092ee9694b9ae4cab113ce1257224339f9e81d"
+ },
+ "kai/KAI-0425.html": {
+  "date": "2026-11-28",
+  "sha": "b43b03788adee59c55a448f625c9b2fe57590f22"
+ },
+ "kai/KAI-0426.html": {
+  "date": "2026-11-28",
+  "sha": "55755ed688dc9fad91cc3502b0443925c7c9c10e"
+ },
+ "kai/KAI-0427.html": {
+  "date": "2026-11-28",
+  "sha": "6800c2b36ce3d2b83839a588eba78ca290ed9b89"
+ },
+ "kai/KAI-0428.html": {
+  "date": "2026-11-28",
+  "sha": "b9f2485e09dfec14b820e97b050dc69f216ba742"
+ },
+ "kai/KAI-0429.html": {
+  "date": "2026-11-28",
+  "sha": "a02109466920c8269beb8b3d0484a4d3522e68c6"
+ },
+ "kai/KAI-0430.html": {
+  "date": "2026-11-28",
+  "sha": "6ec8024041261768a7a7382c0fa7f64218373cc1"
+ },
+ "kai/KAI-0431.html": {
+  "date": "2026-11-28",
+  "sha": "3734925c9778af1bfe22cc8a8920b4826ab4ae08"
+ },
+ "kai/KAI-0432.html": {
+  "date": "2026-11-28",
+  "sha": "be34430c1e7a3aa592f8b89ce7b838f6cdbf0e63"
+ },
+ "kai/KAI-0433.html": {
+  "date": "2026-11-28",
+  "sha": "63b9aa460730db37e8c4c8a26e93ce5bea9381be"
+ },
+ "kai/KAI-0434.html": {
+  "date": "2026-11-28",
+  "sha": "3dab2325dcb876f2272455191f4f9700a20ae56e"
+ },
+ "kai/KAI-0435.html": {
+  "date": "2026-11-28",
+  "sha": "df8652d12c9cabcfc87af7a93572b6f7e5735d08"
+ },
+ "kai/KAI-0436.html": {
+  "date": "2026-11-28",
+  "sha": "5730f4ebfc080744cf730134163879d37c5c6d66"
+ },
+ "kai/KAI-0437.html": {
+  "date": "2026-11-28",
+  "sha": "fdbe4079effa9e1a9a1bedb2575fb6bbdc896de9"
+ },
+ "kai/KAI-0438.html": {
+  "date": "2026-11-28",
+  "sha": "d44654812837d0e3dc9869fa8c4dba1277884ebf"
+ },
+ "kai/KAI-0439.html": {
+  "date": "2026-11-28",
+  "sha": "cfce0725c13cda9751d3e1a3ae35a043fd3e7668"
+ },
+ "kai/KAI-0440.html": {
+  "date": "2026-11-28",
+  "sha": "df7f748886b15eb3bfde29a0f89a0cb301ab55bc"
+ },
+ "kai/KAI-0441.html": {
+  "date": "2026-11-28",
+  "sha": "b39d041b57f4969a8b09573ee4d6e4374ad9b9a4"
+ },
+ "kai/KAI-0442.html": {
+  "date": "2026-11-28",
+  "sha": "d2ec1c2547f4b125c24a0e0697c35a4c80cd6fba"
+ },
+ "kai/KAI-0443.html": {
+  "date": "2026-11-28",
+  "sha": "34b84c4eabc6543f2ddfddf652d5321f353db7dc"
+ },
+ "kai/KAI-0444.html": {
+  "date": "2026-11-28",
+  "sha": "7cb24b26509d417c471b7d3e4cfadeef6a7746b4"
+ },
+ "kai/KAI-0445.html": {
+  "date": "2026-11-28",
+  "sha": "f4d24c1044345424a96f6e6f0c491e32cef5dc6a"
+ },
+ "kai/KAI-0446.html": {
+  "date": "2026-11-28",
+  "sha": "03eaa7b1b257e1a2d34e8f0d09b67bc8c25ea37f"
+ },
+ "kai/KAI-0447.html": {
+  "date": "2026-11-28",
+  "sha": "fdd0ccd546e3d477a026f757ba5bc5bdffec813f"
+ },
+ "kai/KAI-0448.html": {
+  "date": "2026-11-28",
+  "sha": "315fadabdeab6e761d46f69a3ee29f258c1c79fd"
+ },
+ "kai/KAI-0449.html": {
+  "date": "2026-11-28",
+  "sha": "807acf3f074a17d2d0ec86014012107612e9564f"
+ },
+ "kai/KAI-0450.html": {
+  "date": "2026-11-28",
+  "sha": "e7d0e7ee6b25c4634be6b89eeb08e2055b91ae2a"
+ },
+ "kai/KAI-0451.html": {
+  "date": "2026-11-28",
+  "sha": "4fc7c0287d34190877047749ea271df940de123b"
+ },
+ "kai/KAI-0452.html": {
+  "date": "2026-11-28",
+  "sha": "da7a4b7a11e0b753297070dedff4ce89854980af"
+ },
+ "kai/KAI-0453.html": {
+  "date": "2026-11-28",
+  "sha": "a4189a053038a51232fcbaafd645afc3c7f2fd3c"
+ },
+ "kai/KAI-0454.html": {
+  "date": "2026-11-28",
+  "sha": "9326945286cb3b3c65c312c26b73939c0c4bacfe"
+ },
+ "kai/KAI-0455.html": {
+  "date": "2026-11-28",
+  "sha": "d25064a586c4406fa43f859485141c96bb5c1e31"
+ },
+ "kai/KAI-0456.html": {
+  "date": "2026-11-28",
+  "sha": "083d57b19b89f06855871e16f4251684be5e2d7e"
+ },
+ "kai/KAI-0457.html": {
+  "date": "2026-11-28",
+  "sha": "d3bf0d70000f3553d20ec94cfd67c6a0560c1d55"
+ },
+ "kai/KAI-0458.html": {
+  "date": "2026-11-28",
+  "sha": "626ff7dd4637f991a5883d58b55f98c5cfda760b"
+ },
+ "kai/KAI-0459.html": {
+  "date": "2026-11-28",
+  "sha": "98fe0dd1f83641a857fe70527c984ad855cd097f"
+ },
+ "kai/KAI-0460.html": {
+  "date": "2026-11-28",
+  "sha": "45953145bbddd8f6436524422aa04001b2638353"
+ },
+ "kai/KAI-0461.html": {
+  "date": "2026-11-28",
+  "sha": "35accf4460f9bf6c17b7b9aaf372db2aec854a22"
+ },
+ "kai/KAI-0462.html": {
+  "date": "2026-11-28",
+  "sha": "890e3c290489305c3d64d8d2f777789ccade0b1a"
+ },
+ "kai/KAI-0463.html": {
+  "date": "2026-11-28",
+  "sha": "c27da784c2c07436386f4fd6621a7dbba8763349"
+ },
+ "kai/KAI-0464.html": {
+  "date": "2026-11-28",
+  "sha": "972bcb5c922b338781bd1beda8234dda795ec71f"
+ },
+ "kai/KAI-0465.html": {
+  "date": "2026-11-28",
+  "sha": "b9f2cd9fb1233f99400d34fa8427cd9bb4b49e92"
+ },
+ "kai/KAI-0466.html": {
+  "date": "2026-11-28",
+  "sha": "a6ffd6737bb034e327af7fdabee63c6e1be2fcde"
+ },
+ "kai/KAI-0467.html": {
+  "date": "2026-11-28",
+  "sha": "290cf3391ec6b98992cc7949eab7d9bf28cffd22"
+ },
+ "kai/KAI-0468.html": {
+  "date": "2026-11-28",
+  "sha": "e7e19fdf6471ef219116f123d29269d2420dfd39"
+ },
+ "kai/KAI-0469.html": {
+  "date": "2026-11-28",
+  "sha": "7d659dec7e678883fbf93538efa3e1b00d9c2806"
+ },
+ "kai/KAI-0470.html": {
+  "date": "2026-11-28",
+  "sha": "d9225896f8e1455fd7e3c079b891cd2e7919847b"
+ },
+ "kai/KAI-0471.html": {
+  "date": "2026-11-28",
+  "sha": "c026c794b79a6a3c7c519d8ce6bcff981f421a7d"
+ },
+ "kai/KAI-0472.html": {
+  "date": "2026-11-28",
+  "sha": "bca7090610fed2594ffd27b260fe64b370747f46"
+ },
+ "kai/KAI-0473.html": {
+  "date": "2026-11-28",
+  "sha": "ed7ecc53d100a584262d2e9018052abfbe6b5b6e"
+ },
+ "kai/KAI-0474.html": {
+  "date": "2026-11-28",
+  "sha": "f52625349d3de3c3c75609283c705a3d3cfe3d73"
+ },
+ "kai/KAI-0475.html": {
+  "date": "2026-11-28",
+  "sha": "553d19a81a3d63d7aae629f15032f09385062d05"
+ },
+ "kai/KAI-0476.html": {
+  "date": "2026-11-28",
+  "sha": "57cef448797fce7285dc83cc506da68a0c4e925b"
+ },
+ "kai/KAI-0477.html": {
+  "date": "2026-11-28",
+  "sha": "a4b44bd917b6e2256cf0f417f9ebf2231c08a836"
+ },
+ "kai/KAI-0478.html": {
+  "date": "2026-11-28",
+  "sha": "d0c0ebf5689db00b06395d6e1a0ace9566bcc4bc"
+ },
+ "kai/KAI-0479.html": {
+  "date": "2026-11-28",
+  "sha": "349c817f59e68461e2e1857021dbc91cd0f3a6cf"
+ },
+ "kai/KAI-0480.html": {
+  "date": "2026-11-28",
+  "sha": "2342d26e266686aa13354fc2911bdf0516fc7ae1"
+ },
+ "kai/KAI-0481.html": {
+  "date": "2026-11-28",
+  "sha": "092052773053b6d0ad535b14da8775f00cd1c563"
+ },
+ "kai/KAI-0482.html": {
+  "date": "2026-11-28",
+  "sha": "a88282651f530658beddbb0fe0530f0706572117"
+ },
+ "kai/KAI-0483.html": {
+  "date": "2026-11-28",
+  "sha": "d8b5dd41e9e75a7edbede451a7290fc6e8dab01f"
+ },
+ "kai/KAI-0484.html": {
+  "date": "2026-11-28",
+  "sha": "ec4ab8f463db2ceba6fed16e8067c510c860f048"
+ },
+ "kai/KAI-0485.html": {
+  "date": "2026-11-28",
+  "sha": "c4d907400ce3a3893647f698203d3f6e92a09f58"
+ },
+ "kai/KAI-0486.html": {
+  "date": "2026-11-28",
+  "sha": "54c780e39fef871ef25622340c9b524d544f07d4"
+ },
+ "kai/KAI-0487.html": {
+  "date": "2026-11-28",
+  "sha": "31022c3cbf638d89728233c73e07887be7377a5d"
+ },
+ "kai/KAI-0488.html": {
+  "date": "2026-11-28",
+  "sha": "5249ac4dae0efc2ee740e5994bd317f6bd825745"
+ },
+ "kai/KAI-0489.html": {
+  "date": "2026-11-28",
+  "sha": "0dc0dc3a4160ac3c8f0846b5cbbbd802c8314062"
+ },
+ "kai/KAI-0490.html": {
+  "date": "2026-11-28",
+  "sha": "1c5565575ddd14490d8abe56a53e2b470b0f7f7a"
+ },
+ "kai/KAI-0491.html": {
+  "date": "2026-11-28",
+  "sha": "b782324b6f8e406b0e464cd25ecd2986b6df6337"
+ },
+ "kai/KAI-0492.html": {
+  "date": "2026-11-28",
+  "sha": "539127a2ef0f73aca16a2f3763dfd6833686b5fd"
+ },
+ "kai/KAI-0493.html": {
+  "date": "2026-11-28",
+  "sha": "68fd266a7a831de6a65ff5090db92de9a875606e"
+ },
+ "kai/KAI-0494.html": {
+  "date": "2026-11-28",
+  "sha": "2dfbdba99cc07a985c52cff019cf381cfe94a378"
+ },
+ "kai/KAI-0495.html": {
+  "date": "2026-11-28",
+  "sha": "eab30a24c4048609eb156cd8a38fe0045ed473d9"
+ },
+ "kai/KAI-0496.html": {
+  "date": "2026-11-28",
+  "sha": "ca6ee35c3ef6dc500d8e0313c8e40c31b500a4f3"
+ },
+ "kai/KAI-0497.html": {
+  "date": "2026-11-28",
+  "sha": "4c836daca57ceb46348330163f9ff59806da63c7"
+ },
+ "kai/KAI-0498.html": {
+  "date": "2026-11-28",
+  "sha": "629f0881b131d8f4ccfa470a9fbd1c38d9f43a2e"
+ },
+ "kai/KAI-0499.html": {
+  "date": "2026-11-28",
+  "sha": "675aa60c7034e6855eb9362623aaa45b3a79b94d"
+ },
+ "kai/KAI-0500.html": {
+  "date": "2026-11-28",
+  "sha": "bbfa6d4c7bd72c33a06940def9873c9344e7fe7e"
+ },
+ "kai/KAI-0501.html": {
+  "date": "2026-11-28",
+  "sha": "1362f69e3f07ce9a159666214758b047a6194e47"
+ },
+ "kai/KAI-0502.html": {
+  "date": "2026-11-28",
+  "sha": "b01c0f053d28409d2fe245c578441aaca5cb7767"
+ },
+ "kai/KAI-0503.html": {
+  "date": "2026-11-28",
+  "sha": "6260bb357bb4e88833403332fa4c1981de570a0c"
+ },
+ "kai/KAI-0504.html": {
+  "date": "2026-11-28",
+  "sha": "23d1e16e21f65b5fa5ac21a6fdf9ecdf093c7aa2"
+ },
+ "kai/KAI-0505.html": {
+  "date": "2026-11-28",
+  "sha": "fa400172e6ba65cfc5145d00e24e73e16c1642ef"
+ },
+ "kai/KAI-0506.html": {
+  "date": "2026-11-28",
+  "sha": "4e892f2ad8133d4096967bdce6e2af747e056a49"
+ },
+ "kai/KAI-0507.html": {
+  "date": "2026-11-28",
+  "sha": "2e6cc7cb59d8591d3ef702c57f4e3ea99827288e"
+ },
+ "kai/KAI-0508.html": {
+  "date": "2026-11-28",
+  "sha": "ac9d09e58334048e4d29d5246fb71b0ba7597041"
+ },
+ "kai/KAI-0509.html": {
+  "date": "2026-11-28",
+  "sha": "bd82c10d025e846edc6a21577b9f333b56ca32ba"
+ },
+ "kai/KAI-0510.html": {
+  "date": "2026-11-28",
+  "sha": "ef8a313f3df7e2b6bd9aeee714262ce1f542bd6c"
+ },
+ "kai/KAI-0511.html": {
+  "date": "2026-11-28",
+  "sha": "91187566c5fe0e2fa77620605023d9bddbcd8b6f"
+ },
+ "kai/KAI-0512.html": {
+  "date": "2026-11-28",
+  "sha": "217030f185ebf08ab00958137b1c6aefbf3775e7"
+ },
+ "kai/KAI-0513.html": {
+  "date": "2026-11-28",
+  "sha": "9bca67af48aec29a22c7909b44f17379696ef2f7"
+ },
+ "kai/KAI-0514.html": {
+  "date": "2026-11-28",
+  "sha": "6c96e52a2f507542b5fadad9aa262fc9c6f7dc15"
+ },
+ "kai/KAI-0515.html": {
+  "date": "2026-11-28",
+  "sha": "949e3caf524e9bb7f924706653d06c9b3ffc7882"
+ },
+ "kai/KAI-0516.html": {
+  "date": "2026-11-28",
+  "sha": "5681fa3b2c44cc62da16ff68f0daa978dc72e7db"
+ },
+ "kai/KAI-0517.html": {
+  "date": "2026-11-28",
+  "sha": "83ef2cbff59117b5571335cc9fd56fe101df2b40"
+ },
+ "kai/KAI-0518.html": {
+  "date": "2026-11-28",
+  "sha": "e184991f9ad64168aec563637509c5bb547245ab"
+ },
+ "kai/KAI-0519.html": {
+  "date": "2026-11-28",
+  "sha": "070802c6dcabc67883d81b0cd5b58919bb0086df"
+ },
+ "kai/KAI-0520.html": {
+  "date": "2026-11-28",
+  "sha": "427301c36f5e3977fa1f56ea4c01befa51887d37"
+ },
+ "kai/KAI-0521.html": {
+  "date": "2026-11-28",
+  "sha": "a9246b3ebba391a65a7803150e90a52a1fdbe7e7"
+ },
+ "kai/KAI-0522.html": {
+  "date": "2026-11-28",
+  "sha": "8c071930fc9b30105060a0b9b905370d449136eb"
+ },
+ "kai/KAI-0523.html": {
+  "date": "2026-11-28",
+  "sha": "d141d3a399a53757caaf584c1f284b0e0934671c"
+ },
+ "kai/KAI-0524.html": {
+  "date": "2026-11-28",
+  "sha": "5ab57705e4e99d05d3ebd75c09b5c3f681600d80"
+ },
+ "kai/KAI-0525.html": {
+  "date": "2026-11-28",
+  "sha": "d46b7677aed97ee04fbdc91311c2229989b2142c"
+ },
+ "kai/KAI-0526.html": {
+  "date": "2026-11-28",
+  "sha": "c40bedfe288dea94ac11befefa42d4db61499327"
+ },
+ "kai/KAI-0527.html": {
+  "date": "2026-11-28",
+  "sha": "cdc12352368decbad0df1bc3ebf05386049f2763"
+ },
+ "kai/KAI-0528.html": {
+  "date": "2026-11-28",
+  "sha": "8ff5e2bd0e8fa24d109049c786a932c1f97f6628"
+ },
+ "kai/KAI-0529.html": {
+  "date": "2026-11-28",
+  "sha": "421e9ad3d7164a4ad9b125aa0e7d685b813196b9"
+ },
+ "kai/KAI-0530.html": {
+  "date": "2026-11-28",
+  "sha": "e1d837a5a7476de98dc25c464b1aef9175cedef1"
+ },
+ "kai/KAI-0531.html": {
+  "date": "2026-11-28",
+  "sha": "713ef4366dd8b8c34bf4d066d34b7bce92247fe1"
+ },
+ "kai/KAI-0532.html": {
+  "date": "2026-11-28",
+  "sha": "9072c107692f657ea60a12a28e74e1d396259f75"
+ },
+ "kai/KAI-0533.html": {
+  "date": "2026-11-28",
+  "sha": "4a967e3998f3109768138d9b9bc440c653ca7f1f"
+ },
+ "kai/KAI-0534.html": {
+  "date": "2026-11-28",
+  "sha": "3399335fedbb74e0ffbc2fa276aa7b42747eea24"
+ },
+ "kai/KAI-0535.html": {
+  "date": "2026-11-28",
+  "sha": "0c2e757880916ac08cf58472cd422aed447478e0"
+ },
+ "kai/KAI-0536.html": {
+  "date": "2026-11-28",
+  "sha": "d6a080cc9e72522ceeb5b2c099e01c6d99ff2d48"
+ },
+ "kai/KAI-0537.html": {
+  "date": "2026-11-28",
+  "sha": "72dfea43288c5bcb206448e406e5ceda90082652"
+ },
+ "kai/KAI-0538.html": {
+  "date": "2026-11-28",
+  "sha": "37e0f4e435f7a449bab69eadd385513db2c6ee51"
+ },
+ "kai/KAI-0539.html": {
+  "date": "2026-11-28",
+  "sha": "e51cd5b535659b684e98d30fe6030dc538cf342d"
+ },
+ "kai/KAI-0540.html": {
+  "date": "2026-11-28",
+  "sha": "a30c1d516f688c4afc4330e2a1d1907730faa0ca"
+ },
+ "kai/KAI-0541.html": {
+  "date": "2026-11-28",
+  "sha": "49d817b9f9451060f7ad788bd14db72b8b117ca5"
+ },
+ "kai/KAI-0542.html": {
+  "date": "2026-11-28",
+  "sha": "5a6b645b5f6978d76bcd308b8b0613b1fbc82a6b"
+ },
+ "kai/KAI-0543.html": {
+  "date": "2026-11-28",
+  "sha": "54dc633522b797b40f057d9e29039e1c02cb0d45"
+ },
+ "kai/KAI-0544.html": {
+  "date": "2026-11-28",
+  "sha": "83d4d99c68d8e199a668aa3bd4ff4a2f8b5845a5"
+ },
+ "kai/KAI-0545.html": {
+  "date": "2026-11-28",
+  "sha": "38bc264f059ac6d69dc79df1a5d414ae9c61ba2f"
+ },
+ "kai/KAI-0546.html": {
+  "date": "2026-11-28",
+  "sha": "616f0bf73af276ee8a5bef6bd6ee453959fda81d"
+ },
+ "kai/KAI-0547.html": {
+  "date": "2026-11-28",
+  "sha": "45acc4d53a5f5ac6b7b2450e373086543de48fc9"
+ },
+ "kai/KAI-0548.html": {
+  "date": "2026-11-28",
+  "sha": "7bf3cc1134efff635b427836c87cf240e217eb30"
+ },
+ "kai/KAI-0549.html": {
+  "date": "2026-11-28",
+  "sha": "1a0237f920f27aa6ca6fcc6d4974f294c2cc8eae"
+ },
+ "kai/KAI-0550.html": {
+  "date": "2026-11-28",
+  "sha": "212d531f70fe5990667b44ea8691baa6f6740a7b"
+ },
+ "kai/KAI-0551.html": {
+  "date": "2026-11-28",
+  "sha": "4ba9f7d14659926110620bd282cf0db2fa3a1605"
+ },
+ "kai/KAI-0552.html": {
+  "date": "2026-11-28",
+  "sha": "62ca25905df085fe6d9b451071c1c27455c5e16a"
+ },
+ "kai/KAI-0553.html": {
+  "date": "2026-11-28",
+  "sha": "51f09e140deabc49652aa927f599e59582f5306f"
+ },
+ "kai/KAI-0554.html": {
+  "date": "2026-11-28",
+  "sha": "a3d5a1f0ad5f3545199a23a1456e2e9bdbb1de64"
+ },
+ "kai/KAI-0555.html": {
+  "date": "2026-11-28",
+  "sha": "6fb6fa8c9e647ec8392e471590629fad3129c21c"
+ },
+ "kai/KAI-0556.html": {
+  "date": "2026-11-28",
+  "sha": "cf919b520c545da67c40bf34e9ae50c2acf434bf"
+ },
+ "kai/KAI-0557.html": {
+  "date": "2026-11-28",
+  "sha": "b74e850044a2ccf3ca14c6caa32e9606d079cdd7"
+ },
+ "kai/KAI-0558.html": {
+  "date": "2026-11-28",
+  "sha": "f9b12df06e94b17c48e385f3350270c369784af2"
+ },
+ "kai/KAI-0559.html": {
+  "date": "2026-11-28",
+  "sha": "f58bc9460d56ec3960cae085b46d44e9dca192d8"
+ },
+ "kai/KAI-0560.html": {
+  "date": "2026-11-28",
+  "sha": "8a0742c71c0854b33c0fe275f5dd7901e214ad10"
+ },
+ "kai/KAI-0561.html": {
+  "date": "2026-11-28",
+  "sha": "156bafa60fb95888f0191ba10a4e6087aa9a8208"
+ },
+ "kai/KAI-0562.html": {
+  "date": "2026-11-28",
+  "sha": "6842980d8aa6c1564fe5235ab188d5173ee03446"
+ },
+ "kai/KAI-0563.html": {
+  "date": "2026-11-28",
+  "sha": "32b32bcfc11036bc1f011f379088e9a62357f4c3"
+ },
+ "kai/KAI-0564.html": {
+  "date": "2026-11-28",
+  "sha": "b13aa3d6713709e70efb5f130a9f6f037a093e60"
+ },
+ "kai/KAI-0565.html": {
+  "date": "2026-11-28",
+  "sha": "bb0f41c0f2fdb0195a057a1f9bf543636f830072"
+ },
+ "kai/KAI-0566.html": {
+  "date": "2026-11-28",
+  "sha": "feb4996fd56170bd51725d9fb2c9fddeeed34594"
+ },
+ "kai/KAI-0567.html": {
+  "date": "2026-11-28",
+  "sha": "89dea8bcb6d308583874cf221f6328de3ccde704"
+ },
+ "kai/KAI-0568.html": {
+  "date": "2026-11-28",
+  "sha": "08a3bfac144d925ce0d0f52d23e7a8f5f4f80d98"
+ },
+ "kai/KAI-0569.html": {
+  "date": "2026-11-28",
+  "sha": "efb0731812ba33cd18b4e442218c59e6b094c6d8"
+ },
+ "kai/KAI-0570.html": {
+  "date": "2026-11-28",
+  "sha": "5cb6911ca218dcf227343d248b57c3339c76611c"
+ },
+ "kai/KAI-0571.html": {
+  "date": "2026-11-28",
+  "sha": "58b6198dccdf47502a0827ad41b49f18d8e83edb"
+ },
+ "kai/KAI-0572.html": {
+  "date": "2026-11-28",
+  "sha": "c710579beafc3210530e65ff379eb472d358d834"
+ },
+ "kai/KAI-0573.html": {
+  "date": "2026-11-28",
+  "sha": "f0f9e63fedf634b0b948d43db8d5e3d30b4c60bb"
+ },
+ "kai/KAI-0574.html": {
+  "date": "2026-11-28",
+  "sha": "c90a841fdf62540bf21d9234917663c007a5bd6b"
+ },
+ "kai/KAI-0575.html": {
+  "date": "2026-11-28",
+  "sha": "af5a43253569c85dc82047e8f90c3cf5d92f7cf5"
+ },
+ "kai/KAI-0576.html": {
+  "date": "2026-11-28",
+  "sha": "111b777976a01f96491ef22ff374189b3713d09d"
+ },
+ "kai/KAI-0577.html": {
+  "date": "2026-11-28",
+  "sha": "db333ef48cf099a20bde466bd3d5fb141218066a"
+ },
+ "kai/KAI-0578.html": {
+  "date": "2026-11-28",
+  "sha": "e7d9a10a1b57dfa9b41ab911920ffa5cb54453b4"
+ },
+ "kai/KAI-0579.html": {
+  "date": "2026-11-28",
+  "sha": "b22b35f97769a977812a06a2e4da009a10e00ee0"
+ },
+ "kai/KAI-0580.html": {
+  "date": "2026-11-28",
+  "sha": "93a7192c191165783908463f92916b7e29c7c6f9"
+ },
+ "kai/KAI-0581.html": {
+  "date": "2026-11-28",
+  "sha": "7c07cedbb21ef65e38c354ae7faf6d80018dcfc9"
+ },
+ "kai/KAI-0582.html": {
+  "date": "2026-11-28",
+  "sha": "4f578014d6d4096f3c09109bda3454d36817a53d"
+ },
+ "kai/KAI-0583.html": {
+  "date": "2026-11-28",
+  "sha": "0459d0b5ed62f23ccff114c4d39b740d2d90b723"
+ },
+ "kai/KAI-0584.html": {
+  "date": "2026-11-28",
+  "sha": "3f26df1442f1d6fe1f3868aa38cd3aebc1baddbd"
+ },
+ "kai/KAI-0585.html": {
+  "date": "2026-11-28",
+  "sha": "6b40e7f2037eb708ab0e5f61bbc6e35b6a5a7d79"
+ },
+ "kai/KAI-0586.html": {
+  "date": "2026-11-28",
+  "sha": "e5f3356048c987e4241667c7f71bbf4de0e6281c"
+ },
+ "kai/KAI-0587.html": {
+  "date": "2026-11-28",
+  "sha": "effd1b3818f6f78a6687e3195bb9fe7860527b54"
+ },
+ "kai/KAI-0588.html": {
+  "date": "2026-11-28",
+  "sha": "5cd986fe44e529dbd2900d9e2b92a0bb7fd6c82a"
+ },
+ "kai/KAI-0589.html": {
+  "date": "2026-11-28",
+  "sha": "edefe7220746aaacd2f69747054307d980e667cc"
+ },
+ "kai/KAI-0590.html": {
+  "date": "2026-11-28",
+  "sha": "ad328e10c2ca4a5c5002f20b818cd41855a66007"
+ },
+ "kai/KAI-0591.html": {
+  "date": "2026-11-28",
+  "sha": "eebab2546cbf185412f60d5e58c577e1f645b341"
+ },
+ "kai/KAI-0592.html": {
+  "date": "2026-11-28",
+  "sha": "92a213aaeadb51a8ba91b3b1a334ef184032bc35"
+ },
+ "kai/KAI-0593.html": {
+  "date": "2026-11-28",
+  "sha": "7fcb2a7fc878f1f5abdf7589201d2fb060feb44d"
+ },
+ "kai/KAI-0594.html": {
+  "date": "2026-11-28",
+  "sha": "1ce1366ebaafb1b214928fdb779ca032867a1584"
+ },
+ "kai/KAI-0595.html": {
+  "date": "2026-11-28",
+  "sha": "d0784a6c080705364b720c8c22e67075d99f27a2"
+ },
+ "kai/KAI-0596.html": {
+  "date": "2026-11-28",
+  "sha": "2934c0f8f0f1308b1bb6fa6fa5065651a6b8a161"
+ },
+ "kai/KAI-0597.html": {
+  "date": "2026-11-28",
+  "sha": "66a9b199b9b1c3dc697743cf2f175cfbf15154cb"
+ },
+ "kai/KAI-0598.html": {
+  "date": "2026-11-28",
+  "sha": "5fe5154dd6d87db9ac0587d1536ddb73cfad68cc"
+ },
+ "kai/KAI-0599.html": {
+  "date": "2026-11-28",
+  "sha": "f2cc7141382ebfdb4872a94a64880adac2a07a62"
+ },
+ "kai/KAI-0600.html": {
+  "date": "2026-11-28",
+  "sha": "67538f5d7e3ad142b48e182f6150e017a99f4f69"
+ },
+ "kai/KAI-0601.html": {
+  "date": "2026-11-28",
+  "sha": "c50860871e7d9981c52503762c19e0a03d7289f4"
+ },
+ "kai/KAI-0602.html": {
+  "date": "2026-11-28",
+  "sha": "5e1a7354a7450ca00fa78f60cbdac74a95ed3f7e"
+ },
+ "kai/KAI-0603.html": {
+  "date": "2026-11-28",
+  "sha": "4e165ff80b8a69d19a945f098551a5139f3269e9"
+ },
+ "kai/KAI-0604.html": {
+  "date": "2026-11-28",
+  "sha": "87e1c4b9c3f293cae5af6611dfe3da5f98d78e85"
+ },
+ "kai/KAI-0605.html": {
+  "date": "2026-11-28",
+  "sha": "ffe8b127f62b59cdd7c81f46ae7b1a2091a627c9"
+ },
+ "kai/KAI-0606.html": {
+  "date": "2026-11-28",
+  "sha": "6a4d61ea8d61da9a70e5dedd64f06f951f244b3d"
+ },
+ "kai/KAI-0607.html": {
+  "date": "2026-11-28",
+  "sha": "e21c1770614561d77c766532e481b6a04253080f"
+ },
+ "kai/KAI-0608.html": {
+  "date": "2026-11-28",
+  "sha": "11e2d243148f9ac2be7156685d5f1612948b09dd"
+ },
+ "kai/KAI-0609.html": {
+  "date": "2026-11-28",
+  "sha": "aec339da5aca4ebdee31f8a285e534e52cfcdf11"
+ },
+ "kai/KAI-0610.html": {
+  "date": "2026-11-28",
+  "sha": "5aa70b8228b3ba38f31b118855d95d707b193c59"
+ },
+ "kai/KAI-0611.html": {
+  "date": "2026-11-28",
+  "sha": "059ae1dec497342300a934335f145a6c08001dda"
+ },
+ "kai/KAI-0612.html": {
+  "date": "2026-11-28",
+  "sha": "0509b00bedac79599e3a695745a28f540c6d0c66"
+ },
+ "kai/KAI-0613.html": {
+  "date": "2026-11-28",
+  "sha": "34666b1b9c1353aa180bfa6b10c16b7df4de7fa7"
+ },
+ "kai/KAI-0614.html": {
+  "date": "2026-11-28",
+  "sha": "4777b5f305aa0e0397e22f5cfee67c5472dd2b2c"
+ },
+ "kai/KAI-0615.html": {
+  "date": "2026-11-28",
+  "sha": "732683da9dc9fb1ff7964745e638e8dbf0c03440"
+ },
+ "kai/KAI-0616.html": {
+  "date": "2026-11-28",
+  "sha": "0c2efa4178af259de9e974399f68b033bb743766"
+ },
+ "kai/KAI-0617.html": {
+  "date": "2026-11-28",
+  "sha": "9cf79bbff00213b7a533a81964ffdb3847594294"
+ },
+ "kai/KAI-0618.html": {
+  "date": "2026-11-28",
+  "sha": "4625a1178533bbcae5748c64fa8eb9813ae708ad"
+ },
+ "kai/KAI-0619.html": {
+  "date": "2026-11-28",
+  "sha": "ff3675733d6efc08d9c3eb879f5a832a897351fd"
+ },
+ "kai/KAI-0620.html": {
+  "date": "2026-11-28",
+  "sha": "56148d0526dc5a0c5003a6d6147cfbf74d1f31ec"
+ },
+ "kai/KAI-0621.html": {
+  "date": "2026-11-28",
+  "sha": "23640859caa836b996dc026b56320728a4673782"
+ },
+ "kai/KAI-0622.html": {
+  "date": "2026-11-28",
+  "sha": "d59847113f8bda9a85f344453c525cd685ef4ca0"
+ },
+ "kai/KAI-0623.html": {
+  "date": "2026-11-28",
+  "sha": "7797db1b5a734c579edc7c9995436d8ed05a1c83"
+ },
+ "kai/KAI-0624.html": {
+  "date": "2026-11-28",
+  "sha": "06feee9e26e9a869c18a88b297aae7632b2cba40"
+ },
+ "kai/KAI-0625.html": {
+  "date": "2026-11-28",
+  "sha": "a599d6dd1a4a83d3b2173588ad59a851c6ba1794"
+ },
+ "kai/KAI-0626.html": {
+  "date": "2026-11-28",
+  "sha": "ef080bdbcf51c65556413723ff3bb73f8a421855"
+ },
+ "kai/KAI-0627.html": {
+  "date": "2026-11-28",
+  "sha": "3f3a4dad44cde76ba2c4868c53a8e96ad07adcf6"
+ },
+ "kai/KAI-0628.html": {
+  "date": "2026-11-28",
+  "sha": "c079f61147fcee5d47630c9ff8762ec29508da6f"
+ },
+ "kai/KAI-0629.html": {
+  "date": "2026-11-28",
+  "sha": "b792ace43923ea08e6f43bcac85d38d4d9a55773"
+ },
+ "kai/KAI-0630.html": {
+  "date": "2026-11-28",
+  "sha": "09f81e5a1cb2c91d0ac0773048dad675f760eb1b"
+ },
+ "kai/KAI-0631.html": {
+  "date": "2026-11-28",
+  "sha": "7deab3a489e1ef23857f0463d8d376619fa7c538"
+ },
+ "kai/KAI-0632.html": {
+  "date": "2026-11-28",
+  "sha": "1411a38c171663bc06a6e5937fe48856f76708b4"
+ },
+ "kai/KAI-0633.html": {
+  "date": "2026-11-28",
+  "sha": "f5136285eed4f3afb0bad900f881b9c3ab251bd9"
+ },
+ "kai/KAI-0634.html": {
+  "date": "2026-11-28",
+  "sha": "a5873b86b9a63076f59acb24fe9ea8efe615cd61"
+ },
+ "kai/KAI-0635.html": {
+  "date": "2026-11-28",
+  "sha": "2bd36587dba99cb4d9409b9c65c05d582a30c263"
+ },
+ "kai/KAI-0636.html": {
+  "date": "2026-11-28",
+  "sha": "1abf517eac10d5ee16097beadd120a3b28b812b0"
+ },
+ "kai/KAI-0637.html": {
+  "date": "2026-11-28",
+  "sha": "6900cac05dd6348398981606e95d74e5230fc53b"
+ },
+ "kai/KAI-0638.html": {
+  "date": "2026-11-28",
+  "sha": "113216c40c6d5eba02481ddaf92d850ef514a1d0"
+ },
+ "kai/KAI-0639.html": {
+  "date": "2026-11-28",
+  "sha": "14ba2b9ff4ddd4ffe9f15f0e40ff9c704ab4e94f"
+ },
+ "kai/KAI-0640.html": {
+  "date": "2026-11-28",
+  "sha": "f7ef82fc45d5d5909933556172ff234dd6b746fc"
+ },
+ "kai/KAI-0641.html": {
+  "date": "2026-11-28",
+  "sha": "f11648869b369d7b00f18ea29a6d5f5ad72513f2"
+ },
+ "kai/KAI-0642.html": {
+  "date": "2026-11-28",
+  "sha": "c06cdc1aa3e8ad8df1343fd66751d7458e49312b"
+ },
+ "kai/KAI-0643.html": {
+  "date": "2026-11-28",
+  "sha": "fd0a8e19d3b44217a26d579722aa7a66a2d10ce1"
+ },
+ "kai/KAI-0644.html": {
+  "date": "2026-11-28",
+  "sha": "a22e13f5a293b65f4da495e51301afd57b2b5f83"
+ },
+ "kai/KAI-0645.html": {
+  "date": "2026-11-28",
+  "sha": "1ce871f81332154153dd9237ff8f0fd40330a820"
+ },
+ "kai/KAI-0646.html": {
+  "date": "2026-11-28",
+  "sha": "14f83c13513db88b7ee4615633827b85b40349be"
+ },
+ "kai/KAI-0647.html": {
+  "date": "2026-11-28",
+  "sha": "8cef44e12964bbb2c469417ce695dec5334f0a84"
+ },
+ "kai/KAI-0648.html": {
+  "date": "2026-11-28",
+  "sha": "430c35bba3c523e09e136d0c8759e85da8e963bd"
+ },
+ "kai/KAI-0649.html": {
+  "date": "2026-11-28",
+  "sha": "b59f2036e39f4b4cb1020a4913185143d88a9afa"
+ },
+ "kai/KAI-0650.html": {
+  "date": "2026-11-28",
+  "sha": "c860323c6bec9964c3eb218afce0574a32bb68ff"
+ },
+ "kai/KAI-0651.html": {
+  "date": "2026-11-28",
+  "sha": "c5b71cd9d3a1cc83f831dd2bd540a418d3166a0c"
+ },
+ "kai/KAI-0652.html": {
+  "date": "2026-11-28",
+  "sha": "8c99f2f346e408b7ee1acd0b9e837a49632e5943"
+ },
+ "kai/KAI-0653.html": {
+  "date": "2026-11-28",
+  "sha": "3cdc48e46a3231a8345e75ed8b47207998f5a3e2"
+ },
+ "kai/KAI-0654.html": {
+  "date": "2026-11-28",
+  "sha": "1e0cc63931380943a9ebc6a4c9c4d9ba33a2ca51"
+ },
+ "kai/KAI-0655.html": {
+  "date": "2026-11-28",
+  "sha": "9c2b426e1dc3779d42b1f049dd1b05506890e002"
+ },
+ "kai/KAI-0656.html": {
+  "date": "2026-11-28",
+  "sha": "8cd95a106381cc828ff18d64a452a1fb8b3c9831"
+ },
+ "kai/KAI-0657.html": {
+  "date": "2026-11-28",
+  "sha": "2dedba96d0f1526d970a8cd9016174b9a6184fc2"
+ },
+ "kai/KAI-0658.html": {
+  "date": "2026-11-28",
+  "sha": "cb033cd3bf59533ea2fd35d40f9e45ba672e9f88"
+ },
+ "kai/KAI-0659.html": {
+  "date": "2026-11-28",
+  "sha": "6970620a5b5713c98fd8b6ee44846e50299cee59"
+ },
+ "kai/KAI-0660.html": {
+  "date": "2026-11-28",
+  "sha": "2b6c2f5d68dca8963261012b4fbcf0dfcc6d5209"
+ },
+ "kai/KAI-0661.html": {
+  "date": "2026-11-28",
+  "sha": "4bd8aaed6ac7492c71d11f7c07c68e446ec9c61c"
+ },
+ "kai/KAI-0662.html": {
+  "date": "2026-11-28",
+  "sha": "0117567e7ba99f9f11d9da17d06d122d417e3799"
+ },
+ "kai/KAI-0663.html": {
+  "date": "2026-11-28",
+  "sha": "973f4dbdaf3eb4117b792e5c2d8ea01f7b9d90e3"
+ },
+ "kai/KAI-0664.html": {
+  "date": "2026-11-28",
+  "sha": "8601746ed8348f9175ac7027679a95069ef5138d"
+ },
+ "kai/KAI-0665.html": {
+  "date": "2026-11-28",
+  "sha": "86137b9345169f32cb586c485eab009d5a5583d6"
+ },
+ "kai/KAI-0666.html": {
+  "date": "2026-11-28",
+  "sha": "0b3058b6ba77b66fe72cb9b45eda23fbd19832f3"
+ },
+ "kai/KAI-0667.html": {
+  "date": "2026-11-28",
+  "sha": "81e7639b98f2d94c0b203e1a2090c4e62351e793"
+ },
+ "kai/KAI-0668.html": {
+  "date": "2026-11-28",
+  "sha": "643c2715144a86954923cb9a5ff042fd5c950283"
+ },
+ "kai/KAI-0669.html": {
+  "date": "2026-11-28",
+  "sha": "2ffa640c7049f56cae103e0e59b39b2e62a74cf6"
+ },
+ "kai/KAI-0670.html": {
+  "date": "2026-11-28",
+  "sha": "f62ae4867a3d9bda5890ccbf2df632514fc82d01"
+ },
+ "kai/KAI-0671.html": {
+  "date": "2026-11-28",
+  "sha": "57b814b3b44fb3aaad6b9f7b8f335283ab8e6d9c"
+ },
+ "kai/KAI-0672.html": {
+  "date": "2026-11-28",
+  "sha": "a0770eb5fa247d3b6fb4d960dc0ce8be55633cd0"
+ },
+ "kai/KAI-0673.html": {
+  "date": "2026-11-28",
+  "sha": "5db3b1a7db7b985cc53be0c4b910ae3a0d20932f"
+ },
+ "kai/KAI-0674.html": {
+  "date": "2026-11-28",
+  "sha": "2f2ccd5f263a84f0f0a6ae9073ff31a726b7e3de"
+ },
+ "kai/KAI-0675.html": {
+  "date": "2026-11-28",
+  "sha": "ba1b1b3c39e5f151ccc4b9c185cc5abf606fe15f"
+ },
+ "kai/KAI-0676.html": {
+  "date": "2026-11-28",
+  "sha": "e10e4620a8563f5ea207dae2f02a4e25e66ca75d"
+ },
+ "kai/KAI-0677.html": {
+  "date": "2026-11-28",
+  "sha": "1b85233e8886356a989877cd06c405ec2d4c806b"
+ },
+ "kai/KAI-0678.html": {
+  "date": "2026-11-28",
+  "sha": "33360befe65fcebbcfe7b15e7de4231f0d449c36"
+ },
+ "kai/KAI-0679.html": {
+  "date": "2026-11-28",
+  "sha": "fcb88d59559d6701b90e301a93d7d4eb916c52e6"
+ },
+ "kai/KAI-0680.html": {
+  "date": "2026-11-28",
+  "sha": "bf2280ddfa151f0eaf38a9f48fd5e5c8ede67f94"
+ },
+ "kai/KAI-0681.html": {
+  "date": "2026-11-28",
+  "sha": "cffa90faa26a932f386065b1fe7b3f97b82e0c3d"
+ },
+ "kai/KAI-0682.html": {
+  "date": "2026-11-28",
+  "sha": "db41b01125f281d9f4da13b85018ec77cb3b0201"
+ },
+ "kai/KAI-0683.html": {
+  "date": "2026-11-28",
+  "sha": "e5d4d5c368b861454a38815c7c02c27d21f68e09"
+ },
+ "kai/KAI-0684.html": {
+  "date": "2026-11-28",
+  "sha": "0c167960ee7867b2a7522c3add5cee8187377f39"
+ },
+ "kai/KAI-0685.html": {
+  "date": "2026-11-28",
+  "sha": "e69b986f7d0fc8835806e831c2f3402e58dd57bd"
+ },
+ "kai/KAI-0686.html": {
+  "date": "2026-11-28",
+  "sha": "be25a4dcc85aba53378abf4744e6f0907be142ef"
+ },
+ "kai/KAI-0687.html": {
+  "date": "2026-11-28",
+  "sha": "d50cb94f0b01c423c2149c2a7e6ac6fe7b6d2245"
+ },
+ "kai/KAI-0688.html": {
+  "date": "2026-11-28",
+  "sha": "996444e4539bf54c14c87e2542b02185db0e2bcf"
+ },
+ "kai/KAI-0689.html": {
+  "date": "2026-11-28",
+  "sha": "d495effeced51c125f0c75e4c0cc4057a6894d93"
+ },
+ "kai/KAI-0690.html": {
+  "date": "2026-11-28",
+  "sha": "e87d9c37a3b763e308a34978df2c1c7843be2542"
+ },
+ "kai/KAI-0691.html": {
+  "date": "2026-11-28",
+  "sha": "8a9093025a4817ed67e965cc8dc7f99bee9fa2e0"
+ },
+ "kai/KAI-0692.html": {
+  "date": "2026-11-28",
+  "sha": "cdbcc94ee835a4a211b18eade3f4c46227f22ab6"
+ },
+ "kai/KAI-0693.html": {
+  "date": "2026-11-28",
+  "sha": "c9066dafba53872a09f0d394682b2c49dc210d06"
+ },
+ "kai/KAI-0694.html": {
+  "date": "2026-11-28",
+  "sha": "9e5a23a65dd429ecf42ecc49a585568b9bc0f148"
+ },
+ "kai/KAI-0695.html": {
+  "date": "2026-11-28",
+  "sha": "df4a970c60e588e8c9002d80dbc8cd153e68a0c8"
+ },
+ "kai/KAI-0696.html": {
+  "date": "2026-11-28",
+  "sha": "050204eac0e49679e887b4f12f16f45af730b77b"
+ },
+ "kai/KAI-0697.html": {
+  "date": "2026-11-28",
+  "sha": "528891b1b1458a6a7a06c51791bc3c00fbcb186d"
+ },
+ "kai/KAI-0698.html": {
+  "date": "2026-11-28",
+  "sha": "7145afaa8f2a2df15cda4daf99b3a4eaba6f2d92"
+ },
+ "kai/KAI-0699.html": {
+  "date": "2026-11-28",
+  "sha": "1edd580ce970b55da4a2042ab85af98bcf0068cb"
+ },
+ "kai/KAI-0700.html": {
+  "date": "2026-11-28",
+  "sha": "daa1bf9e41463b2a0551b69d4f7cea36aaeb824e"
+ },
+ "kai/KAI-0701.html": {
+  "date": "2026-11-28",
+  "sha": "f6939fd3d8d9512315408a4d86bfafa4c133daa0"
+ },
+ "kai/KAI-0702.html": {
+  "date": "2026-11-28",
+  "sha": "766f99bd578e2858b6699b059fe78e143670dde9"
+ },
+ "kai/KAI-0703.html": {
+  "date": "2026-11-28",
+  "sha": "bd06bbbf7dede06dc130184793471e626c2d0fea"
+ },
+ "kai/KAI-0704.html": {
+  "date": "2026-11-28",
+  "sha": "fa1dd95c2c43914a4b2000be8df2ad8e7841340c"
+ },
+ "kai/KAI-0705.html": {
+  "date": "2026-11-28",
+  "sha": "64b155b6940ea528256c4e2a3852dea23b3ccef5"
+ },
+ "kai/KAI-0706.html": {
+  "date": "2026-11-28",
+  "sha": "c4304db0cd56850543f44707514cacd9cb450b35"
+ },
+ "kai/KAI-0707.html": {
+  "date": "2026-11-28",
+  "sha": "71bdd15b050952d8fa30848d04cc6b754a47ddc2"
+ },
+ "kai/KAI-0708.html": {
+  "date": "2026-11-28",
+  "sha": "dab7f0abb4c154c337a510d01cce39f90c4ae173"
+ },
+ "kai/KAI-0709.html": {
+  "date": "2026-11-28",
+  "sha": "463feab0435eca9110151124ab9c89efe46cfac6"
+ },
+ "kai/KAI-0710.html": {
+  "date": "2026-11-28",
+  "sha": "f41d7d6fe077569bf9f652bb7108dcb3ed443298"
+ },
+ "kai/KAI-0711.html": {
+  "date": "2026-11-28",
+  "sha": "9173bfbc0dd9db541ce0aacd808e16e298d49b08"
+ },
+ "kai/KAI-0712.html": {
+  "date": "2026-11-28",
+  "sha": "49e64cac7ce8b2913c2f6984587d783ea95a55e7"
+ },
+ "kai/KAI-0713.html": {
+  "date": "2026-11-28",
+  "sha": "fc36d634eeb150cb920e79ebeda6e3f1decabe27"
+ },
+ "kai/KAI-0714.html": {
+  "date": "2026-11-28",
+  "sha": "9b7f95ce6bf4af627ce32f11b3ba23fe0cc583ee"
+ },
+ "kai/KAI-0715.html": {
+  "date": "2026-11-28",
+  "sha": "3a7960b620991634adc606d98cc7c787fb11d01e"
+ },
+ "kai/KAI-0716.html": {
+  "date": "2026-11-28",
+  "sha": "c8bd9934e81307131197972caf1f4db356603d77"
+ },
+ "kai/KAI-0717.html": {
+  "date": "2026-11-28",
+  "sha": "2b05759dc8ca6e9aeaf001c7b0c7ca19288d26ab"
+ },
+ "kai/KAI-0718.html": {
+  "date": "2026-11-28",
+  "sha": "91739ff8dcf820a38b6ccb990b975eedc80283a4"
+ },
+ "kai/KAI-0719.html": {
+  "date": "2026-11-28",
+  "sha": "bc99fd362f57eb6e436af62f91216a5636cc916f"
+ },
+ "kai/KAI-0720.html": {
+  "date": "2026-11-28",
+  "sha": "bd8ece9df87abd37e538e7d25f7f0f3f35da569d"
+ },
+ "kai/KAI-0721.html": {
+  "date": "2026-11-28",
+  "sha": "30d5e417d5c0efe5e4dbbb5b683bc0e3b4e78014"
+ },
+ "kai/KAI-0722.html": {
+  "date": "2026-11-28",
+  "sha": "4b813975e24c0581a4964e1f72849f1957445f35"
+ },
+ "kai/KAI-0723.html": {
+  "date": "2026-11-28",
+  "sha": "f0608579d9ed4b105eb95471169d4a8c5dd71a33"
+ },
+ "kai/KAI-0724.html": {
+  "date": "2026-11-28",
+  "sha": "d4470c9f02dd67913b91faed1785d4b64abf9c4b"
+ },
+ "kai/KAI-0725.html": {
+  "date": "2026-11-28",
+  "sha": "7b0dde0d9a0f0e2c51a24284540d91a11ccda83f"
+ },
+ "kai/KAI-0726.html": {
+  "date": "2026-11-28",
+  "sha": "9262b4da0469f9b8d9225faf3df850422f3d1e51"
+ },
+ "kai/KAI-0727.html": {
+  "date": "2026-11-28",
+  "sha": "7f224f6a7861b32bf7a95f62a046c00c3cb1a172"
+ },
+ "kai/KAI-0728.html": {
+  "date": "2026-11-28",
+  "sha": "87fe029a4d859b19150a7908320cb10dbcd2b14c"
+ },
+ "kai/KAI-0729.html": {
+  "date": "2026-11-28",
+  "sha": "16932a121ac9f362d88cf94dc04316688d6c9c56"
+ },
+ "kai/KAI-0730.html": {
+  "date": "2026-11-28",
+  "sha": "1eed6b714de035cfb186f4fc91bb6073b62e64e8"
+ },
+ "kai/KAI-0731.html": {
+  "date": "2026-11-28",
+  "sha": "6993452d30c203a8494529b797bb438936ec2dfc"
+ },
+ "kai/KAI-0732.html": {
+  "date": "2026-11-28",
+  "sha": "ed693a3630b7717c30639802356561d2b9e5446e"
+ },
+ "kai/KAI-0733.html": {
+  "date": "2026-11-28",
+  "sha": "9a66a321f88c22106657ab0d326a20c0025ac14f"
+ },
+ "kai/KAI-0734.html": {
+  "date": "2026-11-28",
+  "sha": "03549bdc2309f51b15e091df38d55d637da24f1d"
+ },
+ "kai/KAI-0735.html": {
+  "date": "2026-11-28",
+  "sha": "c3f985d4ab7d07685c827eafa0ae59e67d70ba1c"
+ },
+ "kai/KAI-0736.html": {
+  "date": "2026-11-28",
+  "sha": "87ba5a3917579a5fbde000184f266a64a5a104a6"
+ },
+ "kai/KAI-0737.html": {
+  "date": "2026-11-28",
+  "sha": "6748c9f6f31dd92e4c7b98e5545f745969b672ce"
+ },
+ "kai/KAI-0738.html": {
+  "date": "2026-11-28",
+  "sha": "2baa64689c8e6900d6c227b18b00a6be61d8ad99"
+ },
+ "kai/KAI-0739.html": {
+  "date": "2026-11-28",
+  "sha": "b842e7f39826d1f77283b75c5c070dac98a699a1"
+ },
+ "kai/KAI-0740.html": {
+  "date": "2026-11-28",
+  "sha": "c8eb92b1b1667613fb914f20c9821d41e9a516be"
+ },
+ "kai/KAI-0741.html": {
+  "date": "2026-11-28",
+  "sha": "628c3ec151fd274b8d321ce967a5e5ba745760bd"
+ },
+ "kai/KAI-0742.html": {
+  "date": "2026-11-28",
+  "sha": "2dd9e1c4bee9cb2fd843ba6dfd0e07847ddbe5e8"
+ },
+ "kai/KAI-0743.html": {
+  "date": "2026-11-28",
+  "sha": "feae6705d6bf37d6f108ac0bd448c84b9f1ea691"
+ },
+ "kai/KAI-0744.html": {
+  "date": "2026-11-28",
+  "sha": "9fac262b716e4022fcd2db717f1d782a39441755"
+ },
+ "kai/KAI-0745.html": {
+  "date": "2026-11-28",
+  "sha": "74a7eac9b6be601e8808e575d537fd0c8032302a"
+ },
+ "kai/KAI-0746.html": {
+  "date": "2026-11-28",
+  "sha": "33f93fb89e7ac8e3cfec0eb668908380442a295a"
+ },
+ "kai/KAI-0747.html": {
+  "date": "2026-11-28",
+  "sha": "97fc327c3455469fe1192688450d150b7abe3e24"
+ },
+ "kai/KAI-0748.html": {
+  "date": "2026-11-28",
+  "sha": "abc7bb1f815278f1aa490190144517ecce22f779"
+ },
+ "kai/KAI-0749.html": {
+  "date": "2026-11-28",
+  "sha": "4a3305178e7f1e820c696fbe0d45a015486342aa"
+ },
+ "kai/KAI-0750.html": {
+  "date": "2026-11-28",
+  "sha": "87b12e571bcaff61b618a421af7568546c793e04"
+ },
+ "kai/KAI-0751.html": {
+  "date": "2026-11-28",
+  "sha": "7edc7c772ba55d1a373295f08d15114333855160"
+ },
+ "kai/KAI-0752.html": {
+  "date": "2026-11-28",
+  "sha": "11de488cf9c119e099a3a0596ea8384ac5251abb"
+ },
+ "kai/KAI-0753.html": {
+  "date": "2026-11-28",
+  "sha": "e66d113e990233980133355e76a5245b705cccfa"
+ },
+ "kai/KAI-0754.html": {
+  "date": "2026-11-28",
+  "sha": "587a2e4b94d3e3522a3a1593d3db3f41cc0c1c37"
+ },
+ "kai/KAI-0755.html": {
+  "date": "2026-11-28",
+  "sha": "44486d344c3da386f27c50b3830621f7fbf2e145"
+ },
+ "kai/KAI-0756.html": {
+  "date": "2026-11-28",
+  "sha": "87c5b8f146ef6f5e34ad98982c8d3b22b1e8fa3c"
+ },
+ "kai/KAI-0757.html": {
+  "date": "2026-11-28",
+  "sha": "9b5c7238b8d6ece2f9e23f0b72e1a3d328f83f19"
+ },
+ "kai/KAI-0758.html": {
+  "date": "2026-11-28",
+  "sha": "647609647723307454247dcf5aec9854f595b4a4"
+ },
+ "kai/KAI-0759.html": {
+  "date": "2026-11-28",
+  "sha": "7aba7cd4e0eca54905984f753950b1f6c64078d4"
+ },
+ "kai/KAI-0760.html": {
+  "date": "2026-11-28",
+  "sha": "fe0d52c5af93ad3d1f9d9a3f68517dd5cd2edc46"
+ },
+ "kai/KAI-0761.html": {
+  "date": "2026-11-28",
+  "sha": "506b63d552dbf0b9999abb60da12140bd176c25d"
+ },
+ "kai/KAI-0762.html": {
+  "date": "2026-11-28",
+  "sha": "9033054dda4870cc4c16dcdfa33ee4aea70be195"
+ },
+ "kai/KAI-0763.html": {
+  "date": "2026-11-28",
+  "sha": "11cc5a4ad25d69e48dec3146fa1c019d5e72e567"
+ },
+ "kai/KAI-0764.html": {
+  "date": "2026-11-28",
+  "sha": "78b588644202d48655a0c5fafd3985a24626249e"
+ },
+ "kai/KAI-0765.html": {
+  "date": "2026-11-28",
+  "sha": "9107dd4c68fc8728b9ed331871b3c468162e486f"
+ },
+ "kai/KAI-0766.html": {
+  "date": "2026-11-28",
+  "sha": "a0641e1cb0b2df9adcdce3ed21b9493577273622"
+ },
+ "kai/KAI-0767.html": {
+  "date": "2026-11-28",
+  "sha": "27a310abad01d9207a9c01bb2a704db31b0e6460"
+ },
+ "kai/KAI-0768.html": {
+  "date": "2026-11-28",
+  "sha": "0a87f3c79e5d7d6bbce2686d429cd8db3fe22f82"
+ },
+ "kai/KAI-0769.html": {
+  "date": "2026-11-28",
+  "sha": "718a6fbb78da1d69ebe23d0b1e69c82d45e86e1f"
+ },
+ "kai/KAI-0770.html": {
+  "date": "2026-11-28",
+  "sha": "805fffea2f82942ff7b05a6d76d3531b429cbff2"
+ },
+ "kai/KAI-0771.html": {
+  "date": "2026-11-28",
+  "sha": "c6d94488a0b55d3145fe992d00f238bf32d7723f"
+ },
+ "kai/KAI-0772.html": {
+  "date": "2026-11-28",
+  "sha": "a4586ccc8ad2b0e673b5c518686974d32721db7f"
+ },
+ "kai/KAI-0773.html": {
+  "date": "2026-11-28",
+  "sha": "bd18395d00d4c893c0e6cb75e1e1549b92481546"
+ },
+ "kai/KAI-0774.html": {
+  "date": "2026-11-28",
+  "sha": "6ef4bae47558614e3397ddcfd0e31a18627c44df"
+ },
+ "kai/KAI-0775.html": {
+  "date": "2026-11-28",
+  "sha": "ada49403c07bef9f01423f39a448855c434ad543"
+ },
+ "kai/KAI-0776.html": {
+  "date": "2026-11-28",
+  "sha": "d54028dc3063ac135e41164c56f2f5cf0b4142ba"
+ },
+ "kai/KAI-0777.html": {
+  "date": "2026-11-28",
+  "sha": "831dfd59b11a66fa28625ba2afefa4695b43f4ac"
+ },
+ "kai/KAI-0778.html": {
+  "date": "2026-11-28",
+  "sha": "58f614d076893c8e5537f2413127afbf3eb4c066"
+ },
+ "kai/KAI-0779.html": {
+  "date": "2026-11-28",
+  "sha": "dfecfb40dd5c53cc820e3269b25080fd93fa3edd"
+ },
+ "kai/KAI-0780.html": {
+  "date": "2026-11-28",
+  "sha": "155e94b20f7cbdfaa8ce28b0e0d8cdd885c5afd3"
+ },
+ "kai/KAI-0781.html": {
+  "date": "2026-11-28",
+  "sha": "224518ab0cc1aeb7b98d09580880d67e9fac48d1"
+ },
+ "kai/KAI-0782.html": {
+  "date": "2026-11-28",
+  "sha": "eb57eb1914c7ee2f7409f1c86d06d819baf85ca0"
+ },
+ "kai/KAI-0783.html": {
+  "date": "2026-11-28",
+  "sha": "769e54edbcb509f82a7304d4d177a158b8a022b3"
+ },
+ "kai/KAI-0784.html": {
+  "date": "2026-11-28",
+  "sha": "eb3799fabe129a16b97f212e11cac978a19dd441"
+ },
+ "kai/KAI-0785.html": {
+  "date": "2026-11-28",
+  "sha": "ff0c7245460e81748e2f50e9a2df15e2a10f7b3f"
+ },
+ "kai/KAI-0786.html": {
+  "date": "2026-11-28",
+  "sha": "c33aee895900af80171f5c87447cfa387416a947"
+ },
+ "kai/KAI-0787.html": {
+  "date": "2026-11-28",
+  "sha": "8875498b9dfbe3c9cac4b57acc1b67df946c5a4f"
+ },
+ "kai/KAI-0788.html": {
+  "date": "2026-11-28",
+  "sha": "ca6325a432c6382cddc56b8437b1ab9465294eca"
+ },
+ "kai/KAI-0789.html": {
+  "date": "2026-11-28",
+  "sha": "fd139819e7da7f57ac7b60b41cb957ce7fa011f8"
+ },
+ "kai/KAI-0790.html": {
+  "date": "2026-11-28",
+  "sha": "e080e3c37ae09b29d38515964d267feba04030ae"
+ },
+ "kai/KAI-0791.html": {
+  "date": "2026-11-28",
+  "sha": "191268a07fa67bb77ade79b1c087e92b934e394d"
+ },
+ "kai/KAI-0792.html": {
+  "date": "2026-11-28",
+  "sha": "a5b536ed45a66dd85023e3b0d3e54b2659ab762c"
+ },
+ "kai/KAI-0793.html": {
+  "date": "2026-11-28",
+  "sha": "142d84bc9ecf4f4bd6accaca8c1102cee635bec8"
+ },
+ "kai/KAI-0794.html": {
+  "date": "2026-11-28",
+  "sha": "7e9257e018f8de09b31a9e7c5c1e775979c7db46"
+ },
+ "kai/KAI-0795.html": {
+  "date": "2026-11-28",
+  "sha": "29c8ef3593c9d8f98aef5ffcbcdc29144cbbd881"
+ },
+ "kai/KAI-0796.html": {
+  "date": "2026-11-28",
+  "sha": "7a6c372c48933d678557c0cf4dc4959642332f21"
+ },
+ "kai/KAI-0797.html": {
+  "date": "2026-11-28",
+  "sha": "b9f92d5e0eeb5ca1ec9026e6f01f5d0d64bd3258"
+ },
+ "kai/KAI-0798.html": {
+  "date": "2026-11-28",
+  "sha": "901ffdf3d5d1e7db025292f80bab9ab250f44c72"
+ },
+ "kai/KAI-0799.html": {
+  "date": "2026-11-28",
+  "sha": "a9cc86bbcc6a0710ff7aac5f2ca57c5b007cb33f"
+ },
+ "kai/KAI-0800.html": {
+  "date": "2026-11-28",
+  "sha": "d685c448c7220fa17d80c6721a07e6768e9cecb3"
+ },
+ "kai/KAI-0801.html": {
+  "date": "2026-11-28",
+  "sha": "173f19415a0519ef307bff744abf31cffd9b3efe"
+ },
+ "kai/KAI-0802.html": {
+  "date": "2026-11-28",
+  "sha": "22911d5b53a01a2c192314e13c89c52cf9e0125b"
+ },
+ "kai/KAI-0803.html": {
+  "date": "2026-11-28",
+  "sha": "4f1b6f2991ac13326ac37fc2663376bec9e5bc8c"
+ },
+ "kai/KAI-0804.html": {
+  "date": "2026-11-28",
+  "sha": "5ebf51c3d4e09f765cc187d57be8a41862f25cf4"
+ },
+ "kai/KAI-0805.html": {
+  "date": "2026-11-28",
+  "sha": "68146b7468913b726a92b1f5e6a34ec938c298de"
+ },
+ "kai/KAI-0806.html": {
+  "date": "2026-11-28",
+  "sha": "75603ea7876471babe328e39e170389e5f4f1496"
+ },
+ "kai/KAI-0807.html": {
+  "date": "2026-11-28",
+  "sha": "0c223ac50c3dcb163e8aa19a55e2a7779b79e8ed"
+ },
+ "kai/KAI-0808.html": {
+  "date": "2026-11-28",
+  "sha": "486b6ee67ce4d29ff567dd45f1cac39a332990e7"
+ },
+ "kai/KAI-0809.html": {
+  "date": "2026-11-28",
+  "sha": "4d207e675f730242c503160c7021f4401ce021cd"
+ },
+ "kai/KAI-0810.html": {
+  "date": "2026-11-28",
+  "sha": "2a5f658fcc00aa027fc7cf6258c5028e203733d1"
+ },
+ "kai/KAI-0811.html": {
+  "date": "2026-11-28",
+  "sha": "7e013cf55cf135ce4a127a4606e6554ac2c8dca3"
+ },
+ "kai/KAI-0812.html": {
+  "date": "2026-11-28",
+  "sha": "b583876a9cfdac71cbeffed37f61dfd6da0c1788"
+ },
+ "kai/KAI-0813.html": {
+  "date": "2026-11-28",
+  "sha": "5c34bc7937523cf2f317d1d95689d1feca52eacb"
+ },
+ "kai/KAI-0814.html": {
+  "date": "2026-11-28",
+  "sha": "61067855574518883f5474027ee775bfd56293f6"
+ },
+ "kai/KAI-0815.html": {
+  "date": "2026-11-28",
+  "sha": "0088c7855e56b32f71ca1aa04b798f1baf4dc218"
+ },
+ "kai/KAI-0816.html": {
+  "date": "2026-11-28",
+  "sha": "06530cdc9476cefbad5e75d1436897333f065a01"
+ },
+ "kai/KAI-0817.html": {
+  "date": "2026-11-28",
+  "sha": "1750f910ec8aea0bdd2764f3e6da2021ac6237d3"
+ },
+ "kai/KAI-0818.html": {
+  "date": "2026-11-28",
+  "sha": "9e5cbb2f587535d2bdb4e4cda01e8f81023c24a7"
+ },
+ "kai/KAI-0819.html": {
+  "date": "2026-11-28",
+  "sha": "87e783fc0c3c1c309df2c8b3d9f48ce4f0c54471"
+ },
+ "kai/KAI-0820.html": {
+  "date": "2026-11-28",
+  "sha": "7293da4137d830e0ed4ad7db3ed29d9251888000"
+ },
+ "kai/KAI-0821.html": {
+  "date": "2026-11-28",
+  "sha": "9ecc722966fc834b0ae5c1bf06993cd722a7caac"
+ },
+ "kai/KAI-0822.html": {
+  "date": "2026-11-28",
+  "sha": "a667d75af4927b5a6ae7995e63ec79026ef95ccd"
+ },
+ "kai/KAI-0823.html": {
+  "date": "2026-11-28",
+  "sha": "a6c6a09380c5f90dc037b8f1f9c139a5e4557031"
+ },
+ "kai/KAI-0824.html": {
+  "date": "2026-11-28",
+  "sha": "4880637c41558e4077dc19f8849f1095e6ede10b"
+ },
+ "kai/KAI-0825.html": {
+  "date": "2026-11-28",
+  "sha": "47985787031dc8b2f09bfee6cb3e06ced33a1cb4"
+ },
+ "kai/KAI-0826.html": {
+  "date": "2026-11-28",
+  "sha": "95e7a4029b8cd3f3f3f4ccae5afa1cfc89071eb0"
+ },
+ "kai/KAI-0827.html": {
+  "date": "2026-11-28",
+  "sha": "010f6930c203be29c231fd82b12a3b354d62c445"
+ },
+ "kai/KAI-0828.html": {
+  "date": "2026-11-28",
+  "sha": "a0e80c6711e192db022c39c57e4c6dcdc76000e6"
+ },
+ "kai/KAI-0829.html": {
+  "date": "2026-11-28",
+  "sha": "1ceafda093b55a2ab6992a389f95b9e7770e83ea"
+ },
+ "kai/KAI-0830.html": {
+  "date": "2026-11-28",
+  "sha": "a043aec295c7f4d2a61a2e70fadcae8dce46b739"
+ },
+ "kai/KAI-0831.html": {
+  "date": "2026-11-28",
+  "sha": "c9aa37125eb0f050d506b3b245ff7b0b798f5660"
+ },
+ "kai/KAI-0832.html": {
+  "date": "2026-11-28",
+  "sha": "47d84f413adc0034e23540350bcb0b7c14b18ef0"
+ },
+ "kai/KAI-0833.html": {
+  "date": "2026-11-28",
+  "sha": "2ca48167362bce0ff97de20bbd9fcdd48bdb9d90"
+ },
+ "kai/KAI-0834.html": {
+  "date": "2026-11-28",
+  "sha": "9cd1e6ceb65535d9e30b321199c2fa0790ac0e7c"
+ },
+ "kai/KAI-0835.html": {
+  "date": "2026-11-28",
+  "sha": "5cdf3b70d49b86d4c7d766fa32b6fc5ecd50223c"
+ },
+ "kai/KAI-0836.html": {
+  "date": "2026-11-28",
+  "sha": "5d6a358b3bd926dafd5f31c787ce9300344cb81c"
+ },
+ "kai/KAI-0837.html": {
+  "date": "2026-11-28",
+  "sha": "e9e17e50df91c3c91b570fafb9eb277ecc2c0cda"
+ },
+ "kai/KAI-0838.html": {
+  "date": "2026-11-28",
+  "sha": "56016e6295531cebd1356b987306ebc49d6b92a7"
+ },
+ "kai/KAI-0839.html": {
+  "date": "2026-11-28",
+  "sha": "dbf1bdff22fe1825d8954bb58f23de847958f848"
+ },
+ "kai/KAI-0840.html": {
+  "date": "2026-11-28",
+  "sha": "ad32a9e6c291e21f771fa8c889c1347fce3d8c80"
+ },
+ "kai/KAI-0841.html": {
+  "date": "2026-11-28",
+  "sha": "33be92e91b216495caba2ca92584bf622b624e42"
+ },
+ "kai/KAI-0842.html": {
+  "date": "2026-11-28",
+  "sha": "5d7b314e36c32d59d992a805e80bcd9d872537ae"
+ },
+ "kai/KAI-0843.html": {
+  "date": "2026-11-28",
+  "sha": "e4a7ca9dca51b7388e35e0795e01d9f6e35b696f"
+ },
+ "kai/KAI-0844.html": {
+  "date": "2026-11-28",
+  "sha": "2d293971e7377d910f059e0b9053dce3ffec1418"
+ },
+ "kai/KAI-0845.html": {
+  "date": "2026-11-28",
+  "sha": "3a8de54fa8a1ccc716d85b636b284119a8eb4af3"
+ },
+ "kai/KAI-0846.html": {
+  "date": "2026-11-28",
+  "sha": "dd50bfaa84cfa9f45640588a11e00ba4b4d852cf"
+ },
+ "kai/KAI-0847.html": {
+  "date": "2026-11-28",
+  "sha": "4ca6dfed9e2983a2ceb9a9f6ed03b006da07a774"
+ },
+ "kai/KAI-0848.html": {
+  "date": "2026-11-28",
+  "sha": "fa8eb031937a027b2303968a99552f1d71312e8f"
+ },
+ "kai/KAI-0849.html": {
+  "date": "2026-11-28",
+  "sha": "f8ea531073ae4251293818cf45e27aa2d0c9610e"
+ },
+ "kai/KAI-0850.html": {
+  "date": "2026-11-28",
+  "sha": "b32ee121c4941b5282631afdabe96b9a60bd754a"
+ },
+ "kai/KAI-0851.html": {
+  "date": "2026-11-28",
+  "sha": "39c6f96253a587e2b02842a707b592e100a17f8f"
+ },
+ "kai/KAI-0852.html": {
+  "date": "2026-11-28",
+  "sha": "747dc8fcc3a35af7f13250797c577c95d0aa2122"
+ },
+ "kai/KAI-0853.html": {
+  "date": "2026-11-28",
+  "sha": "62076484f5376e190d2cea37e5c64b010e829462"
+ },
+ "kai/KAI-0854.html": {
+  "date": "2026-11-28",
+  "sha": "b9eba9983905248b297424fbaa1fff39d10c1fae"
+ },
+ "kai/KAI-0855.html": {
+  "date": "2026-11-28",
+  "sha": "518165d243002f814a6186edb4538c84f060fdd9"
+ },
+ "kai/KAI-0856.html": {
+  "date": "2026-11-28",
+  "sha": "983f42e6078dd59fb76fea5e5aff946b31e5b4cc"
+ },
+ "kai/KAI-0857.html": {
+  "date": "2026-11-28",
+  "sha": "9a3b0f16b9ae7c187ef2f9a9008b180012575ec4"
+ },
+ "kai/KAI-0858.html": {
+  "date": "2026-11-28",
+  "sha": "7866f8498bab1a051b249e0d678ed954a5d8e459"
+ },
+ "kai/KAI-0859.html": {
+  "date": "2026-11-28",
+  "sha": "dcab455ab9f44010a7b266a3d0896e6056653eac"
+ },
+ "kai/KAI-0860.html": {
+  "date": "2026-11-28",
+  "sha": "c0de52a85253cb581f329bf8f21477881bdd0a36"
+ },
+ "kai/KAI-0861.html": {
+  "date": "2026-11-28",
+  "sha": "8799b0cdd83413dcc0698fc2a825afcd76d0564f"
+ },
+ "kai/KAI-0862.html": {
+  "date": "2026-11-28",
+  "sha": "d997fda41993b060634aaeab6f04a052d6226af2"
+ },
+ "kai/KAI-0863.html": {
+  "date": "2026-11-28",
+  "sha": "b775ea1ed6e82132718a69396576b45c3c9284cf"
+ },
+ "kai/KAI-0864.html": {
+  "date": "2026-11-28",
+  "sha": "f6895c48dfa9b6787be91d852e5474e985d32d97"
+ },
+ "kai/KAI-0865.html": {
+  "date": "2026-11-28",
+  "sha": "72fe5fd3c149dd469724d85917f45345b09435fa"
+ },
+ "kai/KAI-0866.html": {
+  "date": "2026-11-28",
+  "sha": "9782e39df09f70aca592527df62145aeff45761c"
+ },
+ "kai/KAI-0867.html": {
+  "date": "2026-11-28",
+  "sha": "49877bd6924de3783b8c33eaecda682187c31ceb"
+ },
+ "kai/KAI-0868.html": {
+  "date": "2026-11-28",
+  "sha": "05917b1589c020f8c85845559cdf0ff37b1d4da0"
+ },
+ "kai/KAI-0869.html": {
+  "date": "2026-11-28",
+  "sha": "6ee180ab5f78c51e63054e315dceff6c2651945d"
+ },
+ "kai/KAI-0870.html": {
+  "date": "2026-11-28",
+  "sha": "cd517e55ab0017ba81565fed31902fe2da5795fe"
+ },
+ "kai/KAI-0871.html": {
+  "date": "2026-11-28",
+  "sha": "e53fbe38c362cfc0420e8fcc86361c2c80407b40"
+ },
+ "kai/KAI-0872.html": {
+  "date": "2026-11-28",
+  "sha": "3c9bcad79f3f0425d2f4aadeff05c4089185931f"
+ },
+ "kai/KAI-0873.html": {
+  "date": "2026-11-28",
+  "sha": "2007945c2d823a0108fe2256e8c9f2e1f57e2c58"
+ },
+ "kai/KAI-0874.html": {
+  "date": "2026-11-28",
+  "sha": "49371e2ad06c3758d71bd3f9ffdca2f875308685"
+ },
+ "kai/KAI-0875.html": {
+  "date": "2026-11-28",
+  "sha": "445f621ca73a818d4060e64429179e1e87a22d4f"
+ },
+ "kai/KAI-0876.html": {
+  "date": "2026-11-28",
+  "sha": "a50367f8356808228b66daa5cc12bddc0149987c"
+ },
+ "kai/KAI-0877.html": {
+  "date": "2026-11-28",
+  "sha": "68e3ca42889929bfc891f4b6ecf0931cc2e4c58d"
+ },
+ "kai/KAI-0878.html": {
+  "date": "2026-11-28",
+  "sha": "5c12ad74eed7b594f187432c859bde43c345ad0f"
+ },
+ "kai/KAI-0879.html": {
+  "date": "2026-11-28",
+  "sha": "fb73c10dd9fa23ed9747d03adba1f0a851863e85"
+ },
+ "kai/KAI-0880.html": {
+  "date": "2026-11-28",
+  "sha": "33fc292313f9217ea01e1866d0f40239f5a53bb2"
+ },
+ "kai/KAI-0881.html": {
+  "date": "2026-11-28",
+  "sha": "7f9165a05970739e3ab5e1e36bd77493661d97ef"
+ },
+ "kai/KAI-0882.html": {
+  "date": "2026-11-28",
+  "sha": "4901d34de100082e22e828a5b54907afbae8d8ff"
+ },
+ "kai/KAI-0883.html": {
+  "date": "2026-11-28",
+  "sha": "611a633c8711321c861112e53d29ea4a89d9ad01"
+ },
+ "kai/KAI-0884.html": {
+  "date": "2026-11-28",
+  "sha": "076cf6db78f9362468ef69a97a3a583fb9348448"
+ },
+ "kai/KAI-0885.html": {
+  "date": "2026-11-28",
+  "sha": "7dcecb7bd54b13ca808ac60e5712cec0e30f30a5"
+ },
+ "kai/KAI-0886.html": {
+  "date": "2026-11-28",
+  "sha": "24000151331a5c95634233ba874ed2d9dacd04a7"
+ },
+ "kai/KAI-0887.html": {
+  "date": "2026-11-28",
+  "sha": "ce092f1dd672f4fd7abb423783ea4984732b470d"
+ },
+ "kai/KAI-0888.html": {
+  "date": "2026-11-28",
+  "sha": "76261ca7b0ef823c4a79348366544f7e584ffec7"
+ },
+ "kai/KAI-0889.html": {
+  "date": "2026-11-28",
+  "sha": "1432d818e56bb9fa50cbb78bb20b0652233ec766"
+ },
+ "kai/KAI-0890.html": {
+  "date": "2026-11-28",
+  "sha": "c9319fe7e0e920e3cb189b68a230110186cf195e"
+ },
+ "kai/KAI-0891.html": {
+  "date": "2026-11-28",
+  "sha": "e19b8a8aa6239646d6f29e25b92f527a5f278af9"
+ },
+ "kai/KAI-0892.html": {
+  "date": "2026-11-28",
+  "sha": "4a1d144b20fb0e3ed117e10a9247ff4e5f00d829"
+ },
+ "kai/KAI-0893.html": {
+  "date": "2026-11-28",
+  "sha": "70fc7b4bdff976ad35b8f7f36d578aaceb2129f2"
+ },
+ "kai/KAI-0894.html": {
+  "date": "2026-11-28",
+  "sha": "3d04b1c0514a584d4e35f8a72b1412adf6670c0b"
+ },
+ "kai/KAI-0895.html": {
+  "date": "2026-11-28",
+  "sha": "5bc5f7b35ccecc49b4ac900504d7924535203373"
+ },
+ "kai/KAI-0896.html": {
+  "date": "2026-11-28",
+  "sha": "a0021a6f13e8715b66cc428cd0f7f38925b97de5"
+ },
+ "kai/KAI-0897.html": {
+  "date": "2026-11-28",
+  "sha": "1ea39abd1ba62f61ee75bd2eef1f5d3dc1f59438"
+ },
+ "kai/KAI-0898.html": {
+  "date": "2026-11-28",
+  "sha": "3eefa92be2731977892eb490ce1295fd2f354f79"
+ },
+ "kai/KAI-0899.html": {
+  "date": "2026-11-28",
+  "sha": "d071fc4718e72ff6e26a474aad7d1ca403b9cfc4"
+ },
+ "kai/KAI-0900.html": {
+  "date": "2026-11-28",
+  "sha": "a53b44d4f8f5280da466cb2dd0dddf854f9a3b8c"
+ },
+ "kai/KAI-0901.html": {
+  "date": "2026-11-28",
+  "sha": "5f50d17348ced30f54fd5c5f41d4c190d2711106"
+ },
+ "kai/KAI-0902.html": {
+  "date": "2026-11-28",
+  "sha": "83382ca1f9a6c13b76bdd1dc069cc2fb251b879d"
+ },
+ "kai/KAI-0903.html": {
+  "date": "2026-11-28",
+  "sha": "61b67074ae01b59d84937233419b2b48ea0faa19"
+ },
+ "kai/KAI-0904.html": {
+  "date": "2026-11-28",
+  "sha": "14b7820ee7927f17cf61e29a7afe73708d05ef78"
+ },
+ "kai/KAI-0905.html": {
+  "date": "2026-11-28",
+  "sha": "d0abb31a80b87e3b49367b9192f8b8acf982efaf"
+ },
+ "kai/KAI-0906.html": {
+  "date": "2026-11-28",
+  "sha": "a8657ca7fc1b52b356856ee5d15690af66ea11ad"
+ },
+ "kai/KAI-0907.html": {
+  "date": "2026-11-28",
+  "sha": "3c6cbf947a7995632fd9efcb39196d2dbc2df68b"
+ },
+ "kai/KAI-0908.html": {
+  "date": "2026-11-28",
+  "sha": "7e0e57e54038e75ef2c2d212ec1698c968e77253"
+ },
+ "kai/KAI-0909.html": {
+  "date": "2026-11-28",
+  "sha": "75ba1c811b3b67409a0caad01dad81a638daa9ae"
+ },
+ "kai/KAI-0910.html": {
+  "date": "2026-11-28",
+  "sha": "afb075fe7eaaf631794c9ade2fae3c536091029e"
+ },
+ "kai/KAI-0911.html": {
+  "date": "2026-11-28",
+  "sha": "6f661701f9859efe617966c7223ba279fc17025b"
+ },
+ "kai/KAI-0912.html": {
+  "date": "2026-11-28",
+  "sha": "b09fe4d96f0ab2d353661e28f86d5328706ca4cb"
+ },
+ "kai/KAI-0913.html": {
+  "date": "2026-11-28",
+  "sha": "30133311afda63776362a93195edd70809460db3"
+ },
+ "kai/KAI-0914.html": {
+  "date": "2026-11-28",
+  "sha": "75fe47b88217b86137f87996e99f2820271b1a4b"
+ },
+ "kai/KAI-0915.html": {
+  "date": "2026-11-28",
+  "sha": "3af2e3179f775ca431b98262a1f1cbff7b29c940"
+ },
+ "kai/KAI-0916.html": {
+  "date": "2026-11-28",
+  "sha": "630ebe937f407cdd7062f5238d259497698c1a8c"
+ },
+ "kai/KAI-0917.html": {
+  "date": "2026-11-28",
+  "sha": "252dc71d5096df5582802396e47917aa9f11f7bd"
+ },
+ "kai/KAI-0918.html": {
+  "date": "2026-11-28",
+  "sha": "7d23c9059a2031e1e0e71a1f1190c21cd3d5f538"
+ },
+ "kai/KAI-0919.html": {
+  "date": "2026-11-28",
+  "sha": "df27921a06530a4227c3ee5c7a6667b4787670c8"
+ },
+ "kai/KAI-0920.html": {
+  "date": "2026-11-28",
+  "sha": "8812589cd4f5ec55d47070c53cdb6eae3e56334b"
+ },
+ "kai/KAI-0921.html": {
+  "date": "2026-11-28",
+  "sha": "601ae16377aefd9eb0b54da30a2459002ea0b2cf"
+ },
+ "kai/KAI-0922.html": {
+  "date": "2026-11-28",
+  "sha": "2791c524c1e12d901a7e8ac9f8b951be42d9b292"
+ },
+ "kai/KAI-0923.html": {
+  "date": "2026-11-28",
+  "sha": "089ac4487fc0fac189c0a183e6b8902fde2b6f6d"
+ },
+ "kai/KAI-0924.html": {
+  "date": "2026-11-28",
+  "sha": "840cc6e3e5707bb62e08bca80d9cc26b4999f3c7"
+ },
+ "kai/KAI-0925.html": {
+  "date": "2026-11-28",
+  "sha": "5afd5440f8179a11b5464b9a543f5ba8fcf3e7b3"
+ },
+ "kai/KAI-0926.html": {
+  "date": "2026-11-28",
+  "sha": "cb4700cf66bdd1f708fab06f3a538c77d685daf2"
+ },
+ "kai/KAI-0927.html": {
+  "date": "2026-11-28",
+  "sha": "9c7fc6c45ae4208e2b4f83b8c934e81ffdaf49f1"
+ },
+ "kai/KAI-0928.html": {
+  "date": "2026-11-28",
+  "sha": "3e29a71821365223b46d0a593c58446e96511f3f"
+ },
+ "kai/KAI-0929.html": {
+  "date": "2026-11-28",
+  "sha": "cb66557b253c48b5d3365dfb0887c00bb1b16a99"
+ },
+ "kai/KAI-0930.html": {
+  "date": "2026-11-28",
+  "sha": "1364800377de7e079fddb6a899730de67ca4fe29"
+ },
+ "kai/KAI-0931.html": {
+  "date": "2026-11-28",
+  "sha": "8e91933f38a0a374de4a96fc644c4e684a7f4fd6"
+ },
+ "kai/KAI-0932.html": {
+  "date": "2026-11-28",
+  "sha": "8bdc9313968c720fe851d026aef4ce7e4cc213be"
+ },
+ "kai/KAI-0933.html": {
+  "date": "2026-11-28",
+  "sha": "0a3801c8bb4fd418632349a508aa3b5f97c2e07d"
+ },
+ "kai/KAI-0934.html": {
+  "date": "2026-11-28",
+  "sha": "39a6ebe3b32dee50233b91946127728cb70cec5e"
+ },
+ "kai/KAI-0935.html": {
+  "date": "2026-11-28",
+  "sha": "2693291d8b5f69fa9f62541a3ca18a78f3a96e4e"
+ },
+ "kai/KAI-0936.html": {
+  "date": "2026-11-28",
+  "sha": "74f0ea9a94412ac0e276a185cf35d1a2239845f9"
+ },
+ "kai/KAI-0937.html": {
+  "date": "2026-11-28",
+  "sha": "3368a0fc39d563a37b26f75d6799cbcf04318498"
+ },
+ "kai/KAI-0938.html": {
+  "date": "2026-11-28",
+  "sha": "4f780a86c6da73e0f80c4a44704d77e11cd79fa4"
+ },
+ "kai/KAI-0939.html": {
+  "date": "2026-11-28",
+  "sha": "e96ccb5d90c078ef56427b9f915091e65a4cffa3"
+ },
+ "kai/KAI-0940.html": {
+  "date": "2026-11-28",
+  "sha": "2533cb9cc7159d78d2b70225a1dd40dd1771f1b3"
+ },
+ "kai/KAI-0941.html": {
+  "date": "2026-11-28",
+  "sha": "e1d5f49aa21771dd01bcf10d77b2f14627e02e61"
+ },
+ "kai/KAI-0942.html": {
+  "date": "2026-11-28",
+  "sha": "d76a0aa02c7227d484c23f8a46ed3900446bf6d9"
+ },
+ "kai/KAI-0943.html": {
+  "date": "2026-11-28",
+  "sha": "99067c4b69258be1f6285e0fedc4ee0465beb949"
+ },
+ "kai/KAI-0944.html": {
+  "date": "2026-11-28",
+  "sha": "3938b0febd53aae83123733c0f747ec0c70953c4"
+ },
+ "kai/KAI-0945.html": {
+  "date": "2026-11-28",
+  "sha": "62c217249ef054b5c866f92b6566892d1acf2f11"
+ },
+ "kai/KAI-0946.html": {
+  "date": "2026-11-28",
+  "sha": "bdf4a9d0f9cf39658ee5e71debcb6ee4c343320e"
+ },
+ "kai/KAI-0947.html": {
+  "date": "2026-11-28",
+  "sha": "8420664b7e9bb5837bb1e8aeb73b875654787572"
+ },
+ "kai/KAI-0948.html": {
+  "date": "2026-11-28",
+  "sha": "c5e6b9065e8b5487c8e0d73fd02031db05ad60fd"
+ },
+ "kai/KAI-0949.html": {
+  "date": "2026-11-28",
+  "sha": "c83ef281bd47b4681c227fcea68fc40929695823"
+ },
+ "kai/KAI-0950.html": {
+  "date": "2026-11-28",
+  "sha": "daa3b7f6ab8981666129870ce23c793ad5ebecad"
+ },
+ "kai/KAI-0951.html": {
+  "date": "2026-11-28",
+  "sha": "aba8b22748f80a6fb700593850a07e70b294a8a3"
+ },
+ "kai/KAI-0952.html": {
+  "date": "2026-11-28",
+  "sha": "78b3b1931a1290493f8047842b8c5e6c1d1a510c"
+ },
+ "kai/KAI-0953.html": {
+  "date": "2026-11-28",
+  "sha": "eb6cdb7c7e8a88773c0e68f60867665b4d4b6bf2"
+ },
+ "kai/KAI-0954.html": {
+  "date": "2026-11-28",
+  "sha": "910e95c71234d6928e75f2cd18353127dae66763"
+ },
+ "kai/KAI-0955.html": {
+  "date": "2026-11-28",
+  "sha": "cc51374b68867031e50da781e388338bc3a81b2e"
+ },
+ "kai/KAI-0956.html": {
+  "date": "2026-11-28",
+  "sha": "31034a6e78f264d85a4aeaac74261fa7fa9bd80a"
+ },
+ "kai/KAI-0957.html": {
+  "date": "2026-11-28",
+  "sha": "bed7162a3b2c714cac073547dcc059fe24cb9398"
+ },
+ "kai/KAI-0958.html": {
+  "date": "2026-11-28",
+  "sha": "f6fed052bcde6afa21efbcb3fdd8b05b6d171d03"
+ },
+ "kai/KAI-0959.html": {
+  "date": "2026-11-28",
+  "sha": "9b7baa7b50234c93a2e41b2e0481e1468c901758"
+ },
+ "kai/KAI-0960.html": {
+  "date": "2026-11-28",
+  "sha": "06a306b2dae82ca74de2934411a9ab705450a004"
+ },
+ "kai/KAI-0961.html": {
+  "date": "2026-11-28",
+  "sha": "38c77d49cb8eae939c3b7f93b4deba1f4a561d97"
+ },
+ "kai/KAI-0962.html": {
+  "date": "2026-11-28",
+  "sha": "7b381191e030c73c3b45eb7a74bf92e731017c9f"
+ },
+ "kai/KAI-0963.html": {
+  "date": "2026-11-28",
+  "sha": "7ee3c54bc47948866daa5dbbff87f69298a07cb4"
+ },
+ "kai/KAI-0964.html": {
+  "date": "2026-11-28",
+  "sha": "d908402e4b5ddfb5132a1fd797845a948cfb341f"
+ },
+ "kai/KAI-0965.html": {
+  "date": "2026-11-28",
+  "sha": "e3995a4c417065fb4b9fb17129fe8d0e88d91ffa"
+ },
+ "kai/KAI-0966.html": {
+  "date": "2026-11-28",
+  "sha": "f84f1c007b91d429c0028d88ef282b5a7292bb65"
+ },
+ "kai/KAI-0967.html": {
+  "date": "2026-11-28",
+  "sha": "b4dbfcd2f890dadcc1c5bb810c31509153c12642"
+ },
+ "kai/KAI-0968.html": {
+  "date": "2026-11-28",
+  "sha": "20de2ea725c1cef54c32c6650a5cde6c706308f0"
+ },
+ "kai/KAI-0969.html": {
+  "date": "2026-11-28",
+  "sha": "5ae8ee41e3b64745009800e8c4e35104e65e7c31"
+ },
+ "kai/KAI-0970.html": {
+  "date": "2026-11-28",
+  "sha": "0d012f7b2a2f52f10c7c9ae20ea34f896acb185e"
+ },
+ "kai/KAI-0971.html": {
+  "date": "2026-11-28",
+  "sha": "df03d1392793497b3356f0cc6d26553cb971c42c"
+ },
+ "kai/KAI-0972.html": {
+  "date": "2026-11-28",
+  "sha": "b791f66ac3ebb25a20f73c343f16faf9ef28daff"
+ },
+ "kai/KAI-0973.html": {
+  "date": "2026-11-28",
+  "sha": "4f79a1719c90897992a6fd457ac8618897206375"
+ },
+ "kai/KAI-0974.html": {
+  "date": "2026-11-28",
+  "sha": "0a79e79f7e9d1cd3321120bcfe90fa87cb241b23"
+ },
+ "kai/KAI-0975.html": {
+  "date": "2026-11-28",
+  "sha": "6c1383b9144bcb93fc7260ea018a9c015845326f"
+ },
+ "kai/KAI-0976.html": {
+  "date": "2026-11-28",
+  "sha": "826723ea4c97516427daa9b233496656b98c3cb1"
+ },
+ "kai/KAI-0977.html": {
+  "date": "2026-11-28",
+  "sha": "81986f26d28d95e07707bfa25deb5b14573dd903"
+ },
+ "kai/KAI-0978.html": {
+  "date": "2026-11-28",
+  "sha": "41b7c35975d9c333a5e610fb66170557738f81a6"
+ },
+ "kai/KAI-0979.html": {
+  "date": "2026-11-28",
+  "sha": "09faa1fff8b6388e46db97cafe32ba64a4b61298"
+ },
+ "kai/KAI-0980.html": {
+  "date": "2026-11-28",
+  "sha": "3060a7466c23373597faccd3e91c0604c9297602"
+ },
+ "kai/KAI-0981.html": {
+  "date": "2026-11-28",
+  "sha": "587b3ae019de333a3eefadefa253399368afb0c4"
+ },
+ "kai/KAI-0982.html": {
+  "date": "2026-11-28",
+  "sha": "e704b32817a4bf866c6eafdcef4285202fe0f726"
+ },
+ "kai/KAI-0983.html": {
+  "date": "2026-11-28",
+  "sha": "4e8387e2f6fadb39f021465dcf681b8d7d52b158"
+ },
+ "kai/KAI-0984.html": {
+  "date": "2026-11-28",
+  "sha": "8baadee9b40ba035a65163ecec32118119953b71"
+ },
+ "kai/KAI-0985.html": {
+  "date": "2026-11-28",
+  "sha": "2b32115735c50cde44baf6373ea290fc9f0ad301"
+ },
+ "kai/KAI-0986.html": {
+  "date": "2026-11-28",
+  "sha": "7ead5b334f6b6a3e5c3c3da3bde454f46ea4483b"
+ },
+ "kai/KAI-0987.html": {
+  "date": "2026-11-28",
+  "sha": "c6cc38363f44819948c70df4d5bb3b2fe8870880"
+ },
+ "kai/KAI-0988.html": {
+  "date": "2026-11-28",
+  "sha": "b0de14eaea637b494ef13f3490445907a838659f"
+ },
+ "kai/KAI-0989.html": {
+  "date": "2026-11-28",
+  "sha": "39fe11be90f7cc44e3cc995729e020969e680576"
+ },
+ "kai/KAI-0990.html": {
+  "date": "2026-11-28",
+  "sha": "69daa52bdb18da55650577a1009cbbe086aaabb1"
+ },
+ "kai/KAI-0991.html": {
+  "date": "2026-11-28",
+  "sha": "fd21fa71d5fa58ccc7c8dee59d6157ad5ecc8135"
+ },
+ "kai/KAI-0992.html": {
+  "date": "2026-11-28",
+  "sha": "43210f113f6295c5b749d51a3249cc1b46e96383"
+ },
+ "kai/KAI-0993.html": {
+  "date": "2026-11-28",
+  "sha": "98af8e4345e5219e980920601a458e88ce253057"
+ },
+ "kai/KAI-0994.html": {
+  "date": "2026-11-28",
+  "sha": "02b3f30f5f237537bdebf25b16cd65f7db2e274a"
+ },
+ "kai/KAI-0995.html": {
+  "date": "2026-11-28",
+  "sha": "d30ee72c10859aad96643651642020d1ff9b3012"
+ },
+ "kai/KAI-0996.html": {
+  "date": "2026-11-28",
+  "sha": "ad2a4e781258c476aebfe57d618619d2f19e741b"
+ },
+ "kai/KAI-0997.html": {
+  "date": "2026-11-28",
+  "sha": "9643651e5d31e088283c4b6ee7a77ae911e7d343"
+ },
+ "kai/KAI-0998.html": {
+  "date": "2026-11-28",
+  "sha": "b6043d5ca9f8736d97585dc9025104c22d58c10f"
+ },
+ "kai/KAI-0999.html": {
+  "date": "2026-11-28",
+  "sha": "382ae4c7c529e72bd1647543db09b97004dff752"
+ },
+ "kai/KAI-1000.html": {
+  "date": "2026-11-28",
+  "sha": "5bfe92ba9fc165adab627e498b91eed53bf1f9de"
  },
  "learn/index.html": {
   "date": "2026-11-28",
@@ -513,6 +4561,6 @@
  },
  "today/index.html": {
   "date": "2026-11-28",
-  "sha": "fc3bc69980a01d834c63f4bf8ebdc3e697b46494"
+  "sha": "2e39bc8bfcf81d71b4aedd7521ab2a91f578b542"
  }
 }
