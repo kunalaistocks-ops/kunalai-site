@@ -25,6 +25,7 @@ The personal site of Kunal Mukherjee, Human + AI Strategist for marketing and br
 - Field guide chapters (camps, roles, study paths, people, reads): `content.js`
 - New newsletter issue: add one line to `newsletter/links.txt` (link | title | date | topic | summary)
 - Daily robot settings: `site.config.json`; word, prompt and quiz library: `data/daily.json`
+- Prompt library: add a prompt in `data/prompts.json`, then run `python scripts/build_prompts.py`. That rewrites the static prompt pages. The daily robot does not.
 
 Edit a file on GitHub with the pencil icon, then Commit changes. The site updates in about two minutes.
 
