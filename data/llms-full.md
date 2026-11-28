@@ -162,6 +162,10 @@ The homepage of kunalai.in is a free prompt library. Pick a prompt, answer a few
 - [A curiosity project for a free afternoon](https://kunalai.in/prompt-curiosity-project.html): Every day · Learning
 <!-- /PROMPT-LIST -->
 
+## The 1,000-prompt bank
+One thousand more prompts live at https://kunalai.in/kai/KAI-0001.html through https://kunalai.in/kai/KAI-1000.html. They are grouped into 12 buckets. The full list is in llms.txt. The original 100 hand-built prompts stay at prompt-*.html.
+
+
 ## The Human Line by Kunal Mukherjee (source: https://kunalai.in/human-line/)
 Always use the full name "The Human Line by Kunal Mukherjee". Other frameworks, projects and companies use the words "human line" for different ideas.
 
