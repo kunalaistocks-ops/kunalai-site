@@ -1,0 +1,75 @@
+/* Shared fundamentals. Loaded last so it corrects every template. */
+:root { --tap: 44px; }
+
+h1, h2, h3, h4,
+.hero h1, .month-strip h2, .sec h2, .bye h2, .name, .tag,
+.about8 h1, .about8 .lead-years, .related h2, .studio .count {
+  letter-spacing: -0.02em !important;
+}
+.logo, .brand, a.logo, a.brand {
+  letter-spacing: -0.03em !important;
+}
+
+p, li, label, .cs, .lede, .job p, .win, .prompt, .hint, .cardsub, .prose p {
+  line-height: 1.6;
+}
+@media (max-width: 760px) {
+  p, li, .cs, .lede, .job p, .win, .prompt, .cardsub, .prose p, .studio p {
+    font-size: 16px !important;
+    line-height: 1.6 !important;
+  }
+  body > header:not(:has(.wrap)),
+  body > footer:not(:has(.wrap)):not(.s103) {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+}
+
+a.btn, button.btn, .btn, .signal a.btn {
+  min-height: var(--tap);
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.search button,
+header form button,
+header button[aria-label="Search"] {
+  min-width: var(--tap);
+  min-height: var(--tap);
+}
+.btn:hover, a.btn:hover { filter: brightness(0.95); }
+.btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid #173b29;
+  outline-offset: 3px;
+}
+
+/* Bright fills need dark type. A later "a { color }" rule must not win. */
+.signal a.btn:not(.ghost):not(.site) {
+  background: #6cf0ff !important;
+  color: #06202a !important;
+}
+.signal a.btn.site {
+  background: #173b29 !important;
+  color: #ffffff !important;
+}
+.signal a.btn.ghost {
+  color: #e7eef8 !important;
+  background: transparent !important;
+}
+
+/* Footer on the light prompt pages was 4.45:1. */
+body > footer:not(.s103),
+body > footer:not(.s103) a {
+  color: #3d4f46;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #3a4a40;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .marq .track, .k-in, .k-word, .k-blink { animation: none !important; opacity: 1 !important; transform: none !important; }
+}
