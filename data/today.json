@@ -1,47 +1,47 @@
 {
  "whats": {
-  "India Emerges as AI Haven, Seeks Boost From New US Chip Curbs": "India's rising role as an AI hub amid US chip curbs could open new business and investment opportunities.",
-  "IIT-K symposium explores AI’s impact on human thought, creativity": "Academic focus on AI's effect on thinking and creativity signals managers should rethink how teams work and learn.",
-  "Why AI and Data Could Transform India's Manufacturing Future": "Manufacturing leaders should start exploring how AI and data can reshape production and planning.",
-  "US goods trade deficit widens 10.7% to $149.5 billion as AI boom drives record imports": "AI investment is now big enough to shift national trade figures, showing how large its economic footprint has grown.",
-  "India, U.S. and eight other nations sign declaration to safeguard AI supply chains": "A multi-country declaration on AI supply chains could influence sourcing rules and risk planning for Indian businesses."
+  "UPL Digital Chief Says AI Can Turn Village Agri Shops Into Expert Advisers": "Industry Odisha reports a UPL digital chief saying AI can help village agri shops act as expert advisers. Small local shops may become more useful.",
+  "The 5 wildest AI predictions from Leopold Aschenbrenner’s leaked investor letter": "Business Insider lists five bold AI predictions from a leaked investor letter. Treat predictions as opinions and check them before they shape your plans.",
+  "Science fest draws 125 students, AI takes centre stage": "A science fest with 125 students put AI at the centre, a sign that young people are meeting AI early and may expect it at work.",
+  "Anthropic denies that Claude is ‘trained to sabotage work’": "Anthropic denies that Claude is trained to sabotage work. When you pick an AI tool, ask the vendor how it is tested and what it will not do.",
+  "Rethinking the AI Revolution in Accounting Part 1 - AI Is Revolutionary: The Fundamentals of Business Are Not.": "CPA Practice Advisor argues that AI is revolutionary but the fundamentals of business are not. A good reminder to start with the business problem."
  },
  "term": {
-  "term": "AI supply chain",
-  "def": "The network of chips, cloud services, data and software that come together to build and run AI systems, from raw materials to finished product."
+  "term": "Alignment",
+  "def": "Alignment means making an AI system behave the way its makers and users actually intend. It is why AI companies test their models for unwanted behaviour."
  },
  "prompt": {
-  "for": "Leadership",
-  "prompt": "List three risks if [a key AI tool or vendor] we rely on became unavailable overnight, and suggest two backup options for each risk."
+  "for": "Anyone",
+  "prompt": "Explain [topic] to me as if I am a manager with no technical background. Give three key points, one risk, and two questions I should ask my team on Monday."
  },
  "quiz": [
   {
-   "q": "Bloomberg reports that India is emerging as an AI haven seeking a boost from new US chip curbs.",
-   "a": true,
-   "why": "This is what the Bloomberg headline states directly."
-  },
-  {
-   "q": "News On AIR reports that India, the US and eight other nations signed a declaration to safeguard AI supply chains.",
-   "a": true,
-   "why": "This matches the News On AIR headline exactly."
-  },
-  {
-   "q": "AI systems genuinely understand meaning the way a human mind does.",
+   "q": "A confident, well-written answer from an AI tool is always a correct answer.",
    "a": false,
-   "why": "AI finds patterns in data and predicts likely outputs, it does not understand in the human sense."
+   "why": "AI can sound sure and still be wrong. Check facts, numbers and names before you use them in real work."
   },
   {
-   "q": "You must know how to code to use most AI tools at work today.",
-   "a": false,
-   "why": "Most modern AI tools are built for plain language instructions, no coding needed."
-  },
-  {
-   "q": "AI tools can sound confident while giving an answer that is completely wrong.",
+   "q": "Giving an AI tool more context, such as your audience, your goal and the format you want, usually improves its answer.",
    "a": true,
-   "why": "AI models predict likely words, so fluent and wrong answers can look identical to fluent and right ones."
+   "why": "AI works from what you tell it. Clear details help it give a more useful reply than a vague request."
+  },
+  {
+   "q": "You need to know programming to get real value from AI tools at work.",
+   "a": false,
+   "why": "Most AI tools work with plain language. Managers can use them for drafting, summarising and planning without writing code."
+  },
+  {
+   "q": "TechCrunch reports that Anthropic denies that Claude is 'trained to sabotage work'.",
+   "a": true,
+   "why": "This restates the headline. It shows companies are being asked how their AI is built and tested."
+  },
+  {
+   "q": "The Verge reports that Samsung is testing a feature that changes the angle of photos you have already taken.",
+   "a": true,
+   "why": "This restates the headline. It is a test, so it may or may not reach everyday phones."
   }
  ],
  "source": "ai",
- "date": "2026-11-28",
- "model": "claude-sonnet-5"
+ "date": "2026-11-29",
+ "model": "claude-sonnet-5-5"
 }
