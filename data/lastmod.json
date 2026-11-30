@@ -4148,8 +4148,12 @@
   "sha": "6976f2668cf22f2786126a0ae76037a28733e5a4"
  },
  "learn/index.html": {
-  "date": "2026-11-28",
-  "sha": "c0909fe619f10a9710ee195b6432176ea294b891"
+  "date": "2026-11-30",
+  "sha": "ed157cd65a44664258c91de173159c682aa8b727"
+ },
+ "learn/price-of-laziness/index.html": {
+  "date": "2026-11-30",
+  "sha": "3b86caa1e15a5af9253a66395b2cdf45d23fcb59"
  },
  "newsletter/index.html": {
   "date": "2026-11-24",
@@ -4561,6 +4565,6 @@
  },
  "today/index.html": {
   "date": "2026-11-30",
-  "sha": "4bce3444660c61316e8fc93093eda82f38e136cf"
+  "sha": "70c724b95e2540e29a410fb2aceba4f6feccdf5a"
  }
 }
