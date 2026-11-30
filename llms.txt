@@ -29,7 +29,7 @@ Kunal Mukherjee is a Human + AI Strategist for marketing and brand teams, based 
 - [Collections](https://kunalai.in/collections.html): prompts grouped by role, from gifts and family to work, business, home, school and learning.
 - [Saved prompts](https://kunalai.in/favourites.html): prompts saved in this browser.
 - [About the prompt library](https://kunalai.in/about.html): short page in the prompt library. The full bio is still https://kunalai.in/about/.
-- [The Price of Laziness](https://kunalai.in/learn/price-of-laziness/): free quick commerce calculator (fees, price gaps and unplanned buys, with hypothetical 0, 6, 8 or 12% returns) and the Great Indian Shopping Audit prompt for ChatGPT, Claude or Gemini. Part of Learn by doing.
+- [The Price of Laziness](https://kunalai.in/learn/price-of-laziness/): one Mumbai basket of 13 products priced across 7 quick commerce apps (third-party October 2026 data), a free calculator with savings goals and a shareable result card, the weekly Before you press Buy prompt and the monthly Great Indian Shopping Audit prompt. Part of Learn by doing.
 <!-- PROMPT-LIST -->
 - [The perfect gift](https://kunalai.in/prompt-gift.html): Personalised gifting · 10 sec
 - [The extraordinary weekend](https://kunalai.in/prompt-weekend.html): Family & exploration · 10 sec
