@@ -244,6 +244,9 @@ The team that owns the work. Scoring together is useful in itself: it shows wher
 A free 3-minute check for marketing and brand teams by Kunal Mukherjee. Ten everyday marketing tasks, three answers each: a) AI does it on its own, b) AI drafts, a person decides, c) people only. Each answer is compared with where The Human Line by Kunal Mukherjee says the task belongs (Hand off, Team up or Hold), one point per match. The result is a Line profile (Line drawn, Line drifting or No line yet) and three fixes. No login and no email needed to see the result; answers are scored in the browser.
 
 ## Learn by doing (source: https://kunalai.in/learn/)
+
+New: [The Price of Laziness](https://kunalai.in/learn/price-of-laziness/), a free quick commerce calculator and the Great Indian Shopping Audit prompt.
+
 Learn by doing is free, hands-on AI practice by Kunal Mukherjee. Instead of watching lessons, you pick a real task from your work or your life and do it with any AI assistant, step by step. Three parts: 45 guided tasks, Prompt Guru for 1,000+ everyday prompts, and Prompt Master, a 20-step prompt course. The courses are free.
 
 ### At work: Pick your role. Learn AI on the work you actually do.
