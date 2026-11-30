@@ -1,47 +1,47 @@
 {
  "whats": {
-  "UPL Digital Chief Says AI Can Turn Village Agri Shops Into Expert Advisers": "Industry Odisha reports a UPL digital chief saying AI can help village agri shops act as expert advisers. Small local shops may become more useful.",
-  "The 5 wildest AI predictions from Leopold Aschenbrenner’s leaked investor letter": "Business Insider lists five bold AI predictions from a leaked investor letter. Treat predictions as opinions and check them before they shape your plans.",
-  "Science fest draws 125 students, AI takes centre stage": "A science fest with 125 students put AI at the centre, a sign that young people are meeting AI early and may expect it at work.",
-  "Anthropic denies that Claude is ‘trained to sabotage work’": "Anthropic denies that Claude is trained to sabotage work. When you pick an AI tool, ask the vendor how it is tested and what it will not do.",
-  "Rethinking the AI Revolution in Accounting Part 1 - AI Is Revolutionary: The Fundamentals of Business Are Not.": "CPA Practice Advisor argues that AI is revolutionary but the fundamentals of business are not. A good reminder to start with the business problem."
+  "Indian-American billionaire Surya Midha, worth $4.2 billion, tops youngest AI billionaires list": "A young Indian-American billionaire's AI success shows India is producing major AI wealth creators alongside global tech powers.",
+  "Self-Hosted AI Security, Egress Controls, and Defense-in-Depth for Enterprise Environments + Video": "Companies need multiple layers of security when running AI systems on their own servers to prevent data breaches and unauthorized access.",
+  "Trump aide downplays Nvidia chip leak fears ahead of Huang's Congress testimony": "Chip supply concerns remain a key issue for AI leaders as they face government scrutiny and industry dependencies.",
+  "Amazon Wants Trainium as Its Own Business, Bloomberg Says": "Amazon is building its own AI chips to reduce reliance on external suppliers and control costs at scale.",
+  "Instagram Tops ChatGPT Social Visibility at 73%, Reddit 12%": "Instagram's social media presence for AI topics far outpaces competing platforms, shaping where AI conversations happen in public."
  },
  "term": {
-  "term": "Alignment",
-  "def": "Alignment means making an AI system behave the way its makers and users actually intend. It is why AI companies test their models for unwanted behaviour."
+  "term": "Open source AI",
+  "def": "AI models whose code and weights are freely available for anyone to use, modify, and share. Companies and researchers can build on them without paying licensing fees."
  },
  "prompt": {
-  "for": "Anyone",
-  "prompt": "Explain [topic] to me as if I am a manager with no technical background. Give three key points, one risk, and two questions I should ask my team on Monday."
+  "for": "Operations",
+  "prompt": "List five ways our team could use open source AI tools to [specific task], and estimate setup time for each option."
  },
  "quiz": [
   {
-   "q": "A confident, well-written answer from an AI tool is always a correct answer.",
+   "q": "Open source AI models are always free to use in business.",
    "a": false,
-   "why": "AI can sound sure and still be wrong. Check facts, numbers and names before you use them in real work."
+   "why": "While the code is free, you may pay for hosting, support, customization, or compliance work. Free access does not mean free deployment."
   },
   {
-   "q": "Giving an AI tool more context, such as your audience, your goal and the format you want, usually improves its answer.",
+   "q": "The Times of India reports that Sarvam AI's model may cost up to $200 million to develop.",
    "a": true,
-   "why": "AI works from what you tell it. Clear details help it give a more useful reply than a vague request."
+   "why": "This reflects the actual headline statement about the investment needed for large AI model development."
   },
   {
-   "q": "You need to know programming to get real value from AI tools at work.",
+   "q": "AI models stop improving once they are released to the public.",
    "a": false,
-   "why": "Most AI tools work with plain language. Managers can use them for drafting, summarising and planning without writing code."
+   "why": "Open source communities continuously update models with bug fixes, optimizations, and new features after release."
   },
   {
-   "q": "TechCrunch reports that Anthropic denies that Claude is 'trained to sabotage work'.",
+   "q": "Billionaires.Africa reports that Surya Midha topped the youngest AI billionaires list with a $4.2 billion net worth.",
    "a": true,
-   "why": "This restates the headline. It shows companies are being asked how their AI is built and tested."
+   "why": "This directly restates the headline information about Midha's ranking and valuation."
   },
   {
-   "q": "The Verge reports that Samsung is testing a feature that changes the angle of photos you have already taken.",
-   "a": true,
-   "why": "This restates the headline. It is a test, so it may or may not reach everyday phones."
+   "q": "Using open source AI means you have no support if something breaks in production.",
+   "a": false,
+   "why": "Many open source projects have active communities, paid support options, and commercial companies offering professional services around them."
   }
  ],
  "source": "ai",
- "date": "2026-11-29",
- "model": "claude-sonnet-5-5"
+ "date": "2026-11-30",
+ "model": "claude-haiku-4-5"
 }
