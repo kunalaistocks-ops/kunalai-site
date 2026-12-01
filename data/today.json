@@ -1,47 +1,47 @@
 {
  "whats": {
-  "Indian-American billionaire Surya Midha, worth $4.2 billion, tops youngest AI billionaires list": "A young Indian-American billionaire's AI success shows India is producing major AI wealth creators alongside global tech powers.",
-  "Self-Hosted AI Security, Egress Controls, and Defense-in-Depth for Enterprise Environments + Video": "Companies need multiple layers of security when running AI systems on their own servers to prevent data breaches and unauthorized access.",
-  "Trump aide downplays Nvidia chip leak fears ahead of Huang's Congress testimony": "Chip supply concerns remain a key issue for AI leaders as they face government scrutiny and industry dependencies.",
-  "Amazon Wants Trainium as Its Own Business, Bloomberg Says": "Amazon is building its own AI chips to reduce reliance on external suppliers and control costs at scale.",
-  "Instagram Tops ChatGPT Social Visibility at 73%, Reddit 12%": "Instagram's social media presence for AI topics far outpaces competing platforms, shaping where AI conversations happen in public."
+  "AT&T, AWS Bring On-Demand Private Cloud Connectivity to Support Enterprise AI Workloads": "Easier private cloud connections mean companies can scale AI projects faster without heavy upfront network setup.",
+  "HPE and Deliverance AI train up autonomous agents": "Training autonomous agents at this scale signals more routine business tasks may soon run with less human steering.",
+  "Anthropic says its AI hasn’t broken current encryption standards": "This public statement offers some reassurance to managers worried about AI tools threatening current data security methods.",
+  "The WPI Conversation: A blueprint for an ‘AI-native’ business": "A blueprint for redesigning a business around AI gives leaders a reference point as they plan their own changes.",
+  "'Frenemies' could sneak up on Nvidia's AI business, investor says": "A warning about shifting competition reminds managers that today's AI hardware leaders may face new rivals soon."
  },
  "term": {
-  "term": "Open source AI",
-  "def": "AI models whose code and weights are freely available for anyone to use, modify, and share. Companies and researchers can build on them without paying licensing fees."
+  "term": "AI content labelling",
+  "def": "Rules that require platforms or creators to mark content made or altered by AI tools, so viewers know it is not fully human made."
  },
  "prompt": {
-  "for": "Operations",
-  "prompt": "List five ways our team could use open source AI tools to [specific task], and estimate setup time for each option."
+  "for": "Legal",
+  "prompt": "Draft a short disclosure note stating that [content type] was created using AI tools, suitable for posting under India's IT Rules, 2026."
  },
  "quiz": [
   {
-   "q": "Open source AI models are always free to use in business.",
-   "a": false,
-   "why": "While the code is free, you may pay for hosting, support, customization, or compliance work. Free access does not mean free deployment."
-  },
-  {
-   "q": "The Times of India reports that Sarvam AI's model may cost up to $200 million to develop.",
+   "q": "The Verge reports that Anthropic says its AI has not broken current encryption standards.",
    "a": true,
-   "why": "This reflects the actual headline statement about the investment needed for large AI model development."
+   "why": "This directly restates what The Verge reported about Anthropic's statement."
   },
   {
-   "q": "AI models stop improving once they are released to the public.",
-   "a": false,
-   "why": "Open source communities continuously update models with bug fixes, optimizations, and new features after release."
-  },
-  {
-   "q": "Billionaires.Africa reports that Surya Midha topped the youngest AI billionaires list with a $4.2 billion net worth.",
+   "q": "The Times of India reports that Sam Altman said he loves technological acceleration on the same day Dario Amodei called for AI curbs.",
    "a": true,
-   "why": "This directly restates the headline information about Midha's ranking and valuation."
+   "why": "This directly restates the reported headline from The Times of India."
   },
   {
-   "q": "Using open source AI means you have no support if something breaks in production.",
+   "q": "AI models can sometimes sound confident while giving a wrong answer.",
+   "a": true,
+   "why": "AI tools generate likely sounding text, which is not always factually correct, so checking important answers still matters."
+  },
+  {
+   "q": "An AI system has to be retrained from scratch every time someone asks it a new question.",
    "a": false,
-   "why": "Many open source projects have active communities, paid support options, and commercial companies offering professional services around them."
+   "why": "Trained models answer new questions using what they already learned, without retraining for each query."
+  },
+  {
+   "q": "Buying an AI tool automatically guarantees better business results.",
+   "a": false,
+   "why": "Results depend on how well the tool fits the task and how people use it, not just owning the tool."
   }
  ],
  "source": "ai",
- "date": "2026-11-30",
- "model": "claude-haiku-4-5"
+ "date": "2026-12-01",
+ "model": "claude-sonnet-5"
 }
