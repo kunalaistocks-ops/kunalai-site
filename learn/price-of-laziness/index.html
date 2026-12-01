@@ -15,18 +15,18 @@
 <meta property="og:url" content="https://kunalai.in/learn/price-of-laziness/">
 <meta property="og:title" content="There&rsquo;s a Mercedes in your shopping cart.">
 <meta property="og:description" content="It&rsquo;s hiding behind ₹70. AI can help you find it.">
-<meta property="og:image" content="https://kunalai.in/learn/price-of-laziness/og-price-of-laziness.jpg">
+<meta property="og:image" content="https://kunalai.in/learn/price-of-laziness/og-price-of-laziness.jpg?v=5">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="675">
-<meta property="og:image:alt" content="Illustration: a black luxury sedan outside a Mumbai apartment block, surrounded by grocery bags, a phone showing a quick commerce bill of ₹763 and a speech bubble that reads: AI told me I could buy a Mercedes by avoiding quick commerce.">
+<meta property="og:image:alt" content="A bunch of fresh coriander and a generic unbranded car under a bright sky, with the line This coriander cost me a Mercedes, and the figure of 54 lakh rupees.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@mukherjee_kunal">
 <meta name="twitter:creator" content="@mukherjee_kunal">
 <meta name="twitter:title" content="There&rsquo;s a Mercedes in your shopping cart.">
 <meta name="twitter:description" content="It&rsquo;s hiding behind ₹70. AI can help you find it.">
-<meta name="twitter:image" content="https://kunalai.in/learn/price-of-laziness/og-price-of-laziness.jpg">
-<meta name="twitter:image:alt" content="Illustration: a black luxury sedan outside a Mumbai apartment block, surrounded by grocery bags, a phone showing a quick commerce bill of ₹763 and a speech bubble that reads: AI told me I could buy a Mercedes by avoiding quick commerce.">
+<meta name="twitter:image" content="https://kunalai.in/learn/price-of-laziness/og-price-of-laziness.jpg?v=5">
+<meta name="twitter:image:alt" content="A bunch of fresh coriander and a generic unbranded car under a bright sky, with the line This coriander cost me a Mercedes, and the figure of 54 lakh rupees.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=db7c3dac">
-<link rel="preload" as="image" href="/learn/price-of-laziness/cover-1280.webp" imagesrcset="/learn/price-of-laziness/cover-768.webp 768w, /learn/price-of-laziness/cover-1280.webp 1280w" imagesizes="(max-width: 1040px) 90vw, 940px">
+<link rel="preload" as="image" href="/learn/price-of-laziness/video-poster.jpg?v=5">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -49,7 +49,7 @@
    "isPartOf": {"@id": "https://kunalai.in/#site"},
    "author": {"@id": "https://kunalai.in/#kunal"},
    "breadcrumb": {"@id": "https://kunalai.in/learn/price-of-laziness/#breadcrumb"},
-   "primaryImageOfPage": {"@type": "ImageObject", "url": "https://kunalai.in/learn/price-of-laziness/og-price-of-laziness.jpg", "width": 1200, "height": 675},
+   "primaryImageOfPage": {"@type": "ImageObject", "url": "https://kunalai.in/learn/price-of-laziness/og-price-of-laziness.jpg?v=5", "width": 1200, "height": 675},
    "mainEntity": {"@id": "https://kunalai.in/learn/price-of-laziness/#calculator"}
   },
   {
@@ -97,6 +97,16 @@
 .pol .sub{color:var(--mute);max-width:64ch;margin:0 0 28px}
 .pol .cover{margin:24px 0 28px;border:1px solid var(--line)}
 .pol .cover img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.pol .hero-media{margin:24px 0 8px}
+.pol .vidwrap figcaption{font-size:var(--fs-xs);color:var(--mute);margin:10px 0 0;text-align:center;max-width:36ch;margin-left:auto;margin-right:auto}
+.pol .intro-kicker .lede{margin-bottom:0}
+.pol .intro-copy .smarter{margin-top:24px}
+@media (min-width:900px){
+ .pol .intro .intro-kicker{grid-column:1;grid-row:1;min-width:0}
+ .pol .intro .intro-copy{grid-column:1;grid-row:2;min-width:0}
+ .pol .intro .hero-media{grid-column:2;grid-row:1 / span 2;margin:4px 0 0;max-width:400px;width:100%;position:sticky;top:16px}
+ .pol .intro .hero-media .vidwrap{max-width:none;margin:0}
+}
 .pol .rule{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin:28px 0 0}
 .pol .rule>div{padding:18px 20px;border-right:1px solid var(--line)}
 .pol .rule>div:last-child{border-right:0}
@@ -258,10 +268,49 @@
 <nav class="crumb" aria-label="Breadcrumb"><a href="/learn/">Learn by doing</a> / The Price of Laziness</nav>
 
 <section class="intro" id="shock">
+<div class="intro-kicker">
 <p class="kick">The Price of Laziness</p>
 <h1>There&rsquo;s a <em>Mercedes</em> in your shopping cart.</h1>
 <p class="lede"><b>It&rsquo;s hiding behind &#8377;70. AI can help you find it.</b></p>
-<figure class="cover"><img src="/learn/price-of-laziness/cover-1280.webp" srcset="/learn/price-of-laziness/cover-768.webp 768w, /learn/price-of-laziness/cover-1280.webp 1280w" sizes="(max-width: 1040px) 90vw, 940px" width="1280" height="720" alt="Illustration: a black luxury sedan outside a Mumbai apartment block, surrounded by grocery bags, a phone showing a quick commerce bill of ₹763 and a speech bubble that reads: AI told me I could buy a Mercedes by avoiding quick commerce." fetchpriority="high"></figure>
+</div>
+<div class="hero-media">
+<figure class="vidwrap" id="watch">
+<div class="vid">
+<video id="pol-video" width="720" height="1280" poster="/learn/price-of-laziness/video-poster.jpg?v=5" preload="metadata" playsinline controls controlslist="nodownload">
+<source src="/learn/price-of-laziness/what-the-ai-mercedes-video-web.mp4?v=5" type="video/mp4">
+Sorry, your browser cannot play this video. You can <a href="/learn/price-of-laziness/what-the-ai-mercedes-video-web.mp4">download it</a> instead.
+</video>
+</div>
+<figcaption>Watch: This coriander cost me a Mercedes? 59 seconds. Illustrative model. Returns not guaranteed.</figcaption>
+</figure>
+</div>
+<div class="intro-copy">
+<div class="smarter" id="smarter">
+<p class="kick">Two free AI prompts</p>
+<h2 id="smarter-h">Copy a prompt. Find your Mercedes.</h2>
+<div class="ways" role="list">
+<article class="way" role="listitem">
+<p class="kick">Prompt 01</p>
+<h3>The Great Shopping Cart Challenge</h3>
+<p>Paste today&rsquo;s list. It tells you where and when to buy each item.</p>
+<div class="acts">
+<button class="btn" type="button" id="copy-buy-top" data-target="prompt-buy" data-prompt="buy">Copy prompt</button>
+<a href="#buy-prompt">See the prompt</a>
+</div>
+<p class="stat" id="stat-buy-top"></p>
+</article>
+<article class="way" role="listitem">
+<p class="kick">Prompt 02</p>
+<h3>CSI: Shopping Cart Investigation</h3>
+<p>Paste 30 days of bills and get your own savings plan.</p>
+<div class="acts">
+<button class="btn" type="button" id="copy-audit-top" data-target="prompt-audit" data-prompt="audit">Copy prompt</button>
+<a href="#audit">See the prompt</a>
+</div>
+<p class="stat" id="stat-audit-top"></p>
+</article>
+</div>
+</div>
 <p class="lede">You know the old line: quit smoking, buy a Mercedes.</p>
 <p class="lede">Here&rsquo;s the quick commerce edition.</p>
 <p class="lede">Two deliveries a day. &#8377;70 extra on each. &#8377;50,400 a year.</p>
@@ -272,6 +321,7 @@
 <p class="note">Modelled assumptions, not measured averages. Hypothetical 12% annual return, invested monthly. Returns are not guaranteed.</p>
 <p class="note">Enough for a <a href="https://www.mercedes-benz.co.in/passengercars/buy/new-car/search-results.html/vehicleCategory-new-passenger-cars/sortType-price-asc" rel="noopener" target="_blank">Mercedes-Benz GLA 200, &#8377;51,80,001 ex-showroom</a> as listed on mercedes-benz.co.in, 1 Dec 2026.</p>
 <p class="cta"><a class="btn" href="#calculator">Find the Mercedes in my shopping cart</a></p>
+</div>
 </section>
 
 <section id="case" aria-labelledby="case-h">
@@ -519,7 +569,7 @@ Start with Step 1 now.</pre>
 <p class="lede">So let AI do the noticing.</p>
 <p class="lede">Keep the 10-minute delivery. Keep the Mercedes too.</p>
 <p class="cta"><a class="btn" href="#calculator">Find the Mercedes in my shopping cart</a></p>
-<p class="note">Brand and app names are used only to describe where people shop. This page is not sponsored by or affiliated with any of them. Price observations are from a third party and change by city, store and hour. The cover is an illustration.</p>
+<p class="note">Brand and app names are used only to describe where people shop. This page is not sponsored by or affiliated with any of them. Price observations are from a third party and change by city, store and hour. The photos and video are illustrations. The car shown is generic and unbranded.</p>
 </section>
 
 <section id="share" aria-labelledby="share-h">
@@ -617,7 +667,7 @@ function copyText(t,ok,fail){
  function fb(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.setAttribute('aria-hidden','true');a.style.cssText='position:fixed;top:0;left:0;width:2em;height:2em;padding:0;border:0;outline:none;background:transparent;opacity:0.01';document.body.appendChild(a);a.focus();a.select();try{a.setSelectionRange(0,t.length)}catch(e){}var done=false;try{done=document.execCommand('copy')}catch(e){}document.body.removeChild(a);if(done)ok();else fail()}
  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}
 }
-[['copy-buy','prompt-buy','stat-buy','buy'],['copy-audit','prompt-audit','stat-audit','audit']].forEach(function(x){
+[['copy-buy','prompt-buy','stat-buy','buy'],['copy-audit','prompt-audit','stat-audit','audit'],['copy-buy-top','prompt-buy','stat-buy-top','buy'],['copy-audit-top','prompt-audit','stat-audit-top','audit']].forEach(function(x){
  var b=$(x[0]); if(!b) return;
  var label=b.textContent;
  b.addEventListener('click',function(){
