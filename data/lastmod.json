@@ -4152,8 +4152,8 @@
   "sha": "ed157cd65a44664258c91de173159c682aa8b727"
  },
  "learn/price-of-laziness/index.html": {
-  "date": "2026-11-30",
-  "sha": "7360a0c3e9a13fd55520a2560d5cef98e90c3943"
+  "date": "2026-12-01",
+  "sha": "5bedee182d9fb9a3ff03bedc7196c87b884f30fa"
  },
  "newsletter/index.html": {
   "date": "2026-11-24",
@@ -4565,6 +4565,6 @@
  },
  "today/index.html": {
   "date": "2026-12-01",
-  "sha": "57b2d9fa01e3d27b180f0db7020d45909baa4592"
+  "sha": "598452aa94aed2f143edde885169eef116bb1587"
  }
 }
