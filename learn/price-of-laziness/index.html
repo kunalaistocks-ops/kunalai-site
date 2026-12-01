@@ -402,7 +402,7 @@
 <p class="sub">Give AI your shopping list, the prices you see and the delivery charges.</p>
 <p class="lede">It works out what to buy, where to buy it, when to buy it and which offers are worth taking.</p>
 <p class="lede">Think of it as a personal shopper with an unusual enthusiasm for maths.</p>
-<div class="copyhead"><b>The weekly prompt</b><button class="btn" type="button" id="copy-buy" data-target="prompt-buy" data-event="copy_buy_prompt">Supercharge my shopping list</button></div>
+<div class="copyhead"><b>The weekly prompt</b><button class="btn" type="button" id="copy-buy" data-target="prompt-buy" data-prompt="buy">Copy prompt</button></div>
 <pre class="prompt short" id="prompt-buy" tabindex="0">BEFORE YOU PRESS BUY
 A weekly prompt by Kunal Mukherjee. kunalai.in
 
@@ -441,7 +441,7 @@ My list:
 <p class="lede">It finds the patterns, the hidden costs, the price gaps and the easy savings.</p>
 <p class="lede">Then it builds a shopping strategy that fits your life.</p>
 <p class="lede">Every receipt tells a story. Thirty of them tell on you.</p>
-<div class="copyhead"><b>The monthly audit</b><button class="btn" type="button" id="copy-audit" data-target="prompt-audit" data-event="copy_audit_prompt">Investigate my shopping bills</button></div>
+<div class="copyhead"><b>The monthly audit</b><button class="btn" type="button" id="copy-audit" data-target="prompt-audit" data-prompt="audit">Copy prompt</button></div>
 <pre class="prompt" id="prompt-audit" tabindex="0">THE GREAT INDIAN SHOPPING AUDIT
 A prompt by Kunal Mukherjee. kunalai.in
 
@@ -614,14 +614,14 @@ $('polcalc').addEventListener('change',onInput);
 
 /* Copy buttons */
 function copyText(t,ok,fail){
- function fb(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){fail()}document.body.removeChild(a)}
+ function fb(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.setAttribute('aria-hidden','true');a.style.cssText='position:fixed;top:0;left:0;width:2em;height:2em;padding:0;border:0;outline:none;background:transparent;opacity:0.01';document.body.appendChild(a);a.focus();a.select();try{a.setSelectionRange(0,t.length)}catch(e){}var done=false;try{done=document.execCommand('copy')}catch(e){}document.body.removeChild(a);if(done)ok();else fail()}
  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}
 }
-[['copy-buy','prompt-buy','stat-buy'],['copy-audit','prompt-audit','stat-audit']].forEach(function(x){
+[['copy-buy','prompt-buy','stat-buy','buy'],['copy-audit','prompt-audit','stat-audit','audit']].forEach(function(x){
  var b=$(x[0]); if(!b) return;
  var label=b.textContent;
  b.addEventListener('click',function(){
-  copyText($(x[1]).innerText,function(){b.textContent='Copied';$(x[2]).textContent='Copied. Now paste it into ChatGPT, Claude or Gemini.';window.track(b.getAttribute('data-event'));setTimeout(function(){b.textContent=label},2500)},function(){$(x[2]).textContent='Select the text and copy it by hand.'});
+  copyText($(x[1]).innerText,function(){b.textContent='Copied';$(x[2]).textContent='Copied. Now paste it into ChatGPT, Claude or Gemini.';window.track('prompt_copy',{prompt:x[3]});setTimeout(function(){b.textContent=label},2500)},function(){$(x[2]).textContent='Select the text and copy it by hand.'});
  });
 });
 
