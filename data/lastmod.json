@@ -4148,8 +4148,12 @@
   "sha": "6976f2668cf22f2786126a0ae76037a28733e5a4"
  },
  "learn/index.html": {
-  "date": "2026-11-30",
-  "sha": "ed157cd65a44664258c91de173159c682aa8b727"
+  "date": "2026-12-01",
+  "sha": "ea515046204b728b5857438d70c04a89d2314f5a"
+ },
+ "learn/plan-a-kids-video-journey/index.html": {
+  "date": "2026-12-01",
+  "sha": "7acbe8a133db538560362126682b2b2ec8a9f7a1"
  },
  "learn/price-of-laziness/index.html": {
   "date": "2026-12-01",
@@ -4565,6 +4569,6 @@
  },
  "today/index.html": {
   "date": "2026-12-01",
-  "sha": "5913457f6fdf5b315c4d3a6fc5441f540534da5a"
+  "sha": "ba11cc72c42aa446fc86c56f4e651a6313ed3bec"
  }
 }
