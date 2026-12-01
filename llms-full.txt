@@ -245,6 +245,8 @@ A free 3-minute check for marketing and brand teams by Kunal Mukherjee. Ten ever
 
 ## Learn by doing (source: https://kunalai.in/learn/)
 
+New: [Plan a kids video journey](https://kunalai.in/learn/plan-a-kids-video-journey/), two free AI prompts that turn video time with a child into a curated adventure.
+
 New: [The Price of Laziness](https://kunalai.in/learn/price-of-laziness/), a free quick commerce calculator and the Great Indian Shopping Audit prompt.
 
 Learn by doing is free, hands-on AI practice by Kunal Mukherjee. Instead of watching lessons, you pick a real task from your work or your life and do it with any AI assistant, step by step. Three parts: 45 guided tasks, Prompt Guru for 1,000+ everyday prompts, and Prompt Master, a 20-step prompt course. The courses are free.
