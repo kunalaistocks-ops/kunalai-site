@@ -58,7 +58,7 @@ Shared design tokens, the unified header and footer, and the card and layout ref
 
 ## Analytics and feedback
 
-- `kai-analytics.js` loads on every page (added by `scripts/kr_shell.py`). It is off until the constant `GC` is set to a GoatCounter site code. It forwards the events the pages already raise with `track()`, counts clicks on `[data-kr-ev]` elements and any "Copy prompt" button on pages without their own `track()`. No cookies; Do Not Track is honoured.
+- `kai-analytics.js` loads on every page (added by `scripts/kr_shell.py`). It is on with GoatCounter site code `kunalai` (https://kunalai.goatcounter.com). Set `GC` to an empty string in `kai-analytics.js` to switch it off. It forwards the events the pages already raise with `track()`, counts clicks on `[data-kr-ev]` elements and any "Copy prompt" button on pages without their own `track()`. No cookies; Do Not Track is honoured.
 - The "Was this useful?" block (`kai-feedback.js`) is stamped by `kr_shell.py` on the pages listed in its `FEEDBACK` map. Notes are emailed through FormSubmit; the first note triggers a one-time activation email to the site mailbox. The plan and the weekly read are in the agent notes (`site-tracking-plan.md`).
 - The homepage strip and newsletter block sit between `<!--KR-TOOLS-->` and `<!--KR-NEWS-->` markers in `index.html`; do not edit between them by hand, edit `data/built.json`.
 - The push filter in `.github/workflows/daily.yml` does not cover `built/**`, `brain-gym/**`, `kai-*.js` or `kai-refresh.css`. Run the "Daily update" workflow by hand (workflow_dispatch) after merging changes that only touch those.

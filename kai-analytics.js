@@ -11,7 +11,7 @@
       that have no track() of their own (the prompt library). */
 (function () {
   "use strict";
-  var GC = "";   // <-- GoatCounter site code goes here. Empty = counter off.
+  var GC = "kunalai";   // GoatCounter site code (kunalai.goatcounter.com). Empty = counter off.
 
   var host = location.hostname;
   var local = host === "localhost" || host === "127.0.0.1" || host === "";

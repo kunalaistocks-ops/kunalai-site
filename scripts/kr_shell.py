@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CSS_VERSION = "20261209b"
-JS_VERSION = "20261209b"
+JS_VERSION = "20261209c"
 
 FONT_HREF = ("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400"
              "&family=Noto+Serif+Display:ital,wght@0,500;1,500&display=swap")
