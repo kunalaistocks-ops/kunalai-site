@@ -243,6 +243,9 @@ The team that owns the work. Scoring together is useful in itself: it shows wher
 ## The Human Line Check (source: https://kunalai.in/check/)
 A free 3-minute check for marketing and brand teams by Kunal Mukherjee. Ten everyday marketing tasks, three answers each: a) AI does it on its own, b) AI drafts, a person decides, c) people only. Each answer is compared with where The Human Line by Kunal Mukherjee says the task belongs (Hand off, Team up or Hold), one point per match. The result is a Line profile (Line drawn, Line drifting or No line yet) and three fixes. No login and no email needed to see the result; answers are scored in the browser.
 
+## The 10-Minute Brain Gym
+A free, permanent thinking tool at https://kunalai.in/brain-gym/ by Kunal Mukherjee. Seven ten-minute workouts, one skill a day (reasoning, critical thinking, creativity, memory, curiosity, judgement, communication). One rule, 2-5-3: 2 minutes thinking alone, 5 sparring with AI, 3 recalling with the chat closed. A workout builder writes a prompt in the browser from a skill, a topic and the time available (5, 10 or 30 minutes). Progress is saved in the browser only. No sign-up. A practice routine, not a clinical programme.
+
 ## Learn by doing (source: https://kunalai.in/learn/)
 
 New: [The Buffett Check](https://kunalai.in/learn/think-like-buffett/), a free prompt that applies Warren Buffett's principles to your money decision. Also new: [Raise a Curious Kid with AI](https://kunalai.in/learn/plan-a-kids-video-journey/), two free AI prompts that turn video time with a child into a curated adventure.
