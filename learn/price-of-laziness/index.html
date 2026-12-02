@@ -256,7 +256,7 @@
  .pol .card{padding:16px}
 }
 </style>
-<link rel="stylesheet" href="/site.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Display:ital,wght@0,500;1,500&display=swap"><link rel="stylesheet" href="/kai-refresh.css?v=20261209b"><!--KR--><script defer src="/kai-analytics.js?v=20261209c"></script><link rel="stylesheet" href="/kai-tool.css?v=20261202a"><script>document.documentElement.classList.add('kt-js')</script><script defer src="/kai-tool.js?v=20261202a"></script><!--KT--></head>
+<link rel="stylesheet" href="/site.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Display:ital,wght@0,500;1,500&display=swap"><link rel="stylesheet" href="/kai-refresh.css?v=20261209b"><!--KR--><script defer src="/kai-analytics.js?v=20261209c"></script><link rel="stylesheet" href="/kai-tool.css?v=20261202b"><script>document.documentElement.classList.add('kt-js')</script><script defer src="/kai-tool.js?v=20261202b"></script><!--KT--></head>
 <body>
 <div class="s1">
 <header class="kn-header"><div class="kn-bar"><a class="kn-brand" href="/">kunalai<b>.</b>in</a><nav class="kn-nav" aria-label="Main"><a href="/explore.html">Explore</a><a href="/collections.html">Collections</a><a href="/learn/" aria-current="page">Learn</a><a href="/brain-gym/">Brain Gym</a><a href="/favourites.html">♡ Saved</a><a href="/about.html">About</a></nav></div></header>
@@ -286,18 +286,48 @@ Sorry, your browser cannot play this video. You can <a href="/learn/price-of-laz
 <div class="smarter" id="smarter">
 <p class="kick">Two free AI prompts</p>
 <h2 id="smarter-h">Copy a prompt. Find your Mercedes.</h2>
-<div class="ways" role="list">
-<article class="way" role="listitem">
+<div class="kt-builder" id="buy-prompt" data-kt-builder="buy" data-src="prompt-buy">
 <p class="kick">Prompt 01</p>
-<h3>The Great Shopping Cart Challenge</h3>
-<p>Paste today&rsquo;s list. It tells you where and when to buy each item.</p>
-<div class="acts">
-<button class="btn" type="button" id="copy-buy-top" data-target="prompt-buy" data-prompt="buy">Copy prompt</button>
-<a href="#buy-prompt">See the prompt</a>
+<h3 id="buy-h" class="kt-bh">The Great Shopping Cart Challenge</h3>
+<div class="kt-bgrid"><div>
+<div class="kt-chips" role="group" aria-label="Example lists"><button type="button" class="kt-chip" data-kt-chip="Milk, eggs, bread, atta 5 kg, toor dal 1 kg, onions, tomatoes, coriander" data-for="buy-list" data-name="weekly">This week&rsquo;s groceries</button><button type="button" class="kt-chip" data-kt-chip="Rice 10 kg, cooking oil 5 L, detergent, toothpaste, bath soap four-pack" data-for="buy-list" data-name="monthly">Monthly restock</button><button type="button" class="kt-chip" data-kt-chip="Chips, cold drinks, paneer, ice cream, paper plates" data-for="buy-list" data-name="party">Party tonight</button></div>
+<div class="kt-field"><label class="kt-label" for="buy-list">Your shopping list</label><textarea class="kt-input" id="buy-list" rows="3" maxlength="600" placeholder="Type your list, or tap an example" data-kt-slot="[paste your shopping list here]"></textarea></div>
+<div class="kt-act"><button class="btn" type="button" id="copy-buy" data-kt-build>Build &amp; copy my prompt</button><p class="kt-disc">It tells you where and when to buy each item.</p></div>
+<p class="kt-msg" id="stat-buy" role="status" aria-live="polite"></p>
+<p class="kt-private">Runs in your browser. Nothing you type is sent or stored.</p>
+</div><div>
+<p class="kt-prevhead">Your prompt <span>Updates as you type</span></p>
+<div class="kt-fold" data-prompt="buy"><pre class="prompt" id="prompt-buy" tabindex="0">BEFORE YOU PRESS BUY
+A weekly prompt by Kunal Mukherjee. kunalai.in
+
+I&#x27;m about to buy the items below. Help me find the smartest and cheapest way to buy them.
+
+First, ask me for:
+- My city and locality (no full address)
+- My shopping list, with brands and pack sizes if I have a preference
+- How urgently I need each item: right now, today or this week
+- The apps, stores and delivery memberships I already use
+
+Compare quick commerce apps, scheduled grocery delivery, supermarkets and my local kirana.
+
+Account for pack sizes, unit prices, delivery fees, handling charges, small-cart fees, memberships and only the discounts I am actually eligible for.
+
+Then tell me:
+1. Which platform offers the cheapest complete basket, with every fee included?
+2. Which items are better bought offline?
+3. Which items are worth buying in larger quantities?
+4. Am I spending extra just to qualify for free delivery?
+5. Is splitting my order actually worth the extra effort?
+
+Finish with one clear shopping recommendation: where to buy what, the estimated final bill and the potential saving.
+
+Rules: use only prices you can verify. If you cannot see live local prices, ask me for cart screenshots. Never invent numbers, and label anything that is an estimate.
+
+My list:
+[paste your shopping list here]</pre><button type="button" class="kt-fold-btn" aria-expanded="false" aria-controls="prompt-buy" data-more="Preview my full prompt">Preview my full prompt</button></div>
+</div></div>
 </div>
-<p class="stat" id="stat-buy-top"></p>
-</article>
-<article class="way" role="listitem">
+<article class="way kt-way2">
 <p class="kick">Prompt 02</p>
 <h3>CSI: Shopping Cart Investigation</h3>
 <p>Paste 30 days of bills and get your own savings plan.</p>
@@ -307,12 +337,6 @@ Sorry, your browser cannot play this video. You can <a href="/learn/price-of-laz
 </div>
 <p class="stat" id="stat-audit-top"></p>
 </article>
-</div>
-<ol class="kt-flow" aria-label="How it works">
-<li><h3>Copy a prompt</h3><p>Pick the weekly challenge or the monthly audit above.</p></li>
-<li><h3>Paste it into any AI chat</h3><p>ChatGPT, Claude or any AI chat. Add today&rsquo;s list, or 30 days of bills.</p></li>
-<li class="go"><h3>Get your plan</h3><p>Where and when to buy each item, or your own savings plan.</p></li>
-</ol>
 </div>
 <div class="kt-card"><p class="kick">The maths</p>
 <ul class="kt-lines"><li>You know the old line: quit smoking, buy a Mercedes.</li><li>Here&rsquo;s the quick commerce edition.</li><li>Two deliveries a day. &#8377;70 extra on each. &#8377;50,400 a year.</li><li>Invest that every month for 22 years at an assumed 12%?</li><li class="hi">About <b>&#8377;54 lakh</b>.</li><li><b>That&rsquo;s a lot of horsepower for a forgotten packet of dhania.</b></li></ul>
@@ -324,13 +348,13 @@ Sorry, your browser cannot play this video. You can <a href="/learn/price-of-laz
 </div>
 </section>
 <nav class="kt-jump" aria-label="On this page"><ol>
-<li><a href="#smarter"><b>1</b>The prompts</a></li>
+<li><a href="#buy-prompt"><b>1</b>Try it</a></li>
 <li><a href="#case"><b>2</b>The &#8377;70</a></li>
 <li><a href="#calculator"><b>3</b>Calculator</a></li>
 <li><a href="#prove">Price gaps</a></li>
 <li><a href="#free">Free delivery</a></li>
 <li><a href="#baskets">Baskets</a></li>
-<li><a href="#prompts">Full prompts</a></li>
+<li><a href="#audit">Monthly audit</a></li>
 <li><a href="#share">Score card</a></li>
 </ol></nav>
 
@@ -406,7 +430,7 @@ Sorry, your browser cannot play this video. You can <a href="/learn/price-of-laz
 </section>
 
 <section id="prove" aria-labelledby="prove-h">
-<h2 id="prove-h">03 | Same soap. Different price tags.</h2>
+<details class="kt-acc kt-chapter" data-kt="pol-prove"><summary><span class="kt-sum"><h2 id="prove-h">03 | Same soap. Different price tags.</h2><small>The same 13 items: &#8377;95 apart across seven apps.</small></span></summary><div class="kt-body">
 <p class="lede">Same brand. Same fragrance. Same weight.</p>
 <div class="soap">
 <div class="pct">41%</div>
@@ -426,15 +450,17 @@ Sorry, your browser cannot play this video. You can <a href="/learn/price-of-laz
 </div>
 <div class="diff"><b>&#8377;95</b><span>difference. Same groceries.</span></div>
 <details class="kt-acc quiet kt-more" data-kt="pol-price-source"><summary><span class="kt-sum">Source and method for these prices</span></summary><div class="kt-body"><p class="note">Third-party price observations, Mumbai, October 2026, checked 6 to 11 October 2026. Typical store prices, GST included, delivery and handling fees not included. Prices vary by city, store and hour. Not sponsored by or affiliated with any app or brand. Source: <a href="https://quickcommerceapps.com/mumbai" rel="noopener" target="_blank">quickcommerceapps.com/mumbai</a>.</p></div></details>
+</div></details>
 </section>
 
 <section id="free" aria-labelledby="free-h">
-<h2 id="free-h">04 | The fascinating economics of FREE.</h2>
+<details class="kt-acc kt-chapter" data-kt="pol-free"><summary><span class="kt-sum"><h2 id="free-h">04 | The fascinating economics of FREE.</h2><small>The best deal is the smallest bill for what you need.</small></span></summary><div class="kt-body">
 <div class="kt-card"><ul class="kt-lines"><li>Spend another &#8377;100 to unlock free delivery.</li><li>Buy three to save 20%.</li><li>Add one more item to unlock a special offer.</li><li>Shopping has become a rather entertaining maths puzzle.</li><li>What if AI solved it before you checked out?</li><li class="hi"><b>The best deal isn&rsquo;t the biggest discount. It&rsquo;s the smallest bill for everything you actually need.</b></li></ul></div>
+</div></details>
 </section>
 
 <section id="baskets" aria-labelledby="bask-h">
-<h2 id="bask-h">05 | Give everything its own shopping speed.</h2>
+<details class="kt-acc kt-chapter" data-kt="pol-baskets"><summary><span class="kt-sum"><h2 id="bask-h">05 | Give everything its own shopping speed.</h2><small>Some things deserve 10 minutes. Some deserve 10 days.</small></span></summary><div class="kt-body">
 <p class="sub">Not everything in life needs express delivery.</p>
 <p class="lede">Some things deserve 10 minutes. Some deserve 10 days.</p>
 <div class="baskets">
@@ -444,59 +470,18 @@ Sorry, your browser cannot play this video. You can <a href="/learn/price-of-laz
 <div><span class="tag c">Happiness</span><h3>The happiness basket</h3><p>Chocolate, ice cream, cheesecake. Not every purchase needs a business case.</p></div>
 </div>
 <p class="lede" style="margin-top:28px">The trick is knowing which basket belongs where.</p>
+</div></details>
 </section>
 
 <section id="prompts" aria-labelledby="prompts-h">
 <h2 id="prompts-h">06 | Your shopping cart, now with AI.</h2>
-<p class="lede">Shopping apps have clever algorithms helping them sell.</p>
-<p class="lede">Now you get one helping you buy.</p>
-<p class="sub">Two prompts. Two minutes. A whole new way to shop.</p>
+<p class="sub">Shopping apps have clever algorithms helping them sell. Now you get one helping you buy. Prompt 01 sits <a href="#buy-prompt">at the top of the page</a>.</p>
 
-<div id="buy-prompt">
-<p class="kick">Prompt 01</p>
-<h3 id="buy-h">The Great Shopping Cart Challenge</h3>
-<p class="sub">Give AI your shopping list, the prices you see and the delivery charges.</p>
-<p class="lede">It works out what to buy, where to buy it, when to buy it and which offers are worth taking.</p>
-<p class="lede">Think of it as a personal shopper with an unusual enthusiasm for maths.</p>
-<div class="copyhead"><b>The weekly prompt</b><button class="btn" type="button" id="copy-buy" data-target="prompt-buy" data-prompt="buy">Copy prompt</button></div>
-<div class="kt-fold" data-prompt="buy"><pre class="prompt short" id="prompt-buy" tabindex="0">BEFORE YOU PRESS BUY
-A weekly prompt by Kunal Mukherjee. kunalai.in
-
-I&#x27;m about to buy the items below. Help me find the smartest and cheapest way to buy them.
-
-First, ask me for:
-- My city and locality (no full address)
-- My shopping list, with brands and pack sizes if I have a preference
-- How urgently I need each item: right now, today or this week
-- The apps, stores and delivery memberships I already use
-
-Compare quick commerce apps, scheduled grocery delivery, supermarkets and my local kirana.
-
-Account for pack sizes, unit prices, delivery fees, handling charges, small-cart fees, memberships and only the discounts I am actually eligible for.
-
-Then tell me:
-1. Which platform offers the cheapest complete basket, with every fee included?
-2. Which items are better bought offline?
-3. Which items are worth buying in larger quantities?
-4. Am I spending extra just to qualify for free delivery?
-5. Is splitting my order actually worth the extra effort?
-
-Finish with one clear shopping recommendation: where to buy what, the estimated final bill and the potential saving.
-
-Rules: use only prices you can verify. If you cannot see live local prices, ask me for cart screenshots. Never invent numbers, and label anything that is an estimate.
-
-My list:
-[paste your shopping list here]</pre><button type="button" class="kt-fold-btn" aria-expanded="false" aria-controls="prompt-buy">Show the full prompt</button></div>
-<p class="note" id="stat-buy" role="status" aria-live="polite"></p>
-</div>
-
-<div id="audit" style="margin-top:48px">
+<div id="audit">
 <p class="kick">Prompt 02</p>
 <h3 id="audit-h">CSI: Shopping Cart Investigation</h3>
 <p class="sub">Give AI your last 30 days of shopping bills.</p>
-<p class="lede">It finds the patterns, the hidden costs, the price gaps and the easy savings.</p>
-<p class="lede">Then it builds a shopping strategy that fits your life.</p>
-<p class="lede">Every receipt tells a story. Thirty of them tell on you.</p>
+<p class="lede">It finds the patterns, the hidden costs and the easy savings, then builds a shopping strategy that fits your life.</p>
 <div class="copyhead"><b>The monthly audit</b><button class="btn" type="button" id="copy-audit" data-target="prompt-audit" data-prompt="audit">Copy prompt</button></div>
 <div class="kt-fold" data-prompt="audit"><pre class="prompt" id="prompt-audit" tabindex="0">THE GREAT INDIAN SHOPPING AUDIT
 A prompt by Kunal Mukherjee. kunalai.in
@@ -569,10 +554,11 @@ Start with Step 1 now.</pre><button type="button" class="kt-fold-btn" aria-expan
 </section>
 
 <section id="close" aria-labelledby="close-h">
-<h2 id="close-h">07 | Keep the convenience. Keep the Mercedes.</h2>
+<details class="kt-acc kt-chapter" data-kt="pol-close"><summary><span class="kt-sum"><h2 id="close-h">07 | Keep the convenience. Keep the Mercedes.</h2><small>Keep the 10-minute delivery. Keep the Mercedes too.</small></span></summary><div class="kt-body">
 <div class="kt-card"><ul class="kt-lines"><li>Quick commerce is brilliant when you need it.</li><li>It&rsquo;s expensive when you don&rsquo;t notice it.</li><li>So let AI do the noticing.</li><li>Keep the 10-minute delivery. Keep the Mercedes too.</li></ul></div>
 <p class="cta"><a class="btn" href="#calculator">Find the Mercedes in my shopping cart</a></p>
 <p class="note">Brand and app names are used only to describe where people shop. This page is not sponsored by or affiliated with any of them. Price observations are from a third party and change by city, store and hour. The photos and video are illustrations. The car shown is generic and unbranded.</p>
+</div></details>
 </section>
 
 <section id="share" aria-labelledby="share-h">
@@ -669,7 +655,7 @@ function copyText(t,ok,fail){
  function fb(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.setAttribute('aria-hidden','true');a.style.cssText='position:fixed;top:0;left:0;width:2em;height:2em;padding:0;border:0;outline:none;background:transparent;opacity:0.01';document.body.appendChild(a);a.focus();a.select();try{a.setSelectionRange(0,t.length)}catch(e){}var done=false;try{done=document.execCommand('copy')}catch(e){}document.body.removeChild(a);if(done)ok();else fail()}
  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}
 }
-[['copy-buy','prompt-buy','stat-buy','buy'],['copy-audit','prompt-audit','stat-audit','audit'],['copy-buy-top','prompt-buy','stat-buy-top','buy'],['copy-audit-top','prompt-audit','stat-audit-top','audit']].forEach(function(x){
+[['copy-audit','prompt-audit','stat-audit','audit'],['copy-audit-top','prompt-audit','stat-audit-top','audit']].forEach(function(x){
  var b=$(x[0]); if(!b) return;
  var label=b.textContent;
  b.addEventListener('click',function(){

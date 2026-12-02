@@ -101,3 +101,79 @@
     Object.keys(map).forEach(function (k) { io.observe(d.getElementById(k)); });
   }
 })();
+
+/* Prompt builder: examples fill the input, inputs fill the prompt's placeholders, the preview updates live
+   and one button copies the complete prompt. Nothing typed is sent anywhere or tracked; only "copied" and
+   "example used" are counted, without the text. */
+(function () {
+  "use strict";
+  var d = document;
+  function ev(n, p) { try { if (window.track) window.track(n, p || {}); } catch (e) {} }
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  var toastEl = null, toastT = 0;
+  function toast(t) {
+    if (!toastEl) { toastEl = d.createElement("div"); toastEl.className = "kt-toast"; toastEl.setAttribute("aria-hidden", "true"); d.body.appendChild(toastEl); }
+    toastEl.textContent = t; toastEl.classList.add("on"); clearTimeout(toastT);
+    toastT = setTimeout(function () { toastEl.classList.remove("on"); }, 2600);
+  }
+  function copyText(t, ok, fail) {
+    function fb() {
+      var a = d.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.setAttribute("aria-hidden", "true");
+      a.style.cssText = "position:fixed;top:0;left:0;width:2em;height:2em;padding:0;border:0;outline:none;background:transparent;opacity:0.01";
+      d.body.appendChild(a); a.focus(); a.select(); try { a.setSelectionRange(0, t.length); } catch (e) {}
+      var done = false; try { done = d.execCommand("copy"); } catch (e) {} d.body.removeChild(a); if (done) ok(); else fail();
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, fb); else fb();
+  }
+  [].forEach.call(d.querySelectorAll("[data-kt-builder]"), function (root) {
+    var name = root.getAttribute("data-kt-builder");
+    var pre = d.getElementById(root.getAttribute("data-src"));
+    if (!pre) return;
+    var tpl = pre.textContent;
+    var slots = [].slice.call(root.querySelectorAll("[data-kt-slot]"));
+    var btn = root.querySelector("[data-kt-build]");
+    var msg = root.querySelector(".kt-msg");
+    function build(html) {
+      var out = html ? esc(tpl) : tpl;
+      slots.forEach(function (s) {
+        var v = (s.value || "").trim().replace(/\s+/g, " ");
+        if (!v) return;
+        var tok = s.getAttribute("data-kt-slot");
+        var rep = (s.getAttribute("data-kt-prefix") || "") + v;
+        if (html) { tok = esc(tok); rep = esc(s.getAttribute("data-kt-prefix") || "") + "<mark>" + esc(v) + "</mark>"; }
+        out = out.split(tok).join(rep);
+      });
+      return out;
+    }
+    function update() { pre.innerHTML = build(true); var m = pre.querySelector("mark"); if (m) pre.scrollTop = Math.max(0, m.offsetTop - pre.offsetTop - 60); }
+    slots.forEach(function (s) { s.addEventListener("input", function () {
+      [].forEach.call(root.querySelectorAll('[data-kt-chip][data-for="' + s.id + '"]'), function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-kt-chip") === s.value ? "true" : "false"); });
+      update(); }); });
+    [].forEach.call(root.querySelectorAll("[data-kt-chip]"), function (c) {
+      c.setAttribute("aria-pressed", "false");
+      c.addEventListener("click", function () {
+        var inp = d.getElementById(c.getAttribute("data-for")); if (!inp) return;
+        inp.value = c.getAttribute("data-kt-chip");
+        inp.dispatchEvent(new Event("input"));
+        ev("example_chip", { prompt: name, chip: c.getAttribute("data-name") || "" });
+      });
+    });
+    if (btn) {
+      var label = btn.textContent;
+      btn.addEventListener("click", function () {
+        var personal = slots.some(function (s) { return (s.value || "").trim(); });
+        copyText(build(false), function () {
+          btn.textContent = "Copied"; if (msg) { msg.classList.add("sr"); msg.textContent = "Prompt copied. Paste it into ChatGPT, Claude or any AI chat."; }
+          toast("Prompt copied. Paste it into any AI chat.");
+          ev("prompt_copy", { prompt: name, source: "builder", personalised: personal ? "yes" : "no" });
+          setTimeout(function () { btn.textContent = label; }, 2500);
+        }, function () {
+          var f = pre.closest(".kt-fold"); if (f) { f.classList.add("is-open"); }
+          try { var r = d.createRange(); r.selectNodeContents(pre); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); } catch (e) {}
+          if (msg) { msg.classList.remove("sr"); msg.textContent = "Clipboard blocked? The prompt is selected below. Copy it by hand."; }
+        });
+      });
+    }
+    update();
+  });
+})();
