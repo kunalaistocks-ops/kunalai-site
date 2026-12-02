@@ -9,7 +9,7 @@
  },
  "brain-gym/index.html": {
   "date": "2026-12-02",
-  "sha": "a48f7f2a6a1abc2ff3414c92ddf1ed6de428570c"
+  "sha": "93298ba825ce81190e4efa7c7af49d7e47ddf41d"
  },
  "built/index.html": {
   "date": "2026-12-02",
@@ -17,7 +17,7 @@
  },
  "check/index.html": {
   "date": "2026-12-02",
-  "sha": "74d8a74fb9f79d889e4aaece4779b7cac7fa2cfb"
+  "sha": "b63c058d4944fdab95bae921420c58832baab47c"
  },
  "collection-0.html": {
   "date": "2026-12-02",
@@ -145,7 +145,7 @@
  },
  "human-line/index.html": {
   "date": "2026-12-02",
-  "sha": "fc27e12317a2f7c6ccb5fa862d2432115fbe73b0"
+  "sha": "62d26f930f6a0d47810f267d1abf017c02e26e11"
  },
  "index.html": {
   "date": "2026-12-02",
@@ -4161,15 +4161,15 @@
  },
  "learn/plan-a-kids-video-journey/index.html": {
   "date": "2026-12-02",
-  "sha": "802bb19ce720825428d2c8bc1a082763a19d998c"
+  "sha": "f5a46954d346bc2417fe0c6f25a74b6797ed2b6e"
  },
  "learn/price-of-laziness/index.html": {
   "date": "2026-12-02",
-  "sha": "ddd8fb35bd9570124a9b8760a869d372f2d285e5"
+  "sha": "03ede947668882c9e19ba88975fff147cce3b833"
  },
  "learn/think-like-buffett/index.html": {
   "date": "2026-12-02",
-  "sha": "e6b0bf909c8f16cd5e0163c6ce9ed7fbd7af6cde"
+  "sha": "155ae19834a47b4d881038c36c3a29434a5ff04b"
  },
  "newsletter/index.html": {
   "date": "2026-12-02",
@@ -4581,6 +4581,6 @@
  },
  "today/index.html": {
   "date": "2026-12-02",
-  "sha": "be0350c5b86dd3287aa89a7f41303abcff928d9b"
+  "sha": "cc37bcf2517e9c9bb3708a70445117b9d41c2f2a"
  }
 }
