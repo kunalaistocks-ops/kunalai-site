@@ -17,6 +17,7 @@ The personal site of Kunal Mukherjee, Human + AI Strategist for marketing and br
 | /check/ | `check/index.html` | The Human Line Check, with an optional email of the result |
 | /newsletter/ | built by the robot | What the AI!? archive, from `newsletter/links.txt` |
 | /learn/ | `learn/index.html` | Learn by doing: 45 tasks, Prompt Guru and Prompt Master |
+| /brain-gym/ | built by `scripts/build_brain_gym.py` | The 10-Minute Brain Gym, a permanent tool. Copy and prompts live in `data/brain-gym/core.json`; a new edition (leaders, students, kids) is a new JSON file with its own `path`. Run `python scripts/build_brain_gym.py` after editing. /learn/brain-gym/ redirects here. |
 | /privacy.html | `privacy.html` | Privacy |
 | /404.html | `404.html` | Not-found page |
 
