@@ -927,6 +927,18 @@ def stamp_assets(page, versions):
     return page
 
 
+def apply_site_shell():
+    """The newsletter pages are regenerated from PAGE every day. Give them the shared header, footer and fonts."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import kr_shell
+    for f in sorted((ROOT / "newsletter").glob("*.html")):
+        rel = f.relative_to(ROOT).as_posix()
+        s = f.read_text(encoding="utf-8")
+        t = kr_shell.apply_shell(s, rel)
+        if t != s:
+            f.write_text(t, encoding="utf-8")
+
+
 def main():
     # Today's edition lives on /today/. The homepage is the prompt library unless it still has BUILD markers.
     page_path = ROOT / "index.html"
@@ -976,6 +988,7 @@ def main():
         if f.exists():
             f.write_text(stamp_assets(f.read_text(encoding="utf-8"), versions), encoding="utf-8")
     write_issue_pages(issues)
+    apply_site_shell()
     write_feed(issues)
     write_llms_full(issues)
     write_sitemap(issues)

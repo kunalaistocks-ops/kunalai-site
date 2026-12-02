@@ -12,6 +12,10 @@ from pathlib import Path
 
 from PIL import Image
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from kr_shell import apply_shell  # shared header, footer, fonts and stylesheet
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "kai-prompts.json"
 IMG_DIR = ROOT / "images" / "kai"
@@ -269,6 +273,7 @@ def write_pages(prompts):
             footer=footer(),
             payload=payload,
         )
+        page = apply_shell(page, "kai/" + item["id"] + ".html")
         (PAGE_DIR / (item["id"] + ".html")).write_text(page, encoding="utf-8")
 
 
@@ -363,13 +368,15 @@ def write_collections(prompts, hands):
             hand=hand_html,
             subs="".join(subs),
         )
+        page = apply_shell(page, "collection-" + str(num) + ".html")
         (ROOT / ("collection-" + str(num) + ".html")).write_text(page, encoding="utf-8")
 
     path = ROOT / "collections.html"
     text = path.read_text(encoding="utf-8")
     block = "<!-- KAI-COLLECTIONS -->" + "".join(cards)
+    # The taxonomy group closes with </div></section></main> (see kr_shell.collections_restructure).
     if "<!-- KAI-COLLECTIONS -->" in text:
-        text = re.sub(r"<!-- KAI-COLLECTIONS -->.*?</div></main>", block + "</div></main>", text, count=1, flags=re.S)
+        text = re.sub(r"<!-- KAI-COLLECTIONS -->.*?</div></section></main>", lambda m: block + "</div></section></main>", text, count=1, flags=re.S)
     else:
         text = text.replace("</div></main>", block + "</div></main>", 1)
     path.write_text(text, encoding="utf-8")
