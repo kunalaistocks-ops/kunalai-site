@@ -2,7 +2,7 @@
 """Build the "Things I've built" page and the home Featured tools strip and newsletter block.
 
 Source of truth: data/built.json (only live, verified items).
-  - items with a "rank" (1 to 10) form the home strip, in rank order
+  - the five top-ranked items form the home strip, in rank order (max 5 cards)
   - every item appears on /built/
 
   python scripts/build_built.py
@@ -64,10 +64,11 @@ def ext(it):
 
 
 def strip_html(data):
-    items = sorted([i for i in data["items"] if i.get("rank")], key=lambda i: i["rank"])
-    n = len(items)
-    if n < 5:
-        raise SystemExit("featured strip needs at least 5 ranked items, got %d" % n)
+    # Home strip: the five top-ranked tools. Everything else lives on /built/ ("See all tools").
+    ranked = sorted([i for i in data["items"] if i.get("rank")], key=lambda i: i["rank"])
+    if len(ranked) < 5:
+        raise SystemExit("featured strip needs at least 5 ranked items, got %d" % len(ranked))
+    items = ranked[:5]
     cards = []
     for i, it in enumerate(items, start=1):
         bar = TONES[it["tone"]][3]
@@ -77,38 +78,14 @@ def strip_html(data):
             '<span class="kr-tool-top"><span class="kr-tool-n">%02d</span><span class="kr-tool-tag">%s</span>%s</span>'
             '<strong>%s</strong><span class="kr-tool-d">%s</span><span class="kr-tool-go">%s <i aria-hidden="true">\u2192</i></span></a></li>'
             % (E(it["href"]), ext(it), E(it["id"]), bar, i, E(it["tag"]), new, E(it["title"]), E(it["benefit"]), E(it["cta"])))
-    shown = 5 if n > 5 else n
-    foot = (
-        '<div class="kr-tools-foot"><p class="kr-tools-count">'
-        '<span class="n-closed-wide">Showing %d of %d</span>'
-        '<span class="n-closed-narrow">Swipe to see all %d</span>'
-        '<span class="n-open">Showing all %d</span></p>'
-        '<button type="button" class="kr-tools-toggle" id="kr-tools-toggle" '
-        'aria-expanded="false" aria-controls="kr-tools-track">Show all %d</button></div>'
-        % (shown, n, n, n, n)
-    )
-    script = (
-        '<script>(function(){var s=document.querySelector(".kr-tools");if(!s)return;'
-        'var t=s.querySelector(".kr-tools-track"),b=s.querySelector(".kr-tools-toggle");'
-        'b.addEventListener("click",function(){var o=s.getAttribute("data-open")!=="true";'
-        's.setAttribute("data-open",o?"true":"false");b.setAttribute("aria-expanded",o?"true":"false");'
-        'b.textContent=o?"Show fewer":"Show all %d";if(!o)t.scrollLeft=0;'
-        'if(window.kaiTrack)window.kaiTrack("featured_toggle",{item:o?"expand":"collapse"})});'
-        '[].forEach.call(s.querySelectorAll(".kr-arrow"),function(a){a.addEventListener("click",function(){'
-        'var w=t.querySelector("li").getBoundingClientRect().width+16;'
-        't.scrollBy({left:w*Number(a.getAttribute("data-dir"))*(window.innerWidth>900?3:1),behavior:"smooth"})})});'
-        '})();</script>' % n
-    )
     return (
         '<!--KR-TOOLS--><section class="wrap kr-tools" aria-labelledby="kr-tools-h" data-open="false">'
         '<div class="kr-tools-head"><div><p class="kr-eyebrow">Free tools and prompts</p>'
         '<h2 id="kr-tools-h">Things I\'ve built, ready to use.</h2></div>'
-        '<div class="kr-tools-ctl"><a class="kr-tools-all" href="/built/" data-kr-ev="featured_click" data-item="see-all">See everything I\'ve built \u2192</a>'
-        '<span class="kr-tools-arrows"><button type="button" class="kr-arrow" data-dir="-1" aria-label="Scroll tools left">\u2190</button>'
-        '<button type="button" class="kr-arrow" data-dir="1" aria-label="Scroll tools right">\u2192</button></span></div></div>'
-        '<div class="kr-tools-view"><ul class="kr-tools-track" id="kr-tools-track" role="list" tabindex="0" aria-label="Featured tools. Scroll sideways for more.">'
+        '<div class="kr-tools-ctl"><a class="kr-tools-all" href="/built/" data-kr-ev="featured_click" data-item="see-all">See all tools \u2192</a></div></div>'
+        '<div class="kr-tools-view"><ul class="kr-tools-track" id="kr-tools-track" role="list" tabindex="0" aria-label="Featured tools. Scroll sideways on a phone.">'
         + "".join(cards) +
-        '</ul></div>' + foot + script + '</section><!--/KR-TOOLS-->'
+        '</ul></div></section><!--/KR-TOOLS-->'
     )
 
 

@@ -313,3 +313,16 @@ html[data-kr="guide"]{scroll-padding-top:16px}
   .kt-flow1 .kt-cap{text-align:left}
 }
 .kt-peek .ynbt-slide img{-webkit-user-drag:none;user-select:none}
+
+/* ---------- Idea flow for the other idea pages ---------- */
+main.kt-idea .intro .vidwrap{max-width:none;margin:20px 0 0}
+main.kt-idea .intro .vidwrap .vid{margin:0 auto;max-width:300px}
+.art .kt-cap{text-align:left}
+.kt .end>.kt-acc{margin-bottom:22px}
+.kt-lessons .kt-acc .kt-sum>span:first-child{font-weight:700}
+.kt-lessons .kt-acc .related{margin-top:6px}
+.kt-flow1 .vidwrap figcaption{margin-top:10px;font-size:14px;line-height:1.45;color:var(--kr-muted);text-align:left}
+@media(min-width:900px){
+  main.kt .kt-flow1>.kt-vid{grid-column:2;grid-row:1 / span 5;margin:0;position:sticky;top:16px;max-width:400px;width:100%}
+  main.kt-idea .intro .vidwrap .vid{max-width:none}
+}
