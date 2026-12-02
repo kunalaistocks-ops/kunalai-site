@@ -116,6 +116,19 @@ CSS = r"""
 .kbg .day .dn{font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--acc);margin:0 0 6px}
 .kbg .day h3{font-family:var(--kr-display)!important;font-weight:500!important;font-size:30px!important;line-height:1.12;margin:0 0 4px}
 .kbg .day.is-done{border-color:var(--acc)}
+.kbg details.day{display:block;padding:0;overflow:hidden}
+.kbg details.day>summary{list-style:none;display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;padding:20px 56px 20px 24px;cursor:pointer;position:relative}
+.kbg details.day>summary::-webkit-details-marker{display:none}
+.kbg details.day>summary::after{content:"";position:absolute;right:24px;top:50%;width:11px;height:11px;margin-top:-8px;border-right:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(45deg);transition:transform .2s}
+.kbg details.day[open]>summary::after{transform:rotate(-135deg);margin-top:-2px}
+.kbg details.day>summary:hover{background:var(--kr-tint)}
+.kbg details.day .dhd{display:flex;flex-direction:column;gap:4px;flex:1 1 260px;min-width:0}
+.kbg details.day .dn{margin:0}
+.kbg details.day .dt{font-family:var(--kr-display)!important;font-weight:500;font-size:26px;line-height:1.15;color:var(--kr-ink)}
+.kbg details.day .dstate{margin-top:0}
+.kbg details.day .dbody{padding:4px 24px 24px;border-top:1px solid var(--line)}
+.kbg details.day .rounds{margin-top:18px}
+@media(min-width:900px){.kbg details.day .rounds{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);gap:20px}.kbg details.day .rounds li{grid-template-columns:1fr;gap:8px;align-content:start}.kbg details.day .rounds .m{width:64px}}
 .kbg .dstate{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--kr-warm);color:var(--mute)}
 .kbg .day.is-done .dstate{background:var(--acc);color:#fff}
 .kbg .rounds{list-style:none;margin:0;padding:0;display:grid;gap:12px}
@@ -161,7 +174,7 @@ CSS = r"""
 .kbg .guard{font-size:14px;color:var(--mute);margin:22px 0 0;text-align:center}
 .kbg .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media(max-width:960px){.kbg .hero,.kbg .how,.kbg .builder,.kbg .why{grid-template-columns:minmax(0,1fr);gap:28px}.kbg .deck{max-width:460px}.kbg .cards3{grid-template-columns:1fr}.kbg .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:640px){.kbg{font-size:16px}.kbg .day{grid-template-columns:1fr;gap:14px;padding:20px}.kbg .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.kbg .tiles li:last-child{grid-column:1/-1}.kbg .track,.kbg .bform{padding:18px}.kbg .tile{min-height:72px;padding:10px 12px}.kbg .tl{height:150px}.kbg .tl b{font-size:34px}.kbg .closing{padding:32px 18px}}
+@media(max-width:640px){.kbg{font-size:16px}.kbg .day{grid-template-columns:1fr;gap:14px;padding:20px}.kbg details.day{padding:0}.kbg details.day>summary{padding:16px 48px 16px 18px}.kbg details.day>summary::after{right:20px}.kbg details.day .dt{font-size:22px}.kbg details.day .dbody{padding:2px 18px 20px}.kbg .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.kbg .tiles li:last-child{grid-column:1/-1}.kbg .track,.kbg .bform{padding:18px}.kbg .tile{min-height:72px;padding:10px 12px}.kbg .tl{height:150px}.kbg .tl b{font-size:34px}.kbg .closing{padding:32px 18px}}
 @media(prefers-reduced-motion:reduce){.kbg .deck-track,.kbg .bar i{transition:none}}
 """
 
@@ -259,6 +272,7 @@ document.querySelectorAll('[data-reset]').forEach(function(b){b.addEventListener
  go(0);
 })();
 update();render();
+(function(){var fo=0;for(var i=1;i<=7;i++){if(!S.done[i]){fo=i;break}}if(fo&&!/^#day-/.test(location.hash))$('day-'+fo).open=true})();
 })();
 """
 
@@ -282,6 +296,11 @@ SLIDE_ALTS = [
     "The new office. My brain has been promoted to senior management. An org chart: my brain attends meetings, approves things and is on holiday, while ChatGPT (research), Claude (creative) and Grok (investigations) work overtime. Funny, until the boss stops doing the thinking.",
     "So I built a gym. The 10-Minute Brain Gym. One rule: 2-5-3. Think alone for 2 minutes, spar with AI for 5, recall with the chat closed for 3. Seven exercises follow. One a day.",
 ]
+
+
+TOOL_HEAD = ('<link rel="stylesheet" href="/kai-tool.css?v=20261202a">'
+             '<script>document.documentElement.classList.add(\'kt-js\')</script>'
+             '<script defer src="/kai-tool.js?v=20261202a"></script><!--KT-->')
 
 
 def esc_pre(s):
@@ -336,15 +355,16 @@ def page(ed):
     a('<meta name="twitter:title" content="%s">\n<meta name="twitter:description" content="%s">\n<meta name="twitter:image" content="%s">\n<meta name="twitter:image:alt" content="%s">\n' % (E(ed["title"]), E(ed["description"]), ed["og_image"], E(ed["og_alt"])))
     a('<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n<link rel="icon" href="/favicon.ico" sizes="32x32">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n')
     a('<link rel="stylesheet" href="/styles.css">\n<script type="application/ld+json">\n%s\n</script>\n<style>%s</style>\n' % (ld_json, CSS))
-    a(kr_shell.HEAD_BLOCK + '</head>\n<body>\n')
+    a(kr_shell.HEAD_BLOCK + TOOL_HEAD + '</head>\n<body>\n')
     a(kr_shell.header_html("braingym"))
-    a('\n<main class="kbg" id="main">\n<div class="w">\n<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / Brain Gym</nav>\n')
+    a('\n<main class="kbg kt" id="main">\n<div class="w">\n<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / Brain Gym</nav>\n')
 
     # hero
     a('<section class="hero" id="top" aria-labelledby="bg-h1"><div>\n<p class="kick">What the AI!? presents</p>\n')
     a('<h1 id="bg-h1">The 10-Minute <span class="mk">Brain Gym</span></h1>\n')
     a('<p class="hook">\u201cI don\u2019t want my brain to become an unemployed organ.\u201d</p>\n')
     a('<p class="lede"><b>Train your brain. Not just your AI.</b> You already have an AI assistant. Now give yourself a sparring partner. Seven ten-minute exercises that make you question, create, remember and decide for yourself, with AI pushing back instead of filling in.</p>\n')
+    a('<ul class="kt-meta" aria-label="At a glance"><li>10 minutes a day</li><li>7 days, 7 skills</li><li class="warm">Think, spar, recall</li></ul>\n')
     a('<div class="btns"><a class="btn" href="#builder">Build my 10-minute workout</a><a class="btn ghost" href="#plan">See the seven exercises</a></div>\n')
     a('<p class="small">All seven workouts free. No sign-up. Works with the AI you already use.</p>\n</div>\n')
     a('<figure class="deck" aria-label="The 10-Minute Brain Gym in 11 slides">\n<div class="deck-frame" id="deck-frame" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Slide viewer. Use the left and right arrow keys.">\n<div class="deck-track" id="deck-track">\n')
@@ -356,6 +376,16 @@ def page(ed):
         else:
             a('<div class="deck-slide" aria-hidden="false"><picture><source type="image/webp" srcset="slides/%s.webp"><img src="slides/%s.jpg" alt="%s" width="1080" height="1350" fetchpriority="high"></picture></div>\n' % (s, s, E(alt)))
     a('</div></div>\n<div class="deck-nav"><button type="button" id="deck-prev" aria-label="Previous slide">\u2190</button><span class="deck-count" id="deck-count" aria-live="polite">Slide 1 of %d</span><button type="button" id="deck-next" aria-label="Next slide">\u2192</button></div>\n</figure>\n</section>\n' % len(alts))
+
+    a('<nav class="kt-jump" aria-label="On this page" style="--kt-pad:var(--kr-g)"><ol>'
+      '<li><a href="#progress">Your progress</a></li>'
+      '<li><a href="#how"><b>1</b>How it works</a></li>'
+      '<li><a href="#builder"><b>2</b>Build a workout</a></li>'
+      '<li><a href="#plan"><b>3</b>The 7-day plan</a></li>'
+      '<li><a href="#why">Why it works</a></li>'
+      '<li><a href="#master">Master prompt</a></li>'
+      '<li><a href="#faq">Questions</a></li>'
+      '</ol></nav>\n')
 
     # tracker
     a('<section class="track card" id="progress" aria-labelledby="bg-track-h">\n<div class="track-head"><h2 id="bg-track-h">Your weekly workout</h2><span><b id="bg-count">0 of 7 workouts completed</b> <span class="small" id="bg-pct">0%</span></span></div>\n')
@@ -383,22 +413,22 @@ def page(ed):
     a('<p class="help" id="bg-topic-help">Stays in your browser. We never see it. It goes only where you paste it.</p><p class="err" id="bg-err" hidden>Add a topic so the prompt has something real to work on.</p></div>\n')
     a('<div class="btns"><button class="btn" type="submit">Build my workout</button></div>\n</form>\n')
     a('<div class="card" aria-labelledby="bg-prev-h"><div class="ph"><b id="bg-prev-h">Your prompt, written as you type</b><button type="button" class="btn sm" id="bg-copy">Copy prompt</button></div>\n')
-    a('<pre class="pr" id="bg-preview" tabindex="0" aria-label="Prompt preview"></pre>\n')
+    a('<div class="kt-fold" data-prompt="builder"><pre class="pr" id="bg-preview" tabindex="0" aria-label="Prompt preview"></pre><button type="button" class="kt-fold-btn" aria-expanded="false" aria-controls="bg-preview">Show the full prompt</button></div>\n')
     a('<div class="ready"><div class="dact" id="bg-ready" hidden><b>Your workout is ready.</b><button type="button" class="btn sm ghost" id="bg-done">Mark workout done</button></div><p class="msg" id="bg-msg" role="status" aria-live="polite"></p>\n')
     a(more_html("b", ed["newsletter_url"]))
     a('</div></div>\n</div>\n<p class="timer"><b>Timer note.</b> Set your own timer for each round. Your AI can\u2019t keep time. It waits until you type \u201cnext\u201d.</p>\n</section>\n')
 
     # plan
-    a('<section id="plan" aria-labelledby="bg-plan-h"><p class="kick">Seven days. Seven skills.</p><h2 id="bg-plan-h">Your seven-day plan</h2>\n<p class="sub">One skill a day. Bring a real task, not a made-up test.</p>\n<div class="days">\n')
+    a('<section id="plan" aria-labelledby="bg-plan-h"><p class="kick">Seven days. Seven skills.</p><h2 id="bg-plan-h">Your seven-day plan</h2>\n<p class="sub">One skill a day. Bring a real task, not a made-up test. Tap a day to open its workout.</p>\n<div class="days">\n')
     for d in days:
         n = d["n"]
-        a('<article class="day card" id="day-%d" aria-labelledby="day-%d-h"><div><p class="dn">Day %d / %s</p><h3 id="day-%d-h">%s</h3><span class="dstate" id="dstate-%d">Not done yet</span></div>\n<div><ol class="rounds">\n' % (n, n, n, E(d["skill"]), n, E(d["title"]), n))
+        a('<details class="day card" id="day-%d" data-kt="brain-gym-day-%d"><summary><span class="dhd"><span class="dn">Day %d / %s</span><span class="dt" id="day-%d-h">%s</span></span><span class="dstate" id="dstate-%d">Not done yet</span></summary>\n<div class="dbody"><ol class="rounds">\n' % (n, n, n, E(d["skill"]), n, E(d["title"]), n))
         a('<li class="t"><span class="m"><b>2</b>min</span><div><h4>Think alone</h4><p>%s</p></div></li>\n' % E(d["think"]))
         a('<li class="s"><span class="m"><b>5</b>min</span><div><h4>Spar. Paste this into your AI:</h4><div class="pbox"><div class="ph"><span class="small">Day %d prompt</span><button type="button" class="btn sm" id="copy-%d" aria-label="Copy the Day %d prompt">Copy prompt</button></div><pre class="pr" id="p-%d">%s</pre></div></div></li>\n' % (n, n, n, n, esc_pre(d["prompt"])))
         a('<li class="r"><span class="m"><b>3</b>min</span><div><h4>Recall, chat closed</h4><p>%s</p></div></li>\n</ol>\n' % E(d["recall"]))
         a('<div class="dact"><button type="button" class="btn sm ghost" id="done-%d" aria-pressed="false">Mark Day %d done</button><p class="msg" id="msg-%d" role="status" aria-live="polite"></p></div>\n' % (n, n, n))
         a(more_html(str(n), ed["newsletter_url"]))
-        a('</div></article>\n')
+        a('</div></details>\n')
     a('</div>\n</section>\n')
 
     # why + research
@@ -414,7 +444,7 @@ def page(ed):
 
     # master
     a('<section id="master" aria-labelledby="bg-m-h"><p class="kick">For any skill</p><h2 id="bg-m-h">The master prompt</h2>\n<p class="sub">The one prompt behind the builder. Paste it straight into ChatGPT, Claude or Grok and it coaches you through any of the seven skills. It asks for your skill, topic and time first.</p>\n')
-    a('<div class="card"><div class="ph"><b>Master prompt</b><button type="button" class="btn sm" id="copy-master">Copy prompt</button></div><pre class="pr" id="p-master" tabindex="0" aria-label="Master prompt text">%s</pre></div><p class="msg" id="msg-master" role="status" aria-live="polite"></p>\n</section>\n' % esc_pre(master))
+    a('<div class="card"><div class="ph"><b>Master prompt</b><button type="button" class="btn sm" id="copy-master">Copy prompt</button></div><div class="kt-fold" data-prompt="master"><pre class="pr" id="p-master" tabindex="0" aria-label="Master prompt text">%s</pre><button type="button" class="kt-fold-btn" aria-expanded="false" aria-controls="p-master">Show the full prompt</button></div></div><p class="msg" id="msg-master" role="status" aria-live="polite"></p>\n</section>\n' % esc_pre(master))
 
     # faq
     a('<section id="faq" aria-labelledby="bg-faq-h"><h2 id="bg-faq-h">Questions people ask</h2>\n<div class="faq">\n')

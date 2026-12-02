@@ -1,0 +1,129 @@
+/* Tool page structure (Dec 2026): hero facts, sticky jump chips, numbered flow, accordions, folded prompts.
+   Shared by /learn/think-like-buffett/, /learn/price-of-laziness/, /learn/plan-a-kids-video-journey/ and /brain-gym/.
+   Behaviour lives in /kai-tool.js. Everything here is additive: without JS, every prompt and accordion still reads. */
+html[data-kr="guide"]{--kt-top:0px}
+@media(min-width:901px){html[data-kr="guide"]{--kt-top:72px}}
+html[data-kr="guide"] .kt{--kt-ink:var(--kr-ink);--kt-mute:var(--kr-muted);--kt-line:var(--kr-border);--kt-acc:var(--kr-accent);--kt-tint:var(--kr-tint);--kt-warm:var(--kr-warm)}
+
+/* Hero facts and CTAs */
+.kt-meta{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.kt-meta li{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:6px 14px;border:1px solid var(--kr-border);border-radius:999px;background:var(--kr-surface);font-size:14px;font-weight:700;line-height:1.25;color:var(--kr-ink)}
+.kt-meta li::before{content:"";flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--kr-accent)}
+.kt-meta li.warm::before{background:#E7692E}
+.kt-cta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.kt-cta .btn{flex:0 1 auto}
+.kt-aside{margin:18px 0 0;padding:0 0 0 14px;border-left:3px solid var(--kr-accent);color:var(--kr-muted);font-size:16px;line-height:1.55;max-width:58ch}
+@media(max-width:640px){.kt-cta .btn{flex:1 1 100%}}
+
+/* Sticky jump chips */
+.kt-jump{position:sticky;top:var(--kt-top);z-index:40;margin:0 calc(-1 * var(--kt-pad,5vw));padding:10px var(--kt-pad,5vw);background:rgba(248,246,240,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--kr-border);border-bottom:1px solid var(--kr-border)}
+.kt-jump ol{list-style:none;margin:0 auto;padding:0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.kt-jump ol::-webkit-scrollbar{display:none}
+.kt-jump li{flex:0 0 auto}
+.kt-jump a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--kr-border);border-radius:999px;background:var(--kr-surface);color:var(--kr-ink);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.kt-jump a b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--kr-tint);color:var(--kr-accent-d);font-size:12px}
+.kt-jump a:hover{border-color:var(--kr-accent)}
+.kt-jump a.is-on{background:var(--kr-accent);border-color:var(--kr-accent);color:#fff}
+.kt-jump a.is-on b{background:#fff;color:var(--kr-accent-d)}
+html[data-kr] .kt-jump+section,html[data-kr] .kt-jump+*{border-top:0!important}
+html[data-kr="guide"]{scroll-padding-top:calc(var(--kt-top) + 72px)}
+
+/* Section label with a step number */
+.kt-step{display:inline-flex;align-items:center;gap:10px;margin:0 0 10px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--kr-accent)}
+.kt-step b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--kr-accent);color:#fff;font-size:14px;letter-spacing:0}
+
+/* Numbered flow */
+.kt-flow{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:kt}
+.kt-flow>li{position:relative;padding:20px 20px 20px 20px;border:1px solid var(--kr-border);border-radius:var(--kr-r);background:var(--kr-surface);box-shadow:var(--kr-shadow)}
+.kt-flow>li::before{counter-increment:kt;content:counter(kt);display:grid;place-items:center;width:36px;height:36px;margin:0 0 12px;border-radius:50%;background:var(--kr-accent);color:#fff;font-weight:700;font-size:17px}
+.kt-flow>li.go::before{background:#E7692E}
+.kt-flow h3{margin:0 0 6px!important;font-size:19px!important;line-height:1.25}
+.kt-flow p{margin:0;font-size:16px;line-height:1.55;color:var(--kr-muted)}
+.kt-flow p+p{margin-top:8px}
+.kt-flow a{color:var(--kr-accent);font-weight:700}
+@media(max-width:760px){
+  .kt-flow{grid-template-columns:1fr;gap:10px}
+  .kt-flow>li{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:14px;padding:16px}
+  .kt-flow>li::before{margin:0;grid-row:1 / span 3}
+}
+
+/* Tag list (for example the seven checks) */
+.kt-tags{list-style:none;margin:12px 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.kt-tags li{padding:6px 12px;border-radius:999px;background:var(--kr-tint);color:var(--kr-accent-d);font-size:14px;font-weight:700}
+
+/* Folded prompt: the top shows, the rest opens. Copy always copies the whole prompt. */
+.kt-fold{position:relative}
+.kt-js .kt-fold>pre{max-height:300px!important;overflow:hidden!important;transition:max-height .25s ease}
+.kt-js .kt-fold::after{content:"";position:absolute;left:1px;right:1px;bottom:57px;height:96px;pointer-events:none;background:linear-gradient(rgba(255,255,255,0),#fff 85%);border-radius:0 0 var(--kr-r) var(--kr-r)}
+.kt-fold.is-open>pre{max-height:none!important}
+.kt-fold.is-open::after{display:none}
+.kt-fold-btn{display:none}
+.kt-js .kt-fold-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin:8px 0 0;border:1px dashed var(--kr-accent);border-radius:12px;background:transparent;color:var(--kr-accent);font:700 15px/1.2 var(--kr-sans);cursor:pointer}
+.kt-fold-btn:hover{background:var(--kr-tint)}
+.kt-fold-btn::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.kt-fold.is-open .kt-fold-btn::after{transform:rotate(-135deg) translateY(-2px)}
+
+/* Accordions */
+.kt-acc{border:1px solid var(--kr-border);border-radius:var(--kr-r);background:var(--kr-surface);overflow:hidden}
+.kt-acc+.kt-acc{margin-top:10px}
+.kt-acc>summary{list-style:none;display:flex;align-items:center;gap:14px;min-height:56px;padding:14px 18px;cursor:pointer;font-weight:700;line-height:1.3}
+.kt-acc>summary::-webkit-details-marker{display:none}
+.kt-acc>summary::after{content:"";flex:0 0 auto;margin-left:auto;width:10px;height:10px;border-right:2px solid var(--kr-accent);border-bottom:2px solid var(--kr-accent);transform:rotate(45deg);transition:transform .2s}
+.kt-acc[open]>summary::after{transform:rotate(-135deg)}
+.kt-acc>summary:hover{background:var(--kr-tint)}
+.kt-acc .kt-sum{display:flex;flex-direction:column;gap:2px;min-width:0}
+.kt-acc .kt-sum small{font-weight:400;color:var(--kr-muted);font-size:14px}
+.kt-acc .kt-body{padding:4px 18px 20px;border-top:1px solid var(--kr-border)}
+.kt-acc .kt-body>:first-child{margin-top:14px}
+.kt-acc .kt-body p{max-width:68ch}
+.kt-acc.quiet{background:var(--kr-warm);border-color:transparent}
+.kt-acc.quiet>summary{min-height:48px;font-size:15px}
+.kt-more{margin-top:24px}
+
+/* Lesson cards: big stat + principle in the summary */
+.kt-lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.kt-lessons .kt-acc+.kt-acc{margin-top:0}
+.kt-lessons .kt-n{flex:0 0 auto;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--kr-tint);color:var(--kr-accent-d);font-size:14px}
+.kt-lessons .kt-big{font-size:21px;line-height:1.15}
+.kt-lessons .kt-rule{margin:14px 0 0;padding:14px 16px;border-radius:12px;background:var(--kr-tint)}
+.kt-lessons .kt-rule p{margin:0}
+.kt-lessons .kt-rule .kt-mini{margin-top:10px}
+.kt-lessons .kt-srcs{margin:12px 0 0;font-size:14px;color:var(--kr-muted)}
+.kt-lessons .kt-srcs a{color:var(--kr-accent)}
+@media(max-width:760px){.kt-lessons{grid-template-columns:1fr;gap:10px}}
+
+/* Small copy button for short prompts */
+.kt-mini{display:inline-flex;align-items:center;min-height:40px;padding:6px 16px;border:1px solid var(--kr-accent);border-radius:10px;background:var(--kr-surface);color:var(--kr-accent);font:700 14px/1.2 var(--kr-sans);cursor:pointer}
+.kt-mini:hover{background:var(--kr-accent);color:#fff}
+
+/* Pull quote */
+.kt-quote{margin:28px 0 0;padding:24px 24px 20px;border-radius:var(--kr-r);background:var(--kr-forest);color:#F8F6F0}
+.kt-quote blockquote{margin:0;font-family:var(--kr-display)!important;font-size:clamp(21px,2.4vw,28px);line-height:1.35}
+.kt-quote p{margin:14px 0 0;font-size:14px;color:#CFE0D6}
+.kt-quote a{color:#fff}
+
+/* Card that groups short story lines */
+.kt-card{margin:22px 0 0;padding:20px 22px;border:1px solid var(--kr-border);border-radius:var(--kr-r);background:var(--kr-surface)}
+.kt-card>:first-child{margin-top:0}
+.kt-card>:last-child{margin-bottom:0}
+.kt-lines{margin:0;padding:0;list-style:none}
+.kt-lines li{padding:10px 0;border-bottom:1px dashed var(--kr-border);font-size:18px;line-height:1.45}
+.kt-lines li:last-child{border-bottom:0}
+.kt-lines li.hi{font-weight:700;color:var(--kr-accent-d)}
+
+/* Mobile rhythm for the tool pages */
+@media(max-width:760px){
+  html[data-kr="guide"] .pol section{padding:36px 0}
+  html[data-kr="guide"] .pol .intro{padding:20px 0 28px}
+  html[data-kr="guide"] .pol .lede{font-size:18px}
+  html[data-kr="guide"] .pol h2{font-size:30px}
+}
+@media(prefers-reduced-motion:reduce){.kt-fold>pre,.kt-acc>summary::after{transition:none}}
+
+/* Mobile hero order: what it is, facts and the main button first, then the post's media, then context */
+@media(max-width:899px){
+  .kt .kt-hero{display:flex;flex-direction:column}
+  .kt .kt-hero>.intro-copy{display:contents}
+  .kt .kt-hero .kt-after{order:3}
+  .kt .kt-hero>figure,.kt .kt-hero>.hero-media{order:2;margin-top:26px}
+}

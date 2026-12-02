@@ -107,15 +107,15 @@
  .pol .related a:last-child{border-bottom:0}
 }
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Display:ital,wght@0,500;1,500&display=swap"><link rel="stylesheet" href="/kai-refresh.css?v=20261209b"><!--KR--><script defer src="/kai-analytics.js?v=20261209c"></script></head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Display:ital,wght@0,500;1,500&display=swap"><link rel="stylesheet" href="/kai-refresh.css?v=20261209b"><!--KR--><script defer src="/kai-analytics.js?v=20261209c"></script><link rel="stylesheet" href="/kai-tool.css?v=20261202a"><script>document.documentElement.classList.add('kt-js')</script><script defer src="/kai-tool.js?v=20261202a"></script><!--KT--></head>
 <body>
 <div class="s1">
 <header class="kn-header"><div class="kn-bar"><a class="kn-brand" href="/">kunalai<b>.</b>in</a><nav class="kn-nav" aria-label="Main"><a href="/explore.html">Explore</a><a href="/collections.html">Collections</a><a href="/learn/" aria-current="page">Learn</a><a href="/brain-gym/">Brain Gym</a><a href="/favourites.html">♡ Saved</a><a href="/about.html">About</a></nav></div></header>
-<main class="pol">
+<main class="pol kt">
 <div class="wrap">
 <nav class="crumb" aria-label="Breadcrumb"><a href="/learn/">Learn by doing</a> / Raise a Curious Kid with AI</nav>
 
-<section class="intro" id="top">
+<section class="intro kt-hero" id="top">
 <div class="intro-copy">
 <p class="kick">A free AI prompt</p>
 <p class="ynbt-series">
@@ -124,9 +124,10 @@
 </p>
 <h1>Raise a <em>Curious Kid</em> with AI</h1>
 <p class="lede"><b>Give your child&rsquo;s age, interests, the time you have and the topic.</b> AI plans a curated video journey you watch together.</p>
-<p class="lede">For example: &ldquo;I have an hour with my 9-year-old. Take us on an adventure through ancient Egypt.&rdquo;</p>
-<p class="sub">AI sequences the best chapters of existing videos into a short expedition. You still pick what to play.</p>
-<p class="jumps"><a href="#quick">Prompt 01, Quick Journey</a><a href="#curator">Prompt 02, Curator Mode</a></p>
+<ul class="kt-meta" aria-label="At a glance"><li>For parents and their kids</li><li>Two prompts</li><li>Free, no sign-up</li><li class="warm">Any AI chat</li></ul>
+<p class="kt-cta"><a class="btn" href="#quick">Get the Quick Journey prompt</a><a class="btn ghost" href="#curator">Found videos already? Curator Mode</a></p>
+<p class="kt-aside kt-after">For example: &ldquo;I have an hour with my 9-year-old. Take us on an adventure through ancient Egypt.&rdquo;</p>
+<p class="sub kt-after" style="margin:14px 0 0">AI sequences the best chapters of existing videos into a short expedition. You still pick what to play.</p>
 </div>
 <figure class="ynbt-deck" id="ynbt-deck" aria-label="YOUR NEXT BIG THING issue 001, a 12-slide story about YouTube Journeys.">
 <p class="ynbt-deck-label">The idea in 12 slides</p>
@@ -159,8 +160,26 @@
 <p class="ynbt-dl"><a href="your-next-big-thing-001.pdf?v=4" download>Download the 12-slide PDF</a></p>
 </figure>
 </section>
+<nav class="kt-jump" aria-label="On this page"><ol>
+<li><a href="#how"><b>1</b>How it works</a></li>
+<li><a href="#safety">Before you play</a></li>
+<li><a href="#quick"><b>2</b>Quick Journey</a></li>
+<li><a href="#curator"><b>3</b>Curator Mode</a></li>
+<li><a href="#more">More ideas</a></li>
+</ol></nav>
 
-<section id="safety" aria-labelledby="safety-h">
+<section id="how" aria-labelledby="how-h">
+<p class="kt-step"><b>1</b>How it works</p>
+<h2 id="how-h">Three steps to a watch session</h2>
+<ol class="kt-flow">
+<li><h3>Copy a prompt</h3><p><b>Quick Journey</b> plans from scratch. <b>Curator Mode</b> checks videos you already found.</p></li>
+<li><h3>Paste it into any AI chat</h3><p>ChatGPT, Claude or any AI chat. Fill in your child&rsquo;s age, the topic, the time you have and the language.</p></li>
+<li class="go"><h3>Get your expedition</h3><p>Short segments in story order, what to look for in each video and a &ldquo;pause and ask&rdquo; question, ending with a tiny offline activity.</p></li>
+</ol>
+</section>
+
+
+<section id="safety" aria-labelledby="safety-h" style="border-top:0;padding-top:0">
 <div class="safety">
 <h2 id="safety-h">Before you press play</h2>
 <p>Use YouTube Kids or supervised settings. Preview every video before you play it. AI can be wrong about age fit, facts and what is actually in a video. Do not share your child&rsquo;s name, school, location or other personal details.</p>
@@ -168,11 +187,11 @@
 </section>
 
 <section id="quick" aria-labelledby="quick-h">
-<p class="kick">Prompt 01</p>
+<p class="kt-step"><b>2</b>Prompt 01</p>
 <h2 id="quick-h">Quick Journey</h2>
 <p class="sub">Copy the prompt, fill in the blanks and paste it into any AI chat.</p>
 <div class="copyhead"><b>The expedition plan</b><button class="btn" type="button" id="copy-quick" data-target="prompt-quick" data-prompt="quick">Copy prompt</button></div>
-<pre class="prompt short" id="prompt-quick" tabindex="0">QUICK JOURNEY
+<div class="kt-fold" data-prompt="quick"><pre class="prompt short" id="prompt-quick" tabindex="0">QUICK JOURNEY
 A kids video expedition prompt by Kunal Mukherjee. kunalai.in
 
 Plan a sequenced video expedition I can watch with my child.
@@ -195,16 +214,16 @@ Rules:
 - Do not invent video titles or URLs unless you can browse and verify them right now.
 - If you cannot verify a specific video, give search queries and the types of channels to prefer, and I will pick.
 - Keep the whole plan inside our time, including pauses.
-- No scary, violent or clickbait content. Flag anything I should preview first.</pre>
+- No scary, violent or clickbait content. Flag anything I should preview first.</pre><button type="button" class="kt-fold-btn" aria-expanded="false" aria-controls="prompt-quick">Show the full prompt</button></div>
 <p class="note" id="stat-quick" role="status" aria-live="polite"></p>
 </section>
 
 <section id="curator" aria-labelledby="curator-h">
-<p class="kick">Prompt 02</p>
+<p class="kt-step"><b>3</b>Prompt 02</p>
 <h2 id="curator-h">Curator Mode</h2>
 <p class="sub">Paste a few YouTube links or titles you found. AI checks them and turns the keepers into a story.</p>
 <div class="copyhead"><b>The curator check</b><button class="btn" type="button" id="copy-curator" data-target="prompt-curator" data-prompt="curator">Copy prompt</button></div>
-<pre class="prompt short" id="prompt-curator" tabindex="0">CURATOR MODE
+<div class="kt-fold" data-prompt="curator"><pre class="prompt short" id="prompt-curator" tabindex="0">CURATOR MODE
 A kids video curator prompt by Kunal Mukherjee. kunalai.in
 
 I will paste a few YouTube links or titles I found for a watch session with my child.
@@ -227,7 +246,7 @@ Please:
 Rules:
 - Do not invent titles, channels, timestamps or URLs you have not seen.
 - If you cannot open a link, say so and work only from the title and my notes.
-- If a video is a poor fit, drop it and say why.</pre>
+- If a video is a poor fit, drop it and say why.</pre><button type="button" class="kt-fold-btn" aria-expanded="false" aria-controls="prompt-curator">Show the full prompt</button></div>
 <p class="note" id="stat-curator" role="status" aria-live="polite">Remove personal details before sharing anything about your child.</p>
 </section>
 
