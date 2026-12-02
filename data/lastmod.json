@@ -1,11 +1,11 @@
 {
  "about.html": {
   "date": "2026-12-02",
-  "sha": "680eefd641db44c9925d6a886c1458108a4e98ec"
+  "sha": "fe90c9edf2b8e014a0ef1a55cb6ca9757cbd75cc"
  },
  "about/index.html": {
   "date": "2026-12-02",
-  "sha": "dacc5e334e05d786d9ff4b77ee048cd319899947"
+  "sha": "44caf2c1f81fdb4043e31714da8e6437410529ed"
  },
  "brain-gym/index.html": {
   "date": "2026-12-02",
@@ -13,11 +13,11 @@
  },
  "built/index.html": {
   "date": "2026-12-02",
-  "sha": "14779d00c81ec2eb6de1acf0306cc901a7cebaca"
+  "sha": "cdf003c71dbfa60b57f129efc2bac6b1a0249461"
  },
  "check/index.html": {
   "date": "2026-12-02",
-  "sha": "33b9a99955bfc53d3853618963545a0c40f5daa1"
+  "sha": "74d8a74fb9f79d889e4aaece4779b7cac7fa2cfb"
  },
  "collection-0.html": {
   "date": "2026-12-02",
@@ -121,23 +121,23 @@
  },
  "explore/index.html": {
   "date": "2026-12-02",
-  "sha": "93a4c360075de66894550e194c4744371eefa7a8"
+  "sha": "2d7bd445b348622decb81c2b3b5ebfa6d60ffd2d"
  },
  "explore/people/index.html": {
   "date": "2026-12-02",
-  "sha": "11c2cefa11a51b6c7825dc24b67d62382e6f746f"
+  "sha": "dd9b57eeaf08be12e7eb5df3c0b71bfd104560dc"
  },
  "explore/perspectives/index.html": {
   "date": "2026-12-02",
-  "sha": "b4646ff0caccd8be7100a6754139d9f6236be0bd"
+  "sha": "91de2e5c2c7bd569a27f4104c9d6f226fc6438dd"
  },
  "explore/reads/index.html": {
   "date": "2026-12-02",
-  "sha": "26df99fd641dc9b7f8d3cbe42663e18142460ca7"
+  "sha": "b297eae3e433b3c67faf5f94cdea4cd406bc5181"
  },
  "explore/what-to-study/index.html": {
   "date": "2026-12-02",
-  "sha": "c51b6a436b42b2651f04a0d3108942c26314ab68"
+  "sha": "c6e756d1c02db4775030c972ec3f143ea8d48573"
  },
  "favourites.html": {
   "date": "2026-12-02",
@@ -145,15 +145,15 @@
  },
  "human-line/index.html": {
   "date": "2026-12-02",
-  "sha": "395399d2ee2e1fea81602b665b26a469052e9d11"
+  "sha": "fc27e12317a2f7c6ccb5fa862d2432115fbe73b0"
  },
  "index.html": {
   "date": "2026-12-02",
-  "sha": "055847a0611aafdd7e02027dbfd60d74c2efc84f"
+  "sha": "6ee26ae6c414c4c13029d2cbe8d19af18cf570b7"
  },
  "jobs/index.html": {
   "date": "2026-12-02",
-  "sha": "42ffe5c05d77a06aa9223b0106076a1a4c06502c"
+  "sha": "13a041cc627de425352d5732f746cd9d0a5758bf"
  },
  "kai/KAI-0001.html": {
   "date": "2026-12-02",
@@ -4157,27 +4157,27 @@
  },
  "learn/index.html": {
   "date": "2026-12-02",
-  "sha": "40c1667110daf3d65c6df893b678b0a4583fa031"
+  "sha": "2e1717c0bad6212e7e2ea46fb3826984ede16c02"
  },
  "learn/plan-a-kids-video-journey/index.html": {
   "date": "2026-12-02",
-  "sha": "d1a023397eed9b014bdc4de99ea1b4bae8abaee7"
+  "sha": "6a85e2cde8438a53c935c1ab8e156faa6d8b81f2"
  },
  "learn/price-of-laziness/index.html": {
   "date": "2026-12-02",
-  "sha": "061023ad2ec2a70d0e782a1cc3229db4f5d57c50"
+  "sha": "506772615bfe0882b94ef1929deeed50a00614f4"
  },
  "learn/think-like-buffett/index.html": {
   "date": "2026-12-02",
-  "sha": "eb55bcd189bfdaf0ec218212be51c9265232af94"
+  "sha": "857b49ba1487215b01ab53f61eaa6dd9d2bff49d"
  },
  "newsletter/index.html": {
   "date": "2026-12-02",
-  "sha": "c17b8ba04f23622b1b181a52b39d8fb249b89ec9"
+  "sha": "3e092b67609cdf25b319694e92caac919cec6409"
  },
  "privacy.html": {
   "date": "2026-12-02",
-  "sha": "0bb7960504ef81d370afef1c4c493b4b3fe05ba6"
+  "sha": "e0b16e40fc01ff3d95d10b2ad2954b053f3242fd"
  },
  "prompt-appraisal-notes.html": {
   "date": "2026-12-02",
@@ -4581,6 +4581,6 @@
  },
  "today/index.html": {
   "date": "2026-12-02",
-  "sha": "4454a0fbcb800bdae30eaf3d6387c238d568df15"
+  "sha": "8dddeb52ce97878e97a39d36a5a1328c5a00d850"
  }
 }
