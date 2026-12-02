@@ -460,7 +460,8 @@ def main():
         ed = json.loads(f.read_text(encoding="utf-8"))
         out = ROOT / ed["path"] / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(page(ed), encoding="utf-8")
+        rel = out.relative_to(ROOT).as_posix()
+        out.write_text(kr_shell.refresh_shared(page(ed), rel), encoding="utf-8")  # adds the feedback block and shared scripts
         print("wrote", out.relative_to(ROOT))
     red = ROOT / "learn" / "brain-gym" / "index.html"
     red.parent.mkdir(parents=True, exist_ok=True)
