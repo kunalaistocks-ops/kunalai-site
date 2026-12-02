@@ -50,6 +50,8 @@ CSS = r"""
 .kbg .card{background:var(--kr-surface);border:1px solid var(--line);border-radius:var(--kr-r);box-shadow:var(--kr-shadow)}
 /* slide viewer */
 .kbg .deck{margin:0}
+.kbg .hero{grid-template-columns:minmax(0,1fr)!important}.kbg .hero>div{max-width:760px}
+.kbg .slides .deck{max-width:380px;margin-top:8px}@media(max-width:640px){.kbg .slides .deck{max-width:340px;margin:8px auto 0}}
 .kbg .deck-frame{position:relative;overflow:hidden;border-radius:var(--kr-r);background:var(--n);aspect-ratio:4/5;touch-action:pan-y;box-shadow:var(--kr-shadow)}
 .kbg .deck-track{display:flex;height:100%;transition:transform .35s ease}
 .kbg .deck-slide{flex:0 0 100%;height:100%}
@@ -298,9 +300,9 @@ SLIDE_ALTS = [
 ]
 
 
-TOOL_HEAD = ('<link rel="stylesheet" href="/kai-tool.css?v=20261202a">'
+TOOL_HEAD = ('<link rel="stylesheet" href="/kai-tool.css?v=20261202b">'
              '<script>document.documentElement.classList.add(\'kt-js\')</script>'
-             '<script defer src="/kai-tool.js?v=20261202a"></script><!--KT-->')
+             '<script defer src="/kai-tool.js?v=20261202b"></script><!--KT-->')
 
 
 def esc_pre(s):
@@ -363,11 +365,12 @@ def page(ed):
     a('<section class="hero" id="top" aria-labelledby="bg-h1"><div>\n<p class="kick">What the AI!? presents</p>\n')
     a('<h1 id="bg-h1">The 10-Minute <span class="mk">Brain Gym</span></h1>\n')
     a('<p class="hook">\u201cI don\u2019t want my brain to become an unemployed organ.\u201d</p>\n')
-    a('<p class="lede"><b>Train your brain. Not just your AI.</b> You already have an AI assistant. Now give yourself a sparring partner. Seven ten-minute exercises that make you question, create, remember and decide for yourself, with AI pushing back instead of filling in.</p>\n')
-    a('<ul class="kt-meta" aria-label="At a glance"><li>10 minutes a day</li><li>7 days, 7 skills</li><li class="warm">Think, spar, recall</li></ul>\n')
-    a('<div class="btns"><a class="btn" href="#builder">Build my 10-minute workout</a><a class="btn ghost" href="#plan">See the seven exercises</a></div>\n')
-    a('<p class="small">All seven workouts free. No sign-up. Works with the AI you already use.</p>\n</div>\n')
-    a('<figure class="deck" aria-label="The 10-Minute Brain Gym in 11 slides">\n<div class="deck-frame" id="deck-frame" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Slide viewer. Use the left and right arrow keys.">\n<div class="deck-track" id="deck-track">\n')
+    a('<p class="lede"><b>Train your brain. Not just your AI.</b> Seven ten-minute workouts where AI pushes back instead of filling in.</p>\n')
+    a('<ul class="kt-meta" aria-label="At a glance"><li>Free, no sign-up</li><li>10 minutes a day</li><li>7 skills</li><li class="warm">Any AI</li></ul>\n')
+    a('<div class="btns"><a class="btn" href="#builder">Build my 10-minute workout</a></div>\n</div>\n</section>\n')
+    D = []
+    a, a0 = D.append, a
+    a('<section class="slides" id="slides" aria-labelledby="bg-sl-h"><h2 id="bg-sl-h">The post in 11 slides</h2>\n<figure class="deck" aria-label="The 10-Minute Brain Gym in 11 slides">\n<div class="deck-frame" id="deck-frame" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Slide viewer. Use the left and right arrow keys.">\n<div class="deck-track" id="deck-track">\n')
     for i, alt in enumerate(alts, 1):
         lazy = i > 1
         s = "s%02d" % i
@@ -376,30 +379,17 @@ def page(ed):
         else:
             a('<div class="deck-slide" aria-hidden="false"><picture><source type="image/webp" srcset="slides/%s.webp"><img src="slides/%s.jpg" alt="%s" width="1080" height="1350" fetchpriority="high"></picture></div>\n' % (s, s, E(alt)))
     a('</div></div>\n<div class="deck-nav"><button type="button" id="deck-prev" aria-label="Previous slide">\u2190</button><span class="deck-count" id="deck-count" aria-live="polite">Slide 1 of %d</span><button type="button" id="deck-next" aria-label="Next slide">\u2192</button></div>\n</figure>\n</section>\n' % len(alts))
+    a = a0
+    deck_html = "".join(D)
 
     a('<nav class="kt-jump" aria-label="On this page" style="--kt-pad:var(--kr-g)"><ol>'
-      '<li><a href="#progress">Your progress</a></li>'
-      '<li><a href="#how"><b>1</b>How it works</a></li>'
-      '<li><a href="#builder"><b>2</b>Build a workout</a></li>'
-      '<li><a href="#plan"><b>3</b>The 7-day plan</a></li>'
-      '<li><a href="#why">Why it works</a></li>'
-      '<li><a href="#master">Master prompt</a></li>'
+      '<li><a href="#builder"><b>1</b>Build a workout</a></li>'
+      '<li><a href="#how"><b>2</b>How it works</a></li>'
+      '<li><a href="#plan"><b>3</b>7-day plan</a></li>'
+      '<li><a href="#slides">The slides</a></li>'
+      '<li><a href="#why">The evidence</a></li>'
       '<li><a href="#faq">Questions</a></li>'
       '</ol></nav>\n')
-
-    # tracker
-    a('<section class="track card" id="progress" aria-labelledby="bg-track-h">\n<div class="track-head"><h2 id="bg-track-h">Your weekly workout</h2><span><b id="bg-count">0 of 7 workouts completed</b> <span class="small" id="bg-pct">0%</span></span></div>\n')
-    a('<div class="bar" id="bg-bar-wrap" role="progressbar" aria-label="Workouts completed" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><i id="bg-bar"></i></div>\n<ol class="tiles">\n')
-    for d in days:
-        a('<li><a class="tile" id="tile-%d" href="#day-%d"><b>Day %d</b><span>%s</span><em>10 min</em></a></li>\n' % (d["n"], d["n"], d["n"], E(d["skill"])))
-    a('</ol>\n<p class="allset" id="bg-allset" hidden>Seven days done. Your brain is back on the payroll.</p>\n')
-    a('<div class="track-foot"><span class="small">Saved in this browser only. No account.</span><button type="button" class="linkbtn" data-reset>Reset my seven-day plan</button></div>\n<p class="msg" id="bg-track-msg" role="status"></p>\n</section>\n')
-
-    # how
-    a('<section id="how" aria-labelledby="bg-how-h"><div class="how">\n<div><p class="kick">One rule</p><h2 id="bg-how-h">How a workout works: <span style="white-space:nowrap">2-5-3</span></h2>\n')
-    a('<ul class="steps"><li><b>Think.</b> Before you open the chat, put your own answer on the page.</li><li><b>Spar.</b> Paste the prompt. Your AI questions you and makes you defend it.</li><li><b>Recall.</b> Chat out of sight. Say what you learned in your own words, then come back for feedback.</li></ul>\n')
-    a('<p class="scale">Five minutes? Run it 1-3-1. Thirty? Run it 6-15-9.</p></div>\n')
-    a('<div class="tl" role="img" aria-label="A ten-minute timeline: 2 minutes think, 5 minutes spar, 3 minutes recall"><div class="t"><b>2</b><span>min think</span></div><div class="s"><b>5</b><span>min spar with AI</span></div><div class="r"><b>3</b><span>min recall, chat closed</span></div></div>\n</div></section>\n')
 
     # builder
     a('<section id="builder" aria-labelledby="bg-b-h"><p class="kick">The workout builder</p><h2 id="bg-b-h">Build your first workout</h2>\n<p class="sub">Pick a skill. Bring a real problem. Get a prompt written for it.</p>\n<div class="builder">\n')
@@ -418,6 +408,20 @@ def page(ed):
     a(more_html("b", ed["newsletter_url"]))
     a('</div></div>\n</div>\n<p class="timer"><b>Timer note.</b> Set your own timer for each round. Your AI can\u2019t keep time. It waits until you type \u201cnext\u201d.</p>\n</section>\n')
 
+    # how
+    a('<section id="how" aria-labelledby="bg-how-h"><div class="how">\n<div><p class="kick">One rule</p><h2 id="bg-how-h">How a workout works: <span style="white-space:nowrap">2-5-3</span></h2>\n')
+    a('<ul class="steps"><li><b>Think.</b> Before you open the chat, put your own answer on the page.</li><li><b>Spar.</b> Paste the prompt. Your AI questions you and makes you defend it.</li><li><b>Recall.</b> Chat out of sight. Say what you learned in your own words, then come back for feedback.</li></ul>\n')
+    a('<p class="scale">Five minutes? Run it 1-3-1. Thirty? Run it 6-15-9.</p></div>\n')
+    a('<div class="tl" role="img" aria-label="A ten-minute timeline: 2 minutes think, 5 minutes spar, 3 minutes recall"><div class="t"><b>2</b><span>min think</span></div><div class="s"><b>5</b><span>min spar with AI</span></div><div class="r"><b>3</b><span>min recall, chat closed</span></div></div>\n</div></section>\n')
+
+    # tracker
+    a('<section class="track card" id="progress" aria-labelledby="bg-track-h">\n<div class="track-head"><h2 id="bg-track-h">Your weekly workout</h2><span><b id="bg-count">0 of 7 workouts completed</b> <span class="small" id="bg-pct">0%</span></span></div>\n')
+    a('<div class="bar" id="bg-bar-wrap" role="progressbar" aria-label="Workouts completed" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><i id="bg-bar"></i></div>\n<ol class="tiles">\n')
+    for d in days:
+        a('<li><a class="tile" id="tile-%d" href="#day-%d"><b>Day %d</b><span>%s</span><em>10 min</em></a></li>\n' % (d["n"], d["n"], d["n"], E(d["skill"])))
+    a('</ol>\n<p class="allset" id="bg-allset" hidden>Seven days done. Your brain is back on the payroll.</p>\n')
+    a('<div class="track-foot"><span class="small">Saved in this browser only. No account.</span><button type="button" class="linkbtn" data-reset>Reset my seven-day plan</button></div>\n<p class="msg" id="bg-track-msg" role="status"></p>\n</section>\n')
+
     # plan
     a('<section id="plan" aria-labelledby="bg-plan-h"><p class="kick">Seven days. Seven skills.</p><h2 id="bg-plan-h">Your seven-day plan</h2>\n<p class="sub">One skill a day. Bring a real task, not a made-up test. Tap a day to open its workout.</p>\n<div class="days">\n')
     for d in days:
@@ -431,19 +435,22 @@ def page(ed):
         a('</div></details>\n')
     a('</div>\n</section>\n')
 
+    a(deck_html)
+
     # why + research
     a('<section id="why" aria-labelledby="bg-why-h"><div class="why"><div><p class="kick">Why this exists</p><h2 id="bg-why-h">AI can make us think differently, not just faster.</h2></div>\n<div>')
+    a('<p><b>Same AI. Different rules.</b> The goal is not to use less of it. It is to stay in the room while it works.</p></div></div>\n')
+    a('<details class="kt-acc kt-more" data-kt="brain-gym-research"><summary><span class="kt-sum">Read the research<small>Two studies, with source cards</small></span></summary><div class="kt-body">')
     a('<p>When Microsoft Research and Carnegie Mellon surveyed 319 knowledge workers, more confidence in AI went with less critical thinking, and more confidence in oneself went with more.</p>')
     a('<p>A school maths experiment published in PNAS points at the fix. Students who practised with a standard chatbot scored 17% lower on a later exam, taken without AI, than students who never had it. Students whose AI was set up as a tutor, with safeguards, largely avoided that penalty.</p>')
-    a('<p><b>Same AI. Different rules.</b> The goal is not to use less of it. It is to stay in the room while it works.</p></div></div>\n')
-    a('<h3 style="margin-top:28px">The research, as source cards</h3><p class="small">Every figure was checked against the paper or its official page. Open a card for the details and the link.</p>\n<div class="cards3">\n')
+    a('<h3 style="margin-top:20px">The research, as source cards</h3><p class="small">Every figure was checked against the paper or its official page. Open a card for the details and the link.</p>\n<div class="cards3">\n')
     for r in ed["research"]:
         a('<details class="src card"><summary><span class="chk">Checked 1 Dec 2026</span><b>%s</b><strong>%s</strong><span class="small">%s</span><span class="open" aria-hidden="true">Read the finding</span></summary>' % (E(r["org"]), E(r["title"]), E(r["venue"])))
         a('<div class="sb"><p>%s</p><p class="cav">%s</p><p><a href="%s" target="_blank" rel="noopener">%s</a></p></div></details>\n' % (E(r["body"]), E(r["caveat"]), r["url"], E(r["label"])))
-    a('</div>\n</section>\n')
+    a('</div></div></details>\n</section>\n')
 
     # master
-    a('<section id="master" aria-labelledby="bg-m-h"><p class="kick">For any skill</p><h2 id="bg-m-h">The master prompt</h2>\n<p class="sub">The one prompt behind the builder. Paste it straight into ChatGPT, Claude or Grok and it coaches you through any of the seven skills. It asks for your skill, topic and time first.</p>\n')
+    a('<section id="master" aria-labelledby="bg-m-h"><p class="kick">For any skill</p><h2 id="bg-m-h">The master prompt</h2>\n<p class="sub">The one prompt behind the builder. It asks for your skill, topic and time first.</p>\n')
     a('<div class="card"><div class="ph"><b>Master prompt</b><button type="button" class="btn sm" id="copy-master">Copy prompt</button></div><div class="kt-fold" data-prompt="master"><pre class="pr" id="p-master" tabindex="0" aria-label="Master prompt text">%s</pre><button type="button" class="kt-fold-btn" aria-expanded="false" aria-controls="p-master">Show the full prompt</button></div></div><p class="msg" id="msg-master" role="status" aria-live="polite"></p>\n</section>\n' % esc_pre(master))
 
     # faq
