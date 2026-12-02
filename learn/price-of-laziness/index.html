@@ -256,20 +256,19 @@
  .pol .card{padding:16px}
 }
 </style>
-<link rel="stylesheet" href="/site.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Display:ital,wght@0,500;1,500&display=swap"><link rel="stylesheet" href="/kai-refresh.css?v=20261209b"><!--KR--><script defer src="/kai-analytics.js?v=20261209c"></script><link rel="stylesheet" href="/kai-tool.css?v=20261202b"><script>document.documentElement.classList.add('kt-js')</script><script defer src="/kai-tool.js?v=20261202b"></script><!--KT--></head>
+<link rel="stylesheet" href="/site.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Display:ital,wght@0,500;1,500&display=swap"><link rel="stylesheet" href="/kai-refresh.css?v=20261209d"><!--KR--><script defer src="/kai-analytics.js?v=20261209d"></script><link rel="stylesheet" href="/kai-tool.css?v=20261202c"><script>document.documentElement.classList.add('kt-js')</script><script defer src="/kai-tool.js?v=20261202c"></script><!--KT--></head>
 <body>
 <div class="s1">
-<header class="kn-header"><div class="kn-bar"><a class="kn-brand" href="/">kunalai<b>.</b>in</a><nav class="kn-nav" aria-label="Main"><a href="/explore.html">Explore</a><a href="/collections.html">Collections</a><a href="/learn/" aria-current="page">Learn</a><a href="/brain-gym/">Brain Gym</a><a href="/favourites.html">♡ Saved</a><a href="/about.html">About</a></nav></div></header>
+<header class="kn-header"><div class="kn-bar"><a class="kn-brand" href="/">kunalai<b>.</b>in</a><button class="kn-menu" type="button" aria-expanded="false" aria-controls="kn-nav">Menu</button><nav class="kn-nav" id="kn-nav" aria-label="Main"><a href="/explore.html">Explore</a><a href="/collections.html">Collections</a><a href="/learn/" aria-current="page">Learn</a><a href="/brain-gym/">Brain Gym</a><a href="/favourites.html">♡ Saved</a><a href="/about.html">About</a></nav></div></header>
 <main class="pol kt">
 <div class="wrap">
 <nav class="crumb" aria-label="Breadcrumb"><a href="/learn/">Learn by doing</a> / The Price of Laziness</nav>
 
 <section class="intro" id="shock">
 <div class="intro-kicker">
-<p class="kick">The Price of Laziness</p>
 <h1>There&rsquo;s a <em>Mercedes</em> in your shopping cart.</h1>
 <p class="lede"><b>It&rsquo;s hiding behind &#8377;70. AI can help you find it.</b></p>
-<ul class="kt-meta" aria-label="At a glance"><li>For anyone who orders in often</li><li>Two minutes</li><li>A savings calculator</li><li class="warm">Free, any AI chat</li></ul>
+<ul class="kt-meta" aria-label="At a glance"><li>Two minutes</li><li>A savings calculator</li><li class="warm">Free, any AI chat</li></ul>
 </div>
 <div class="hero-media">
 <figure class="vidwrap" id="watch">
@@ -284,17 +283,13 @@ Sorry, your browser cannot play this video. You can <a href="/learn/price-of-laz
 </div>
 <div class="intro-copy">
 <div class="smarter" id="smarter">
-<p class="kick">Two free AI prompts</p>
-<h2 id="smarter-h">Copy a prompt. Find your Mercedes.</h2>
+<h2 id="smarter-h">What are you about to buy?</h2>
 <div class="kt-builder" id="buy-prompt" data-kt-builder="buy" data-src="prompt-buy">
-<p class="kick">Prompt 01</p>
-<h3 id="buy-h" class="kt-bh">The Great Shopping Cart Challenge</h3>
 <div class="kt-bgrid"><div>
 <div class="kt-chips" role="group" aria-label="Example lists"><button type="button" class="kt-chip" data-kt-chip="Milk, eggs, bread, atta 5 kg, toor dal 1 kg, onions, tomatoes, coriander" data-for="buy-list" data-name="weekly">This week&rsquo;s groceries</button><button type="button" class="kt-chip" data-kt-chip="Rice 10 kg, cooking oil 5 L, detergent, toothpaste, bath soap four-pack" data-for="buy-list" data-name="monthly">Monthly restock</button><button type="button" class="kt-chip" data-kt-chip="Chips, cold drinks, paneer, ice cream, paper plates" data-for="buy-list" data-name="party">Party tonight</button></div>
-<div class="kt-field"><label class="kt-label" for="buy-list">Your shopping list</label><textarea class="kt-input" id="buy-list" rows="3" maxlength="600" placeholder="Type your list, or tap an example" data-kt-slot="[paste your shopping list here]"></textarea></div>
-<div class="kt-act"><button class="btn" type="button" id="copy-buy" data-kt-build>Build &amp; copy my prompt</button><p class="kt-disc">It tells you where and when to buy each item.</p></div>
+<div class="kt-field"><label class="kt-label sr" for="buy-list">Your shopping list</label><textarea class="kt-input" id="buy-list" rows="3" maxlength="600" placeholder="Type your list, or tap an example" data-kt-slot="[paste your shopping list here]"></textarea></div>
+<div class="kt-act"><button class="btn" type="button" id="copy-buy" data-kt-build>Build &amp; copy my prompt</button><p class="kt-disc">It tells you where and when to buy each item. Runs in your browser; nothing you type is sent or stored.</p></div>
 <p class="kt-msg" id="stat-buy" role="status" aria-live="polite"></p>
-<p class="kt-private">Runs in your browser. Nothing you type is sent or stored.</p>
 </div><div>
 <p class="kt-prevhead">Your prompt <span>Updates as you type</span></p>
 <div class="kt-fold" data-prompt="buy"><pre class="prompt" id="prompt-buy" tabindex="0">BEFORE YOU PRESS BUY
@@ -593,7 +588,7 @@ Start with Step 1 now.</pre><button type="button" class="kt-fold-btn" aria-expan
 </section>
 </div>
 </main>
-<section class="kr-fb" data-kr-feedback="price-of-laziness" data-title="The Price of Laziness" aria-labelledby="kr-fb-h"><div class="kr-fb-in"><div class="kr-fb-q"><h2 id="kr-fb-h">Was this useful?</h2><div class="kr-fb-btns" role="group" aria-label="Rate this tool"><button type="button" data-fb="yes" aria-pressed="false">Yes, useful</button><button type="button" data-fb="no" aria-pressed="false">Not yet</button></div></div><form class="kr-fb-form" novalidate><label for="kr-fb-t">Tell me what to build next</label><div class="kr-fb-row"><textarea id="kr-fb-t" maxlength="600" rows="2" placeholder="One line is plenty. What should I build or fix next?"></textarea><button type="submit" class="kr-fb-send" data-fb-send>Send</button></div><input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none"><p class="kr-fb-note"><span><span data-fb-count>600</span> characters left.</span> No sign-up and no email address needed. Your note is emailed to me. Please leave out personal details.</p><p class="kr-fb-status" role="status" aria-live="polite" data-fb-status></p></form></div></section><script defer src="/kai-feedback.js?v=20261209c"></script><!--KRFB--><nav class="kn-guide-more" aria-label="More from Kunal"><div class="kn-foot"><a href="/built/">Things I've built</a><a href="/today/">Today</a><a href="/check/">The Check</a><a href="/jobs/">Your job</a><a href="/newsletter/">Newsletter</a><a href="/human-line/">The Human Line</a></div></nav><!--KRMORE--><footer class="s103"><div class="s104">
+<section class="kr-fb" data-kr-feedback="price-of-laziness" data-title="The Price of Laziness" aria-labelledby="kr-fb-h"><div class="kr-fb-in"><div class="kr-fb-q"><h2 id="kr-fb-h">Was this useful?</h2><div class="kr-fb-btns" role="group" aria-label="Rate this tool"><button type="button" data-fb="yes" aria-pressed="false">Yes, useful</button><button type="button" data-fb="no" aria-pressed="false">Not yet</button></div></div><form class="kr-fb-form" novalidate><label for="kr-fb-t">Tell me what to build next</label><div class="kr-fb-row"><textarea id="kr-fb-t" maxlength="600" rows="2" placeholder="One line is plenty. What should I build or fix next?"></textarea><button type="submit" class="kr-fb-send" data-fb-send>Send</button></div><input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none"><p class="kr-fb-note"><span><span data-fb-count>600</span> characters left.</span> No sign-up and no email address needed. Your note is emailed to me. Please leave out personal details.</p><p class="kr-fb-status" role="status" aria-live="polite" data-fb-status></p></form></div></section><script defer src="/kai-feedback.js?v=20261209d"></script><!--KRFB--><nav class="kn-guide-more" aria-label="More from Kunal"><div class="kn-foot"><a href="/built/">Things I've built</a><a href="/today/">Today</a><a href="/check/">The Check</a><a href="/jobs/">Your job</a><a href="/newsletter/">Newsletter</a><a href="/human-line/">The Human Line</a></div></nav><!--KRMORE--><footer class="s103"><div class="s104">
 <span>&copy; 2026 Kunal Mukherjee &middot; Views are my own &middot; <a class="foot" href="mailto:kunalai.in@gmail.com">Email</a> &middot; <a class="foot" href="https://www.linkedin.com/in/kunal--mukherjee/" target="_blank" rel="noopener">LinkedIn</a> &middot; <a class="foot" href="https://x.com/mukherjee_kunal" target="_blank" rel="noopener">X</a> &middot; <a class="foot" href="/feed.xml">RSS</a></span>
 <span><a class="foot" href="/about/">About</a> · <a class="foot" href="/explore/">Field guide</a> · <a class="foot" href="/privacy.html">Privacy</a> · <a class="foot" href="#" data-cookie-settings>Cookie settings</a> · Made in Mumbai</span>
 </div></footer>
