@@ -245,7 +245,7 @@ A free 3-minute check for marketing and brand teams by Kunal Mukherjee. Ten ever
 
 ## Learn by doing (source: https://kunalai.in/learn/)
 
-New: [Raise a Curious Kid with AI](https://kunalai.in/learn/plan-a-kids-video-journey/), two free AI prompts that turn video time with a child into a curated adventure.
+New: [The Buffett Check](https://kunalai.in/learn/think-like-buffett/), a free prompt that applies Warren Buffett's principles to your money decision. Also new: [Raise a Curious Kid with AI](https://kunalai.in/learn/plan-a-kids-video-journey/), two free AI prompts that turn video time with a child into a curated adventure.
 
 New: [The Price of Laziness](https://kunalai.in/learn/price-of-laziness/), a free quick commerce calculator and the Great Indian Shopping Audit prompt.
 
