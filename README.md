@@ -18,6 +18,7 @@ The personal site of Kunal Mukherjee, Human + AI Strategist for marketing and br
 | /newsletter/ | built by the robot | What the AI!? archive, from `newsletter/links.txt` |
 | /learn/ | `learn/index.html` | Learn by doing: 45 tasks, Prompt Guru and Prompt Master |
 | /brain-gym/ | built by `scripts/build_brain_gym.py` | The 10-Minute Brain Gym, a permanent tool. Copy and prompts live in `data/brain-gym/core.json`; a new edition (leaders, students, kids) is a new JSON file with its own `path`. Run `python scripts/build_brain_gym.py` after editing. /learn/brain-gym/ redirects here. |
+| /built/ | built by `scripts/build_built.py` | Things I've built: one block per tool, prompt set, newsletter and site. Edit `data/built.json`, then run `python scripts/build_built.py`. The same file feeds the Featured tools strip on the homepage (the 10 items with a `rank`) and the newsletter block. |
 | /privacy.html | `privacy.html` | Privacy |
 | /404.html | `404.html` | Not-found page |
 
@@ -54,3 +55,10 @@ The robot (`scripts/build.py`, run by `.github/workflows/daily.yml`) rewrites `/
 
 Shared design tokens, the unified header and footer, and the card and layout refinements live in `kai-refresh.css`.
 `scripts/kr_shell.py` stamps the shared head (fonts, stylesheet), header and footer onto every page and is idempotent. `build.py` and `build_kai.py` call it, so generated pages keep the same shell.
+
+## Analytics and feedback
+
+- `kai-analytics.js` loads on every page (added by `scripts/kr_shell.py`). It is off until the constant `GC` is set to a GoatCounter site code. It forwards the events the pages already raise with `track()`, counts clicks on `[data-kr-ev]` elements and any "Copy prompt" button on pages without their own `track()`. No cookies; Do Not Track is honoured.
+- The "Was this useful?" block (`kai-feedback.js`) is stamped by `kr_shell.py` on the pages listed in its `FEEDBACK` map. Notes are emailed through FormSubmit; the first note triggers a one-time activation email to the site mailbox. The plan and the weekly read are in the agent notes (`site-tracking-plan.md`).
+- The homepage strip and newsletter block sit between `<!--KR-TOOLS-->` and `<!--KR-NEWS-->` markers in `index.html`; do not edit between them by hand, edit `data/built.json`.
+- The push filter in `.github/workflows/daily.yml` does not cover `built/**`, `brain-gym/**`, `kai-*.js` or `kai-refresh.css`. Run the "Daily update" workflow by hand (workflow_dispatch) after merging changes that only touch those.

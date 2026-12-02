@@ -12,7 +12,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CSS_VERSION = "20261208a"
+CSS_VERSION = "20261209b"
+JS_VERSION = "20261209b"
 
 FONT_HREF = ("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400"
              "&family=Noto+Serif+Display:ital,wght@0,500;1,500&display=swap")
@@ -21,6 +22,7 @@ HEAD_BLOCK = (
     '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
     '<link rel="stylesheet" href="' + FONT_HREF + '">'
     '<link rel="stylesheet" href="/kai-refresh.css?v=' + CSS_VERSION + '"><!--KR-->'
+    '<script defer src="/kai-analytics.js?v=' + JS_VERSION + '"></script>'
 )
 
 NAV = [
@@ -32,7 +34,7 @@ NAV = [
     ("About", "/about.html", "about"),
 ]
 MORE = [
-    ("Today", "/today/"), ("The Check", "/check/"), ("Your job", "/jobs/"),
+    ("Things I've built", "/built/"), ("Today", "/today/"), ("The Check", "/check/"), ("Your job", "/jobs/"),
     ("Newsletter", "/newsletter/"), ("The Human Line", "/human-line/"),
 ]
 
@@ -44,6 +46,8 @@ def kind_of(rel):
         return "learn"
     if rel == "about.html":
         return "about"
+    if rel == "built/index.html":
+        return "built"
     if rel == "the-human-line/index.html":
         return None
     if "/" not in rel or rel.startswith("kai/"):
@@ -128,7 +132,7 @@ def apply_shell(page, rel):
     if kind is None:
         return page
     if "<!--KR-->" in page:
-        return _page_specific(refresh_nav(page, rel), rel)
+        return _page_specific(refresh_shared(refresh_nav(page, rel), rel), rel)
     active = active_of(rel)
     page = head_inject(page, kind)
     if kind in ("home", "lib"):
@@ -167,7 +171,7 @@ def apply_shell(page, rel):
         if "kn-header" not in page:
             raise SystemExit("learn header anchor not found")
         page = page.replace('<main id="app"></main>', '<main id="app"></main>' + guide_more_html(), 1)
-    return _page_specific(page, rel)
+    return _page_specific(refresh_shared(page, rel), rel)
 
 
 def refresh_nav(page, rel):
@@ -175,6 +179,60 @@ def refresh_nav(page, rel):
     page = re.sub(r'<nav class="kn-nav" aria-label="Main">.*?</nav>', lambda m: nav_html(active_of(rel)), page, count=1)
     page = re.sub(r'<footer class="kn-footer">.*?</footer>', lambda m: footer_html(), page, count=1, flags=re.S)
     page = re.sub(r'/kai-refresh\.css\?v=[0-9a-z]+', '/kai-refresh.css?v=' + CSS_VERSION, page)
+    return page
+
+
+# Pages that carry the "Was this useful?" block: repo path -> (slug, title)
+FEEDBACK = {
+    "brain-gym/index.html": ("brain-gym", "The 10-Minute Brain Gym"),
+    "learn/think-like-buffett/index.html": ("think-like-buffett", "Think like Buffett: The Buffett Check"),
+    "learn/price-of-laziness/index.html": ("price-of-laziness", "The Price of Laziness"),
+    "learn/plan-a-kids-video-journey/index.html": ("curious-kid", "Raise a Curious Kid with AI"),
+    "learn/index.html": ("learn-by-doing", "Learn by doing"),
+    "check/index.html": ("human-line-check", "The Human Line Check"),
+    "jobs/index.html": ("jobs", "Will your job exist?"),
+}
+
+
+def feedback_html(slug, title):
+    t = title.replace('"', "&quot;")
+    return (
+        '<section class="kr-fb" data-kr-feedback="%(s)s" data-title="%(t)s" aria-labelledby="kr-fb-h"><div class="kr-fb-in">'
+        '<div class="kr-fb-q"><h2 id="kr-fb-h">Was this useful?</h2>'
+        '<div class="kr-fb-btns" role="group" aria-label="Rate this tool">'
+        '<button type="button" data-fb="yes" aria-pressed="false">Yes, useful</button>'
+        '<button type="button" data-fb="no" aria-pressed="false">Not yet</button></div></div>'
+        '<form class="kr-fb-form" novalidate><label for="kr-fb-t">Tell me what to build next</label>'
+        '<div class="kr-fb-row"><textarea id="kr-fb-t" maxlength="600" rows="2" '
+        'placeholder="One line is plenty. What should I build or fix next?"></textarea>'
+        '<button type="submit" class="kr-fb-send" data-fb-send>Send</button></div>'
+        '<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">'
+        '<p class="kr-fb-note"><span><span data-fb-count>600</span> characters left.</span> '
+        'No sign-up and no email address needed. Your note is emailed to me. Please leave out personal details.</p>'
+        '<p class="kr-fb-status" role="status" aria-live="polite" data-fb-status></p></form></div></section>'
+        '<script defer src="/kai-feedback.js?v=' + JS_VERSION + '"></script><!--KRFB-->'
+    ) % {"s": slug, "t": t}
+
+
+def refresh_shared(page, rel):
+    """Idempotent upgrades for pages that already carry the shell: css version, analytics script,
+    the footer link lists and the feedback block."""
+    if "<!--KR-->" not in page:
+        return page
+    page = re.sub(r"/kai-refresh\.css\?v=[0-9a-z]+", "/kai-refresh.css?v=" + CSS_VERSION, page)
+    if "/kai-analytics.js" not in page:
+        page = page.replace("<!--KR-->", "<!--KR--><script defer src=\"/kai-analytics.js?v=" + JS_VERSION + "\"></script>", 1)
+    page = re.sub(r"/kai-analytics\.js\?v=[0-9a-z]+", "/kai-analytics.js?v=" + JS_VERSION, page)
+    page = re.sub(r'<footer class="kn-footer">[\s\S]*?</footer>', lambda m: footer_html(), page)
+    page = re.sub(r'<nav class="kn-guide-more"[\s\S]*?</nav><!--KRMORE-->', lambda m: guide_more_html(), page)
+    if rel in FEEDBACK and "<!--KRFB-->" not in page:
+        block = feedback_html(*FEEDBACK[rel])
+        anchor = '<nav class="kn-guide-more"' if '<nav class="kn-guide-more"' in page else '<footer class="kn-footer">'
+        if anchor not in page:
+            raise SystemExit("no feedback anchor in " + rel)
+        page = page.replace(anchor, block + anchor, 1)
+    elif rel in FEEDBACK:
+        page = re.sub(r"/kai-feedback\.js\?v=[0-9a-z]+", "/kai-feedback.js?v=" + JS_VERSION, page)
     return page
 
 
