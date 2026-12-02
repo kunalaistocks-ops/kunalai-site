@@ -1,47 +1,47 @@
 {
  "whats": {
-  "AT&T, AWS Bring On-Demand Private Cloud Connectivity to Support Enterprise AI Workloads": "Easier private cloud connections mean companies can scale AI projects faster without heavy upfront network setup.",
-  "HPE and Deliverance AI train up autonomous agents": "Training autonomous agents at this scale signals more routine business tasks may soon run with less human steering.",
-  "Anthropic says its AI hasn’t broken current encryption standards": "This public statement offers some reassurance to managers worried about AI tools threatening current data security methods.",
-  "The WPI Conversation: A blueprint for an ‘AI-native’ business": "A blueprint for redesigning a business around AI gives leaders a reference point as they plan their own changes.",
-  "'Frenemies' could sneak up on Nvidia's AI business, investor says": "A warning about shifting competition reminds managers that today's AI hardware leaders may face new rivals soon."
+  "AWS Focuses on Enterprise AI": "AWS is focusing on enterprise AI, so managers may hear more AI pitches aimed at large businesses like theirs.",
+  "Forget tokens: how AWS and enterprises are shifting AI ROI to real business metrics": "Companies are moving from counting tokens to tracking real business results, a smart way for you to judge any AI spend.",
+  "The unfolding Jensen Huang scandal: a timeline": "A scandal involving Jensen Huang is being tracked in a timeline, a reminder to read the facts before you react.",
+  "AWS CEO: AI Agents Reshaping Business, New Possibilities": "AWS's CEO says AI agents are reshaping business, so it is worth learning what agents could do for your team.",
+  "India, U.S. and eight other nations sign declaration to safeguard AI supply chains": "India, the U.S. and eight other nations signed a declaration on AI supply chains, a sign that governments now watch how AI is delivered."
  },
  "term": {
-  "term": "AI content labelling",
-  "def": "Rules that require platforms or creators to mark content made or altered by AI tools, so viewers know it is not fully human made."
+  "term": "Token",
+  "def": "A token is a small chunk of text, often a word or part of a word, that an AI model reads and writes. Many AI tools charge by the number of tokens used."
  },
  "prompt": {
-  "for": "Legal",
-  "prompt": "Draft a short disclosure note stating that [content type] was created using AI tools, suitable for posting under India's IT Rules, 2026."
+  "for": "Leadership",
+  "prompt": "Act as a finance partner. I want to measure the business value of [AI tool] in my [team]. Suggest five simple metrics, like time saved or errors reduced, and how to track each."
  },
  "quiz": [
   {
-   "q": "The Verge reports that Anthropic says its AI has not broken current encryption standards.",
+   "q": "SiliconANGLE reports that AWS and enterprises are shifting AI ROI toward real business metrics instead of counting tokens.",
    "a": true,
-   "why": "This directly restates what The Verge reported about Anthropic's statement."
+   "why": "Judging AI by business results, not usage counts, helps managers see whether a tool is worth the money."
   },
   {
-   "q": "The Times of India reports that Sam Altman said he loves technological acceleration on the same day Dario Amodei called for AI curbs.",
+   "q": "News On AIR reports that India, the U.S. and eight other nations signed a declaration to safeguard AI supply chains.",
    "a": true,
-   "why": "This directly restates the reported headline from The Times of India."
+   "why": "This restates the headline. It shows governments are paying attention to how AI is built and delivered."
   },
   {
-   "q": "AI models can sometimes sound confident while giving a wrong answer.",
-   "a": true,
-   "why": "AI tools generate likely sounding text, which is not always factually correct, so checking important answers still matters."
-  },
-  {
-   "q": "An AI system has to be retrained from scratch every time someone asks it a new question.",
+   "q": "If you ask an AI tool politely, it will always give you a correct answer.",
    "a": false,
-   "why": "Trained models answer new questions using what they already learned, without retraining for each query."
+   "why": "AI can sound confident and still be wrong. Always check important facts before you use them."
   },
   {
-   "q": "Buying an AI tool automatically guarantees better business results.",
+   "q": "An AI tool already knows everything about your company's internal documents and plans.",
    "a": false,
-   "why": "Results depend on how well the tool fits the task and how people use it, not just owning the tool."
+   "why": "AI only knows what it was trained on or what you share with it. Give it context, and check your company's data rules first."
+  },
+  {
+   "q": "A clear prompt with specific context usually gets a better answer from AI than a vague one.",
+   "a": true,
+   "why": "AI works from the words you give it. Details like your goal, your audience and the format you want improve the result."
   }
  ],
  "source": "ai",
- "date": "2026-12-01",
- "model": "claude-sonnet-5"
+ "date": "2026-12-02",
+ "model": "claude-sonnet-5-5"
 }
