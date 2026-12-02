@@ -28,6 +28,7 @@ Kunal Mukherjee is a Human + AI Strategist for marketing and brand teams, based 
 - [Explore prompts](https://kunalai.in/explore.html): 1,100 real-world prompts. Filter by 12 buckets and subcategory. This is not the field guide.
 - [Collections](https://kunalai.in/collections.html): prompts grouped by role, from gifts and family to work, business, home, school and learning.
 - [Saved prompts](https://kunalai.in/favourites.html): prompts saved in this browser.
+- [The 10-Minute Brain Gym](https://kunalai.in/brain-gym/): a free, permanent thinking tool by Kunal Mukherjee. Seven ten-minute workouts, one a day, for reasoning, critical thinking, creativity, memory, curiosity, judgement and communication. Every workout follows one rule, 2-5-3: 2 minutes thinking alone, 5 sparring with AI, 3 recalling with the chat closed. Includes a workout builder, seven copyable prompts, a master prompt, a weekly tracker saved in the browser and research source cards. No sign-up. Works with ChatGPT, Claude, Grok or any AI chat.
 - [About the prompt library](https://kunalai.in/about.html): short page in the prompt library. The full bio is still https://kunalai.in/about/.
 - [The Price of Laziness](https://kunalai.in/learn/price-of-laziness/): one Mumbai basket of 13 products priced across 7 quick commerce apps (third-party October 2026 data), a free calculator with savings goals and a shareable result card, the weekly Before you press Buy prompt and the monthly Great Indian Shopping Audit prompt. Part of Learn by doing.
 <!-- PROMPT-LIST -->
@@ -1158,6 +1159,9 @@ The Human Line by Kunal Mukherjee is a framework for marketing and brand teams d
 - A rule above the score: spend, hiring, pricing, legal and public statements always need a named human, whatever the score.
 - A sign-off: "Draw the line."
 Not the same as: other frameworks, projects and companies use the words "human line" for different ideas. Structured definition: https://kunalai.in/human-line/ (DefinedTerm markup).
+
+## The 10-Minute Brain Gym
+The 10-Minute Brain Gym (https://kunalai.in/brain-gym/) is a free, permanent tool on kunalai.in by Kunal Mukherjee, from his What the AI!? series. It turns any AI chat assistant into a sparring partner instead of an answer machine. Each workout takes ten minutes and follows one rule, 2-5-3: 2 minutes thinking alone, 5 minutes sparring with AI, 3 minutes recalling with the chat closed (1-3-1 for five minutes, 6-15-9 for thirty). Seven skills, one a day: reasoning, critical thinking, creativity, memory, curiosity, judgement and communication. The prompt is assembled in the browser; the topic and progress stay in the visitor's browser. It is a practice routine, not a clinically validated programme, and it promises no cognitive improvement. Research cited on the page: Microsoft Research and Carnegie Mellon, CHI 2025 (survey of 319 knowledge workers, self-reported, an association only); MIT Media Lab, "Your Brain on ChatGPT" (arXiv preprint); Wharton and Penn, PNAS 2025 (high-school maths). The old address kunalai.in/learn/brain-gym/ redirects to it.
 
 ## Learn by doing
 Learn by doing is free, hands-on AI practice by Kunal Mukherjee. Instead of watching lessons, you pick a real task from your work or your life and do it with any AI assistant, step by step. Three parts: 45 guided tasks (At work: marketing, sales, HR, finance, managers, founders, teachers. In my life: travel, money, home, learning, health, celebrations), Prompt Guru for everyday prompts, and Prompt Master, a 20-step prompt course.

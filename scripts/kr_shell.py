@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CSS_VERSION = "20261202a"
+CSS_VERSION = "20261208a"
 
 FONT_HREF = ("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400"
              "&family=Noto+Serif+Display:ital,wght@0,500;1,500&display=swap")
@@ -27,6 +27,7 @@ NAV = [
     ("Explore", "/explore.html", "explore"),
     ("Collections", "/collections.html", "collections"),
     ("Learn", "/learn/", "learn"),
+    ("Brain Gym", "/brain-gym/", "braingym"),
     ("\u2661 Saved", "/favourites.html", "saved"),
     ("About", "/about.html", "about"),
 ]
@@ -57,6 +58,8 @@ def active_of(rel):
         return "explore"
     if rel.startswith(("collections.html", "collection-")):
         return "collections"
+    if rel.startswith("brain-gym/"):
+        return "braingym"
     if rel.startswith("learn/"):
         return "learn"
     if rel.startswith("favourites.html"):
@@ -125,7 +128,7 @@ def apply_shell(page, rel):
     if kind is None:
         return page
     if "<!--KR-->" in page:
-        return _page_specific(page, rel)
+        return _page_specific(refresh_nav(page, rel), rel)
     active = active_of(rel)
     page = head_inject(page, kind)
     if kind in ("home", "lib"):
@@ -165,6 +168,14 @@ def apply_shell(page, rel):
             raise SystemExit("learn header anchor not found")
         page = page.replace('<main id="app"></main>', '<main id="app"></main>' + guide_more_html(), 1)
     return _page_specific(page, rel)
+
+
+def refresh_nav(page, rel):
+    """Pages already carrying the shell get the current NAV (main nav and footer), so a new entry reaches every page."""
+    page = re.sub(r'<nav class="kn-nav" aria-label="Main">.*?</nav>', lambda m: nav_html(active_of(rel)), page, count=1)
+    page = re.sub(r'<footer class="kn-footer">.*?</footer>', lambda m: footer_html(), page, count=1, flags=re.S)
+    page = re.sub(r'/kai-refresh\.css\?v=[0-9a-z]+', '/kai-refresh.css?v=' + CSS_VERSION, page)
+    return page
 
 
 def _page_specific(page, rel):
