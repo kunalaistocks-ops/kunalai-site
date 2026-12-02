@@ -4148,8 +4148,8 @@
   "sha": "6976f2668cf22f2786126a0ae76037a28733e5a4"
  },
  "learn/index.html": {
-  "date": "2026-12-01",
-  "sha": "d550dd8fd3e3df432aaf6ef5e14f3572b9dd890e"
+  "date": "2026-12-02",
+  "sha": "cec5fa2568489f8908aa9fc91b32c28e8678fc76"
  },
  "learn/plan-a-kids-video-journey/index.html": {
   "date": "2026-12-01",
@@ -4158,6 +4158,10 @@
  "learn/price-of-laziness/index.html": {
   "date": "2026-12-01",
   "sha": "79fb3d212fb7a910c521e95bac058e70207afa48"
+ },
+ "learn/think-like-buffett/index.html": {
+  "date": "2026-12-02",
+  "sha": "ece50db994216b3486b3313168d967c288a2afb4"
  },
  "newsletter/index.html": {
   "date": "2026-11-24",
@@ -4569,6 +4573,6 @@
  },
  "today/index.html": {
   "date": "2026-12-02",
-  "sha": "2562be182d1fecf9f395faf31f7ec72d665987df"
+  "sha": "dd6c72766067f0ac824247d6b52df18f06f9b17b"
  }
 }
