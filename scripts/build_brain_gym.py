@@ -30,16 +30,18 @@ CSS = r"""
 .kbg .crumb a{color:var(--acc)}
 .kbg h1,.kbg h2{font-family:var(--kr-display)!important;font-weight:500;letter-spacing:-.015em;color:var(--kr-ink)}
 .kbg h1{font-size:clamp(40px,6vw,68px);line-height:1.04;margin:10px 0 18px}
-.kbg h1 .mk{background:linear-gradient(transparent 12%,var(--y) 12%,var(--y) 90%,transparent 90%);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone;font-family:var(--kr-display)!important;white-space:nowrap}
+.kbg h1 .mk{font-family:var(--kr-display)!important}
 .kbg h2{font-size:clamp(30px,3.6vw,42px);line-height:1.1;margin:0 0 12px}
 .kbg h3{font-size:20px!important;line-height:1.25;margin:0 0 6px;font-weight:700}
-.kbg .kick{margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--acc)}
+.kbg .kick{margin:0;font-size:14px;letter-spacing:0;font-weight:400;color:var(--mute)}
 .kbg .hook{font-family:var(--kr-display)!important;font-style:italic;font-size:clamp(21px,2.4vw,27px);line-height:1.3;margin:0 0 14px;color:var(--kr-ink)}
 .kbg .lede{font-size:19px;max-width:58ch;margin:0 0 12px}
 .kbg .sub{color:var(--mute);max-width:62ch;margin:0 0 22px}
 .kbg .small{font-size:14px;color:var(--mute)}
 .kbg section{padding:var(--kr-gap) 0 0}
 .kbg .hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:center;padding-top:28px}
+.kbg .hook{display:none}
+@media(max-width:899px){.kbg h1{font-size:30px;line-height:1.15;margin:6px 0 12px}.kbg h2{font-size:24px;line-height:1.2}.kbg .lede{font-size:17px;line-height:1.5;margin:0}.kbg .sub{font-size:15px;margin:0 0 16px}.kbg .hero{padding-top:8px}.kbg .crumb{padding-top:8px}.kbg section{padding-top:28px}}
 .kbg .btns{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 14px}
 .kbg .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:12px;border:1px solid var(--acc);background:var(--acc);color:#fff;font:700 16px/1.2 var(--kr-sans);text-decoration:none;cursor:pointer}
 .kbg .btn:hover{background:var(--kr-accent-d);border-color:var(--kr-accent-d)}
@@ -51,15 +53,23 @@ CSS = r"""
 /* slide viewer */
 .kbg .deck{margin:0}
 .kbg .hero{grid-template-columns:minmax(0,1fr)!important}.kbg .hero>div{max-width:760px}
-.kbg .slides .deck{max-width:380px;margin-top:8px}@media(max-width:640px){.kbg .slides .deck{max-width:340px;margin:8px auto 0}}
-.kbg .deck-frame{position:relative;overflow:hidden;border-radius:var(--kr-r);background:var(--n);aspect-ratio:4/5;touch-action:pan-y;box-shadow:var(--kr-shadow)}
-.kbg .deck-track{display:flex;height:100%;transition:transform .35s ease}
-.kbg .deck-slide{flex:0 0 100%;height:100%}
+.kbg .hero.kt-flow1>*{min-width:0}
+.kbg .hero.kt-flow1>div,.kbg .hero.kt-flow1>.hcta{max-width:none}
+.kbg .deck{margin:20px 0 0}
+.kbg .hcta{margin:16px 0 0}
+.kbg .hcta .btn{display:flex;width:100%;box-sizing:border-box}
+.kbg .kt-cap{margin:8px 0 0;text-align:center;font-size:14px;line-height:1.4;color:var(--mute)}
+@media(min-width:900px){.kbg .hero.kt-flow1{grid-template-columns:minmax(0,1fr) 400px!important;grid-template-areas:"copy deck" "cta deck";column-gap:56px;row-gap:0;align-items:start}.kbg .hero.kt-flow1>div:first-child{grid-area:copy}.kbg .hero.kt-flow1>.deck{grid-area:deck;margin:4px 0 0;position:sticky;top:16px}.kbg .hero.kt-flow1>.hcta{grid-area:cta;align-self:start}.kbg .hcta .btn{display:inline-flex;width:auto;min-width:280px}.kbg .hcta+.kt-cap,.kbg .kt-cap{text-align:left}}
+@media(max-width:899px){.kbg .crumb{display:none}}
+@media(max-width:640px){.kbg .tiles,.kbg .tl{display:none!important}.kbg details.day>summary{padding:12px 44px 12px 16px!important}.kbg details.day .dt{font-size:19px!important;line-height:1.25}}
+.kbg .deck-frame{position:relative;overflow:hidden;background:none;touch-action:pan-y}
+.kbg .deck-track{display:flex;gap:10px;transition:transform .35s ease}
+.kbg .deck-slide{flex:0 0 86%;min-width:0;aspect-ratio:1080/1350;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--n)}
 .kbg .deck-slide img{display:block;width:100%;height:100%;object-fit:cover}
-.kbg .deck-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.kbg .deck-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}.kbg .deck-slide img{-webkit-user-drag:none;user-select:none}
 .kbg .deck-nav button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--kr-surface);font:700 18px/1 var(--kr-sans);color:var(--kr-ink);cursor:pointer}
 .kbg .deck-nav button:disabled{opacity:.4;cursor:default}
-.kbg .deck-count{font-size:14px;color:var(--mute)}
+.kbg .deck-count{font-size:14px;font-weight:700;color:var(--kr-ink)}
 /* tracker */
 .kbg .track{padding:24px;margin-top:var(--kr-gap)}
 .kbg .track-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px}
@@ -115,7 +125,7 @@ CSS = r"""
 /* days */
 .kbg .days{display:grid;gap:20px}
 .kbg .day{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px;padding:26px;scroll-margin-top:110px}
-.kbg .day .dn{font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--acc);margin:0 0 6px}
+.kbg .day .dn{font-size:14px;letter-spacing:0;font-weight:700;color:var(--acc);margin:0 0 6px}
 .kbg .day h3{font-family:var(--kr-display)!important;font-weight:500!important;font-size:30px!important;line-height:1.12;margin:0 0 4px}
 .kbg .day.is-done{border-color:var(--acc)}
 .kbg details.day{display:block;padding:0;overflow:hidden}
@@ -153,7 +163,7 @@ CSS = r"""
 .kbg details.src{padding:0}
 .kbg details.src summary{list-style:none;cursor:pointer;padding:18px 20px;min-height:44px}
 .kbg details.src summary::-webkit-details-marker{display:none}
-.kbg details.src summary .chk{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:700;margin-bottom:6px}
+.kbg details.src summary .chk{display:block;font-size:14px;letter-spacing:0;color:var(--mute);font-weight:400;margin-bottom:6px}
 .kbg details.src summary b{display:block;font-size:15px;color:var(--acc)}
 .kbg details.src summary strong{display:block;font-size:18px;line-height:1.3;margin:4px 0}
 .kbg details.src summary .small{display:block}
@@ -170,12 +180,12 @@ CSS = r"""
 .kbg .faq details p{margin:0;padding:0 20px 18px}
 .kbg .closing{margin-top:var(--kr-gap);padding:40px 28px;text-align:center;background:var(--n);color:#fff;border-radius:var(--kr-r)}
 .kbg .closing h2{color:#fff;max-width:24ch;margin:0 auto 18px}
-.kbg .closing .btns{justify-content:center}
+.kbg .closing .btns{justify-content:center}.kbg .closing .nlcap{margin:0;color:#CFE0D6;font-size:14px}
 .kbg .closing .btn{background:var(--y);border-color:var(--y);color:var(--n)}
 .kbg .closing .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
 .kbg .guard{font-size:14px;color:var(--mute);margin:22px 0 0;text-align:center}
 .kbg .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media(max-width:960px){.kbg .hero,.kbg .how,.kbg .builder,.kbg .why{grid-template-columns:minmax(0,1fr);gap:28px}.kbg .deck{max-width:460px}.kbg .cards3{grid-template-columns:1fr}.kbg .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:960px){.kbg .hero,.kbg .how,.kbg .builder,.kbg .why{grid-template-columns:minmax(0,1fr);gap:28px}.kbg .cards3{grid-template-columns:1fr}.kbg .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:640px){.kbg{font-size:16px}.kbg .day{grid-template-columns:1fr;gap:14px;padding:20px}.kbg details.day{padding:0}.kbg details.day>summary{padding:16px 48px 16px 18px}.kbg details.day>summary::after{right:20px}.kbg details.day .dt{font-size:22px}.kbg details.day .dbody{padding:2px 18px 20px}.kbg .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.kbg .tiles li:last-child{grid-column:1/-1}.kbg .track,.kbg .bform{padding:18px}.kbg .tile{min-height:72px;padding:10px 12px}.kbg .tl{height:150px}.kbg .tl b{font-size:34px}.kbg .closing{padding:32px 18px}}
 @media(prefers-reduced-motion:reduce){.kbg .deck-track,.kbg .bar i{transition:none}}
 """
@@ -186,7 +196,7 @@ var D=JSON.parse(document.getElementById('bg-data').textContent);
 var KEY='kbg:'+D.edition+':v1';
 var $=function(id){return document.getElementById(id)};
 // Analytics: only these keys are ever sent. The topic is never passed to track().
-var ALLOWED={prompt:1,day:1,skill:1,minutes:1,source:1,edition:1,count:1};
+var ALLOWED={prompt:1,day:1,skill:1,minutes:1,source:1,edition:1,count:1,from:1,to:1,via:1,series:1,issue:1,of:1,post_from:1,post_to:1};
 function ev(name,props){var o={edition:D.edition};if(props)for(var k in props){if(ALLOWED[k])o[k]=props[k]}if(window.track)window.track(name,o)}
 function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||'{}');s.done=s.done||{};return s}catch(e){return{done:{}}}}
 function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
@@ -265,16 +275,16 @@ document.querySelectorAll('[data-reset]').forEach(function(b){b.addEventListener
  var frame=$('deck-frame'),track=$('deck-track');if(!frame)return;
  var slides=[].slice.call(track.children),n=slides.length,i=0,sx=0,sy=0,drag=false,prevB=$('deck-prev'),nextB=$('deck-next'),cnt=$('deck-count');
  function ld(k){var s=slides[k];if(!s)return;s.querySelectorAll('[data-src]').forEach(function(im){im.src=im.getAttribute('data-src');im.removeAttribute('data-src')});s.querySelectorAll('[data-srcset]').forEach(function(so){so.srcset=so.getAttribute('data-srcset');so.removeAttribute('data-srcset')})}
- function go(k){if(k<0||k>=n)return;i=k;track.style.transform='translateX('+(-100*i)+'%)';slides.forEach(function(s,j){s.setAttribute('aria-hidden',j===i?'false':'true')});ld(i+1);cnt.textContent='Slide '+(i+1)+' of '+n;prevB.disabled=i===0;nextB.disabled=i===n-1}
- ld(1);prevB.addEventListener('click',function(){go(i-1)});nextB.addEventListener('click',function(){go(i+1)});
+ var ORIG=[1,2,3,5,11];function place(){var w=slides[0].offsetWidth,off=Math.min(i*(w+10),Math.max(0,track.scrollWidth-frame.clientWidth));track.style.transform='translateX('+(-off)+'px)'}window.addEventListener('resize',place);
+ function go(k,via){if(k<0||k>=n)return;var from=i;i=k;place();slides.forEach(function(s,j){s.setAttribute('aria-hidden',j===i?'false':'true')});ld(i+1);cnt.textContent=(i+1)+' / '+n;prevB.disabled=i===0;nextB.disabled=i===n-1;if(via&&from!==i)ev('carousel_swipe',{from:from+1,to:i+1,via:via,series:'wtai',issue:'brain-gym',of:n,post_from:ORIG[from],post_to:ORIG[i]})}
+ ld(1);prevB.addEventListener('click',function(){go(i-1,'arrow')});nextB.addEventListener('click',function(){go(i+1,'arrow')});
  frame.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'&&e.button!==0)return;drag=true;sx=e.clientX;sy=e.clientY});
- frame.addEventListener('pointerup',function(e){if(!drag)return;drag=false;var dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))go(i+(dx<0?1:-1))});
+ frame.addEventListener('pointerup',function(e){if(!drag)return;drag=false;var dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))go(i+(dx<0?1:-1),'swipe')});
  frame.addEventListener('pointercancel',function(){drag=false});
- frame.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){e.preventDefault();go(i-1)}if(e.key==='ArrowRight'){e.preventDefault();go(i+1)}});
+ frame.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){e.preventDefault();go(i-1,'key')}if(e.key==='ArrowRight'){e.preventDefault();go(i+1,'key')}});
  go(0);
 })();
 update();render();
-(function(){var fo=0;for(var i=1;i<=7;i++){if(!S.done[i]){fo=i;break}}if(fo&&!/^#day-/.test(location.hash))$('day-'+fo).open=true})();
 })();
 """
 
@@ -300,9 +310,9 @@ SLIDE_ALTS = [
 ]
 
 
-TOOL_HEAD = ('<link rel="stylesheet" href="/kai-tool.css?v=20261202b">'
+TOOL_HEAD = ('<link rel="stylesheet" href="/kai-tool.css?v=20261202d">'
              '<script>document.documentElement.classList.add(\'kt-js\')</script>'
-             '<script defer src="/kai-tool.js?v=20261202b"></script><!--KT-->')
+             '<script defer src="/kai-tool.js?v=20261202d"></script><!--KT-->')
 
 
 def esc_pre(s):
@@ -361,38 +371,24 @@ def page(ed):
     a(kr_shell.header_html("braingym"))
     a('\n<main class="kbg kt" id="main">\n<div class="w">\n<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / Brain Gym</nav>\n')
 
-    # hero
-    a('<section class="hero" id="top" aria-labelledby="bg-h1"><div>\n<p class="kick">What the AI!? presents</p>\n')
+    # hero: core idea, the 5-slide deck, one button and the caption
+    KEEP = [1, 2, 3, 5, 11]
+    a('<section class="hero kt-flow1" id="top" aria-labelledby="bg-h1"><div>\n<p class="kick">What the AI!? presents</p>\n')
     a('<h1 id="bg-h1">The 10-Minute <span class="mk">Brain Gym</span></h1>\n')
-    a('<p class="hook">\u201cI don\u2019t want my brain to become an unemployed organ.\u201d</p>\n')
-    a('<p class="lede"><b>Train your brain. Not just your AI.</b> Seven ten-minute workouts where AI pushes back instead of filling in.</p>\n')
-    a('<ul class="kt-meta" aria-label="At a glance"><li>Free, no sign-up</li><li>10 minutes a day</li><li>7 skills</li><li class="warm">Any AI</li></ul>\n')
-    a('<div class="btns"><a class="btn" href="#builder">Build my 10-minute workout</a></div>\n</div>\n</section>\n')
-    D = []
-    a, a0 = D.append, a
-    a('<section class="slides" id="slides" aria-labelledby="bg-sl-h"><h2 id="bg-sl-h">The post in 11 slides</h2>\n<figure class="deck" aria-label="The 10-Minute Brain Gym in 11 slides">\n<div class="deck-frame" id="deck-frame" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Slide viewer. Use the left and right arrow keys.">\n<div class="deck-track" id="deck-track">\n')
-    for i, alt in enumerate(alts, 1):
-        lazy = i > 1
-        s = "s%02d" % i
-        if lazy:
-            a('<div class="deck-slide" aria-hidden="true"><picture><source type="image/webp" data-srcset="slides/%s.webp"><img data-src="slides/%s.jpg" alt="%s" width="1080" height="1350" decoding="async"></picture></div>\n' % (s, s, E(alt)))
+    a('<p class="lede">Train your brain, not just your AI. Seven ten-minute workouts where AI pushes back instead of filling in.</p>\n</div>\n')
+    a('<figure class="deck" aria-label="The 10-Minute Brain Gym, a 5-slide preview of the 11-slide post.">\n<div class="deck-frame" id="deck-frame" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Slide viewer. Use the left and right arrow keys.">\n<div class="deck-track" id="deck-track">\n')
+    for k, orig in enumerate(KEEP, 1):
+        alt = alts[orig - 1]
+        sn = "s%02d" % orig
+        if k > 1:
+            a('<div class="deck-slide" aria-hidden="true"><picture><source type="image/webp" data-srcset="slides/%s.webp"><img data-src="slides/%s.jpg" alt="%s" width="1080" height="1350" decoding="async"></picture></div>\n' % (sn, sn, E(alt)))
         else:
-            a('<div class="deck-slide" aria-hidden="false"><picture><source type="image/webp" srcset="slides/%s.webp"><img src="slides/%s.jpg" alt="%s" width="1080" height="1350" fetchpriority="high"></picture></div>\n' % (s, s, E(alt)))
-    a('</div></div>\n<div class="deck-nav"><button type="button" id="deck-prev" aria-label="Previous slide">\u2190</button><span class="deck-count" id="deck-count" aria-live="polite">Slide 1 of %d</span><button type="button" id="deck-next" aria-label="Next slide">\u2192</button></div>\n</figure>\n</section>\n' % len(alts))
-    a = a0
-    deck_html = "".join(D)
-
-    a('<nav class="kt-jump" aria-label="On this page" style="--kt-pad:var(--kr-g)"><ol>'
-      '<li><a href="#builder"><b>1</b>Build a workout</a></li>'
-      '<li><a href="#how"><b>2</b>How it works</a></li>'
-      '<li><a href="#plan"><b>3</b>7-day plan</a></li>'
-      '<li><a href="#slides">The slides</a></li>'
-      '<li><a href="#why">The evidence</a></li>'
-      '<li><a href="#faq">Questions</a></li>'
-      '</ol></nav>\n')
+            a('<div class="deck-slide" aria-hidden="false"><picture><source type="image/webp" srcset="slides/%s.webp"><img src="slides/%s.jpg" alt="%s" width="1080" height="1350" fetchpriority="high"></picture></div>\n' % (sn, sn, E(alt)))
+    a('</div></div>\n<div class="deck-nav"><button type="button" id="deck-prev" aria-label="Previous slide">\u2190</button><span class="deck-count" id="deck-count" aria-live="polite">1 / %d</span><button type="button" id="deck-next" aria-label="Next slide">\u2192</button></div>\n</figure>\n' % len(KEEP))
+    a('<div class="hcta"><a class="btn" href="#builder">Build my 10-minute workout</a><p class="kt-cap">Free. No sign-up. Any AI.</p></div>\n</section>\n')
 
     # builder
-    a('<section id="builder" aria-labelledby="bg-b-h"><p class="kick">The workout builder</p><h2 id="bg-b-h">Build your first workout</h2>\n<p class="sub">Pick a skill. Bring a real problem. Get a prompt written for it.</p>\n<div class="builder">\n')
+    a('<section id="builder" aria-labelledby="bg-b-h"><h2 id="bg-b-h">Build your first workout</h2>\n<p class="sub">Pick a skill. Bring a real problem. Get a prompt written for it.</p>\n<div class="builder">\n')
     a('<form class="bform card" id="bg-form" novalidate>\n<fieldset><legend>How long do you have?</legend><div class="chips">')
     for t in ed["times"]:
         a('<label class="chip"><input type="radio" name="bg-time" value="%d"%s><span>%d min</span></label>' % (t["min"], " checked" if t["min"] == 10 else "", t["min"]))
@@ -409,7 +405,7 @@ def page(ed):
     a('</div></div>\n</div>\n<p class="timer"><b>Timer note.</b> Set your own timer for each round. Your AI can\u2019t keep time. It waits until you type \u201cnext\u201d.</p>\n</section>\n')
 
     # how
-    a('<section id="how" aria-labelledby="bg-how-h"><div class="how">\n<div><p class="kick">One rule</p><h2 id="bg-how-h">How a workout works: <span style="white-space:nowrap">2-5-3</span></h2>\n')
+    a('<section id="how" aria-labelledby="bg-how-h"><div class="how">\n<div><h2 id="bg-how-h">How a workout works: <span style="white-space:nowrap">2-5-3</span></h2>\n')
     a('<ul class="steps"><li><b>Think.</b> Before you open the chat, put your own answer on the page.</li><li><b>Spar.</b> Paste the prompt. Your AI questions you and makes you defend it.</li><li><b>Recall.</b> Chat out of sight. Say what you learned in your own words, then come back for feedback.</li></ul>\n')
     a('<p class="scale">Five minutes? Run it 1-3-1. Thirty? Run it 6-15-9.</p></div>\n')
     a('<div class="tl" role="img" aria-label="A ten-minute timeline: 2 minutes think, 5 minutes spar, 3 minutes recall"><div class="t"><b>2</b><span>min think</span></div><div class="s"><b>5</b><span>min spar with AI</span></div><div class="r"><b>3</b><span>min recall, chat closed</span></div></div>\n</div></section>\n')
@@ -423,7 +419,7 @@ def page(ed):
     a('<div class="track-foot"><span class="small">Saved in this browser only. No account.</span><button type="button" class="linkbtn" data-reset>Reset my seven-day plan</button></div>\n<p class="msg" id="bg-track-msg" role="status"></p>\n</section>\n')
 
     # plan
-    a('<section id="plan" aria-labelledby="bg-plan-h"><p class="kick">Seven days. Seven skills.</p><h2 id="bg-plan-h">Your seven-day plan</h2>\n<p class="sub">One skill a day. Bring a real task, not a made-up test. Tap a day to open its workout.</p>\n<div class="days">\n')
+    a('<section id="plan" aria-labelledby="bg-plan-h"><h2 id="bg-plan-h">Your seven-day plan</h2>\n<p class="sub">One skill a day. Bring a real task, not a made-up test. Tap a day to open its workout.</p>\n<div class="days">\n')
     for d in days:
         n = d["n"]
         a('<details class="day card" id="day-%d" data-kt="brain-gym-day-%d"><summary><span class="dhd"><span class="dn">Day %d / %s</span><span class="dt" id="day-%d-h">%s</span></span><span class="dstate" id="dstate-%d">Not done yet</span></summary>\n<div class="dbody"><ol class="rounds">\n' % (n, n, n, E(d["skill"]), n, E(d["title"]), n))
@@ -435,23 +431,20 @@ def page(ed):
         a('</div></details>\n')
     a('</div>\n</section>\n')
 
-    a(deck_html)
-
-    # why + research
-    a('<section id="why" aria-labelledby="bg-why-h"><div class="why"><div><p class="kick">Why this exists</p><h2 id="bg-why-h">AI can make us think differently, not just faster.</h2></div>\n<div>')
-    a('<p><b>Same AI. Different rules.</b> The goal is not to use less of it. It is to stay in the room while it works.</p></div></div>\n')
-    a('<details class="kt-acc kt-more" data-kt="brain-gym-research"><summary><span class="kt-sum">Read the research<small>Two studies, with source cards</small></span></summary><div class="kt-body">')
+    # more: evidence and master prompt as folded rows
+    a('<section id="more-info" aria-labelledby="bg-why-h"><h2 id="bg-why-h">Behind the workouts</h2>\n<div class="kt-lessons">\n')
+    a('<details class="kt-acc" id="why" data-kt="brain-gym-why"><summary><span class="kt-sum"><span>AI can make us think differently, not just faster</span><small>Same AI. Different rules. The research, as source cards.</small></span></summary><div class="kt-body">')
+    a('<p><b>Same AI. Different rules.</b> The goal is not to use less of it. It is to stay in the room while it works.</p>')
     a('<p>When Microsoft Research and Carnegie Mellon surveyed 319 knowledge workers, more confidence in AI went with less critical thinking, and more confidence in oneself went with more.</p>')
     a('<p>A school maths experiment published in PNAS points at the fix. Students who practised with a standard chatbot scored 17% lower on a later exam, taken without AI, than students who never had it. Students whose AI was set up as a tutor, with safeguards, largely avoided that penalty.</p>')
     a('<h3 style="margin-top:20px">The research, as source cards</h3><p class="small">Every figure was checked against the paper or its official page. Open a card for the details and the link.</p>\n<div class="cards3">\n')
     for r in ed["research"]:
         a('<details class="src card"><summary><span class="chk">Checked 1 Dec 2026</span><b>%s</b><strong>%s</strong><span class="small">%s</span><span class="open" aria-hidden="true">Read the finding</span></summary>' % (E(r["org"]), E(r["title"]), E(r["venue"])))
         a('<div class="sb"><p>%s</p><p class="cav">%s</p><p><a href="%s" target="_blank" rel="noopener">%s</a></p></div></details>\n' % (E(r["body"]), E(r["caveat"]), r["url"], E(r["label"])))
-    a('</div></div></details>\n</section>\n')
-
-    # master
-    a('<section id="master" aria-labelledby="bg-m-h"><p class="kick">For any skill</p><h2 id="bg-m-h">The master prompt</h2>\n<p class="sub">The one prompt behind the builder. It asks for your skill, topic and time first.</p>\n')
-    a('<div class="card"><div class="ph"><b>Master prompt</b><button type="button" class="btn sm" id="copy-master">Copy prompt</button></div><div class="kt-fold" data-prompt="master"><pre class="pr" id="p-master" tabindex="0" aria-label="Master prompt text">%s</pre><button type="button" class="kt-fold-btn" aria-expanded="false" aria-controls="p-master">Show the full prompt</button></div></div><p class="msg" id="msg-master" role="status" aria-live="polite"></p>\n</section>\n' % esc_pre(master))
+    a('</div></div></details>\n')
+    a('<details class="kt-acc" id="master" data-kt="brain-gym-master"><summary><span class="kt-sum"><span id="bg-m-h">The master prompt</span><small>The one prompt behind the builder. It asks for your skill, topic and time first.</small></span></summary><div class="kt-body">')
+    a('<div class="ph"><b>Master prompt</b><button type="button" class="btn sm" id="copy-master">Copy prompt</button></div><div class="kt-fold" data-prompt="master"><pre class="pr" id="p-master" tabindex="0" aria-label="Master prompt text">%s</pre><button type="button" class="kt-fold-btn" aria-expanded="false" aria-controls="p-master">Show the full prompt</button></div><p class="msg" id="msg-master" role="status" aria-live="polite"></p>' % esc_pre(master))
+    a('</div></details>\n</div>\n</section>\n')
 
     # faq
     a('<section id="faq" aria-labelledby="bg-faq-h"><h2 id="bg-faq-h">Questions people ask</h2>\n<div class="faq">\n')
@@ -459,9 +452,9 @@ def page(ed):
         a('<details class="card"><summary>%s</summary><p>%s</p></details>\n' % (E(f["q"]), E(f["a"])))
     a('</div>\n</section>\n')
 
-    # closing
+    # closing: one next step
     a('<section class="closing" aria-labelledby="bg-c-h"><h2 id="bg-c-h">Your AI gets an upgrade every few months. Give your own thinking ten minutes a day.</h2>\n')
-    a('<div class="btns"><a class="btn" href="#builder">Build today\u2019s workout</a><button type="button" class="btn ghost" data-reset>Reset my seven-day plan</button></div></section>\n')
+    a('<div class="btns"><a class="btn" data-subscribe href="%s" target="_blank" rel="noopener">Get What the AI!? free</a></div><p class="nlcap">One short idea on using AI well, every Saturday.</p></section>\n' % ed["newsletter_url"])
     a('<p class="guard">The timings and exercises are practice suggestions, not a clinically validated training programme. Educational only. Your topic and progress stay in your browser.</p>\n')
     a('</div>\n</main>\n')
     a(kr_shell.footer_html())

@@ -48,22 +48,23 @@ html[data-kr] .kn-header a:focus-visible,html[data-kr] .kn-header button:focus-v
 .kn-nav a{display:inline-flex;align-items:center;min-height:var(--kr-tap);padding:0 14px;border-radius:999px;font:700 15px/1 var(--kr-sans);color:var(--kr-ink);text-decoration:none;white-space:nowrap}
 .kn-nav a:hover{background:#ECE9DF;color:var(--kr-ink)}
 .kn-nav a[aria-current="page"]{background:var(--kr-tint);color:var(--kr-accent-d)}
+.kn-menu{display:none}
+/* Phone and tablet header: one row, the logo and a Menu button. The links, and the search where a page has one, open under it. */
 @media(max-width:900px){
   .kn-header{position:static}
-  .kn-bar{flex-wrap:wrap;gap:4px 12px;padding-top:8px;padding-bottom:10px;min-height:0}
-  .kn-brand{font-size:24px}
-  .kn-nav{order:2;flex:1 1 auto;margin-left:0;justify-content:flex-end;overflow-x:auto;scrollbar-width:none;max-width:100%}
-  .kn-nav::-webkit-scrollbar{display:none}
-  .kn-nav a{padding:0 10px}
-  .kn-search{order:3;flex:1 1 100%;max-width:none}
+  .kn-bar{flex-wrap:wrap;gap:0 12px;padding-top:6px;padding-bottom:6px;min-height:56px;align-items:center}
+  .kn-brand{flex:1 1 auto;min-height:44px;font-size:22px}
+  .kn-menu{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--kr-border);border-radius:10px;background:transparent;color:var(--kr-ink);font:700 15px/1 var(--kr-sans);cursor:pointer}
+  .kn-menu::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+  .kn-header.is-open .kn-menu::after{transform:rotate(-135deg) translateY(-2px)}
+  .kn-search{display:none;order:3;flex:1 0 100%;max-width:none;margin:4px 0 8px}
+  .kn-nav{display:none;order:4;flex:1 0 100%;flex-direction:column;align-items:stretch;gap:0;margin:0 0 6px;max-width:none;overflow:visible}
+  .kn-header.is-open .kn-search{display:flex}
+  .kn-header.is-open .kn-nav{display:flex}
+  .kn-nav a{min-height:48px;padding:0 4px;border-radius:0;border-top:1px solid var(--kr-border);font-size:17px}
+  .kn-nav a[aria-current="page"]{background:transparent;color:var(--kr-accent-d);box-shadow:inset 3px 0 0 var(--kr-accent);padding-left:12px}
 }
-@media(max-width:420px){
-  .kn-nav{flex:1 0 100%;justify-content:space-between;order:2;margin:0 -4px;max-width:none}
-  .kn-nav a{padding:0 2px;font-size:13px}
-  .kn-brand{flex:1 0 100%}
-}
-/* Six nav items (Brain Gym added 8 Dec 2026): on the narrowest phones the nav wraps instead of scrolling. */
-@media(max-width:374px){.kn-nav{flex-wrap:wrap;justify-content:center;column-gap:6px;overflow:visible}}
+@media(max-width:380px){.kn-brand{font-size:21px}}
 
 /* ---------- Shared footer ---------- */
 .kn-footer,.kn-guide-more{background:transparent;color:var(--kr-muted);font:400 14px/1.55 var(--kr-sans);margin-top:var(--kr-gap);border-top:1px solid var(--kr-border)}
@@ -464,3 +465,11 @@ html[data-kr="built"] body{background:var(--kr-canvas);color:var(--kr-ink);font-
 .kr-fb-status a{color:var(--kr-accent-d);text-decoration:underline}
 @media(max-width:760px){.kr-fb-in{grid-template-columns:1fr;padding:20px 18px}.kr-fb-row{flex-direction:column}.kr-fb-send{width:100%}}
 @media(prefers-reduced-motion:reduce){.kr-tool,.kr-b,.kr-tool-go i,.kr-b-go i{transition:none}.kr-tool:hover,.kr-b:hover{transform:none}}
+
+/* ---------- Calm pass (Dec 2026): one eyebrow style, plain breadcrumbs ----------
+   Small bold labels above headings share one look: no wide tracking, no forced caps.
+   The site's colours, fonts and layouts are unchanged. */
+html[data-kr] :is(.s14,.s59,.s63,.s68,.s51,.s91,.nx-kick,.eyebrow,.kr-eyebrow,.kr-news-eyebrow,.kick,.pmk,.dk,.tcode,.nl-tag,.nl-cfoot,.td-flag,.td-for,.kr-tool-tag,.kr-tool-new,.kr-b-tag,.kr-b-badge,.kr-b-kind,.ynbt-series-inline,.kt-prevhead,.dn,.chk){letter-spacing:.02em!important;text-transform:none!important;font-size:14px;font-weight:700}
+html[data-kr] .crumb,html[data-kr] .crumb a{letter-spacing:0;text-transform:none;font-weight:400}
+html[data-kr] th{letter-spacing:0;text-transform:none}
+html[data-kr="learn"] .kick{border:0;box-shadow:none;background:none;padding:0;border-radius:0}

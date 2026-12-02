@@ -12,8 +12,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CSS_VERSION = "20261209b"
-JS_VERSION = "20261209c"
+CSS_VERSION = "20261209d"
+JS_VERSION = "20261209d"
 
 FONT_HREF = ("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400"
              "&family=Noto+Serif+Display:ital,wght@0,500;1,500&display=swap")
@@ -92,12 +92,17 @@ def active_of(rel):
     return ""
 
 
+# Mobile header: logo and one Menu button (a disclosure). Desktop hides the button and shows the nav.
+MENU_BTN = '<button class="kn-menu" type="button" aria-expanded="false" aria-controls="kn-nav">Menu</button>'
+NAV_RE = r'(?:<button class="kn-menu"[^>]*>[^<]*</button>)?<nav class="kn-nav"[^>]*aria-label="Main">.*?</nav>'
+
+
 def nav_html(active):
     out = []
     for label, href, key in NAV:
         cur = ' aria-current="page"' if key == active else ""
         out.append('<a href="%s"%s>%s</a>' % (href, cur, label))
-    return '<nav class="kn-nav" aria-label="Main">' + "".join(out) + "</nav>"
+    return MENU_BTN + '<nav class="kn-nav" id="kn-nav" aria-label="Main">' + "".join(out) + "</nav>"
 
 
 def search_html(mode, placeholder):
@@ -242,7 +247,7 @@ def apply_shell(page, rel):
 
 def refresh_nav(page, rel):
     """Pages already carrying the shell get the current NAV (main nav and footer), so a new entry reaches every page."""
-    page = re.sub(r'<nav class="kn-nav" aria-label="Main">.*?</nav>', lambda m: nav_html(active_of(rel)), page, count=1)
+    page = re.sub(NAV_RE, lambda m: nav_html(active_of(rel)), page, count=1)
     page = re.sub(r'<footer class="kn-footer">.*?</footer>', lambda m: footer_html(rel), page, count=1, flags=re.S)
     page = re.sub(r'/kai-refresh\.css\?v=[0-9a-z]+', '/kai-refresh.css?v=' + CSS_VERSION, page)
     return page

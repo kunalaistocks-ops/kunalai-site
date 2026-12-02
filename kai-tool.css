@@ -219,3 +219,110 @@ textarea.kt-input{min-height:72px;resize:vertical}
 .art .kt-acc+.kt-acc{margin-top:10px}
 .art .kt-cta{margin:18px 0 8px}
 .kt-acc .kt-h{font-size:18px;font-weight:700}
+
+/* ---------- Calm pass (Dec 2026): fewer components, one heading style, one body style ----------
+   Plain breadcrumb, one small tribute line, one text line for facts, no sticky chips on a phone,
+   a flat builder with one input, one button and one note. Brand colours and fonts are unchanged. */
+html[data-kr="guide"] .kt .crumb{margin:0;padding-top:8px;font-size:14px;letter-spacing:0;font-weight:400;color:var(--kr-muted)}
+html[data-kr="guide"] .kt .crumb a{min-height:40px;color:var(--kr-accent);font-weight:400;text-decoration:none}
+html[data-kr="guide"] .kt .crumb a:hover{text-decoration:underline}
+html[data-kr="guide"] .pol .tribute{margin:0 0 6px;font-family:var(--kr-sans)!important;font-style:normal;font-size:14px;line-height:1.4;color:var(--kr-muted)}
+html[data-kr="guide"] .pol h1 em{font-style:normal;color:inherit}
+html[data-kr="guide"] .pol .kick,html[data-kr="guide"] .kt .kt-step{font-size:14px;letter-spacing:0;text-transform:none;font-weight:700;color:var(--kr-accent)}
+html[data-kr="guide"] .kt .kt-step b{display:none}
+/* facts: one small plain line */
+.kt-meta{margin:10px 0 0;gap:0 16px}
+.kt-meta li{min-height:0;padding:0;border:0;border-radius:0;background:none;font-size:14px;font-weight:400;color:var(--kr-muted)}
+.kt-meta li::before,.kt-meta li.warm::before{display:none}
+.kt-cta{margin:18px 0 0}
+/* jump chips: gone on a phone, plain text links on a desktop */
+@media(max-width:899px){.kt-jump{display:none!important}}
+.kt-jump{position:static;margin:0;padding:0;border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.kt-jump ol{flex-wrap:wrap;gap:0 22px;overflow:visible}
+.kt-jump a{min-height:40px;padding:0;border:0;border-radius:0;background:none;font-weight:400;color:var(--kr-accent)}
+.kt-jump a b{display:none}
+.kt-jump a:hover{text-decoration:underline}
+.kt-jump a.is-on{background:none;color:var(--kr-accent-d);font-weight:700}
+html[data-kr="guide"]{scroll-padding-top:16px}
+/* one heading size, one body size, steady spacing (phones) */
+@media(max-width:899px){
+  html[data-kr="guide"] main.kt h1{font-size:30px;line-height:1.15;margin:6px 0 12px;max-width:none}
+  html[data-kr="guide"] main.kt h2{font-size:24px;line-height:1.2;margin:0 0 10px}
+  html[data-kr="guide"] main.kt .lede{font-size:17px;line-height:1.5;margin:0}
+  html[data-kr="guide"] main.kt .sub{font-size:15px;margin:0 0 16px}
+  html[data-kr="guide"] main.kt .intro{padding:8px 0 20px}
+  html[data-kr="guide"] main.kt section{padding:28px 0}
+}
+/* the builder: flat on a phone, a quiet card on a desktop */
+.kt-builder{margin:0;padding:0;border:0;box-shadow:none;background:none;border-radius:0}
+@media(min-width:900px){.kt-builder{padding:28px;border:1px solid var(--kr-border);border-radius:var(--kr-r);background:var(--kr-surface)}}
+.kt-chips{flex-wrap:wrap;overflow:visible;margin:0 0 12px;padding:0;gap:8px}
+.kt-chip{min-height:40px;padding:0 14px;font-size:15px;font-weight:400}
+.kt-label.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+.kt-ctx>summary{min-height:44px;font-weight:400;text-decoration:underline;text-underline-offset:3px}
+.kt-act{display:block}
+.kt-act .btn{width:100%;min-width:0}
+@media(min-width:900px){.kt-act .btn{width:auto;min-width:280px}}
+.kt-disc,.kt-private{display:block;margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--kr-muted)}
+.kt-private::before{display:none}
+.kt-js .kt-fold-btn{width:auto;min-height:44px;margin:4px 0 0;padding:0;border:0;border-radius:0;background:none;justify-content:flex-start;font-weight:400;color:var(--kr-accent);text-decoration:underline;text-underline-offset:3px}
+.kt-js .kt-fold-btn:hover{background:none}
+.kt-prevhead{font-size:14px;letter-spacing:0;text-transform:none;color:var(--kr-ink)}
+/* badges, pills and caps labels become plain text */
+.kt-badge,.kt-pill{padding:0;border:0;background:none;border-radius:0;font-size:14px;letter-spacing:0;text-transform:none;font-weight:700;color:var(--kr-accent)}
+.kt-ex b{font-size:14px;letter-spacing:0;text-transform:none;color:var(--kr-muted)}
+.kt-lessons .kt-n{width:auto;height:auto;border-radius:0;background:none;color:var(--kr-muted);font-weight:700}
+.kt-acc>summary{min-height:52px;padding:12px 16px}
+.kt-acc .kt-body{padding:4px 16px 18px}
+.kt-msg:empty{margin:0;min-height:0}
+/* the post's video is an editorial asset: smaller than the action above it */
+@media(max-width:899px){.kt #shock .vidwrap{max-width:280px;margin-left:auto;margin-right:auto}}
+
+/* ---------- Idea page flow (Dec 2026): core idea with its deck, then the builder, results, one next step ---------- */
+/* the deck: one card with the next card peeking in, inside the page gutter; no autoplay */
+.kt .kt-peek{max-width:none;margin:20px 0 0}
+.kt-peek .ynbt-deck-frame{aspect-ratio:auto;border:0;border-radius:0;background:none;box-shadow:none;overflow:hidden;touch-action:pan-y}
+.kt-peek .ynbt-deck-track{gap:10px;height:auto}
+.kt-peek .ynbt-slide{flex:0 0 86%;min-width:0;height:auto;aspect-ratio:1080/1350;border:1px solid var(--kr-border);border-radius:10px;overflow:hidden;background:#0c0c0e}
+.kt-peek .ynbt-deck-ui{grid-template-columns:44px 1fr 44px;grid-template-areas:"prev count next";margin-top:10px}
+.kt-peek .ynbt-count{font-size:14px;letter-spacing:0;font-weight:700;color:var(--kr-ink)}
+.kt-peek .ynbt-dl{margin:6px 0 0;text-align:center;font-size:15px}
+.kt-peek .ynbt-dl a{display:inline-flex;align-items:center;min-height:44px;color:var(--kr-accent);font-weight:400;text-decoration:underline;text-underline-offset:3px}
+/* one button, one caption */
+.kt-flow1 .kt-cta{margin:16px 0 0}
+.kt-cap{margin:8px 0 0;text-align:center;font-size:14px;line-height:1.4;color:var(--kr-muted)}
+@media(max-width:899px){html[data-kr="guide"] main.kt-idea .crumb{display:none}main.kt-idea .intro{padding-top:20px}}
+/* open sample answer */
+.kt-sample{margin:0;padding:18px}
+.kt-sample>p{margin:0 0 10px}
+.kt-sample>p:last-child{margin-bottom:0}
+.kt-sample .kt-badge{display:block;color:var(--kr-muted);font-weight:400}
+.kt-sample .kt-ex{margin:0 0 10px}
+/* sources fold sits under the lessons; the quote lives inside it */
+#facts>.kt-acc{margin-top:16px}
+.kt-acc .kt-quote{margin:14px 0}
+/* end: one newsletter link */
+.kt .end{padding-top:12px}
+.kt .end .kt-cta{margin:12px 0 0}
+.kt .end .kt-cap{text-align:left}
+@media(min-width:900px){
+  main.kt .kt-flow1{display:grid!important;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto auto auto auto 1fr;column-gap:56px;align-items:start}
+  main.kt .kt-flow1>*{grid-column:1}
+  main.kt .kt-flow1>.kt-peek{grid-column:2;grid-row:1 / span 5;margin:0;position:sticky;top:16px;max-width:400px;width:100%}
+  .kt-flow1 .kt-cta .btn{min-width:280px}
+  .kt-flow1 .kt-cap{text-align:left}
+}
+.kt-peek .ynbt-slide img{-webkit-user-drag:none;user-select:none}
+
+/* ---------- Idea flow for the other idea pages ---------- */
+main.kt-idea .intro .vidwrap{max-width:none;margin:20px 0 0}
+main.kt-idea .intro .vidwrap .vid{margin:0 auto;max-width:300px}
+.art .kt-cap{text-align:left}
+.kt .end>.kt-acc{margin-bottom:22px}
+.kt-lessons .kt-acc .kt-sum>span:first-child{font-weight:700}
+.kt-lessons .kt-acc .related{margin-top:6px}
+.kt-flow1 .vidwrap figcaption{margin-top:10px;font-size:14px;line-height:1.45;color:var(--kr-muted);text-align:left}
+@media(min-width:900px){
+  main.kt .kt-flow1>.kt-vid{grid-column:2;grid-row:1 / span 5;margin:0;position:sticky;top:16px;max-width:400px;width:100%}
+  main.kt-idea .intro .vidwrap .vid{max-width:none}
+}

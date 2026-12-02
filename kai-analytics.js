@@ -66,3 +66,25 @@
     }
   }, true);
 })();
+
+/* Mobile header menu: one disclosure button (aria-expanded) opens the links under the logo. Esc closes it. */
+(function () {
+  "use strict";
+  function close(h, back) {
+    h.classList.remove("is-open");
+    var b = h.querySelector(".kn-menu");
+    if (b) { b.setAttribute("aria-expanded", "false"); if (back) b.focus(); }
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest(".kn-menu") : null;
+    if (!b) return;
+    var h = b.closest(".kn-header"); if (!h) return;
+    var open = !h.classList.contains("is-open");
+    h.classList.toggle("is-open", open);
+    b.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    var h = document.querySelector(".kn-header.is-open"); if (h) close(h, true);
+  });
+})();
