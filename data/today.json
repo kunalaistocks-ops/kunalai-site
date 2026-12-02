@@ -1,47 +1,47 @@
 {
  "whats": {
-  "AWS Focuses on Enterprise AI": "AWS is focusing on enterprise AI, so managers may hear more AI pitches aimed at large businesses like theirs.",
-  "Forget tokens: how AWS and enterprises are shifting AI ROI to real business metrics": "Companies are moving from counting tokens to tracking real business results, a smart way for you to judge any AI spend.",
-  "The unfolding Jensen Huang scandal: a timeline": "A scandal involving Jensen Huang is being tracked in a timeline, a reminder to read the facts before you react.",
-  "AWS CEO: AI Agents Reshaping Business, New Possibilities": "AWS's CEO says AI agents are reshaping business, so it is worth learning what agents could do for your team.",
-  "India, U.S. and eight other nations sign declaration to safeguard AI supply chains": "India, the U.S. and eight other nations signed a declaration on AI supply chains, a sign that governments now watch how AI is delivered."
+  "Eon raises $250 mn at $7 bn valuation as enterprise AI business expands": "A huge new funding round shows investors expect enterprise AI tools to keep growing fast, a trend managers should watch.",
+  "India must move from consuming to creating AI, says NVIDIA director": "A call for India to build AI, not just use it, signals opportunity for local teams to create tools, not only adopt them.",
+  "How AI is reshaping the enterprise operating model": "Companies are rethinking how teams and processes are organised as AI changes daily operations, not just single tasks.",
+  "Bernie Sanders declares AI a ‘national emergency’ and calls upon Congress to ‘prevent a catastrophe for humanity’": "A prominent political voice calling AI a national emergency shows growing pressure for stronger rules around the technology.",
+  "Dell builds a context fabric for AI agents across business silos": "Linking data across departments helps AI tools give accurate answers instead of guessing from incomplete information."
  },
  "term": {
-  "term": "Token",
-  "def": "A token is a small chunk of text, often a word or part of a word, that an AI model reads and writes. Many AI tools charge by the number of tokens used."
+  "term": "Context fabric",
+  "def": "A context fabric links data from different business systems so AI tools can see the full picture instead of isolated pieces. It helps AI give consistent, accurate answers across departments."
  },
  "prompt": {
-  "for": "Leadership",
-  "prompt": "Act as a finance partner. I want to measure the business value of [AI tool] in my [team]. Suggest five simple metrics, like time saved or errors reduced, and how to track each."
+  "for": "Operations",
+  "prompt": "List the main data sources in [department or process] that an AI tool would need to see together to give one accurate, complete answer."
  },
  "quiz": [
   {
-   "q": "SiliconANGLE reports that AWS and enterprises are shifting AI ROI toward real business metrics instead of counting tokens.",
-   "a": true,
-   "why": "Judging AI by business results, not usage counts, helps managers see whether a tool is worth the money."
-  },
-  {
-   "q": "News On AIR reports that India, the U.S. and eight other nations signed a declaration to safeguard AI supply chains.",
-   "a": true,
-   "why": "This restates the headline. It shows governments are paying attention to how AI is built and delivered."
-  },
-  {
-   "q": "If you ask an AI tool politely, it will always give you a correct answer.",
+   "q": "Once an AI system is deployed, it no longer needs any human checking its work.",
    "a": false,
-   "why": "AI can sound confident and still be wrong. Always check important facts before you use them."
+   "why": "AI systems can make mistakes or drift over time, so ongoing human review stays important for reliable results."
   },
   {
-   "q": "An AI tool already knows everything about your company's internal documents and plans.",
-   "a": false,
-   "why": "AI only knows what it was trained on or what you share with it. Give it context, and check your company's data rules first."
-  },
-  {
-   "q": "A clear prompt with specific context usually gets a better answer from AI than a vague one.",
+   "q": "TechCrunch reports that Bernie Sanders called AI a national emergency and urged Congress to act to prevent a catastrophe.",
    "a": true,
-   "why": "AI works from the words you give it. Details like your goal, your audience and the format you want improve the result."
+   "why": "This is what TechCrunch's headline states about Sanders' public statement."
+  },
+  {
+   "q": "Bloomberg reports that AI is showing signs of disrupting banks' back office work in places like India.",
+   "a": true,
+   "why": "This matches Bloomberg's reported headline on AI's impact on bank back offices."
+  },
+  {
+   "q": "AI tools can only work with written text and cannot handle numbers, images or spreadsheets.",
+   "a": false,
+   "why": "Modern AI tools can process many formats including numbers, images, audio and spreadsheets, not just plain text."
+  },
+  {
+   "q": "Large language models generate replies by predicting likely next words, not by truly understanding meaning like a human.",
+   "a": true,
+   "why": "This is a well established fact about how these models work under the hood, even when answers sound thoughtful."
   }
  ],
  "source": "ai",
- "date": "2026-12-02",
- "model": "claude-sonnet-5-5"
+ "date": "2026-12-03",
+ "model": "claude-sonnet-5"
 }
