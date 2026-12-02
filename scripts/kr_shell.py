@@ -38,6 +38,25 @@ MORE = [
     ("Newsletter", "/newsletter/"), ("The Human Line", "/human-line/"),
 ]
 
+# Pages that already show this item as a card, section or primary CTA.
+# Do not also list it in the "More from Kunal" strip or the footer.
+_HUMAN_LINE_ON_PAGE = {
+    "index.html", "built/index.html", "about.html", "about/index.html",
+    "human-line/index.html", "check/index.html",
+}
+_CHECK_ON_PAGE = {
+    "index.html", "built/index.html", "about/index.html", "check/index.html",
+    "human-line/index.html",  # page already has a Check CTA
+}
+
+GUIDE_LEGAL_RE = re.compile(
+    r'<span><a class="foot" href="/about/">About</a> (?:·|&middot;) '
+    r'(?:<a class="foot" href="/human-line/">The Human Line</a> (?:·|&middot;) )?'
+    r'<a class="foot" href="/explore/">(?:Explore|Field guide)</a> (?:·|&middot;) '
+    r'<a class="foot" href="/privacy.html">Privacy</a> (?:·|&middot;) '
+    r'<a class="foot" href="#" data-cookie-settings>Cookie settings</a> (?:·|&middot;) Made in Mumbai</span>'
+)
+
 
 def kind_of(rel):
     if rel == "index.html":
@@ -95,9 +114,42 @@ def header_html(active, search=""):
             + search + nav_html(active) + "</div></header>")
 
 
-def footer_html():
+def page_hrefs(rel):
+    """URL paths that count as 'this page' for omitting a self-link."""
+    rel = (rel or "").strip("/")
+    if not rel:
+        return {"/", "/index.html"}
+    hrefs = {"/" + rel}
+    if rel.endswith("/index.html"):
+        folder = "/" + rel[: -len("index.html")]
+        hrefs.add(folder)
+        hrefs.add(folder.rstrip("/") or "/")
+    elif rel.endswith(".html"):
+        hrefs.add("/" + rel)
+        hrefs.add("/" + rel[: -len(".html")] + "/")
+        if rel == "index.html":
+            hrefs.add("/")
+    return hrefs
+
+
+def more_items(rel=""):
+    """Directory links for the footer / guide-more strip, minus repeats on this page."""
+    self = page_hrefs(rel)
+    out = []
+    for label, href in MORE:
+        if href in self:
+            continue
+        if label == "The Human Line" and rel in _HUMAN_LINE_ON_PAGE:
+            continue
+        if label == "The Check" and rel in _CHECK_ON_PAGE:
+            continue
+        out.append((label, href))
+    return out
+
+
+def footer_html(rel=""):
     main = "".join('<a href="%s">%s</a>' % (h, l) for l, h, _ in NAV)
-    more = "".join('<a href="%s">%s</a>' % (h, l) for l, h in MORE)
+    more = "".join('<a href="%s">%s</a>' % (h, l) for l, h in more_items(rel))
     return ('<footer class="kn-footer"><div class="kn-foot">'
             '<span class="kn-copy">\u00a9 2026 kunalai.in</span>'
             '<nav aria-label="Footer">' + main + '</nav>'
@@ -105,10 +157,24 @@ def footer_html():
             + '<a href="/privacy.html">Privacy</a></nav></div></footer>')
 
 
-def guide_more_html():
-    more = "".join('<a href="%s">%s</a>' % (h, l) for l, h in MORE)
+def guide_more_html(rel=""):
+    # Prompt library is already the main-nav "Explore" link, so it is not repeated here.
+    more = "".join('<a href="%s">%s</a>' % (h, l) for l, h in more_items(rel))
     return ('<nav class="kn-guide-more" aria-label="More from Kunal"><div class="kn-foot">' + more
-            + '<a href="/explore.html">Prompt library</a></div></nav><!--KRMORE-->')
+            + '</div></nav><!--KRMORE-->')
+
+
+def guide_legal_span(rel=""):
+    """Plain legal links for guide-page footers (s103 / ft). No Human Line (that lives in guide-more).
+    /explore/ is the field guide, not the prompt library, so it is labelled Field guide."""
+    parts = ['<a class="foot" href="/about/">About</a>']
+    if not (rel or "").startswith("explore/"):
+        parts.append('<a class="foot" href="/explore/">Field guide</a>')
+    parts += [
+        '<a class="foot" href="/privacy.html">Privacy</a>',
+        '<a class="foot" href="#" data-cookie-settings>Cookie settings</a>',
+    ]
+    return "<span>" + " · ".join(parts) + " · Made in Mumbai</span>"
 
 
 def head_inject(page, kind):
@@ -150,7 +216,7 @@ def apply_shell(page, rel):
         f = re.search(r'<footer>[\s\S]*?</footer>', page)
         if not f:
             raise SystemExit("no footer in " + rel)
-        page = page.replace(f.group(0), footer_html(), 1)
+        page = page.replace(f.group(0), footer_html(rel), 1)
     elif kind == "about":
         m = re.search(r'<header class="site">[\s\S]*?</header>', page)
         f = re.search(r'<footer class="site">[\s\S]*?</footer>', page)
@@ -158,26 +224,26 @@ def apply_shell(page, rel):
             raise SystemExit("about shell not found")
         ph = re.search(r'placeholder="([^"]*)"', m.group(0))
         page = page.replace(m.group(0), header_html(active, search_html("plain", ph.group(1) if ph else "Find prompts for anything\u2026")), 1)
-        page = page.replace(f.group(0), footer_html(), 1)
+        page = page.replace(f.group(0), footer_html(rel), 1)
     elif kind == "guide":
         m = re.search(r'<header class="(?:s6|hd)">[\s\S]*?</header>', page)
         if m:
             page = page.replace(m.group(0), header_html(active), 1)
         f = re.search(r'<footer class="(?:s103|ft)">', page)
         if f:
-            page = page.replace(f.group(0), guide_more_html() + f.group(0), 1)
+            page = page.replace(f.group(0), guide_more_html(rel) + f.group(0), 1)
     elif kind == "learn":
         page = page.replace('<body>\n<header class="top">', '<body>\n' + header_html(active) + '<header class="top">', 1)
         if "kn-header" not in page:
             raise SystemExit("learn header anchor not found")
-        page = page.replace('<main id="app"></main>', '<main id="app"></main>' + guide_more_html(), 1)
+        page = page.replace('<main id="app"></main>', '<main id="app"></main>' + guide_more_html(rel), 1)
     return _page_specific(refresh_shared(page, rel), rel)
 
 
 def refresh_nav(page, rel):
     """Pages already carrying the shell get the current NAV (main nav and footer), so a new entry reaches every page."""
     page = re.sub(r'<nav class="kn-nav" aria-label="Main">.*?</nav>', lambda m: nav_html(active_of(rel)), page, count=1)
-    page = re.sub(r'<footer class="kn-footer">.*?</footer>', lambda m: footer_html(), page, count=1, flags=re.S)
+    page = re.sub(r'<footer class="kn-footer">.*?</footer>', lambda m: footer_html(rel), page, count=1, flags=re.S)
     page = re.sub(r'/kai-refresh\.css\?v=[0-9a-z]+', '/kai-refresh.css?v=' + CSS_VERSION, page)
     return page
 
@@ -223,8 +289,9 @@ def refresh_shared(page, rel):
     if "/kai-analytics.js" not in page:
         page = page.replace("<!--KR-->", "<!--KR--><script defer src=\"/kai-analytics.js?v=" + JS_VERSION + "\"></script>", 1)
     page = re.sub(r"/kai-analytics\.js\?v=[0-9a-z]+", "/kai-analytics.js?v=" + JS_VERSION, page)
-    page = re.sub(r'<footer class="kn-footer">[\s\S]*?</footer>', lambda m: footer_html(), page)
-    page = re.sub(r'<nav class="kn-guide-more"[\s\S]*?</nav><!--KRMORE-->', lambda m: guide_more_html(), page)
+    page = re.sub(r'<footer class="kn-footer">[\s\S]*?</footer>', lambda m: footer_html(rel), page)
+    page = re.sub(r'<nav class="kn-guide-more"[\s\S]*?</nav><!--KRMORE-->', lambda m: guide_more_html(rel), page)
+    page = GUIDE_LEGAL_RE.sub(lambda m: guide_legal_span(rel), page)
     if rel in FEEDBACK and "<!--KRFB-->" not in page:
         block = feedback_html(*FEEDBACK[rel])
         anchor = '<nav class="kn-guide-more"' if '<nav class="kn-guide-more"' in page else '<footer class="kn-footer">'

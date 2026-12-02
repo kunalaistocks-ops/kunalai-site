@@ -721,7 +721,7 @@ PAGE = """<!doctype html>
 </div></section>
 <footer class="s103"><div class="s104">
 <span>© {year} Kunal Mukherjee · Views are my own · <a class="foot" href="mailto:{email}">Email</a> · <a class="foot" href="{li}" target="_blank" rel="noopener">LinkedIn</a>{xlink} · <a class="foot" href="/feed.xml">RSS</a></span>
-<span><a class="foot" href="/about/">About</a> · <a class="foot" href="/human-line/">The Human Line</a> · <a class="foot" href="/explore/">Explore</a> · <a class="foot" href="/privacy.html">Privacy</a> · <a class="foot" href="#" data-cookie-settings>Cookie settings</a> · Made in Mumbai</span>
+<span><a class="foot" href="/about/">About</a> · <a class="foot" href="/explore/">Field guide</a> · <a class="foot" href="/privacy.html">Privacy</a> · <a class="foot" href="#" data-cookie-settings>Cookie settings</a> · Made in Mumbai</span>
 </div></footer>
 </div>
 <script src="/content.js"></script>

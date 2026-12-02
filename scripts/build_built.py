@@ -65,16 +65,40 @@ def ext(it):
 
 def strip_html(data):
     items = sorted([i for i in data["items"] if i.get("rank")], key=lambda i: i["rank"])
-    assert len(items) == 10, len(items)
+    n = len(items)
+    if n < 5:
+        raise SystemExit("featured strip needs at least 5 ranked items, got %d" % n)
     cards = []
-    for it in items:
+    for i, it in enumerate(items, start=1):
         bar = TONES[it["tone"]][3]
         new = '<span class="kr-tool-new">%s</span>' % E(it["badge"]) if it.get("badge") else ""
         cards.append(
             '<li><a class="kr-tool" href="%s"%s data-kr-ev="featured_click" data-item="%s" style="--tb:%s">'
             '<span class="kr-tool-top"><span class="kr-tool-n">%02d</span><span class="kr-tool-tag">%s</span>%s</span>'
             '<strong>%s</strong><span class="kr-tool-d">%s</span><span class="kr-tool-go">%s <i aria-hidden="true">\u2192</i></span></a></li>'
-            % (E(it["href"]), ext(it), E(it["id"]), bar, it["rank"], E(it["tag"]), new, E(it["title"]), E(it["benefit"]), E(it["cta"])))
+            % (E(it["href"]), ext(it), E(it["id"]), bar, i, E(it["tag"]), new, E(it["title"]), E(it["benefit"]), E(it["cta"])))
+    shown = 5 if n > 5 else n
+    foot = (
+        '<div class="kr-tools-foot"><p class="kr-tools-count">'
+        '<span class="n-closed-wide">Showing %d of %d</span>'
+        '<span class="n-closed-narrow">Swipe to see all %d</span>'
+        '<span class="n-open">Showing all %d</span></p>'
+        '<button type="button" class="kr-tools-toggle" id="kr-tools-toggle" '
+        'aria-expanded="false" aria-controls="kr-tools-track">Show all %d</button></div>'
+        % (shown, n, n, n, n)
+    )
+    script = (
+        '<script>(function(){var s=document.querySelector(".kr-tools");if(!s)return;'
+        'var t=s.querySelector(".kr-tools-track"),b=s.querySelector(".kr-tools-toggle");'
+        'b.addEventListener("click",function(){var o=s.getAttribute("data-open")!=="true";'
+        's.setAttribute("data-open",o?"true":"false");b.setAttribute("aria-expanded",o?"true":"false");'
+        'b.textContent=o?"Show fewer":"Show all %d";if(!o)t.scrollLeft=0;'
+        'if(window.kaiTrack)window.kaiTrack("featured_toggle",{item:o?"expand":"collapse"})});'
+        '[].forEach.call(s.querySelectorAll(".kr-arrow"),function(a){a.addEventListener("click",function(){'
+        'var w=t.querySelector("li").getBoundingClientRect().width+16;'
+        't.scrollBy({left:w*Number(a.getAttribute("data-dir"))*(window.innerWidth>900?3:1),behavior:"smooth"})})});'
+        '})();</script>' % n
+    )
     return (
         '<!--KR-TOOLS--><section class="wrap kr-tools" aria-labelledby="kr-tools-h" data-open="false">'
         '<div class="kr-tools-head"><div><p class="kr-eyebrow">Free tools and prompts</p>'
@@ -84,15 +108,7 @@ def strip_html(data):
         '<button type="button" class="kr-arrow" data-dir="1" aria-label="Scroll tools right">\u2192</button></span></div></div>'
         '<div class="kr-tools-view"><ul class="kr-tools-track" id="kr-tools-track" role="list" tabindex="0" aria-label="Featured tools. Scroll sideways for more.">'
         + "".join(cards) +
-        '</ul></div>'
-        '<div class="kr-tools-foot"><p class="kr-tools-count"><span class="n-closed-wide">Showing 5 of 10</span><span class="n-closed-narrow">Swipe to see all 10</span><span class="n-open">Showing all 10</span></p>'
-        '<button type="button" class="kr-tools-toggle" id="kr-tools-toggle" aria-expanded="false" aria-controls="kr-tools-track">Show all 10</button></div>'
-        '<script>(function(){var s=document.querySelector(".kr-tools");if(!s)return;var t=s.querySelector(".kr-tools-track"),b=s.querySelector(".kr-tools-toggle");'
-        'b.addEventListener("click",function(){var o=s.getAttribute("data-open")!=="true";s.setAttribute("data-open",o?"true":"false");b.setAttribute("aria-expanded",o?"true":"false");'
-        'b.textContent=o?"Show fewer":"Show all 10";if(!o)t.scrollLeft=0;'
-        'if(window.kaiTrack)window.kaiTrack("featured_toggle",{item:o?"expand":"collapse"})});'
-        '[].forEach.call(s.querySelectorAll(".kr-arrow"),function(a){a.addEventListener("click",function(){var w=t.querySelector("li").getBoundingClientRect().width+16;t.scrollBy({left:w*Number(a.getAttribute("data-dir"))*(window.innerWidth>900?3:1),behavior:"smooth"})})});'
-        '})();</script></section><!--/KR-TOOLS-->'
+        '</ul></div>' + foot + script + '</section><!--/KR-TOOLS-->'
     )
 
 
@@ -170,7 +186,7 @@ def built_page(data):
         '<p class="kr-built-lede">Free tools, prompts, a framework and a weekly newsletter, all made to help you do more with AI and keep thinking for yourself. Tap any block to open it.</p>'
         '<p class="kr-built-note">All free. No sign-up. <a href="/about/">More about me</a></p></header>'
         + "".join(groups) +
-        '</div></main>\n' + kr_shell.footer_html() + '\n</body>\n</html>\n'
+        '</div></main>\n' + kr_shell.footer_html('built/index.html') + '\n</body>\n</html>\n'
     )
     return head + body
 
