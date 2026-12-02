@@ -488,8 +488,11 @@ def main():
     # Rebuild the collections grid in the same card markup.
     grid = "".join(collection_card(c, len(c["ids"])) for c in cols)
     collections = shells["collections.html"]
+    # Featured group: everything before the KAI-COLLECTIONS marker. The category group after it is built by build_kai.py.
     start = collections.find('<div class="collection-grid"><a href="collection-0.html">')
-    end = collections.find("</div></main>", start)
+    end = collections.find('</div></section><section class="kr-taxonomy">', start)
+    if end < 0:
+        end = collections.find("<!-- KAI-COLLECTIONS -->", start)
     if start < 0 or end < 0:
         raise SystemExit("collections grid not found")
     shells["collections.html"] = collections[:start] + '<div class="collection-grid">' + grid + collections[end:]

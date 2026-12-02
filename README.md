@@ -48,3 +48,8 @@ The robot (`scripts/build.py`, run by `.github/workflows/daily.yml`) rewrites `/
 1. Upload a file named `update-<anything>.zip` to the main folder (Add file, Upload files, Commit).
 2. The robot in `.github/workflows/daily.yml` unpacks it into the right folders, removes every path listed in the zip's `DELETE.txt`, deletes the zip, rebuilds the site and publishes it. It takes about 2 minutes.
 3. A zip can't write outside the site, can't change `.git` or `CNAME`, and never writes files under `.github`; changes to the robot itself are uploaded by hand.
+
+## Site shell (editorial refresh)
+
+Shared design tokens, the unified header and footer, and the card and layout refinements live in `kai-refresh.css`.
+`scripts/kr_shell.py` stamps the shared head (fonts, stylesheet), header and footer onto every page and is idempotent. `build.py` and `build_kai.py` call it, so generated pages keep the same shell.
