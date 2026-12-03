@@ -4582,5 +4582,9 @@
  "today/index.html": {
   "date": "2026-12-03",
   "sha": "2cd6f3a5e8ba2c115e717de8835c1d1082bfb522"
+ },
+ "learn/mental-maths/index.html": {
+  "sha": "73f2bea1cda5af6e65be0a5ef070e45aa542aef7",
+  "date": "2026-12-03"
  }
 }
