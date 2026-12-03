@@ -17,6 +17,7 @@ The personal site of Kunal Mukherjee, Human + AI Strategist for marketing and br
 | /check/ | `check/index.html` | The Human Line Check, with an optional email of the result |
 | /newsletter/ | built by the robot | What the AI!? archive, from `newsletter/links.txt` |
 | /learn/ | `learn/index.html` | Learn by doing: 45 tasks, Prompt Guru and Prompt Master |
+| /learn/ai-safety/ | `learn/ai-safety/index.html` | How to save yourself in an AI world: the Issue #16 safety check, two prompts and four newer tools. Hand-built from the Buffett page template; slides in `slides/` |
 | /brain-gym/ | built by `scripts/build_brain_gym.py` | The 10-Minute Brain Gym, a permanent tool. Copy and prompts live in `data/brain-gym/core.json`; a new edition (leaders, students, kids) is a new JSON file with its own `path`. Run `python scripts/build_brain_gym.py` after editing. /learn/brain-gym/ redirects here. |
 | /built/ | built by `scripts/build_built.py` | Things I've built: one block per tool, prompt set, newsletter and site. Edit `data/built.json`, then run `python scripts/build_built.py`. The same file feeds the Featured tools strip on the homepage (items with a `rank`) and the newsletter block. |
 | /privacy.html | `privacy.html` | Privacy |
