@@ -308,7 +308,7 @@ def set_collection_page(text, col, count_ids):
 
 def collection_card(col, n):
     return (
-        '<a href="' + col["file"] + '"><img src="https://images.unsplash.com/photo-' + col["img"]
+        '<a href="/' + col["file"] + '"><img src="https://images.unsplash.com/photo-' + col["img"]
         + '?auto=format&fit=crop&w=900&q=80" alt="' + html.escape(col["alt"], quote=True) + '"><h3>'
         + html.escape(col["title"]) + "</h3><p>" + str(n) + (" prompt" if n == 1 else " prompts") + "</p></a>"
     )
@@ -489,7 +489,7 @@ def main():
     grid = "".join(collection_card(c, len(c["ids"])) for c in cols)
     collections = shells["prompt-packs/index.html"]
     # Featured group: everything before the KAI-COLLECTIONS marker. The category group after it is built by build_kai.py.
-    start = collections.find('<div class="collection-grid"><a href="collection-0.html">')
+    start = collections.find('<div class="collection-grid"><a href="/collection-0.html">')
     end = collections.find('</div></section><section class="kr-taxonomy">', start)
     if end < 0:
         end = collections.find("<!-- KAI-COLLECTIONS -->", start)
