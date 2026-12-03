@@ -4,16 +4,16 @@
   "sha": "63a74cb6355b3329f29761edf81bde91dab2a025"
  },
  "about/index.html": {
-  "date": "2026-12-03",
-  "sha": "3e29c9299b3214fe84cb88b1b7d2b1c64922d49e"
+  "date": "2026-12-04",
+  "sha": "ba73090820d7e558e0673f3da43b5925aa4c7000"
  },
  "brain-gym/index.html": {
   "date": "2026-12-03",
   "sha": "f724e9ad7d787b8224eba54148ea7fa50742a7ca"
  },
  "built/index.html": {
-  "date": "2026-12-03",
-  "sha": "7a4cf304a52110346963e33c3375f28b074a54e8"
+  "date": "2026-12-04",
+  "sha": "d2293b360645643456b6f93f51156ee383212b12"
  },
  "check/index.html": {
   "date": "2026-12-03",
@@ -4152,8 +4152,8 @@
   "sha": "503cc9134158daa1122c7b558ffe820596e14d68"
  },
  "learn/index.html": {
-  "date": "2026-12-03",
-  "sha": "637d52b2cdbc91b7c9a2a5eac5cd1c7971ca8632"
+  "date": "2026-12-04",
+  "sha": "838d0cbd1f4fda663a93ff1c995f467b5197076e"
  },
  "learn/plan-a-kids-video-journey/index.html": {
   "date": "2026-12-03",
@@ -4582,5 +4582,9 @@
  "today/index.html": {
   "date": "2026-12-03",
   "sha": "2cd6f3a5e8ba2c115e717de8835c1d1082bfb522"
+ },
+ "learn/mental-maths/index.html": {
+  "sha": "2d8d7766b563074731f60a01be695db801d8740f",
+  "date": "2026-12-04"
  }
 }
