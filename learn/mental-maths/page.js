@@ -1,424 +1,219 @@
-/* Test your child: 3 levels, 5 questions each. No server storage. */
+/* Brain Gym playground. Logic from Kunal's HTML, with hard-rule fixes only. */
 (function () {
   "use strict";
 
-  var STORE_KEY = "mm-quiz-best";
-  var TOTAL_Q = 15;
+  var $ = function (id) { return document.getElementById(id); };
 
-  var LEVELS = [
-    {
-      id: "warm-up",
-      name: "Level 1",
-      title: "Warm-up",
-      questions: [
-        q(8, "+", 7, 15, [15, 14, 16, 13],
-          "Make a ten. Take 2 from the 7 so the 8 becomes 10. Then add whatever is left of the 7.",
-          "8 plus 2 is 10, and 5 is left, so 10 plus 5 is 15."),
-        q(6, "+", 7, 13, [13, 12, 14, 16],
-          "This is a near double. Double the 6, then add the extra 1 from the 7.",
-          "Double 6 is 12, then one more is 13."),
-        q(15, "-", 8, 7, [7, 8, 6, 9],
-          "Count up from 8 to 15. How many steps do you take?",
-          "From 8 up to 15 is 7 steps, so 15 minus 8 is 7."),
-        q(12, "×", 10, 120, [120, 102, 21, 112],
-          "Times 10 means slide a zero onto the end of 12.",
-          "12 with a zero on the end is 120."),
-        q(8, "×", 5, 40, [40, 45, 35, 80],
-          "Times 5 is times 10, then halve. First make 8 times 10, then take half of that.",
-          "8 times 10 is 80, and half of 80 is 40.")
-      ]
-    },
-    {
-      id: "tricks",
-      name: "Level 2",
-      title: "Clever tricks",
-      questions: [
-        q(58, "+", 39, 97, [97, 98, 87, 99],
-          "Round 39 up to 40, add that to 58, then take 1 back because you added 1 too many.",
-          "58 plus 40 is 98, then take 1 back to get 97."),
-        q(36, "+", 47, 83, [83, 73, 84, 93],
-          "Add left to right. First the tens, then the ones, then put the two parts together.",
-          "30 plus 40 is 70, and 6 plus 7 is 13. 70 plus 13 is 83."),
-        q(74, "-", 29, 45, [45, 44, 55, 43],
-          "Round 29 to 30, take 30 from 74, then put 1 back because you took away 1 too many.",
-          "74 minus 30 is 44, then put 1 back to get 45."),
-        q(23, "×", 9, 207, [207, 230, 217, 203],
-          "Times 9 is times 10, then take away one lot of the same number. Think 23 times 10, minus 23.",
-          "23 times 10 is 230, minus 23 is 207."),
-        q(36, "×", 5, 180, [180, 360, 150, 186],
-          "Times 5 is times 10, then halve. First make 36 times 10, then take half of that.",
-          "36 times 10 is 360, and half of 360 is 180.")
-      ]
-    },
-    {
-      id: "challenge",
-      name: "Level 3",
-      title: "Challenge",
-      questions: [
-        q(47, "×", 6, 282, [282, 242, 246, 302],
-          "Split 47 into 40 and 7. Multiply each part by 6, then add the two results.",
-          "40 times 6 is 240, and 7 times 6 is 42. 240 plus 42 is 282."),
-        q(16, "×", 25, 400, [400, 4000, 250, 160],
-          "Times 25 is the same as times 100, then divide by 4. Or find a quarter of 16, then multiply by 100.",
-          "A quarter of 16 is 4, and 4 times 100 is 400."),
-        q(84, "÷", 4, 21, [21, 24, 20, 22],
-          "Split 84 into 80 and 4. Divide each part by 4, then add.",
-          "80 divided by 4 is 20, and 4 divided by 4 is 1. 20 plus 1 is 21."),
-        q(72, "÷", 6, 12, [12, 16, 18, 8],
-          "Divide by 6 in two steps: first divide by 2, then divide that result by 3.",
-          "72 divided by 2 is 36, and 36 divided by 3 is 12."),
-        q(32, "×", 11, 352, [352, 322, 362, 332],
-          "For a two-digit number times 11, write the two digits, and put their sum in the middle.",
-          "3 and 2 at the ends, and 3 plus 2 is 5 in the middle, so 352.")
-      ]
+  function rand(a, b) {
+    return Math.floor(Math.random() * (b - a + 1)) + a;
+  }
+
+
+  function hintSplit(verb, tens, ones, answer) {
+    var numbered = verb + " " + tens + " first, then " + ones + ".";
+    var re = new RegExp("(^|\\D)" + answer + "(\\D|$)");
+    if (re.test(numbered)) {
+      return verb === "Add"
+        ? "Split the number you are adding into tens and ones. Add the tens first, then the ones."
+        : "Split the number you are taking away into tens and ones. Subtract the tens first, then the ones.";
     }
-  ];
-
-  function q(a, op, b, answer, choices, hint, why) {
-    return { a: a, op: op, b: b, answer: answer, choices: choices, hint: hint, why: why };
+    return numbered;
   }
 
-  function compute(a, op, b) {
-    if (op === "+") return a + b;
-    if (op === "-") return a - b;
-    if (op === "×") return a * b;
-    if (op === "÷") {
-      if (!b || a % b !== 0) throw new Error("bad division " + a + "/" + b);
-      return a / b;
+  function make(l) {
+    var a, b, tens, ones;
+    if (l === 1) {
+      a = rand(3, 12);
+      b = rand(2, 9);
+      return {
+        q: a + " × " + b,
+        a: a * b,
+        h: "Try adding " + a + " a total of " + b + " times, or split " + b + " into smaller numbers."
+      };
     }
-    throw new Error("bad op " + op);
-  }
-
-  function verifyAll() {
-    var i, j, item, got, hintRe;
-    for (i = 0; i < LEVELS.length; i++) {
-      if (LEVELS[i].questions.length !== 5) throw new Error("level size " + LEVELS[i].id);
-      for (j = 0; j < LEVELS[i].questions.length; j++) {
-        item = LEVELS[i].questions[j];
-        got = compute(item.a, item.op, item.b);
-        if (got !== item.answer) throw new Error("math " + item.a + item.op + item.b);
-        if (item.choices.indexOf(item.answer) === -1 || unique(item.choices).length !== 4) {
-          throw new Error("choices " + item.a + item.op + item.b);
-        }
-        hintRe = new RegExp("(^|\\D)" + item.answer + "(\\D|$)");
-        if (hintRe.test(item.hint)) throw new Error("hint leaks " + item.answer);
-      }
+    a = rand(l === 2 ? 45 : 12, l === 2 ? 150 : 65);
+    b = rand(2, l === 2 ? 89 : 29);
+    if (Math.random() < 0.35) {
+      if (b > a) { var t = a; a = b; b = t; }
+      tens = Math.floor(b / 10) * 10;
+      ones = b % 10;
+      return {
+        q: a + " - " + b,
+        a: a - b,
+        h: hintSplit("Subtract", tens, ones, a - b)
+      };
     }
-  }
-
-  function unique(arr) {
-    return arr.filter(function (v, i) { return arr.indexOf(v) === i; });
-  }
-
-  function shuffle(arr) {
-    var a = arr.slice(), i, j, t;
-    for (i = a.length - 1; i > 0; i--) {
-      j = Math.floor(Math.random() * (i + 1));
-      t = a[i]; a[i] = a[j]; a[j] = t;
-    }
-    return a;
-  }
-
-  function levelStars(correct) {
-    if (correct >= 5) return 3;
-    if (correct >= 3) return 2;
-    if (correct >= 1) return 1;
-    return 0;
-  }
-
-  function starSvg(on) {
-    return '<svg class="mm-star' + (on ? " is-on" : "") + '" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.6 5.8 6.3.6-4.8 4.3 1.5 6.2L12 16.6 6.4 19.7l1.5-6.2-4.8-4.3 6.3-.6z"/></svg>';
-  }
-
-  function starsRow(n, max, cls) {
-    var i, html = '<div class="mm-stars' + (cls ? " " + cls : "") + '" role="img" aria-label="' + n + " of " + max + ' stars">';
-    for (i = 1; i <= max; i++) html += starSvg(i <= n);
-    return html + "</div>";
-  }
-
-  function spokenOp(op) {
-    return { "+": "plus", "-": "minus", "×": "times", "÷": "divided by" }[op] || op;
-  }
-
-  function readBest() {
-    try {
-      var raw = localStorage.getItem(STORE_KEY);
-      if (!raw) return 0;
-      var n = JSON.parse(raw);
-      if (typeof n === "number") return Math.max(0, Math.min(TOTAL_Q, n));
-      if (n && typeof n.best === "number") return Math.max(0, Math.min(TOTAL_Q, n.best));
-      return 0;
-    } catch (e) {
-      return 0;
-    }
-  }
-
-  function writeBest(n) {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify({ best: n })); } catch (e) {}
-  }
-
-  /* ---------- copy prompt ---------- */
-  function bindCopy(root) {
-    (root || document).querySelectorAll("[data-copy]").forEach(function (b) {
-      if (b.getAttribute("data-bound") === "1") return;
-      b.setAttribute("data-bound", "1");
-      b.addEventListener("click", function () {
-        var sel = b.getAttribute("data-copy");
-        var src = document.querySelector(sel);
-        if (!src) return;
-        var text = (src.innerText || src.textContent || "").trim();
-        var msg = document.getElementById("mm-copy-msg");
-        var label = b.getAttribute("data-copied-label") || "Copied";
-        function ok() {
-          var prev = b.textContent;
-          b.textContent = label;
-          if (msg) msg.textContent = "Copied. Paste it into ChatGPT, Claude or Grok.";
-          setTimeout(function () { b.textContent = prev; }, 2000);
-        }
-        function fail() {
-          if (msg) msg.textContent = "Could not copy automatically. Select the prompt and copy it by hand.";
-        }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(ok).catch(fail);
-        } else {
-          fail();
-        }
-      });
-    });
-  }
-
-  /* ---------- quiz state ---------- */
-  var state = null;
-  var root = document.getElementById("mm-quiz-root");
-
-  function freshState() {
+    tens = Math.floor(b / 10) * 10;
+    ones = b % 10;
     return {
-      view: "start",
-      level: 0,
-      qIndex: 0,
-      answered: false,
-      correctThis: false,
-      hintOpen: false,
-      stars: 0,
-      levelCorrect: [0, 0, 0],
-      order: LEVELS.map(function (lv) {
-        return lv.questions.map(function (item) { return shuffle(item.choices); });
-      })
+      q: a + " + " + b,
+      a: a + b,
+      h: hintSplit("Add", tens, ones, a + b)
     };
   }
 
-  function currentQ() {
-    return LEVELS[state.level].questions[state.qIndex];
+  function parseQuestion(q) {
+    var m = q.match(/^(\d+)\s*([+×x*-]|-)\s*(\d+)$/);
+    if (!m) return null;
+    var x = Number(m[1]), op = m[2], y = Number(m[3]);
+    if (op === "+") return x + y;
+    if (op === "×" || op === "x" || op === "*") return x * y;
+    if (op === "-") return x - y;
+    return null;
   }
+
+  /* ----- Brain Arcade ----- */
+  var n = 0, points = 0, current, done = false, miss = false;
 
   function render() {
-    if (!root) return;
-    if (state.view === "start") renderStart();
-    else if (state.view === "question") renderQuestion();
-    else if (state.view === "level") renderLevelEnd();
-    else if (state.view === "end") renderEnd();
-    bindCopy(root);
-    var focus = root.querySelector("[data-focus]");
-    if (focus) focus.focus();
-  }
+    done = false;
+    miss = false;
+    current = make(+$("level").value);
+    $("round").textContent = "Mission " + (n + 1) + "/10";
+    $("score").textContent = "⭐ " + points + " points";
+    $("progress").style.width = (n * 10) + "%";
+    $("question").textContent = current.q;
+    $("feedback").textContent = "";
+    $("next").hidden = true;
+    $("hint").hidden = false;
 
-  function hud() {
-    var lv = LEVELS[state.level];
-    var qn = state.qIndex + 1;
-    var pct = Math.round((state.stars / TOTAL_Q) * 100);
-    return (
-      '<div class="mm-hud">' +
-        '<div class="mm-hud-row"><span>' + lv.name + ": " + lv.title + "</span>" +
-        "<span>Question " + qn + " of 5</span></div>" +
-        '<div class="mm-hud-row"><span>Stars <strong id="mm-star-count">' + state.stars + "</strong> / " + TOTAL_Q + "</span></div>" +
-        '<div class="mm-bar" aria-hidden="true"><span id="mm-bar-fill" style="width:' + pct + '%"></span></div>' +
-      "</div>"
-    );
-  }
+    var opts = new Set([current.a]);
+    var guard = 0;
+    while (opts.size < 4 && guard < 80) {
+      opts.add(Math.max(0, current.a + rand(-12, 12)));
+      guard++;
+    }
+    var extra = 1;
+    while (opts.size < 4) {
+      opts.add(current.a + extra);
+      extra += 1;
+    }
 
-  function renderStart() {
-    var best = readBest();
-    var bestLine = best ? "<p class=\"mm-quiz-lead\">Best so far: " + best + " of " + TOTAL_Q + " stars.</p>" : "";
-    root.innerHTML =
-      '<p class="mm-quiz-lead">Three short levels, five questions each. Tap an answer. A hint teaches a trick, but it never gives the answer first. Nothing is stored on a server.</p>' +
-      bestLine +
-      '<div class="mm-card">' +
-        '<p class="mm-fine" style="margin-top:0">Level 1 Warm-up, Level 2 Clever tricks, Level 3 Challenge. Ages 7 to 11.</p>' +
-        '<button class="btn" type="button" id="mm-start" data-focus>Start the warm-up</button>' +
-      "</div>";
-    document.getElementById("mm-start").addEventListener("click", function () {
-      state = freshState();
-      state.view = "question";
-      render();
-      document.getElementById("quiz").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("choices").replaceChildren();
+    Array.from(opts).sort(function () { return Math.random() - 0.5; }).forEach(function (v) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = v;
+      if (v === current.a) b.setAttribute("data-correct", "true");
+      b.onclick = function () {
+        if (done) return;
+        if (v !== current.a) {
+          miss = true;
+          b.disabled = true;
+          $("feedback").textContent = "Not quite! " + current.h;
+          return;
+        }
+        done = true;
+        points += miss ? 1 : 2;
+        $("score").textContent = "⭐ " + points + " points";
+        $("feedback").textContent = "🎉 Brain power unlocked!";
+        $("next").hidden = false;
+        $("hint").hidden = true;
+        Array.from($("choices").children).forEach(function (x) { x.disabled = true; });
+      };
+      $("choices").append(b);
     });
   }
 
-  function renderQuestion() {
-    var item = currentQ();
-    var choices = state.order[state.level][state.qIndex];
-    var i, html, fb = "", why = "", next = "";
-    html = '<div class="mm-card" id="mm-q-card">' + hud();
-    html += '<p class="mm-q" id="mm-q-text">What is ' + item.a + " " + item.op + " " + item.b + "?</p>";
-    html += '<div class="mm-choices" role="group" aria-label="Answers">';
-    for (i = 0; i < choices.length; i++) {
-      var val = choices[i];
-      var extra = "";
-      if (state.answered) {
-        if (val === item.answer) extra += " is-right";
-        if (val === state.picked && val !== item.answer) extra += " is-wrong";
-        if (val === state.picked) extra += " is-picked";
-      }
-      html += '<button class="mm-choice' + extra + '" type="button" data-answer="' + val + '"' +
-        (val === item.answer ? ' data-correct="true"' : "") +
-        (state.answered ? " disabled" : "") + ">" + val + "</button>";
-    }
-    html += "</div>";
-    if (!state.answered) {
-      html += '<button class="btn btn-ghost mm-hint-btn" type="button" id="mm-hint-btn" aria-expanded="' + (state.hintOpen ? "true" : "false") + '" aria-controls="mm-hint">Need a hint?</button>';
-    }
-    html += '<div class="mm-hint' + (state.hintOpen ? " is-open" : "") + '" id="mm-hint"><strong>A hint, not the answer</strong>' + escapeHtml(item.hint) + "</div>";
-    if (state.answered) {
-      if (state.correctThis) {
-        fb = '<div class="mm-fb is-yes" id="mm-fb" role="status">Yes. A star for that.</div>';
-      } else {
-        fb = '<div class="mm-fb is-no" id="mm-fb" role="status">Not this time. The answer is ' + item.answer + ".</div>";
-      }
-      why = '<p class="mm-why">' + escapeHtml(item.why) + "</p>";
-      next = '<div class="mm-actions"><button class="btn" type="button" id="mm-next" data-focus>' +
-        (state.qIndex < 4 ? "Next question" : "See your level stars") + "</button></div>";
-    }
-    html += fb + why + next + "</div>";
-    root.innerHTML = html;
-
-    if (!state.answered) {
-      root.querySelectorAll(".mm-choice").forEach(function (btn) {
-        btn.addEventListener("click", function () { onPick(Number(btn.getAttribute("data-answer"))); });
-      });
-      var hintBtn = document.getElementById("mm-hint-btn");
-      if (hintBtn) {
-        hintBtn.addEventListener("click", function () {
-          state.hintOpen = !state.hintOpen;
-          var box = document.getElementById("mm-hint");
-          box.classList.toggle("is-open", state.hintOpen);
-          hintBtn.setAttribute("aria-expanded", state.hintOpen ? "true" : "false");
-          hintBtn.textContent = state.hintOpen ? "Hide the hint" : "Need a hint?";
-        });
-      }
-    } else {
-      document.getElementById("mm-next").addEventListener("click", onNext);
-    }
-  }
-
-  function onPick(val) {
-    if (state.answered) return;
-    var item = currentQ();
-    state.answered = true;
-    state.picked = val;
-    state.correctThis = val === item.answer;
-    if (state.correctThis) {
-      state.stars += 1;
-      state.levelCorrect[state.level] += 1;
-    }
+  function reset() {
+    n = 0;
+    points = 0;
     render();
   }
 
-  function onNext() {
-    state.answered = false;
-    state.correctThis = false;
-    state.hintOpen = false;
-    state.picked = null;
-    if (state.qIndex < 4) {
-      state.qIndex += 1;
-      state.view = "question";
+  $("restart").onclick = reset;
+  $("level").onchange = reset;
+  $("hint").onclick = function () {
+    $("feedback").textContent = current.h;
+  };
+  $("next").onclick = function () {
+    if (++n < 10) {
+      render();
     } else {
-      state.view = "level";
+      $("question").textContent = "🎉 Mission complete!";
+      $("question").id = "question";
+      $("choices").replaceChildren();
+      $("feedback").textContent = "You earned " + points + " out of 20 points. Every try makes you stronger.";
+      $("next").hidden = true;
+      $("progress").style.width = "100%";
+      $("round").textContent = "10/10 complete";
+      $("hint").hidden = true;
     }
-    render();
-  }
+  };
+  reset();
 
-  function renderLevelEnd() {
-    var lv = LEVELS[state.level];
-    var correct = state.levelCorrect[state.level];
-    var gained = levelStars(correct);
-    var last = state.level === LEVELS.length - 1;
-    var pct = Math.round((state.stars / TOTAL_Q) * 100);
-    root.innerHTML =
-      '<div class="mm-card" id="mm-level-card">' +
-        '<div class="mm-hud-row"><span>' + lv.name + ": " + lv.title + "</span>" +
-        "<span>Stars <strong>" + state.stars + "</strong> / " + TOTAL_Q + "</span></div>" +
-        '<div class="mm-bar" aria-hidden="true"><span style="width:' + pct + '%"></span></div>' +
-        '<p class="mm-end-total" data-focus tabindex="-1" style="margin-top:18px">Level complete</p>' +
-        starsRow(gained, 3, "is-lg") +
-        '<p class="mm-end-sub">You got ' + correct + " of 5 right. " + gained + " of 3 level stars.</p>" +
-        '<div class="mm-actions" style="justify-content:center">' +
-          (last
-            ? '<button class="btn" type="button" id="mm-see-end">See your total stars</button>'
-            : '<button class="btn" type="button" id="mm-next-level">Start ' + LEVELS[state.level + 1].name + ": " + LEVELS[state.level + 1].title + "</button>") +
-        "</div>" +
-      "</div>";
-    var go = document.getElementById("mm-see-end") || document.getElementById("mm-next-level");
-    go.addEventListener("click", function () {
-      if (last) {
-        var best = readBest();
-        if (state.stars > best) writeBest(state.stars);
-        state.view = "end";
-      } else {
-        state.level += 1;
-        state.qIndex = 0;
-        state.answered = false;
-        state.hintOpen = false;
-        state.view = "question";
-      }
-      render();
-    });
-  }
+  $("lets-play").onclick = function () {
+    $("play").scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
-  function renderEnd() {
-    var best = readBest();
-    var i, rec = "";
-    for (i = 0; i < LEVELS.length; i++) {
-      rec += '<div class="mm-level-rec"><span>' + LEVELS[i].name + ": " + LEVELS[i].title +
-        " (" + state.levelCorrect[i] + " of 5)</span>" +
-        starsRow(levelStars(state.levelCorrect[i]), 3) + "</div>";
+  /* ----- Beat the Grown-ups ----- */
+  var d = 0, ds = [0, 0], dq, questions = [];
+
+  function duelNext() {
+    if (d === 10) {
+      $("duelform").hidden = true;
+      $("duelq").textContent = ds[0] === ds[1] ? "🤝 A tie!" : ds[0] > ds[1] ? "🏆 Kid wins!" : "🏆 Grown-up wins!";
+      $("duelstatus").textContent = "Kid " + ds[0] + " / 5 • Grown-up " + ds[1] + " / 5";
+      $("duelstart").hidden = false;
+      return;
     }
-    root.innerHTML =
-      '<div class="mm-card" id="mm-end-card">' +
-        '<p class="mm-end-total" data-focus tabindex="-1" id="mm-end-total">' + state.stars + " of " + TOTAL_Q + " stars</p>" +
-        starsRow(state.stars, TOTAL_Q, "is-lg is-total") +
-        '<p class="mm-end-sub" id="mm-end-best">Best on this device: ' + best + " of " + TOTAL_Q + ". Nothing was sent to a server.</p>" +
-        rec +
-        '<div class="mm-actions" style="justify-content:center;margin-bottom:16px">' +
-          '<button class="btn" type="button" id="mm-again">Play again</button>' +
-        "</div>" +
-        '<p class="mm-fine">Try the prompt with ChatGPT, Claude or Grok.</p>' +
-        '<div class="mm-copy-row">' +
-          '<button class="btn btn-ghost" type="button" data-copy="#mm-prompt-text" data-copied-label="Copied">Copy the prompt</button>' +
-        "</div>" +
-      "</div>";
-    document.getElementById("mm-again").addEventListener("click", function () {
-      state = freshState();
-      state.view = "question";
-      render();
-      document.getElementById("quiz").scrollIntoView({ behavior: "smooth", block: "start" });
-    });
+    dq = questions[Math.floor(d / 2)];
+    $("duelstatus").textContent = (d % 2 ? "Grown-up" : "Kid") + " • Question " + (Math.floor(d / 2) + 1) + "/5";
+    $("duelq").textContent = dq.q;
+    $("duelanswer").value = "";
   }
 
-  function escapeHtml(s) {
-    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  $("duelstart").onclick = function () {
+    d = 0;
+    ds = [0, 0];
+    questions = Array.from({ length: 5 }, function () { return make(0); });
+    $("duelstart").hidden = true;
+    $("duelform").hidden = false;
+    $("duelfeedback").textContent = "Take turns and keep answers secret.";
+    duelNext();
+  };
+
+  $("duelform").onsubmit = function (e) {
+    e.preventDefault();
+    if (Number($("duelanswer").value) === dq.a) ds[d % 2]++;
+    d++;
+    $("duelfeedback").textContent = "Answer recorded. Pass the device.";
+    duelNext();
+  };
+
+  /* ----- Build Your Coach ----- */
+  function prompt() {
+    $("prompt").value =
+      "Act as a playful mental maths coach for a child aged " + $("age").value +
+      ", with a parent present. Use " + $("theme").value.toLowerCase() +
+      " as the theme. Practise " + $("skill").value.toLowerCase() +
+      " at a " + $("difficulty").value.toLowerCase() +
+      " difficulty. Teach one clever mental maths rule with a worked example, then ask one new question at a time. Wait for the child to try. Never reveal the answer before an attempt. If they struggle, offer a small hint and another try. Explain the reasoning after they answer. Keep it encouraging, adapt the difficulty, and finish after 10 minutes with a recap and one fun challenge. Do not ask for personal information.";
   }
 
-  /* Boot */
-  try { verifyAll(); } catch (err) { console.error(err); }
-  state = freshState();
-  bindCopy(document);
-  render();
+  ["age", "theme", "skill", "difficulty"].forEach(function (id) {
+    $(id).onchange = prompt;
+  });
+  prompt();
 
-  /* Expose a tiny test hook for headless checks, no personal data. */
-  window.MM_QUIZ = {
-    levels: LEVELS,
-    compute: compute,
-    levelStars: levelStars,
-    getState: function () { return state; }
+  $("copy").onclick = async function () {
+    try {
+      await navigator.clipboard.writeText($("prompt").value);
+      $("copystatus").textContent = "Copied! Your coach is ready.";
+    } catch (err) {
+      $("prompt").select();
+      $("copystatus").textContent = "Select and copy the prompt manually.";
+    }
+  };
+
+  window.KG = {
+    make: make,
+    parseQuestion: parseQuestion,
+    getArcade: function () {
+      return { n: n, points: points, current: current, done: done, miss: miss };
+    },
+    getDuel: function () {
+      return { d: d, scores: ds.slice(), question: dq, questions: questions.slice() };
+    }
   };
 })();
