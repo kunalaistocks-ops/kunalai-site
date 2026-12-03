@@ -354,3 +354,7 @@ Refreshed every morning at 6 AM IST: the AI headlines that matter (headline, sou
 
 ## What the AI!? by Kunal Mukherjee (source: https://kunalai.in/newsletter/)
 A newsletter by Kunal Mukherjee that explains AI for non-technical managers. Every week: one task, one verdict on where the line sits, one tested tool, one thing to try on Monday.
+
+
+## Beyond Gen Alpha (source: https://beyondgenalpha.com)
+A site by Kunal Mukherjee that makes it easy for brand marketers to understand Gen Alpha, the AI-native generation. It is listed with the other things he has built at https://kunalai.in/built/.
