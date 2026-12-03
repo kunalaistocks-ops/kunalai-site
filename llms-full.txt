@@ -52,7 +52,7 @@ Free hands-on AI practice by Kunal Mukherjee at kunalai.in/learn/: 45 real tasks
 The homepage of kunalai.in is a free prompt library. Pick a prompt, answer a few questions, and copy it into ChatGPT or Claude. The prompt cards on the homepage change on each visit.
 
 - Explore every prompt: https://kunalai.in/explore.html
-- Collections: https://kunalai.in/collections.html
+- Prompt Packs: https://kunalai.in/prompt-packs/
 - Saved prompts (this browser only): https://kunalai.in/favourites.html
 - Short about page inside the library: https://kunalai.in/about.html
 - Full bio, career and disambiguation: https://kunalai.in/about/

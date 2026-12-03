@@ -31,6 +31,8 @@ on:
       - "explore.html"
       - "about.html"
       - "collections.html"
+      - "collections/**"
+      - "prompt-packs/**"
       - "collection-*.html"
       - "favourites.html"
       - "prompt-*.html"
