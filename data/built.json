@@ -42,7 +42,7 @@
      "title": "What the AI!? newsletter", "benefit": "Think, Learn, Do, every Saturday. Every issue in one archive.",
      "href": "/newsletter/", "cta": "Read the issues"},
     {"id": "beyond-gen-alpha", "rank": null, "group": "elsewhere", "tone": "orange", "motif": "rings", "tag": "Product", "kind": "Website", "external": true,
-     "title": "Beyond Gen Alpha", "benefit": "Helping brand marketers understand the AI-native generation.",
+     "title": "Beyond Gen Alpha", "benefit": "Beyond Gen Alpha makes it easy for brand marketers to understand Gen Alpha, the AI-native generation.",
      "href": "https://beyondgenalpha.com", "cta": "Visit beyondgenalpha.com"},
     {"id": "youtube", "rank": null, "group": "elsewhere", "tone": "navy", "motif": "bars", "tag": "Video", "kind": "YouTube", "external": true,
      "title": "What the AI!? on YouTube", "benefit": "The What the AI!? video channel.",
