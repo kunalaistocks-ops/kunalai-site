@@ -859,7 +859,7 @@ def write_sitemap(issues):
         known = {}
     # Prompt library pages live beside the older routes. products.html is not published.
     library = [("/explore.html", "explore.html"), ("/about.html", "about.html"),
-               ("/collections.html", "collections.html"), ("/favourites.html", "favourites.html")]
+               ("/prompt-packs/", "prompt-packs/index.html"), ("/favourites.html", "favourites.html")]
     library += [(f"/{p.name}", p.name) for p in sorted(ROOT.glob("collection-*.html"))]
     library += [(f"/{p.name}", p.name) for p in sorted(ROOT.glob("prompt-*.html"))]
     library += [(f"/kai/{p.name}", f"kai/{p.name}") for p in sorted((ROOT / "kai").glob("KAI-*.html"))]

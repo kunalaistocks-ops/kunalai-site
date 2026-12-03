@@ -7,7 +7,7 @@ The personal site of Kunal Mukherjee, Human + AI Strategist for marketing and br
 |---|---|---|
 | / | `index.html` | Homepage: the prompt library. Cards change on each visit. Not rewritten by the daily robot. |
 | /explore.html | `explore.html` | All prompts. Different page from the field guide at /explore/. |
-| /collections.html | `collections.html` | Prompt collections. collection-0.html to collection-7.html are the groups. |
+| /prompt-packs/ | `prompt-packs/index.html` | Prompt Packs, prompts grouped by role. collection-0.html to collection-10.html are the groups. /collections.html redirects here. |
 | /prompt-*.html | `prompt-*.html` | One page per prompt. |
 | /favourites.html | `favourites.html` | Prompts saved in this browser. |
 | /about.html | `about.html` | Short about page in the prompt library. The full bio stays at /about/. |

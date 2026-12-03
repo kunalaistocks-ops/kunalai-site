@@ -27,7 +27,7 @@ HEAD_BLOCK = (
 
 NAV = [
     ("Explore", "/explore.html", "explore"),
-    ("Collections", "/collections.html", "collections"),
+    ("Prompt Packs", "/prompt-packs/", "packs"),
     ("Learn", "/learn/", "learn"),
     ("Brain Gym", "/brain-gym/", "braingym"),
     ("\u2661 Saved", "/favourites.html", "saved"),
@@ -67,20 +67,22 @@ def kind_of(rel):
         return "about"
     if rel == "built/index.html":
         return "built"
-    if rel == "the-human-line/index.html":
+    if rel == "prompt-packs/index.html":
+        return "lib"
+    if rel in ("the-human-line/index.html", "collections.html", "collections/index.html"):
         return None
     if "/" not in rel or rel.startswith("kai/"):
         if rel.startswith(("prompt-", "collection-", "kai/")) or rel in (
-                "explore.html", "collections.html", "favourites.html", "products.html"):
+                "explore.html", "prompt-packs/index.html", "favourites.html", "products.html"):
             return "lib"
     return "guide"
 
 
 def active_of(rel):
+    if rel.startswith(("prompt-packs/", "collection-")):
+        return "packs"
     if rel.startswith(("explore.html", "prompt-", "kai/")):
         return "explore"
-    if rel.startswith(("collections.html", "collection-")):
-        return "collections"
     if rel.startswith("brain-gym/"):
         return "braingym"
     if rel.startswith("learn/"):
@@ -311,7 +313,7 @@ def refresh_shared(page, rel):
 def _page_specific(page, rel):
     if rel == "explore.html":
         page = explore_restructure(page)
-    elif rel == "collections.html":
+    elif rel == "prompt-packs/index.html":
         page = collections_restructure(page)
     return page
 
@@ -331,7 +333,7 @@ def explore_restructure(page):
 
 
 def collections_restructure(page):
-    """Collections: featured collections first, the main category list after, in two labelled groups."""
+    """Prompt Packs: featured packs first, the main category list after, in two labelled groups."""
     if "kr-featured" in page:
         return page
     a = page.find('<div class="collection-grid"><a href="collection-0.html">')
@@ -342,7 +344,7 @@ def collections_restructure(page):
         raise SystemExit("collections grid not recognised")
     featured = page[a + len('<div class="collection-grid">'):b]
     taxonomy = page[b:e]
-    new = ('<section class="kr-featured"><h2>Featured collections</h2><div class="collection-grid">' + featured
+    new = ('<section class="kr-featured"><h2>Featured prompt packs</h2><div class="collection-grid">' + featured
            + '</div></section><section class="kr-taxonomy"><h2>Browse by category</h2><div class="collection-grid">' + taxonomy
            + '</div></section></main>')
     return page[:a] + new + page[e + len("</div></main>"):]

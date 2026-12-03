@@ -349,8 +349,8 @@ def update_llms(prompts, rows):
     path = ROOT / "llms.txt"
     text = path.read_text(encoding="utf-8")
     text = text.replace(
-        "- [Collections](https://kunalai.in/collections.html): prompts grouped by role (gifts, family, food, weekends, money, work, business, celebrations).",
-        "- [Collections](https://kunalai.in/collections.html): prompts grouped by role, from gifts and family to work, business, home, school and learning.",
+        "- [Prompt Packs](https://kunalai.in/prompt-packs/): prompts grouped by role (gifts, family, food, weekends, money, work, business, celebrations).",
+        "- [Prompt Packs](https://kunalai.in/prompt-packs/): prompts grouped by role, from gifts and family to work, business, home, school and learning.",
     )
     needle = "- Individual prompts, for example [The perfect gift](https://kunalai.in/prompt-gift.html), [The family food planner](https://kunalai.in/prompt-food.html), [Turn your grandparents' memories into a book](https://kunalai.in/prompt-memories.html). Every prompt page is named prompt-*.html."
     if "<!-- PROMPT-LIST -->" in text:
@@ -433,7 +433,7 @@ def main():
     cards_js = original.rstrip().rstrip(",") + ",\n" + new_js
 
     shell_names = [
-        "explore.html", "favourites.html", "about.html", "collections.html",
+        "explore.html", "favourites.html", "about.html", "prompt-packs/index.html",
     ] + [c["file"] for c in BASE_COLLECTIONS]
     shells = {}
     for name in shell_names:
@@ -487,7 +487,7 @@ def main():
 
     # Rebuild the collections grid in the same card markup.
     grid = "".join(collection_card(c, len(c["ids"])) for c in cols)
-    collections = shells["collections.html"]
+    collections = shells["prompt-packs/index.html"]
     # Featured group: everything before the KAI-COLLECTIONS marker. The category group after it is built by build_kai.py.
     start = collections.find('<div class="collection-grid"><a href="collection-0.html">')
     end = collections.find('</div></section><section class="kr-taxonomy">', start)
@@ -495,7 +495,7 @@ def main():
         end = collections.find("<!-- KAI-COLLECTIONS -->", start)
     if start < 0 or end < 0:
         raise SystemExit("collections grid not found")
-    shells["collections.html"] = collections[:start] + '<div class="collection-grid">' + grid + collections[end:]
+    shells["prompt-packs/index.html"] = collections[:start] + '<div class="collection-grid">' + grid + collections[end:]
 
     # Existing prompt pages: swap the library, then refresh related rows.
     prompt_template = patch_filters(replace_cards((ROOT / "prompt-gift.html").read_text(encoding="utf-8"), cards_js))
@@ -542,7 +542,7 @@ def main():
     (ROOT / "index.html").write_text(index2, encoding="utf-8")
 
     update_llms(prompts, catalog_rows)
-    added = update_sitemap(["prompt-" + row["id"] + ".html" for row in catalog_rows] + [c["file"] for c in cols] + ["explore.html", "collections.html", "favourites.html", "about.html"])
+    added = update_sitemap(["prompt-" + row["id"] + ".html" for row in catalog_rows] + [c["file"] for c in cols] + ["explore.html", "prompt-packs/index.html", "favourites.html", "about.html"])
 
     buckets = {}
     formats = {}

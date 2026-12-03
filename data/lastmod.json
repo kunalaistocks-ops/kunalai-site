@@ -111,10 +111,6 @@
   "date": "2026-12-02",
   "sha": "620d79d7d3dd3e4f83e68d295339a10c8649e9e8"
  },
- "collections.html": {
-  "date": "2026-12-02",
-  "sha": "372824aaddde2f19bf7a6f429317de120a1cb706"
- },
  "explore.html": {
   "date": "2026-12-02",
   "sha": "2be42d0ad1d66806b696b4e4cd99cb999954d1b2"
@@ -4402,6 +4398,10 @@
  "prompt-one-on-one.html": {
   "date": "2026-12-02",
   "sha": "0ff388f46b78cce7f98c2e27194c410a41bd2dbe"
+ },
+ "prompt-packs/index.html": {
+  "date": "2026-12-02",
+  "sha": "372824aaddde2f19bf7a6f429317de120a1cb706"
  },
  "prompt-paper-files.html": {
   "date": "2026-12-02",

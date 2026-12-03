@@ -220,11 +220,11 @@ def make_images(subs):
 
 
 def header():
-    return """<header><div class="wrap bar"><a class="brand" href="../index.html">kunalai<b>.</b>in</a><form class="search" action="../explore.html"><input name="q" aria-label="Find prompts" placeholder="Find prompts for anything…"><button aria-label="Search">→</button></form><nav class="nav"><a href="../explore.html">Explore</a><a href="../collections.html">Collections</a><a href="../favourites.html">♡ Saved</a><a href="../about.html">About</a></nav></div></header>"""
+    return """<header><div class="wrap bar"><a class="brand" href="../index.html">kunalai<b>.</b>in</a><form class="search" action="../explore.html"><input name="q" aria-label="Find prompts" placeholder="Find prompts for anything…"><button aria-label="Search">→</button></form><nav class="nav"><a href="../explore.html">Explore</a><a href="../prompt-packs/">Prompt Packs</a><a href="../favourites.html">♡ Saved</a><a href="../about.html">About</a></nav></div></header>"""
 
 
 def footer():
-    return """<footer><div class="wrap"><span>© 2026 kunalai.in</span><nav><a href="../explore.html">All prompts</a><a href="../collections.html">Collections</a><a href="../about.html">About</a></nav></div></footer>"""
+    return """<footer><div class="wrap"><span>© 2026 kunalai.in</span><nav><a href="../explore.html">All prompts</a><a href="../prompt-packs/">Prompt Packs</a><a href="../about.html">About</a></nav></div></footer>"""
 
 
 def write_pages(prompts):
@@ -371,7 +371,7 @@ def write_collections(prompts, hands):
         page = apply_shell(page, "collection-" + str(num) + ".html")
         (ROOT / ("collection-" + str(num) + ".html")).write_text(page, encoding="utf-8")
 
-    path = ROOT / "collections.html"
+    path = ROOT / "prompt-packs" / "index.html"
     text = path.read_text(encoding="utf-8")
     block = "<!-- KAI-COLLECTIONS -->" + "".join(cards)
     # The taxonomy group closes with </div></section></main> (see kr_shell.collections_restructure).

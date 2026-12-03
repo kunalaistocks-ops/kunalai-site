@@ -166,7 +166,7 @@ html[data-kr="lib"] main:has(#meta button[data-clear]) #monthStrip{display:none}
 html[data-kr="lib"] .kr-results{margin-top:var(--kr-gap)}
 html[data-kr="lib"] main:has(#meta button[data-clear]) .kr-results{margin-top:28px}
 
-/* Collections: featured collections stand apart from the category list */
+/* Prompt Packs: featured packs stand apart from the category list */
 html[data-kr="lib"] .kr-featured,html[data-kr="lib"] .kr-taxonomy{margin-top:40px}
 html[data-kr="lib"] .kr-featured h2,html[data-kr="lib"] .kr-taxonomy h2{margin:0}
 html[data-kr="lib"] main.sect>h1{margin:0 0 8px}
