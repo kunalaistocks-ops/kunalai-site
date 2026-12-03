@@ -355,6 +355,10 @@ Refreshed every morning at 6 AM IST: the AI headlines that matter (headline, sou
 ## What the AI!? by Kunal Mukherjee (source: https://kunalai.in/newsletter/)
 A newsletter by Kunal Mukherjee that explains AI for non-technical managers. Every week: one task, one verdict on where the line sits, one tested tool, one thing to try on Monday.
 
+
+## Beyond Gen Alpha (source: https://beyondgenalpha.com)
+A site by Kunal Mukherjee that makes it easy for brand marketers to understand Gen Alpha, the AI-native generation. It is listed with the other things he has built at https://kunalai.in/built/.
+
 ## What the AI!? issues (newest first)
 - [What should you actually hand to AI?](https://www.linkedin.com/pulse/what-should-you-actually-hand-ai-kunal-mukherjee-nkndf/) (2026-11-14): A 60-second rule for deciding what goes to AI and what stays with a person, ten common marketing tasks scored, and a worksheet for your team on Monday.
 - [The AI Ad Paradox: Built With AI, Sold as Human](https://www.linkedin.com/pulse/ai-ad-paradox-built-sold-human-kunal-mukherjee-iqdcf/) (2026-10-31): Brands use AI everywhere behind the scenes, then badge their ads "Made without AI". What the gap between what executives think and what consumers say tells you about where AI belongs.
