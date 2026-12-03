@@ -261,7 +261,7 @@ FEEDBACK = {
     "learn/think-like-buffett/index.html": ("think-like-buffett", "Think like Buffett: The Buffett Check"),
     "learn/price-of-laziness/index.html": ("price-of-laziness", "The Price of Laziness"),
     "learn/plan-a-kids-video-journey/index.html": ("curious-kid", "Raise a Curious Kid with AI"),
-    "learn/mental-maths/index.html": ("mental-maths", "AI can help you do more for your family"),
+    "learn/mental-maths/index.html": ("mental-maths", "What if AI could help you become a better parent?"),
     "learn/index.html": ("learn-by-doing", "Learn by doing"),
     "check/index.html": ("human-line-check", "The Human Line Check"),
     "jobs/index.html": ("jobs", "Will your job exist?"),
