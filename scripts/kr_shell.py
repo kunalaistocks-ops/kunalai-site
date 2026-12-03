@@ -259,6 +259,7 @@ def refresh_nav(page, rel):
 FEEDBACK = {
     "brain-gym/index.html": ("brain-gym", "The 10-Minute Brain Gym"),
     "learn/think-like-buffett/index.html": ("think-like-buffett", "Think like Buffett: The Buffett Check"),
+    "learn/ai-safety/index.html": ("ai-safety", "How to save yourself in an AI world"),
     "learn/price-of-laziness/index.html": ("price-of-laziness", "The Price of Laziness"),
     "learn/plan-a-kids-video-journey/index.html": ("curious-kid", "Raise a Curious Kid with AI"),
     "learn/index.html": ("learn-by-doing", "Learn by doing"),
