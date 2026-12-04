@@ -1,4 +1,4 @@
-/* Brain Gym playground. Logic from Kunal's HTML, with hard-rule fixes only. */
+/* Mental Maths playground. Logic from Kunal's HTML, with hard-rule fixes only. */
 (function () {
   "use strict";
 

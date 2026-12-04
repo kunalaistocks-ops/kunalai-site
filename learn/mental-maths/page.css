@@ -1,4 +1,4 @@
-/* Brain Gym playground: Kunal's arcade look, scoped so site header/footer stay Field Notes. */
+/* Mental Maths playground: Kunal's arcade look, scoped so site header/footer stay Field Notes. */
 html,body{margin:0}
 .mm-crumbwrap,.mm-crumb{box-sizing:border-box}
 .mm-crumbwrap{width:100%;max-width:var(--kr-w);margin:0 auto;padding:0 var(--kr-g)}
