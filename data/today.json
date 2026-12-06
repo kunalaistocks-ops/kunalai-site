@@ -1,47 +1,47 @@
 {
  "whats": {
-  "OpenAI’s annualized revenue reportedly hovers at $50B": "OpenAI's yearly revenue pace is reportedly near $50B. It shows AI tools are now a very large and fast-growing business.",
-  "TSMC adds $100B to Arizona factory because everyone is thirsty for chips": "A $100B chip factory investment shows how strong the demand for chips is. That demand sits behind the AI tools your team uses.",
-  "Anthropic cofounder says most of this year's Claude models were trained with a lot less compute": "If models can be trained with less compute, building AI may get cheaper over time. That is worth watching when you plan budgets.",
-  "Scale AI says it made a 'difficult decision' as it makes cuts to a key team": "Scale AI is cutting a key team and calls it a difficult decision. AI firms change fast, so it pays to check how stable your vendors are.",
-  "Business leaders warn AI boom could be leaving Black Americans behind": "Business leaders warn the AI boom could leave Black Americans behind. Managers should ask who benefits when AI is rolled out at work."
+  "Unreleased OpenAI, Anthropic AI models uncover weaknesses in encryption systems, raising security concern": "Even AI models still in testing can spot real flaws in widely used encryption, a reminder to review security early.",
+  "Fortune: Anthropic's $1.5T IPO Reframes Frontier AI as Two-Horse Race Between Anthropic and Google": "A huge valuation signals investors expect only a few AI companies to dominate, worth watching for partnerships and pricing.",
+  "Brooklyn art space faces backlash after hosting Palantir holiday party": "Public pushback over an AI company's event shows how sensitive workplace AI associations can become for reputation.",
+  "The State of AI in the Enterprise – 2026 AI report": "A major report on enterprise AI use is useful homework before setting your own team's AI plans for next year.",
+  "OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immediate threat’": "The companies involved say the newly found weaknesses are not urgent, but it is still worth tracking updates."
  },
  "term": {
-  "term": "Model training",
-  "def": "Model training is how an AI is taught. It studies huge numbers of examples until it learns patterns. This needs lots of chips and power, so it is a big cost."
+  "term": "Red teaming",
+  "def": "Red teaming means testing an AI system by deliberately trying to break it or find its weak spots before real attackers do."
  },
  "prompt": {
-  "for": "Anyone",
-  "prompt": "Explain [AI news or topic] to me in five simple bullet points. Then tell me what it could mean for a [your role] and give me two questions to ask my team or vendor."
+  "for": "Operations",
+  "prompt": "List three ways someone could misuse our [process or tool] and suggest one simple check to catch each misuse early."
  },
  "quiz": [
   {
-   "q": "TechCrunch reports that TSMC is adding $100B to its Arizona factory.",
+   "q": "TechCrunch reports that OpenAI and Anthropic say newfound cryptography vulnerabilities aren't an immediate threat.",
    "a": true,
-   "why": "This restates the TechCrunch headline. It shows how strong the demand for chips is right now."
+   "why": "This matches what TechCrunch's headline states directly."
   },
   {
-   "q": "Business Insider reports that an Anthropic cofounder says most of this year's Claude models were trained with a lot less compute.",
+   "q": "The Times of India reports that unreleased OpenAI and Anthropic AI models uncovered weaknesses in encryption systems, raising security concern.",
    "a": true,
-   "why": "This restates the Business Insider headline. It suggests training AI models may get cheaper over time."
+   "why": "This restates the Times of India headline as given."
   },
   {
-   "q": "If an AI tool sounds confident, its answer is almost always correct.",
+   "q": "AI models always know and can explain exactly why they gave a particular answer.",
    "a": false,
-   "why": "AI can give wrong answers in a very confident tone. Always check important facts, numbers and names before you use them."
+   "why": "Many AI systems cannot fully explain their own reasoning, even to their makers."
   },
   {
-   "q": "An AI chatbot finds your answer by looking it up in a giant database of ready-made replies.",
+   "q": "Typing company data into an AI chatbot automatically keeps that data private.",
    "a": false,
-   "why": "Most chatbots write new text word by word, based on patterns learned in training. That is why they can sometimes make mistakes."
+   "why": "Privacy depends on the tool's settings and your company's policy, not on the AI itself."
   },
   {
-   "q": "A clear prompt with context and a stated goal usually gets a better AI answer than a short, vague one.",
+   "q": "An AI system can be tested and still later found to have unknown weaknesses.",
    "a": true,
-   "why": "AI works with what you give it. Details such as your role, audience and format help it give a more useful reply."
+   "why": "Testing reduces risk but cannot guarantee that every flaw has been found."
   }
  ],
  "source": "ai",
- "date": "2026-12-05",
- "model": "claude-sonnet-5-5"
+ "date": "2026-12-06",
+ "model": "claude-sonnet-5"
 }
