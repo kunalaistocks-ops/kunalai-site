@@ -483,3 +483,52 @@ html[data-kr] :is(.s14,.s59,.s63,.s68,.s51,.s91,.nx-kick,.eyebrow,.kr-eyebrow,.k
 html[data-kr] .crumb,html[data-kr] .crumb a{letter-spacing:0;text-transform:none;font-weight:400}
 html[data-kr] th{letter-spacing:0;text-transform:none}
 html[data-kr="learn"] .kick{border:0;box-shadow:none;background:none;padding:0;border-radius:0}
+
+/* ---------- UI and UX polish pass (3 Dec 2026) ----------
+   Small fixes only: tap targets of 44px, one cookie notice on every page, AA contrast, a taller hit area for the
+   perspective dots. Colours, fonts and layouts are unchanged. */
+
+/* Cookie notice: styled here as well, so pages that do not load styles.css (the Human Line Check) get the same box. */
+#kmConsent{position:fixed;left:20px;bottom:20px;z-index:45;max-width:420px;box-sizing:border-box;background:#FFFFFF;color:#17201C;border:1px solid #2D4A3F;border-radius:6px;padding:20px 22px;font-family:var(--kr-sans)}
+#kmConsent .kc-t{margin:0 0 6px;font:600 18px/1.25 var(--kr-display);letter-spacing:-.01em}
+#kmConsent .kc-p{margin:0 0 14px;font-size:14px;line-height:1.45;color:#3A3B40}
+#kmConsent .kc-p a{color:var(--kr-accent-d);font-weight:700;text-decoration:underline}
+#kmConsent .kc-b{display:flex;gap:10px;justify-content:flex-end}
+#kmConsent .kc-b button{box-sizing:border-box;min-height:var(--kr-tap);min-width:var(--kr-tap);padding:0 18px;border:1px solid #2D4A3F;border-radius:6px;background:#FFFFFF;color:#17201C;font:700 15px/1 var(--kr-sans);cursor:pointer}
+#kmConsent .kc-b .kc-yes{background:#0F2A22;color:#FFFFFF}
+#kmConsent .kc-b button:hover{background:#CDEBD9;color:#17201C}
+@media(min-width:641px){#kmConsent{left:auto;right:20px}}
+@media(max-width:640px){#kmConsent{left:12px;right:12px;bottom:12px;max-width:none;padding:14px 16px}#kmConsent .kc-p{font-size:14px;margin-bottom:10px}#kmConsent .kc-b button{min-height:var(--kr-tap);font-size:14px}}
+
+/* Footer links in the dark footer: a 44px line instead of a 17px one */
+a.foot{display:inline-block;min-width:var(--kr-tap);padding:14px 4px;line-height:1.2;text-align:center;box-sizing:border-box}
+
+/* Breadcrumbs and sub-navigation: at least 44px wide as well as tall */
+.crumb a,.kr-crumb a,.xsub a{min-width:var(--kr-tap);justify-content:center}
+.kr-crumb a{display:inline-flex;align-items:center;min-height:var(--kr-tap)}
+html[data-kr="guide"] .kt .crumb a{min-height:var(--kr-tap)}
+
+/* Chips, small buttons, disclosure rows */
+html[data-kr] :is(.kt-chip,.kt-mini){min-height:var(--kr-tap)}
+.sc-how summary,.pg-faq summary,details:not([class])>summary{padding-block:12px;min-height:var(--kr-tap);box-sizing:border-box;cursor:pointer}
+@media(max-width:760px){html[data-kr="lib"] .cur button{min-width:var(--kr-tap);min-height:var(--kr-tap)}}
+.hint .lk{display:inline-flex;align-items:center;min-height:var(--kr-tap)}
+.prod-grid a.action,.prod8 .action8{display:inline-flex;align-items:center;min-height:var(--kr-tap)}
+
+/* Learn by doing header: logo, Prompt Guru and Start the course reach 44px */
+html[data-kr="learn"] .top :is(.logo,.gurunav,.cnav){min-height:var(--kr-tap);box-sizing:border-box}
+html[data-kr="learn"] .top :is(.logo,.gurunav){min-width:var(--kr-tap);justify-content:center}
+
+html[data-kr="learn"] footer.foot a{display:inline-block;padding:14px 4px;line-height:1.2}
+
+/* Reads: keep the space after "Random read:" (it was lost inside the flex link) */
+#spotLink{gap:.3em}
+
+/* Perspective dots: the visible dot stays 18px, the tap area becomes 44px */
+#dots button[data-k="camp"]::after{content:"";position:absolute;inset:-13px;border-radius:50%}
+
+/* "New" badge on the Things I've built page: AA contrast (was 3.3:1 white on orange) */
+.kr-b-badge{background:#C2410C}
+
+/* Images that now carry width and height attributes keep their natural ratio unless a rule says otherwise (zero specificity, so any class rule wins) */
+:where(img[width][height]){height:auto}

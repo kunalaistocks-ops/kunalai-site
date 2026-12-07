@@ -336,7 +336,7 @@ def collections_restructure(page):
     """Prompt Packs: featured packs first, the main category list after, in two labelled groups."""
     if "kr-featured" in page:
         return page
-    a = page.find('<div class="collection-grid"><a href="collection-0.html">')
+    a = page.find('<div class="collection-grid"><a href="/collection-0.html">')
     marker = "<!-- KAI-COLLECTIONS -->"
     b = page.find(marker)
     e = page.find("</div></main>", a)
