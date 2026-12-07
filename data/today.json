@@ -1,47 +1,47 @@
 {
  "whats": {
-  "Unreleased OpenAI, Anthropic AI models uncover weaknesses in encryption systems, raising security concern": "Even AI models still in testing can spot real flaws in widely used encryption, a reminder to review security early.",
-  "Fortune: Anthropic's $1.5T IPO Reframes Frontier AI as Two-Horse Race Between Anthropic and Google": "A huge valuation signals investors expect only a few AI companies to dominate, worth watching for partnerships and pricing.",
-  "Brooklyn art space faces backlash after hosting Palantir holiday party": "Public pushback over an AI company's event shows how sensitive workplace AI associations can become for reputation.",
-  "The State of AI in the Enterprise – 2026 AI report": "A major report on enterprise AI use is useful homework before setting your own team's AI plans for next year.",
-  "OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immediate threat’": "The companies involved say the newly found weaknesses are not urgent, but it is still worth tracking updates."
+  "Zscaler (ZS) Unveils AI Guard To Inspect Live Audio Threats In Enterprise AI": "Zscaler's new audio monitoring tool helps protect enterprise AI systems from voice-based security threats that traditional tools might miss.",
+  "IAF Chief Ashutosh Dixit: Much of conflict taking place in grey zone, below threshold of open war": "India's military strategy includes AI and digital tools in conflicts that stay below open warfare, requiring new types of defense planning.",
+  "Tech Mahindra to Deploy Google Gemini Enterprise Across 50k Employees to Accelerate Global Agentic AI Adoption": "Tech Mahindra's large-scale rollout of Google Gemini shows Indian enterprises are moving fast to embed AI tools into daily work at scale.",
+  "On Artificial Intelligence: When law meets the machine of India’s courts and lawmakers": "India's legal system is grappling with how AI fits into courts and lawmaking, raising new questions about AI's role in justice.",
+  "Salesforce Analysts Split After Earnings Sell-Off and AI Debate": "Salesforce investors are divided on the company's earnings and AI strategy, signaling uncertainty about enterprise AI ROI in the market."
  },
  "term": {
-  "term": "Red teaming",
-  "def": "Red teaming means testing an AI system by deliberately trying to break it or find its weak spots before real attackers do."
+  "term": "Audio threat detection",
+  "def": "AI that listens to live conversations in your company's systems to spot security risks, fraud, or policy breaches as they happen. It works like a security guard for voice and audio in enterprise tools."
  },
  "prompt": {
   "for": "Operations",
-  "prompt": "List three ways someone could misuse our [process or tool] and suggest one simple check to catch each misuse early."
+  "prompt": "List the top five security risks in our [department/tool] that an AI monitoring system should watch for, ranked by business impact."
  },
  "quiz": [
   {
-   "q": "TechCrunch reports that OpenAI and Anthropic say newfound cryptography vulnerabilities aren't an immediate threat.",
-   "a": true,
-   "why": "This matches what TechCrunch's headline states directly."
-  },
-  {
-   "q": "The Times of India reports that unreleased OpenAI and Anthropic AI models uncovered weaknesses in encryption systems, raising security concern.",
-   "a": true,
-   "why": "This restates the Times of India headline as given."
-  },
-  {
-   "q": "AI models always know and can explain exactly why they gave a particular answer.",
+   "q": "AI tools can understand what your employees mean, so they never misinterpret instructions or make mistakes.",
    "a": false,
-   "why": "Many AI systems cannot fully explain their own reasoning, even to their makers."
+   "why": "AI tools often misunderstand context, intent, and nuance. They need careful oversight and clear instructions to work well. Managers should always verify critical outputs."
   },
   {
-   "q": "Typing company data into an AI chatbot automatically keeps that data private.",
-   "a": false,
-   "why": "Privacy depends on the tool's settings and your company's policy, not on the AI itself."
-  },
-  {
-   "q": "An AI system can be tested and still later found to have unknown weaknesses.",
+   "q": "Tech Mahindra is deploying Google Gemini across 50,000 employees to speed up agentic AI adoption.",
    "a": true,
-   "why": "Testing reduces risk but cannot guarantee that every flaw has been found."
+   "why": "The Fast Mode reports this deployment. It shows major Indian firms investing in generative AI tools for their workforce at scale."
+  },
+  {
+   "q": "Once you deploy AI in your business, it will keep improving on its own without any updates or human input.",
+   "a": false,
+   "why": "AI systems need continuous human oversight, retraining, and updates to stay accurate and safe. They do not learn or improve automatically over time."
+  },
+  {
+   "q": "Zscaler launched AI Guard to monitor live audio for security threats in enterprise AI systems.",
+   "a": true,
+   "why": "Yahoo Finance reports this new tool is designed to inspect audio in real time and catch threats in AI-powered enterprise environments."
+  },
+  {
+   "q": "AI can be used to solve legal and policy questions as well as a trained lawyer or lawmaker can.",
+   "a": false,
+   "why": "AI lacks the judgment, accountability, and deep expertise that human legal professionals bring. Courts and lawmakers must still make final decisions on complex issues."
   }
  ],
  "source": "ai",
- "date": "2026-12-06",
- "model": "claude-sonnet-5"
+ "date": "2026-12-07",
+ "model": "claude-haiku-4-5"
 }
