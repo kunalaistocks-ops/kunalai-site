@@ -1,47 +1,47 @@
 {
  "whats": {
-  "Zscaler (ZS) Unveils AI Guard To Inspect Live Audio Threats In Enterprise AI": "Zscaler's new audio monitoring tool helps protect enterprise AI systems from voice-based security threats that traditional tools might miss.",
-  "IAF Chief Ashutosh Dixit: Much of conflict taking place in grey zone, below threshold of open war": "India's military strategy includes AI and digital tools in conflicts that stay below open warfare, requiring new types of defense planning.",
-  "Tech Mahindra to Deploy Google Gemini Enterprise Across 50k Employees to Accelerate Global Agentic AI Adoption": "Tech Mahindra's large-scale rollout of Google Gemini shows Indian enterprises are moving fast to embed AI tools into daily work at scale.",
-  "On Artificial Intelligence: When law meets the machine of India’s courts and lawmakers": "India's legal system is grappling with how AI fits into courts and lawmaking, raising new questions about AI's role in justice.",
-  "Salesforce Analysts Split After Earnings Sell-Off and AI Debate": "Salesforce investors are divided on the company's earnings and AI strategy, signaling uncertainty about enterprise AI ROI in the market."
+  "Hewlett Packard Enterprise (HPE) Unveils Sovereign Cloud Push And New AI Infrastructure Tie Up": "HPE is building new infrastructure to help organisations keep their AI systems within their own countries and regions.",
+  "Business leaders are grappling with an urgent question in this AI era": "Managers are facing difficult decisions about how to manage and control AI risks as the technology becomes more central to business.",
+  "Instinct and DoorDash team up for agent-led deliveries": "AI agents are now being used to automate delivery operations, changing how some logistics companies handle order fulfillment.",
+  "Hewlett Packard Enterprise (HPE) Lifts Outlook On AI Push But Is The Valuation Already Priced In": "HPE's strong AI strategy is raising questions about whether the company's stock price already reflects its growth potential.",
+  "Even Authentic Company Documents Can Lead Enterprise AI to Outdated Instructions": "Even accurate company documents can lead enterprise AI systems to follow outdated instructions and generate incorrect guidance."
  },
  "term": {
-  "term": "Audio threat detection",
-  "def": "AI that listens to live conversations in your company's systems to spot security risks, fraud, or policy breaches as they happen. It works like a security guard for voice and audio in enterprise tools."
+  "term": "Data hallucination",
+  "def": "When AI systems generate false or outdated information from real documents, treating incorrect data as fact. This happens even when source materials are authentic."
  },
  "prompt": {
   "for": "Operations",
-  "prompt": "List the top five security risks in our [department/tool] that an AI monitoring system should watch for, ranked by business impact."
+  "prompt": "Review this [document type] for outdated information before feeding it to our AI tool. Flag any entries older than [timeframe] that might confuse the system."
  },
  "quiz": [
   {
-   "q": "AI tools can understand what your employees mean, so they never misinterpret instructions or make mistakes.",
-   "a": false,
-   "why": "AI tools often misunderstand context, intent, and nuance. They need careful oversight and clear instructions to work well. Managers should always verify critical outputs."
-  },
-  {
-   "q": "Tech Mahindra is deploying Google Gemini across 50,000 employees to speed up agentic AI adoption.",
+   "q": "AI tools can make mistakes even when given real, authentic company documents.",
    "a": true,
-   "why": "The Fast Mode reports this deployment. It shows major Indian firms investing in generative AI tools for their workforce at scale."
+   "why": "AI can misinterpret, misremember or combine genuine data incorrectly, leading to false outputs. KoreaTechDesk reports this happens with real documents."
   },
   {
-   "q": "Once you deploy AI in your business, it will keep improving on its own without any updates or human input.",
+   "q": "Once you train an AI system, it always remembers information exactly as it was stored.",
    "a": false,
-   "why": "AI systems need continuous human oversight, retraining, and updates to stay accurate and safe. They do not learn or improve automatically over time."
+   "why": "AI systems can distort, forget or scramble information over time and across different queries. Memory is not perfect recall like human file storage."
   },
   {
-   "q": "Zscaler launched AI Guard to monitor live audio for security threats in enterprise AI systems.",
+   "q": "Business leaders are now asking urgent questions about managing AI risks in their organisations.",
    "a": true,
-   "why": "Yahoo Finance reports this new tool is designed to inspect audio in real time and catch threats in AI-powered enterprise environments."
+   "why": "Fortune reports that leaders are grappling with an urgent question in this AI era, showing growing concern about AI governance challenges."
   },
   {
-   "q": "AI can be used to solve legal and policy questions as well as a trained lawyer or lawmaker can.",
+   "q": "AI systems work better when you give them less information to process.",
    "a": false,
-   "why": "AI lacks the judgment, accountability, and deep expertise that human legal professionals bring. Courts and lawmakers must still make final decisions on complex issues."
+   "why": "Quality and freshness of data matter more than quantity. Too little information creates gaps that AI fills with guesses or outdated patterns."
+  },
+  {
+   "q": "Companies should check their source documents regularly before using them with AI tools.",
+   "a": true,
+   "why": "Outdated or incorrect information in real documents gets amplified by AI systems, so maintaining data quality is critical for accurate outputs."
   }
  ],
  "source": "ai",
- "date": "2026-12-07",
+ "date": "2026-12-08",
  "model": "claude-haiku-4-5"
 }
