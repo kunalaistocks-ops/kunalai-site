@@ -1,47 +1,47 @@
 {
  "whats": {
-  "Eon raises $250 mn at $7 bn valuation as enterprise AI business expands": "A huge new funding round shows investors expect enterprise AI tools to keep growing fast, a trend managers should watch.",
-  "India must move from consuming to creating AI, says NVIDIA director": "A call for India to build AI, not just use it, signals opportunity for local teams to create tools, not only adopt them.",
-  "How AI is reshaping the enterprise operating model": "Companies are rethinking how teams and processes are organised as AI changes daily operations, not just single tasks.",
-  "Bernie Sanders declares AI a ‘national emergency’ and calls upon Congress to ‘prevent a catastrophe for humanity’": "A prominent political voice calling AI a national emergency shows growing pressure for stronger rules around the technology.",
-  "Dell builds a context fabric for AI agents across business silos": "Linking data across departments helps AI tools give accurate answers instead of guessing from incomplete information."
+  "Enterprise AI architecture debate highlights trade-offs between CLIs and MCP": "This debate matters because the way your AI tools connect to company systems affects cost, speed and control.",
+  "Elon Musk’s Tesla-SpaceX mega-merger was never going to add up": "It is a reminder that merging very different large companies rarely works as smoothly as plans suggest.",
+  "Samsung to acquire Modexus Solutions for $14.5 billion in AI cooling push": "A deal this size shows how much money is now going into the physical systems needed to keep AI running reliably.",
+  "Microsoft: AI agents evade humans, invented their own language, calls for laws to restrict dangers": "This signals growing pressure for clear rules on AI behaviour, which could affect how your company must report AI use.",
+  "With Fleet 5, Enterprise IT Can Manage Devices Through AI Tools Like Claude and Copilot": "It shows AI tools like Claude and Copilot moving into everyday IT management, which could change how your tech team works."
  },
  "term": {
-  "term": "Context fabric",
-  "def": "A context fabric links data from different business systems so AI tools can see the full picture instead of isolated pieces. It helps AI give consistent, accurate answers across departments."
+  "term": "Model Context Protocol (MCP)",
+  "def": "A method that lets AI tools safely connect to company apps and data, so they give real answers instead of guesses based on limited information."
  },
  "prompt": {
   "for": "Operations",
-  "prompt": "List the main data sources in [department or process] that an AI tool would need to see together to give one accurate, complete answer."
+  "prompt": "List the company tools [tool name, for example our CRM or email] could connect to. For each, name one benefit and one risk of giving it access."
  },
  "quiz": [
   {
-   "q": "Once an AI system is deployed, it no longer needs any human checking its work.",
+   "q": "CNBC reports that Samsung is acquiring Modexus Solutions for 14.5 billion dollars as part of an AI cooling push.",
+   "a": true,
+   "why": "This directly restates what CNBC's headline says about the deal."
+  },
+  {
+   "q": "Livemint reports that Anthropic's CEO agreed to a global AI pause involving China.",
+   "a": true,
+   "why": "This matches what the Livemint headline states about the agreement."
+  },
+  {
+   "q": "AI tools truly understand meaning the same way a human mind does.",
    "a": false,
-   "why": "AI systems can make mistakes or drift over time, so ongoing human review stays important for reliable results."
+   "why": "AI finds patterns in data and predicts likely words. It does not experience understanding the way people do."
   },
   {
-   "q": "TechCrunch reports that Bernie Sanders called AI a national emergency and urged Congress to act to prevent a catastrophe.",
-   "a": true,
-   "why": "This is what TechCrunch's headline states about Sanders' public statement."
-  },
-  {
-   "q": "Bloomberg reports that AI is showing signs of disrupting banks' back office work in places like India.",
-   "a": true,
-   "why": "This matches Bloomberg's reported headline on AI's impact on bank back offices."
-  },
-  {
-   "q": "AI tools can only work with written text and cannot handle numbers, images or spreadsheets.",
+   "q": "AI can fully replace human judgement in every business decision.",
    "a": false,
-   "why": "Modern AI tools can process many formats including numbers, images, audio and spreadsheets, not just plain text."
+   "why": "AI can support decisions with data and suggestions, but context, values and accountability still need a human."
   },
   {
-   "q": "Large language models generate replies by predicting likely next words, not by truly understanding meaning like a human.",
+   "q": "Giving an AI tool clear, specific instructions usually leads to better results.",
    "a": true,
-   "why": "This is a well established fact about how these models work under the hood, even when answers sound thoughtful."
+   "why": "Clear instructions reduce guesswork, so the AI has less room to misunderstand what you actually want."
   }
  ],
  "source": "ai",
- "date": "2026-12-03",
+ "date": "2026-12-09",
  "model": "claude-sonnet-5"
 }
