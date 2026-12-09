@@ -248,7 +248,7 @@ A free, permanent thinking tool at https://kunalai.in/brain-gym/ by Kunal Mukher
 
 ## Learn by doing (source: https://kunalai.in/learn/)
 
-New: [What if AI could help you become a better parent?](https://kunalai.in/learn/mental-maths/), a free mental maths prompt and guide for parents. No sign-up required.
+New: [Is AI making you a better parent?](https://kunalai.in/learn/mental-maths/), a free prompt that turns a child's study mistakes into short, personalised practice, plus a Mental Maths playground for kids. No sign-up required.
 
 New: [The Buffett Check](https://kunalai.in/learn/think-like-buffett/), a free prompt that applies Warren Buffett's principles to your money decision. Also new: [Raise a Curious Kid with AI](https://kunalai.in/learn/plan-a-kids-video-journey/), two free AI prompts that turn video time with a child into a curated adventure.
 
