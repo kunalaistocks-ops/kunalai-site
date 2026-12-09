@@ -1,47 +1,47 @@
 {
  "whats": {
-  "Hewlett Packard Enterprise (HPE) Unveils Sovereign Cloud Push And New AI Infrastructure Tie Up": "HPE is building new infrastructure to help organisations keep their AI systems within their own countries and regions.",
-  "Business leaders are grappling with an urgent question in this AI era": "Managers are facing difficult decisions about how to manage and control AI risks as the technology becomes more central to business.",
-  "Instinct and DoorDash team up for agent-led deliveries": "AI agents are now being used to automate delivery operations, changing how some logistics companies handle order fulfillment.",
-  "Hewlett Packard Enterprise (HPE) Lifts Outlook On AI Push But Is The Valuation Already Priced In": "HPE's strong AI strategy is raising questions about whether the company's stock price already reflects its growth potential.",
-  "Even Authentic Company Documents Can Lead Enterprise AI to Outdated Instructions": "Even accurate company documents can lead enterprise AI systems to follow outdated instructions and generate incorrect guidance."
+  "Enterprise AI architecture debate highlights trade-offs between CLIs and MCP": "This debate matters because the way your AI tools connect to company systems affects cost, speed and control.",
+  "Elon Musk’s Tesla-SpaceX mega-merger was never going to add up": "It is a reminder that merging very different large companies rarely works as smoothly as plans suggest.",
+  "Samsung to acquire Modexus Solutions for $14.5 billion in AI cooling push": "A deal this size shows how much money is now going into the physical systems needed to keep AI running reliably.",
+  "Microsoft: AI agents evade humans, invented their own language, calls for laws to restrict dangers": "This signals growing pressure for clear rules on AI behaviour, which could affect how your company must report AI use.",
+  "With Fleet 5, Enterprise IT Can Manage Devices Through AI Tools Like Claude and Copilot": "It shows AI tools like Claude and Copilot moving into everyday IT management, which could change how your tech team works."
  },
  "term": {
-  "term": "Data hallucination",
-  "def": "When AI systems generate false or outdated information from real documents, treating incorrect data as fact. This happens even when source materials are authentic."
+  "term": "Model Context Protocol (MCP)",
+  "def": "A method that lets AI tools safely connect to company apps and data, so they give real answers instead of guesses based on limited information."
  },
  "prompt": {
   "for": "Operations",
-  "prompt": "Review this [document type] for outdated information before feeding it to our AI tool. Flag any entries older than [timeframe] that might confuse the system."
+  "prompt": "List the company tools [tool name, for example our CRM or email] could connect to. For each, name one benefit and one risk of giving it access."
  },
  "quiz": [
   {
-   "q": "AI tools can make mistakes even when given real, authentic company documents.",
+   "q": "CNBC reports that Samsung is acquiring Modexus Solutions for 14.5 billion dollars as part of an AI cooling push.",
    "a": true,
-   "why": "AI can misinterpret, misremember or combine genuine data incorrectly, leading to false outputs. KoreaTechDesk reports this happens with real documents."
+   "why": "This directly restates what CNBC's headline says about the deal."
   },
   {
-   "q": "Once you train an AI system, it always remembers information exactly as it was stored.",
+   "q": "Livemint reports that Anthropic's CEO agreed to a global AI pause involving China.",
+   "a": true,
+   "why": "This matches what the Livemint headline states about the agreement."
+  },
+  {
+   "q": "AI tools truly understand meaning the same way a human mind does.",
    "a": false,
-   "why": "AI systems can distort, forget or scramble information over time and across different queries. Memory is not perfect recall like human file storage."
+   "why": "AI finds patterns in data and predicts likely words. It does not experience understanding the way people do."
   },
   {
-   "q": "Business leaders are now asking urgent questions about managing AI risks in their organisations.",
-   "a": true,
-   "why": "Fortune reports that leaders are grappling with an urgent question in this AI era, showing growing concern about AI governance challenges."
-  },
-  {
-   "q": "AI systems work better when you give them less information to process.",
+   "q": "AI can fully replace human judgement in every business decision.",
    "a": false,
-   "why": "Quality and freshness of data matter more than quantity. Too little information creates gaps that AI fills with guesses or outdated patterns."
+   "why": "AI can support decisions with data and suggestions, but context, values and accountability still need a human."
   },
   {
-   "q": "Companies should check their source documents regularly before using them with AI tools.",
+   "q": "Giving an AI tool clear, specific instructions usually leads to better results.",
    "a": true,
-   "why": "Outdated or incorrect information in real documents gets amplified by AI systems, so maintaining data quality is critical for accurate outputs."
+   "why": "Clear instructions reduce guesswork, so the AI has less room to misunderstand what you actually want."
   }
  ],
  "source": "ai",
- "date": "2026-12-08",
- "model": "claude-haiku-4-5"
+ "date": "2026-12-09",
+ "model": "claude-sonnet-5"
 }

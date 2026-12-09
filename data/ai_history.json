@@ -45,6 +45,7 @@
   "Model training",
   "Red teaming",
   "Audio threat detection",
-  "Data hallucination"
+  "Data hallucination",
+  "Model Context Protocol (MCP)"
  ]
 }
