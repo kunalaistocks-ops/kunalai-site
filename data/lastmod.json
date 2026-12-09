@@ -4155,6 +4155,10 @@
   "date": "2026-12-04",
   "sha": "838d0cbd1f4fda663a93ff1c995f467b5197076e"
  },
+ "learn/mental-maths/index.html": {
+  "date": "2026-12-04",
+  "sha": "e505102b33bc1653ce3023028a38e1e1d8cae531"
+ },
  "learn/plan-a-kids-video-journey/index.html": {
   "date": "2026-12-03",
   "sha": "9765116c594428d9357627d3a6cda8ede543fdc2"
@@ -4581,10 +4585,6 @@
  },
  "today/index.html": {
   "date": "2026-12-09",
-  "sha": "9da32dc322fc171ab4fbb06e03af1d5d10b42a99"
- },
- "learn/mental-maths/index.html": {
-  "sha": "e505102b33bc1653ce3023028a38e1e1d8cae531",
-  "date": "2026-12-04"
+  "sha": "c7a2dbe669aa618c9494a34f3186a3259158541f"
  }
 }
