@@ -835,6 +835,7 @@ SITEMAP_PAGES = [("/", "index.html"), ("/today/", "today/index.html"), ("/jobs/"
                  ("/learn/think-like-buffett/", "learn/think-like-buffett/index.html"),
                  ("/learn/plan-a-kids-video-journey/", "learn/plan-a-kids-video-journey/index.html"),
                  ("/learn/mental-maths/", "learn/mental-maths/index.html"),
+                 ("/learn/mental-maths/play/", "learn/mental-maths/play/index.html"),
                  ("/newsletter/", "newsletter/index.html"), ("/privacy.html", "privacy.html")]
 
 
