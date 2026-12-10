@@ -12,8 +12,8 @@
   "sha": "f724e9ad7d787b8224eba54148ea7fa50742a7ca"
  },
  "built/index.html": {
-  "date": "2026-12-09",
-  "sha": "6177aa367937b187bb7383ff8771d5a5052a98ff"
+  "date": "2026-12-10",
+  "sha": "a8747ca0a902a3fe22aca1bf1e9ba5165a11be17"
  },
  "check/index.html": {
   "date": "2026-12-03",
@@ -4151,9 +4151,13 @@
   "date": "2026-12-03",
   "sha": "503cc9134158daa1122c7b558ffe820596e14d68"
  },
+ "learn/andaaz-se/index.html": {
+  "date": "2026-12-10",
+  "sha": "634eedf2e2e8854aa453ff7a9ead41ca6a26af20"
+ },
  "learn/index.html": {
-  "date": "2026-12-09",
-  "sha": "15b3b6687555ed549f055d3d4f177b23581f78c0"
+  "date": "2026-12-10",
+  "sha": "906e3199058640110674270c734544e7cad65457"
  },
  "learn/mental-maths/index.html": {
   "date": "2026-12-09",
@@ -4589,6 +4593,6 @@
  },
  "today/index.html": {
   "date": "2026-12-10",
-  "sha": "2e57d750d044dd0ce2690c2147d0073e671c0359"
+  "sha": "4d5d4cf369c4ea871bd48d3785043bcab50d6b90"
  }
 }
