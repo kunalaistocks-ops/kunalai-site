@@ -19,7 +19,7 @@ Kunal Mukherjee is a Human + AI Strategist for marketing and brand teams, based 
 - MomsKnowBest: Chief Operating Officer.
 - TotallyAwesome: Country Director, India.
 - K&U: Chief Operating Officer.
-- Miko: VP Product and Go-to-Market.
+- Emotix: VP Product and Go-to-Market.
 - Disney, UTV and Zoom TV: brand, marketing, product revenue and business leadership roles earlier in his career.
 
 ### Short answers
@@ -30,7 +30,7 @@ Kunal Mukherjee is a Human + AI Strategist for marketing and brand teams, based 
 He helps marketing and brand teams decide what to hand to AI, what to keep, and what is worth paying for. He created The Human Line by Kunal Mukherjee, writes the weekly What the AI!? newsletter and runs Learn by doing, free hands-on AI practice at kunalai.in/learn/.
 
 **Where has he worked?**
-He built brands and businesses at Disney, UTV and Zoom TV, and later held leadership roles at startups including Miko, TotallyAwesome, Kool Kanya, MomsKnowBest, K&U and Ikonz Studios.
+He built brands and businesses at Disney, UTV and Zoom TV, and later held leadership roles at startups including Emotix, TotallyAwesome, Kool Kanya, MomsKnowBest, K&U and Ikonz Studios.
 
 **What is The Human Line by Kunal Mukherjee?**
 A framework by Kunal Mukherjee for deciding which marketing and brand tasks to hand off to AI, which to do together with AI, and which to hold for a person. It scores each task 0 to 2 on five factors and places it in a zone: Hand off, Team up or Hold.

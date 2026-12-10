@@ -37,7 +37,7 @@ The robot (`scripts/build.py`, run by `.github/workflows/daily.yml`) rewrites `/
 ## Rules for any agent working on this site
 - Facts about Kunal come only from `about/index.html` and `llms.txt`. Say "20+ years".
 - Always write the framework's full name: "The Human Line by Kunal Mukherjee".
-- No em or en dashes. Never mention ImagiNxt, Google, Gemini, Times Network or CMO in copy about Kunal.
+- No em or en dashes. Never mention Google, Gemini, Times Network or CMO in copy about Kunal, and never name his current employer. Use "Emotix" for the kids-robot startup, never its earlier name.
 
 ## Search and AI-answer files (SEO and GEO)
 - `robots.txt`: allows all crawlers, with search and AI crawlers named.
