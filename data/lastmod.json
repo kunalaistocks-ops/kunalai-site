@@ -1,11 +1,11 @@
 {
  "about.html": {
   "date": "2026-12-10",
-  "sha": "7426fcd7646f2e702255551a29d54c3010aeb933"
+  "sha": "a89cf61ea1e79caa46b288b546805b365f060a6e"
  },
  "about/index.html": {
   "date": "2026-12-10",
-  "sha": "22e3a2c2fe2f276bef8ccc202c841c2a649bf7ae"
+  "sha": "9c1cf4081a96b5ca2687d0cb3a4c702f29a2d8f6"
  },
  "brain-gym/index.html": {
   "date": "2026-12-03",
@@ -4593,6 +4593,6 @@
  },
  "today/index.html": {
   "date": "2026-12-10",
-  "sha": "8d6ea60df74cfbb4b166812ffadd68794fca1337"
+  "sha": "93a717e1b0021c9031edfd80801daea2106c7d8f"
  }
 }
