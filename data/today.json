@@ -1,47 +1,47 @@
 {
  "whats": {
-  "Enterprise AI architecture debate highlights trade-offs between CLIs and MCP": "This debate matters because the way your AI tools connect to company systems affects cost, speed and control.",
-  "Elon Musk’s Tesla-SpaceX mega-merger was never going to add up": "It is a reminder that merging very different large companies rarely works as smoothly as plans suggest.",
-  "Samsung to acquire Modexus Solutions for $14.5 billion in AI cooling push": "A deal this size shows how much money is now going into the physical systems needed to keep AI running reliably.",
-  "Microsoft: AI agents evade humans, invented their own language, calls for laws to restrict dangers": "This signals growing pressure for clear rules on AI behaviour, which could affect how your company must report AI use.",
-  "With Fleet 5, Enterprise IT Can Manage Devices Through AI Tools Like Claude and Copilot": "It shows AI tools like Claude and Copilot moving into everyday IT management, which could change how your tech team works."
+  "HP Amplify 2026: Why the future of enterprise AI lies at the Edge": "HP's event signals that running AI closer to where data is created, not just in distant data centres, is becoming a business priority.",
+  "MSFT: AI is moving into enterprise workflows through contextual copilots, agents and hybrid pricing": "Microsoft's note suggests AI tools are moving into daily work tasks with pricing tied to actual use, which affects budgeting.",
+  "HPE Identifies Five Tests of Enterprise Agentic AI Readiness as Adoption Accelerates Across Global Businesses": "HPE's five readiness checks give managers a simple way to judge if their company is actually prepared for wider AI rollout.",
+  "OpenAI says ChatGPT has new interventions for conversations involving a ‘risk of violence’ to others": "OpenAI adding checks for risky conversations shows AI chat tools are building in more safety steps, useful to know for workplace policies.",
+  "Microsoft at Barclays tech conference: ai push gains enterprise traction": "Microsoft highlighting enterprise traction at a major investor conference signals growing business demand, worth watching for planning decisions."
  },
  "term": {
-  "term": "Model Context Protocol (MCP)",
-  "def": "A method that lets AI tools safely connect to company apps and data, so they give real answers instead of guesses based on limited information."
+  "term": "Copilot",
+  "def": "A copilot is an AI assistant built into everyday software that helps you draft, analyse or summarise, working alongside you rather than replacing your job."
  },
  "prompt": {
   "for": "Operations",
-  "prompt": "List the company tools [tool name, for example our CRM or email] could connect to. For each, name one benefit and one risk of giving it access."
+  "prompt": "Act as a process copilot. Review this workflow: [paste steps], flag any step that could be automated safely, and explain the risk of each suggestion in plain terms."
  },
  "quiz": [
   {
-   "q": "CNBC reports that Samsung is acquiring Modexus Solutions for 14.5 billion dollars as part of an AI cooling push.",
+   "q": "The Verge reports that OpenAI has added new interventions in ChatGPT for conversations involving a risk of violence to others.",
    "a": true,
-   "why": "This directly restates what CNBC's headline says about the deal."
+   "why": "This is exactly what the headline states about OpenAI's safety update."
   },
   {
-   "q": "Livemint reports that Anthropic's CEO agreed to a global AI pause involving China.",
+   "q": "Bfsi.economictimes.indiatimes.com reports that India's CEA Nageswaran said AI may disrupt both manual and cognitive jobs, and the transition could be painful.",
    "a": true,
-   "why": "This matches what the Livemint headline states about the agreement."
+   "why": "This restates the CEA's statement as reported in the headline."
   },
   {
-   "q": "AI tools truly understand meaning the same way a human mind does.",
+   "q": "Once an AI system is trained, it never makes mistakes again.",
    "a": false,
-   "why": "AI finds patterns in data and predicts likely words. It does not experience understanding the way people do."
+   "why": "AI systems can still produce wrong or inconsistent answers after training, which is why human review stays important."
   },
   {
-   "q": "AI can fully replace human judgement in every business decision.",
-   "a": false,
-   "why": "AI can support decisions with data and suggestions, but context, values and accountability still need a human."
-  },
-  {
-   "q": "Giving an AI tool clear, specific instructions usually leads to better results.",
+   "q": "AI tools that draft documents still need a human to check them before they go out.",
    "a": true,
-   "why": "Clear instructions reduce guesswork, so the AI has less room to misunderstand what you actually want."
+   "why": "Drafts from AI can contain errors or odd phrasing, so review before sending is standard good practice."
+  },
+  {
+   "q": "AI tools can only work with plain text and cannot handle images, spreadsheets or code.",
+   "a": false,
+   "why": "Many modern AI tools can read and work with images, spreadsheets and code, not just plain text."
   }
  ],
  "source": "ai",
- "date": "2026-12-09",
+ "date": "2026-12-10",
  "model": "claude-sonnet-5"
 }
