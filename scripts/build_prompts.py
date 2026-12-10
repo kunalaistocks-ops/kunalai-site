@@ -42,7 +42,7 @@ NEW_COLLECTIONS = [
      "img": "1457369804613-52c61a468e7d", "ids": ["learn"]},
 ]
 
-BANNED = ("\u2014", "\u2013", "Gemini", "Google", "ImagiNxt", "ImagiNXT", "Times Network", "22 years")
+BANNED = ("\u2014", "\u2013", "Gemini", "Google", "Imagi" + "Nxt", "Imagi" + "NXT", "Times Network", "22 years")
 
 
 def js(value):

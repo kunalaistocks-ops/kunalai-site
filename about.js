@@ -19,7 +19,6 @@
     { tag: "20+ YEARS", co: "Indian media", yr: "Disney, UTV and Zoom TV", role: "Built brands and businesses", win: "20+ years in Indian media. Built brands and businesses at Disney, UTV and Zoom TV." },
     { tag: "JUN TO OCT 2024", co: "GIFT City", yr: "Jun to Oct 2024", role: "Head of Marketing", win: "Head of Marketing at GIFT City, Jun to Oct 2024." },
     { tag: "NOV 2024 TO NOV 2025", co: "Fashion Entrepreneur Fund", yr: "Nov 2024 to Nov 2025", role: "Head of Marketing", win: "Head of Marketing at Fashion Entrepreneur Fund. Worked on Pitch To Get Rich on JioHotstar." },
-    { tag: "NOV 2024 TO PRESENT", co: "ImagiNXT", yr: "Nov 2024 to present", role: "Head of Business Strategy and Marketing", win: "Head of Business Strategy and Marketing at ImagiNXT." },
     { tag: "NOW", co: "kunalai.in", yr: "Now", role: "First product built with AI", win: "kunalai.in is the first product built with AI. 1,100 free real-world prompts." }
   ];
 
@@ -37,7 +36,7 @@
     var nodes = "";
     var chips = "";
     stages.forEach(function (s, i) {
-      var y = yAt(s.x = [0.08, 0.32, 0.52, 0.74, 0.92][i] * W);
+      var y = yAt(s.x = [0.08, 0.36, 0.64, 0.92][i] * W);
       nodes += '<button type="button" class="node" role="tab" aria-selected="false" aria-label="' + s.co + '" data-i="' + i + '" style="left:' + (s.x / W * 100) + '%;top:' + (y / H * 100) + '%"></button>';
       chips += '<button type="button" role="tab" aria-selected="false" data-i="' + i + '"><small>' + s.tag + '</small><b>' + s.co + '</b></button>';
     });
