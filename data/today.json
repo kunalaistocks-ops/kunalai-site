@@ -1,47 +1,47 @@
 {
  "whats": {
-  "HP Amplify 2026: Why the future of enterprise AI lies at the Edge": "HP's event signals that running AI closer to where data is created, not just in distant data centres, is becoming a business priority.",
-  "MSFT: AI is moving into enterprise workflows through contextual copilots, agents and hybrid pricing": "Microsoft's note suggests AI tools are moving into daily work tasks with pricing tied to actual use, which affects budgeting.",
-  "HPE Identifies Five Tests of Enterprise Agentic AI Readiness as Adoption Accelerates Across Global Businesses": "HPE's five readiness checks give managers a simple way to judge if their company is actually prepared for wider AI rollout.",
-  "OpenAI says ChatGPT has new interventions for conversations involving a ‘risk of violence’ to others": "OpenAI adding checks for risky conversations shows AI chat tools are building in more safety steps, useful to know for workplace policies.",
-  "Microsoft at Barclays tech conference: ai push gains enterprise traction": "Microsoft highlighting enterprise traction at a major investor conference signals growing business demand, worth watching for planning decisions."
+  "Palantir at AIPCon 12: pushes enterprise AI sovereignty By Investing.com": "Palantir is promoting AI systems that companies and countries can fully control, a trend worth tracking for vendor choices.",
+  "How to get free AI support from OpenAI for your small business – in 18 US states": "OpenAI offering free support to small businesses in some US states shows vendors are courting smaller companies to adopt AI.",
+  "The HomeView’s first big update lets you chat with AI assistants like ChatGPT and Claude": "A home device update lets users chat with AI assistants like ChatGPT and Claude, showing AI spreading into everyday household tools.",
+  "Broadcom's AI Business Just Topped $22 Billion": "Broadcom's AI business passing twenty two billion dollars shows how large and fast growing the AI hardware market has become.",
+  "The Modern Data Company Introduces Dash for DataOS, Bringing AI Agents to Enterprise Analytics and Reporting": "A new tool brings AI agents into enterprise analytics and reporting, hinting at more AI help coming to everyday business data work."
  },
  "term": {
-  "term": "Copilot",
-  "def": "A copilot is an AI assistant built into everyday software that helps you draft, analyse or summarise, working alongside you rather than replacing your job."
+  "term": "Sovereign AI",
+  "def": "Sovereign AI means a country or company builds and controls its own AI systems instead of depending on foreign providers, to protect data and independence."
  },
  "prompt": {
-  "for": "Operations",
-  "prompt": "Act as a process copilot. Review this workflow: [paste steps], flag any step that could be automated safely, and explain the risk of each suggestion in plain terms."
+  "for": "Leadership",
+  "prompt": "List three risks and three benefits of using an AI tool from [vendor name] versus building our own AI system for [business function]."
  },
  "quiz": [
   {
-   "q": "The Verge reports that OpenAI has added new interventions in ChatGPT for conversations involving a risk of violence to others.",
+   "q": "The Verge reports that Nvidia's Jensen Huang says Nvidia will retain ownership of AI cloud systems to fight chip smuggling.",
    "a": true,
-   "why": "This is exactly what the headline states about OpenAI's safety update."
+   "why": "This is exactly what the headline states."
   },
   {
-   "q": "Bfsi.economictimes.indiatimes.com reports that India's CEA Nageswaran said AI may disrupt both manual and cognitive jobs, and the transition could be painful.",
+   "q": "Rediff reports that Sarvam says India can lead in people centric AI and must build its own models.",
    "a": true,
-   "why": "This restates the CEA's statement as reported in the headline."
+   "why": "This directly restates the headline."
   },
   {
-   "q": "Once an AI system is trained, it never makes mistakes again.",
+   "q": "AI tools always give the exact same answer to the exact same question every time.",
    "a": false,
-   "why": "AI systems can still produce wrong or inconsistent answers after training, which is why human review stays important."
+   "why": "Many AI tools add a bit of randomness, so answers can vary even for identical questions."
   },
   {
-   "q": "AI tools that draft documents still need a human to check them before they go out.",
+   "q": "AI can sometimes state confident sounding facts that are simply wrong.",
    "a": true,
-   "why": "Drafts from AI can contain errors or odd phrasing, so review before sending is standard good practice."
+   "why": "This is a well known limitation, so outputs should always be checked before use."
   },
   {
-   "q": "AI tools can only work with plain text and cannot handle images, spreadsheets or code.",
+   "q": "An AI chatbot truly understands meaning the way a human does.",
    "a": false,
-   "why": "Many modern AI tools can read and work with images, spreadsheets and code, not just plain text."
+   "why": "AI predicts likely words based on patterns, it does not understand ideas the way people do."
   }
  ],
  "source": "ai",
- "date": "2026-12-10",
+ "date": "2026-12-11",
  "model": "claude-sonnet-5"
 }
