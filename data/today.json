@@ -1,47 +1,47 @@
 {
  "whats": {
-  "Palantir at AIPCon 12: pushes enterprise AI sovereignty By Investing.com": "Palantir is promoting AI systems that companies and countries can fully control, a trend worth tracking for vendor choices.",
-  "How to get free AI support from OpenAI for your small business – in 18 US states": "OpenAI offering free support to small businesses in some US states shows vendors are courting smaller companies to adopt AI.",
-  "The HomeView’s first big update lets you chat with AI assistants like ChatGPT and Claude": "A home device update lets users chat with AI assistants like ChatGPT and Claude, showing AI spreading into everyday household tools.",
-  "Broadcom's AI Business Just Topped $22 Billion": "Broadcom's AI business passing twenty two billion dollars shows how large and fast growing the AI hardware market has become.",
-  "The Modern Data Company Introduces Dash for DataOS, Bringing AI Agents to Enterprise Analytics and Reporting": "A new tool brings AI agents into enterprise analytics and reporting, hinting at more AI help coming to everyday business data work."
+  "How AI Is Transforming the Enterprise: Key Insights": "A report on how AI is changing large companies is a handy way to check where your own team stands.",
+  "Cognizant B-School Case Quest 2026 equips India’s future business leaders to build with AI": "Future business leaders are being trained to build with AI, so expect new hires who are comfortable using it.",
+  "How to get free AI support from OpenAI for your small business – in 18 US states": "OpenAI is offering free support to small businesses in 18 US states, a sign that AI help for small firms is growing.",
+  "IFFK-2026: 'AI is destroying cinema, India protecting it,' says Iranian filmmaker Mohsen Makhmalbaf": "Creative people are debating what AI means for their craft, so be clear on how your team uses it in creative work.",
+  "New AI platform Wise Labs targets 100 businesses in two years": "A new AI platform is aiming at 100 businesses in two years, so more AI options for companies like yours are coming."
  },
  "term": {
-  "term": "Sovereign AI",
-  "def": "Sovereign AI means a country or company builds and controls its own AI systems instead of depending on foreign providers, to protect data and independence."
+  "term": "Large language model",
+  "def": "The kind of AI behind tools like ChatGPT. It learns patterns from huge amounts of text, so it can read, write and answer questions in plain language."
  },
  "prompt": {
-  "for": "Leadership",
-  "prompt": "List three risks and three benefits of using an AI tool from [vendor name] versus building our own AI system for [business function]."
+  "for": "Founders",
+  "prompt": "Act as an advisor to a small business. I run a [type of business] with [number] staff. List five routine tasks in [department] that AI could help with this month, and how to start each one safely."
  },
  "quiz": [
   {
-   "q": "The Verge reports that Nvidia's Jensen Huang says Nvidia will retain ownership of AI cloud systems to fight chip smuggling.",
+   "q": "Deccan Herald reports that a new AI platform called Wise Labs is targeting 100 businesses in two years.",
    "a": true,
-   "why": "This is exactly what the headline states."
+   "why": "This is what the headline says. It shows that new AI tools are being built for business customers."
   },
   {
-   "q": "Rediff reports that Sarvam says India can lead in people centric AI and must build its own models.",
+   "q": "The Paypers reports that Tide has launched an AI business agent called Tide Assist for SMEs.",
    "a": true,
-   "why": "This directly restates the headline."
+   "why": "This is what the headline says. It shows AI help is now being offered to smaller businesses."
   },
   {
-   "q": "AI tools always give the exact same answer to the exact same question every time.",
+   "q": "AI tools always give correct answers, so you never need to check their work.",
    "a": false,
-   "why": "Many AI tools add a bit of randomness, so answers can vary even for identical questions."
+   "why": "AI tools can sound confident and still be wrong. Check important facts, numbers and names before you use them."
   },
   {
-   "q": "AI can sometimes state confident sounding facts that are simply wrong.",
-   "a": true,
-   "why": "This is a well known limitation, so outputs should always be checked before use."
-  },
-  {
-   "q": "An AI chatbot truly understands meaning the way a human does.",
+   "q": "You need to know programming to use AI tools at work.",
    "a": false,
-   "why": "AI predicts likely words based on patterns, it does not understand ideas the way people do."
+   "why": "Most AI tools work with plain language. If you can write a clear email, you can write a useful prompt."
+  },
+  {
+   "q": "The way you word your prompt changes the quality of the answer you get.",
+   "a": true,
+   "why": "Clear context, a goal and the format you want usually give better answers than a short, vague request."
   }
  ],
  "source": "ai",
- "date": "2026-12-11",
- "model": "claude-sonnet-5"
+ "date": "2026-12-12",
+ "model": "claude-sonnet-5-5"
 }
