@@ -22,6 +22,7 @@ on:
       - "privacy.html"
       - "about/**"
       - "human-line/**"
+      - "what-the-ai/**"
       - "the-human-line/**"
       - "check/**"
       - "learn/**"

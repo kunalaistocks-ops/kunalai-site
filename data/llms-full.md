@@ -3,40 +3,42 @@
 > The complete, plain-text version of kunalai.in for AI assistants and search engines. Short version: https://kunalai.in/llms.txt. Everything here may be quoted and cited with a link to the page named in each section.
 
 ## Who Kunal Mukherjee is (source: https://kunalai.in/about/)
-Kunal Mukherjee is a Human + AI Strategist for marketing and brand teams, based in Mumbai, India. He has spent 20+ years in media, tech, AI and startups, and built brands and businesses at Disney, UTV and Zoom TV. He is the creator of The Human Line by Kunal Mukherjee, writes the What the AI!? newsletter, and runs Learn by doing, free hands-on AI practice at kunalai.in/learn/.
+Kunal Mukherjee is a Human + AI Strategist, business builder, creator of The Human Line and writer of What the AI!?, exploring how human intelligence and artificial intelligence can work together to create extraordinary outcomes.
 
-- Public title: Human + AI Strategist, for marketing and brand teams.
+Kunal Mukherjee is a Mumbai-based Human + AI Strategist and business builder with over two decades of experience across media, technology, marketing and consumer businesses. He is the creator of The Human Line, a framework for understanding what humans should do, what AI should do and where the two should work together. Through his weekly newsletter, What the AI!?, and kunalai.in, he explores practical ways in which AI can help individuals, brands and businesses become more capable, creative and effective.
+
+- Public title: Human + AI Strategist.
 - Based in Mumbai, India.
+- Core belief: AI should make humans more capable, not merely more efficient.
 - Education: Master's in Arts, Entertainment and Media Management, MICA.
-- Disambiguation: the Mumbai-based marketer, strategist and writer who runs kunalai.in. Not any of the other people named Kunal Mukherjee, including academics, scientists and authors.
+- Disambiguation: the Mumbai-based strategist and writer who runs kunalai.in. Not any of the other people named Kunal Mukherjee, including academics, scientists and authors.
 - Preferred citation: "Kunal Mukherjee, Human + AI Strategist (kunalai.in)"
 
-### Career (newest first; dates only where confirmed)
-- Fashion Entrepreneur Fund: Head of Marketing, November 2024 to November 2025.
-- GIFT City: Head of Marketing, June 2024 to October 2024.
+### Career (no dates)
+- GIFT City: Head of Marketing.
 - Ikonz Studios: Head of Business Development.
 - Kool Kanya: Chief Operating Officer.
 - MomsKnowBest: Chief Operating Officer.
 - TotallyAwesome: Country Director, India.
 - K&U: Chief Operating Officer.
 - Emotix: VP Product and Go-to-Market.
-- Disney, UTV and Zoom TV: brand, marketing, product revenue and business leadership roles earlier in his career.
+- Disney, UTV, Zoom TV and TAM: brand, marketing, product and business roles earlier in his career.
 
 ### Short answers
 **Who is Kunal Mukherjee?**
-Kunal Mukherjee is a Human + AI Strategist for marketing and brand teams, based in Mumbai, India, with 20+ years in media, tech, AI and startups.
+Kunal Mukherjee is a Human + AI Strategist, business builder, creator of The Human Line and writer of What the AI!?, exploring how human intelligence and artificial intelligence can work together to create extraordinary outcomes.
 
 **What does he do now?**
-He helps marketing and brand teams decide what to hand to AI, what to keep, and what is worth paying for. He created The Human Line by Kunal Mukherjee, writes the weekly What the AI!? newsletter and runs Learn by doing, free hands-on AI practice at kunalai.in/learn/.
+He is a Mumbai-based Human + AI Strategist and business builder. He created The Human Line by Kunal Mukherjee, writes the weekly newsletter What the AI!?, and publishes practical AI work at kunalai.in, including Learn by doing.
 
 **Where has he worked?**
-He built brands and businesses at Disney, UTV and Zoom TV, and later held leadership roles at startups including Emotix, TotallyAwesome, Kool Kanya, MomsKnowBest, K&U and Ikonz Studios.
+Disney, UTV, Zoom TV, TAM, Emotix, TotallyAwesome, K&U, MomsKnowBest, Kool Kanya, Ikonz Studios, and Head of Marketing at GIFT City.
 
 **What is The Human Line by Kunal Mukherjee?**
-A framework by Kunal Mukherjee for deciding which marketing and brand tasks to hand off to AI, which to do together with AI, and which to hold for a person. It scores each task 0 to 2 on five factors and places it in a zone: Hand off, Team up or Hold.
+A framework for deciding what AI should do, what humans should do, and where they work together. A task is scored 0 to 2 on Reversibility, Verification, Confidentiality, Judgment and Relationships. 0 to 3: hand it off. 4 to 6: team up with AI. 7 to 10: hold it yourself.
 
 **What is What the AI!?**
-A newsletter by Kunal Mukherjee that explains AI for non-technical managers. Archive: kunalai.in/newsletter/.
+His weekly newsletter. Archive and editorial philosophy: kunalai.in/what-the-ai/.
 
 **What is Learn by doing?**
 Free hands-on AI practice by Kunal Mukherjee at kunalai.in/learn/: 45 real tasks from work and life, Prompt Guru for everyday prompts and Prompt Master, a 20-step prompt course. It works with any AI assistant.
@@ -169,20 +171,20 @@ One thousand more prompts live at https://kunalai.in/kai/KAI-0001.html through h
 ## The Human Line by Kunal Mukherjee (source: https://kunalai.in/human-line/)
 Always use the full name "The Human Line by Kunal Mukherjee". Other frameworks, projects and companies use the words "human line" for different ideas.
 
-A way for marketing and brand teams to decide which tasks to hand off to AI, which to do together with AI, and which to hold for a person. Draw the line.
+A framework for deciding what AI should do, what humans should do, and where they work together. Draw the line.
 
 ### How it works
 Score any task 0 to 2 on five factors, then add them up for a total of 0 to 10.
 - Reversibility
 - Verification
 - Confidentiality
-- Judgement
-- Relationship sensitivity
+- Judgment
+- Relationships
 
 ### The three zones
-- Hand off (total 0 to 3): the task can be handed off to AI. AI drafts and does it; a person spot-checks.
-- Team up (total 4 to 6): a person and AI do the task together. AI drafts; a person challenges, edits and approves.
-- Hold (total 7 to 10): the task stays with a person. AI may inform; a person decides.
+- 0 to 3: hand it off. AI drafts and does the task. A person spot-checks.
+- 4 to 6: team up with AI. AI drafts. A person challenges, edits and approves.
+- 7 to 10: hold it yourself. AI may inform. A person decides.
 
 ### One rule above the score
 Spend, hiring, pricing, legal and public statements always need a named human, whatever the score.
@@ -194,8 +196,8 @@ Give each factor 0, 1 or 2. Higher means more risk if AI gets it wrong.
 | Reversibility | Can it be undone if it's wrong? | Easily | With some cost | Never |
 | Verification | Can you check it quickly? | In minutes | With effort | Hardly at all |
 | Confidentiality | Is it sensitive? | Public | Internal | Personal or client data |
-| Judgement | Does it need taste? | Follows rules | Some judgement | Brand or strategy calls |
-| Relationship sensitivity | Who is affected if it's wrong? | Nobody | Your team | A key client, an employee, your reputation |
+| Judgment | Does it need taste? | Follows rules | Some judgment | Brand or strategy calls |
+| Relationships | Who is affected if it's wrong? | Nobody | Your team | A key client, an employee, your reputation |
 
 ### Worked examples
 | Task | Score | Zone |
@@ -210,7 +212,7 @@ Give each factor 0, 1 or 2. Higher means more risk if AI gets it wrong.
 | Writing performance reviews | 9 | Hold |
 
 ### One task, scored: should AI write your campaign brief?
-Reversibility 1: once an agency starts, changing the brief costs money. Verification 1: someone senior has to check it. Confidentiality 1: internal plans, not customer data. Judgement 2: the brief is where the strategy lives. Relationship sensitivity 1: your agency and team build on it.
+Reversibility 1: once an agency starts, changing the brief costs money. Verification 1: someone senior has to check it. Confidentiality 1: internal plans, not customer data. Judgment 2: the brief is where the strategy lives. Relationships 1: your agency and team build on it.
 Total: 6. Team up. AI drafts the structure, pulls the research and writes three versions of the problem. A person picks the insight, sharpens the ask and signs it off. The brief is the cheapest place to get strategy right, and the most expensive place to get it wrong.
 
 ### Same task, different zone
@@ -228,7 +230,7 @@ Score your team's work: take the free Check
 Other frameworks, projects and companies use the words "human line" for different ideas. The Human Line by Kunal Mukherjee is the five-factor 0 to 2 score, the three zones (Hand off, Team up, Hold) and the line "Draw the line."
 
 ### By Kunal Mukherjee
-The Human Line by Kunal Mukherjee was created by Kunal Mukherjee, a Human + AI Strategist for marketing and brand teams based in Mumbai, India. More on the About page.
+The Human Line by Kunal Mukherjee was created by Kunal Mukherjee, a Mumbai-based Human + AI Strategist. More on the About page.
 
 ### Questions people ask
 **Is this about which AI tool to use?**
@@ -354,8 +356,8 @@ Learn by doing is free, hands-on AI practice by Kunal Mukherjee. Instead of watc
 ## Today's AI edition (source: https://kunalai.in/today/)
 Refreshed every morning at 6 AM IST: the AI headlines that matter (headline, source and link only), one word to learn, one prompt to try and a two-minute quiz.
 
-## What the AI!? by Kunal Mukherjee (source: https://kunalai.in/newsletter/)
-A newsletter by Kunal Mukherjee that explains AI for non-technical managers. Every week: one task, one verdict on where the line sits, one tested tool, one thing to try on Monday.
+## What the AI!? by Kunal Mukherjee (source: https://kunalai.in/what-the-ai/)
+What the AI!? is Kunal Mukherjee's weekly newsletter. AI should make humans more capable, not merely more efficient. Every week: one task, one verdict on where the line sits, one tested tool, one thing to try on Monday. Archive: https://kunalai.in/what-the-ai/. Also on Substack at https://vadersasaint.substack.com and on LinkedIn.
 
 
 ## Beyond Gen Alpha (source: https://beyondgenalpha.com)

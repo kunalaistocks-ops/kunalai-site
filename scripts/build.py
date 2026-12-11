@@ -632,7 +632,7 @@ def render_more(issues):
     out += [card(i) for i in more]
     out.append("</div>")
     if len(issues) > 7:
-        out.append(f'<a class="s102 nl-allbtn" href="/newsletter/">See all {len(issues)} issues ↗</a>')
+        out.append(f'<a class="s102 nl-allbtn" href="/what-the-ai/">See all {len(issues)} issues ↗</a>')
     out.append("</div>")
     return "".join(out)
 
@@ -785,7 +785,8 @@ def write_issue_pages(issues):
     sub = CFG.get("linkedin_newsletter_url") or CFG["linkedin_profile"]
     body = ('<p class="s14">THE NEWSLETTER</p><h1 class="art-h">What the AI!?</h1>'
             f'<p class="art-by">Every week: one task, one verdict on where the line sits, one tested tool, one thing to try on Monday. {len(issues)} issues so far, newest first. '
-            f'<a href="{E(sub)}" target="_blank" rel="noopener">Subscribe on LinkedIn ↗</a></p>'
+            f'<a href="{E(sub)}" target="_blank" rel="noopener">Subscribe on LinkedIn ↗</a> '
+            f'The canonical archive and editorial philosophy are at <a href="/what-the-ai/">kunalai.in/what-the-ai/</a>.</p>'
             + (groups or '<p>New issues will appear here.</p>'))
     arch_url = f"{SITE}/newsletter/"
     arch_desc = ("Every issue of What the AI!? by Kunal Mukherjee, Human + AI Strategist. Every week: one task, "
@@ -800,10 +801,67 @@ def write_issue_pages(issues):
                               "url": i.get("external") or f"{SITE}/newsletter/{i['slug']}.html"}
                              for n, i in enumerate(issues)]},
         breadcrumbs([("What the AI!?", arch_url)])])
-    (outdir / "index.html").write_text(stamp_assets(PAGE, asset_versions()).format(
+    archive_html = stamp_assets(PAGE, asset_versions()).format(
         title="All issues", desc=E(arch_desc), ogtype="website",
         url=arch_url, body=body, ld=arch_ld, **page_common())
-        .replace('<main class="art">', '<main class="art art-wide">'), encoding="utf-8")
+    canon = f"{SITE}/what-the-ai/"
+    archive_html = archive_html.replace(
+        f'<link rel="canonical" href="{arch_url}">',
+        f'<link rel="canonical" href="{canon}">', 1)
+    archive_html = archive_html.replace(
+        f'<meta property="og:url" content="{arch_url}">',
+        f'<meta property="og:url" content="{canon}">', 1)
+    (outdir / "index.html").write_text(
+        archive_html.replace('<main class="art">', '<main class="art art-wide">'), encoding="utf-8")
+
+
+def render_issue_groups(issues):
+    years = {}
+    for i in issues:
+        years.setdefault(i["date"].year, []).append(i)
+    return "".join(f'<h2 class="nl-year">{y}</h2><div class="nl-cards">'
+                   + "".join(card(i, with_summary=True) for i in items) + "</div>"
+                   for y, items in years.items())
+
+
+def what_the_ai_ld(issues):
+    """Collection page for /what-the-ai/. The Person is only referenced by @id."""
+    url = f"{SITE}/what-the-ai/"
+    desc = ("What the AI!? by Kunal Mukherjee, Human + AI Strategist. "
+            "AI should make humans more capable, not merely more efficient. "
+            "Every week: one task, one verdict on where the line sits, one tested tool, one thing to try on Monday.")
+    graph = [
+        {"@type": "CollectionPage", "@id": url + "#webpage", "url": url,
+         "name": "What the AI!? by Kunal Mukherjee", "description": desc, "inLanguage": "en-IN",
+         "isPartOf": {"@id": SITE + "/#site"}, "author": {"@id": SITE + "/#kunal"},
+         "about": {"@id": url + "#newsletter"}, "breadcrumb": {"@id": url + "#breadcrumb"},
+         "mainEntity": {"@id": url + "#issues"}},
+        {"@type": "Periodical", "@id": url + "#newsletter", "name": "What the AI!?",
+         "alternateName": "What the AI!? by Kunal Mukherjee", "url": url, "description": desc,
+         "inLanguage": "en-IN", "author": {"@id": SITE + "/#kunal"},
+         "publisher": {"@id": SITE + "/#kunal"},
+         "sameAs": ["https://vadersasaint.substack.com",
+                    CFG.get("linkedin_newsletter_url") or CFG["linkedin_profile"]]},
+        {"@type": "ItemList", "@id": url + "#issues", "name": "What the AI!? issues",
+         "numberOfItems": len(issues),
+         "itemListElement": [{"@type": "ListItem", "position": n + 1, "name": i["title"],
+                              "url": i.get("external") or f"{SITE}/newsletter/{i['slug']}.html"}
+                             for n, i in enumerate(issues)]},
+        breadcrumbs([("What the AI!?", url)])]
+    return '<script type="application/ld+json">' + jsonld(graph) + '</script>'
+
+
+def write_what_the_ai(issues):
+    """Refresh the issue list on the canonical archive. The philosophy copy stays in the page."""
+    path = ROOT / "what-the-ai" / "index.html"
+    if not path.exists():
+        print("warning: what-the-ai/index.html missing", file=sys.stderr)
+        return
+    page = path.read_text(encoding="utf-8")
+    page = replace_block(page, "WTAI_COUNT", str(len(issues)), quiet=True)
+    page = replace_block(page, "WTAI_ISSUES", render_issue_groups(issues), quiet=True)
+    page = replace_block(page, "WTAI_LD", what_the_ai_ld(issues), quiet=True)
+    path.write_text(page, encoding="utf-8")
 
 
 def write_feed(issues):
@@ -829,6 +887,7 @@ SITEMAP_PAGES = [("/", "index.html"), ("/today/", "today/index.html"), ("/jobs/"
                  ("/explore/what-to-study/", "explore/what-to-study/index.html"), ("/explore/people/", "explore/people/index.html"),
                  ("/explore/reads/", "explore/reads/index.html"),
                  ("/about/", "about/index.html"), ("/human-line/", "human-line/index.html"),
+                 ("/what-the-ai/", "what-the-ai/index.html"),
                  ("/check/", "check/index.html"), ("/learn/", "learn/index.html"), ("/brain-gym/", "brain-gym/index.html"),
                  ("/built/", "built/index.html"),
                  ("/learn/price-of-laziness/", "learn/price-of-laziness/index.html"),
@@ -985,13 +1044,14 @@ def main():
         print("homepage has no daily markers; leaving the prompt library index.html unchanged")
     if tpage:
         today_path.write_text(stamp_assets(tpage, versions), encoding="utf-8")
-    for extra in ["privacy.html", "404.html", "about/index.html", "human-line/index.html", "check/index.html", "jobs/index.html",
+    for extra in ["privacy.html", "404.html", "about/index.html", "human-line/index.html", "what-the-ai/index.html", "check/index.html", "jobs/index.html",
                   "explore/index.html", "explore/perspectives/index.html", "explore/what-to-study/index.html",
                   "explore/people/index.html", "explore/reads/index.html"]:
         f = ROOT / extra
         if f.exists():
             f.write_text(stamp_assets(f.read_text(encoding="utf-8"), versions), encoding="utf-8")
     write_issue_pages(issues)
+    write_what_the_ai(issues)
     apply_site_shell()
     write_feed(issues)
     write_llms_full(issues)
