@@ -346,21 +346,7 @@ def update_llms(prompts, rows):
     for row in rows:
         lines.append("- [" + row["t"].replace("]", "") + "](https://kunalai.in/prompt-" + row["id"] + ".html): " + row["s"])
     block = "<!-- PROMPT-LIST -->\n" + "\n".join(lines) + "\n<!-- /PROMPT-LIST -->"
-    path = ROOT / "llms.txt"
-    text = path.read_text(encoding="utf-8")
-    text = text.replace(
-        "- [Prompt Packs](https://kunalai.in/prompt-packs/): prompts grouped by role (gifts, family, food, weekends, money, work, business, celebrations).",
-        "- [Prompt Packs](https://kunalai.in/prompt-packs/): prompts grouped by role, from gifts and family to work, business, home, school and learning.",
-    )
-    needle = "- Individual prompts, for example [The perfect gift](https://kunalai.in/prompt-gift.html), [The family food planner](https://kunalai.in/prompt-food.html), [Turn your grandparents' memories into a book](https://kunalai.in/prompt-memories.html). Every prompt page is named prompt-*.html."
-    if "<!-- PROMPT-LIST -->" in text:
-        text = re.sub(r"<!-- PROMPT-LIST -->.*?<!-- /PROMPT-LIST -->", block, text, count=1, flags=re.S)
-    else:
-        if needle not in text:
-            raise SystemExit("llms.txt prompt bullet missing")
-        text = text.replace(needle, block)
-    path.write_text(text, encoding="utf-8")
-
+    # llms.txt stays short; the prompt list lives in data/llms-full.md only.
     full = ROOT / "data" / "llms-full.md"
     md = full.read_text(encoding="utf-8")
     section = (

@@ -490,12 +490,9 @@ def update_llms(prompts):
     for item in prompts:
         lines.append("- [" + item["title"].replace("]", "") + "](https://kunalai.in/kai/" + item["id"] + ".html): " + item["subcategory"])
     block = "<!-- KAI-LIST -->\n" + "\n".join(lines) + "\n<!-- /KAI-LIST -->"
-    path = ROOT / "llms.txt"
+    # The long prompt lists live in data/llms-full.md (published as llms-full.txt). llms.txt stays short.
+    path = ROOT / "data" / "llms-full.md"
     text = path.read_text(encoding="utf-8")
-    text = text.replace(
-        "- [Explore prompts](https://kunalai.in/explore.html): the full prompt library. This is not the field guide.",
-        "- [Explore prompts](https://kunalai.in/explore.html): 1,100 real-world prompts. Filter by 12 buckets and subcategory. This is not the field guide.",
-    )
     if "<!-- KAI-LIST -->" in text:
         text = re.sub(r"<!-- KAI-LIST -->.*?<!-- /KAI-LIST -->", block, text, count=1, flags=re.S)
     else:
@@ -504,7 +501,7 @@ def update_llms(prompts):
     summary = (
         "\n\n## The 1,000-prompt bank\n"
         "One thousand more prompts live at https://kunalai.in/kai/KAI-0001.html through https://kunalai.in/kai/KAI-1000.html. "
-        "They are grouped into 12 buckets. The full list is in llms.txt. The original 100 hand-built prompts stay at prompt-*.html.\n"
+        "They are grouped into 12 buckets. The full list is directly above. The original 100 hand-built prompts stay at prompt-*.html.\n"
     )
     for md_name in ("data/llms-full.md", "llms-full.txt"):
         md_path = ROOT / md_name

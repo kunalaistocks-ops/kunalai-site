@@ -1161,3 +1161,12 @@ button.ynbt-dot.is-on::after{background:#E62117;width:14px;border-radius:8px}
 .id-photo figcaption{margin-top:8px;max-width:400px;font-size:14px;line-height:1.4;color:#5B6B63}
 .id-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:28px 0 0;padding:0;list-style:none}
 .id-links a{font-weight:700;color:#0E5A43;text-decoration:none}
+
+.who h2{margin-top:8px}
+.timeline{list-style:none;margin:12px 0 20px;padding:0;border-top:1px solid #2D4A3F}
+.timeline li{display:grid;grid-template-columns:8.5em 1fr;gap:4px 18px;padding:12px 0;border-bottom:1px solid #D5DBD7}
+.timeline .tl-y{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:var(--fs-xs);letter-spacing:.08em;color:#0E5A43;font-weight:600;padding-top:5px}
+.timeline .tl-b{display:block;min-width:0}
+.timeline .tl-b strong{display:block}
+.timeline .tl-b em{display:block;margin-top:2px;font-style:normal;font-size:.92em;color:#5B5C62}
+@media(max-width:560px){.timeline li{grid-template-columns:1fr}.timeline .tl-y{padding-top:0}}

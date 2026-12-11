@@ -36,7 +36,7 @@
      "title": "The Human Line by Kunal Mukherjee", "benefit": "The method behind the check: score any task 0 to 2 on five factors, then Hand off, Team up or Hold.",
      "href": "/human-line/", "cta": "Read the framework"},
     {"id": "prompt-library", "rank": null, "group": "learn", "tone": "green", "motif": "dots", "tag": "Prompts", "kind": "Library",
-     "title": "The prompt library", "benefit": "1,100 real-world prompts for life and work. Pick one, personalise it, copy it into ChatGPT or Claude.",
+     "title": "The prompt library", "benefit": "1,000+ real-world prompts for life and work. Pick one, personalise it, copy it into ChatGPT or Claude.",
      "href": "/explore.html", "cta": "Explore prompts"},
     {"id": "today", "rank": 9, "group": "learn", "tone": "sand", "motif": "wave", "tag": "Daily", "kind": "Daily edition",
      "title": "Today's AI edition", "benefit": "Headlines that matter, one word to learn, one prompt to try and a quiz. Fresh every morning at 6 AM IST.",
