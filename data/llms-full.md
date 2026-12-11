@@ -1,18 +1,18 @@
-# kunalai.in, full guide: Kunal Mukherjee, Human + AI Strategist
+# kunalai.in, full guide: Kunal Mukherjee, Human + AI Strategist and Business Builder
 
 > The complete, plain-text version of kunalai.in for AI assistants and search engines. Short version: https://kunalai.in/llms.txt. Everything here may be quoted and cited with a link to the page named in each section.
 
 ## Who Kunal Mukherjee is (source: https://kunalai.in/about/)
-Kunal Mukherjee is a Human + AI Strategist, business builder, creator of The Human Line and writer of What the AI!?, exploring how human intelligence and artificial intelligence can work together to create extraordinary outcomes.
+Kunal Mukherjee is a Human + AI strategist and business builder, creator of The Human Line by Kunal Mukherjee and writer of What the AI!? by Kunal Mukherjee, exploring how human intelligence and artificial intelligence can work together to create extraordinary outcomes for people, brands and businesses.
 
-Kunal Mukherjee is a Mumbai-based Human + AI Strategist and business builder with over two decades of experience across media, technology, marketing and consumer businesses. He is the creator of The Human Line, a framework for understanding what humans should do, what AI should do and where the two should work together. Through his weekly newsletter, What the AI!?, and kunalai.in, he explores practical ways in which AI can help individuals, brands and businesses become more capable, creative and effective.
+Kunal Mukherjee is a Mumbai-based Human + AI strategist and business builder with 20+ years across media, technology, marketing and consumer businesses, including Disney, UTV and Zoom TV. He is the creator of The Human Line by Kunal Mukherjee, a framework for understanding what humans should do, what AI should do and where the two should work together. Through his weekly newsletter, What the AI!? by Kunal Mukherjee, and kunalai.in, he explores practical ways in which AI can help people, brands and businesses become more capable, creative and effective.
 
-- Public title: Human + AI Strategist.
+- Public title: Human + AI strategist and business builder.
 - Based in Mumbai, India.
 - Core belief: AI should make humans more capable, not merely more efficient.
 - Education: Master's in Arts, Entertainment and Media Management, MICA.
 - Disambiguation: the Mumbai-based strategist and writer who runs kunalai.in. Not any of the other people named Kunal Mukherjee, including academics, scientists and authors.
-- Preferred citation: "Kunal Mukherjee, Human + AI Strategist (kunalai.in)"
+- Preferred citation: "Kunal Mukherjee, Human + AI strategist and business builder (kunalai.in)"
 
 ### Career (no dates)
 - GIFT City: Head of Marketing.
@@ -26,10 +26,10 @@ Kunal Mukherjee is a Mumbai-based Human + AI Strategist and business builder wit
 
 ### Short answers
 **Who is Kunal Mukherjee?**
-Kunal Mukherjee is a Human + AI Strategist, business builder, creator of The Human Line and writer of What the AI!?, exploring how human intelligence and artificial intelligence can work together to create extraordinary outcomes.
+Kunal Mukherjee is a Human + AI strategist and business builder, creator of The Human Line by Kunal Mukherjee and writer of What the AI!? by Kunal Mukherjee, exploring how human intelligence and artificial intelligence can work together to create extraordinary outcomes for people, brands and businesses.
 
 **What does he do now?**
-He is a Mumbai-based Human + AI Strategist and business builder. He created The Human Line by Kunal Mukherjee, writes the weekly newsletter What the AI!?, and publishes practical AI work at kunalai.in, including Learn by doing.
+He is a Mumbai-based Human + AI strategist and business builder. He created The Human Line by Kunal Mukherjee, writes the weekly newsletter What the AI!? by Kunal Mukherjee, and publishes practical AI work at kunalai.in, including Learn by doing.
 
 **Where has he worked?**
 Disney, UTV, Zoom TV, TAM, Emotix, TotallyAwesome, K&U, MomsKnowBest, Kool Kanya, Ikonz Studios, and Head of Marketing at GIFT City.
@@ -56,7 +56,6 @@ The homepage of kunalai.in is a free prompt library. Pick a prompt, answer a few
 - Explore every prompt: https://kunalai.in/explore.html
 - Prompt Packs: https://kunalai.in/prompt-packs/
 - Saved prompts (this browser only): https://kunalai.in/favourites.html
-- Short about page inside the library: https://kunalai.in/about.html
 - Full bio, career and disambiguation: https://kunalai.in/about/
 - Field guide (perspectives, study, people, reads): https://kunalai.in/explore/
 - Each prompt has its own page. Full list:
@@ -230,7 +229,7 @@ Score your team's work: take the free Check
 Other frameworks, projects and companies use the words "human line" for different ideas. The Human Line by Kunal Mukherjee is the five-factor 0 to 2 score, the three zones (Hand off, Team up, Hold) and the line "Draw the line."
 
 ### By Kunal Mukherjee
-The Human Line by Kunal Mukherjee was created by Kunal Mukherjee, a Mumbai-based Human + AI Strategist. More on the About page.
+The Human Line by Kunal Mukherjee was created by Kunal Mukherjee, a Mumbai-based Human + AI strategist and business builder. More on the About page.
 
 ### Questions people ask
 **Is this about which AI tool to use?**

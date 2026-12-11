@@ -18,7 +18,7 @@
   var stages = [
     { tag: "MEDIA", co: "Disney, UTV, Zoom TV, TAM", yr: "Earlier career", role: "Built brands and businesses", win: "Built brands and businesses at Disney, UTV, Zoom TV and TAM." },
     { tag: "GIFT CITY", co: "GIFT City", yr: "Head of Marketing", role: "Head of Marketing", win: "Head of Marketing at GIFT City." },
-    { tag: "NOW", co: "kunalai.in", yr: "Now", role: "Human + AI Strategist", win: "Human + AI Strategist. Building kunalai.in." }
+    { tag: "NOW", co: "kunalai.in", yr: "Now", role: "Human + AI strategist and business builder", win: "Human + AI strategist and business builder. Building kunalai.in." }
   ];
 
   var plot = $("#plot");

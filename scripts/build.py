@@ -709,7 +709,7 @@ PAGE = """<!doctype html>
 <div class="s1">
 <header class="s6"><div class="s7">
 <a href="/" class="s8"><span class="s9">KM</span><span class="s10">Kunal Mukherjee</span></a>
-<nav aria-label="Main" class="mainnav s11"><a href="/today/" class="s12">Today</a><a href="/check/" class="s12">The Check</a><a href="/learn/" class="s12">Learn <span class="nav-free">FREE</span></a><a href="/jobs/" class="s12">Your job</a><a href="/newsletter/" class="s12" aria-current="page">Newsletter</a></nav>
+<nav aria-label="Main" class="mainnav s11"><a href="/today/" class="s12">Today</a><a href="/check/" class="s12">The Check</a><a href="/learn/" class="s12">Learn <span class="nav-free">FREE</span></a><a href="/jobs/" class="s12">Your job</a><a href="/what-the-ai/" class="s12" aria-current="page">Newsletter</a></nav>
 </div></header>
 <main class="art">
 {body}
@@ -761,7 +761,7 @@ def write_issue_pages(issues):
         nav += "</nav>"
         orig = (f'<p class="orig">Also published on <a href="{E(it["linkedin"])}">LinkedIn</a>.</p>'
                 if it.get("linkedin") else "")
-        body = (f'<p class="s14"><a href="/newsletter/">WHAT THE AI!?</a> · '
+        body = (f'<p class="s14"><a href="/what-the-ai/">WHAT THE AI!?</a> · '
                 f'{it["date"].day} {it["date"].strftime("%B %Y").upper()} · {it["minutes"]} MIN READ</p>'
                 f'<h1 class="art-h">{E(it["title"])}</h1>'
                 f'<p class="art-by">By Kunal Mukherjee</p>'
@@ -771,48 +771,32 @@ def write_issue_pages(issues):
                       "author": {"@id": SITE + "/#kunal"}, "publisher": {"@id": SITE + "/#kunal"},
                       "isPartOf": {"@id": SITE + "/#site"}, "inLanguage": "en-IN",
                       "mainEntityOfPage": url, "image": SITE + "/og-image.png"},
-                     breadcrumbs([("What the AI!?", f"{SITE}/newsletter/"), (it["title"], url)])])
+                     breadcrumbs([("What the AI!?", f"{SITE}/what-the-ai/"), (it["title"], url)])])
         (outdir / f"{it['slug']}.html").write_text(stamp_assets(PAGE, asset_versions()).format(
             title=E(it["title"]), desc=E(it["summary"]), url=url, body=body, ld=ld, ogtype="article",
             **page_common()), encoding="utf-8")
-    # Full archive page, grouped by year
-    years = {}
-    for i in issues:
-        years.setdefault(i["date"].year, []).append(i)
-    groups = "".join(f'<h2 class="nl-year">{y}</h2><div class="nl-cards">'
-                     + "".join(card(i, with_summary=True) for i in items) + "</div>"
-                     for y, items in years.items())
-    sub = CFG.get("linkedin_newsletter_url") or CFG["linkedin_profile"]
-    body = ('<p class="s14">THE NEWSLETTER</p><h1 class="art-h">What the AI!?</h1>'
-            f'<p class="art-by">Every week: one task, one verdict on where the line sits, one tested tool, one thing to try on Monday. {len(issues)} issues so far, newest first. '
-            f'<a href="{E(sub)}" target="_blank" rel="noopener">Subscribe on LinkedIn ↗</a> '
-            f'The canonical archive and editorial philosophy are at <a href="/what-the-ai/">kunalai.in/what-the-ai/</a>.</p>'
-            + (groups or '<p>New issues will appear here.</p>'))
-    arch_url = f"{SITE}/newsletter/"
-    arch_desc = ("Every issue of What the AI!? by Kunal Mukherjee, Human + AI Strategist. Every week: one task, "
-                 "one verdict on where the line sits, one tested tool, one thing to try on Monday.")
-    arch_ld = jsonld([
-        {"@type": "CollectionPage", "@id": arch_url + "#webpage", "url": arch_url,
-         "name": "All issues: What the AI!? by Kunal Mukherjee", "description": arch_desc, "inLanguage": "en-IN",
-         "isPartOf": {"@id": SITE + "/#site"}, "author": {"@id": SITE + "/#kunal"},
-         "breadcrumb": {"@id": arch_url + "#breadcrumb"}, "mainEntity": {"@id": arch_url + "#issues"}},
-        {"@type": "ItemList", "@id": arch_url + "#issues", "name": "What the AI!? issues", "numberOfItems": len(issues),
-         "itemListElement": [{"@type": "ListItem", "position": n + 1, "name": i["title"],
-                              "url": i.get("external") or f"{SITE}/newsletter/{i['slug']}.html"}
-                             for n, i in enumerate(issues)]},
-        breadcrumbs([("What the AI!?", arch_url)])])
-    archive_html = stamp_assets(PAGE, asset_versions()).format(
-        title="All issues", desc=E(arch_desc), ogtype="website",
-        url=arch_url, body=body, ld=arch_ld, **page_common())
-    canon = f"{SITE}/what-the-ai/"
-    archive_html = archive_html.replace(
-        f'<link rel="canonical" href="{arch_url}">',
-        f'<link rel="canonical" href="{canon}">', 1)
-    archive_html = archive_html.replace(
-        f'<meta property="og:url" content="{arch_url}">',
-        f'<meta property="og:url" content="{canon}">', 1)
-    (outdir / "index.html").write_text(
-        archive_html.replace('<main class="art">', '<main class="art art-wide">'), encoding="utf-8")
+    # /newsletter/ is retired. /what-the-ai/ is the single authoritative archive.
+    # GitHub Pages cannot send a 301, so this stub is the strongest redirect available:
+    # canonical + meta refresh + script, and noindex so only /what-the-ai/ is indexed.
+    (outdir / "index.html").write_text(REDIRECT_STUB.format(site=SITE, title="What the AI!? by Kunal Mukherjee"), encoding="utf-8")
+
+
+REDIRECT_STUB = """<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<title>{title}</title>
+<link rel="canonical" href="{site}/what-the-ai/">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="refresh" content="0; url=/what-the-ai/">
+<script>location.replace("/what-the-ai/" + location.hash);</script>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<p>The What the AI!? by Kunal Mukherjee archive lives at <a href="/what-the-ai/">kunalai.in/what-the-ai/</a>.</p>
+</body>
+</html>
+"""
 
 
 def render_issue_groups(issues):
@@ -827,7 +811,7 @@ def render_issue_groups(issues):
 def what_the_ai_ld(issues):
     """Collection page for /what-the-ai/. The Person is only referenced by @id."""
     url = f"{SITE}/what-the-ai/"
-    desc = ("What the AI!? by Kunal Mukherjee, Human + AI Strategist. "
+    desc = ("What the AI!? by Kunal Mukherjee, Human + AI strategist and business builder. "
             "AI should make humans more capable, not merely more efficient. "
             "Every week: one task, one verdict on where the line sits, one tested tool, one thing to try on Monday.")
     graph = [
@@ -896,7 +880,7 @@ SITEMAP_PAGES = [("/", "index.html"), ("/today/", "today/index.html"), ("/jobs/"
                  ("/learn/andaaz-se/", "learn/andaaz-se/index.html"),
                  ("/learn/mental-maths/", "learn/mental-maths/index.html"),
                  ("/learn/mental-maths/play/", "learn/mental-maths/play/index.html"),
-                 ("/newsletter/", "newsletter/index.html"), ("/privacy.html", "privacy.html")]
+                 ("/privacy.html", "privacy.html")]
 
 
 def page_lastmod(rel, known):
@@ -920,7 +904,7 @@ def write_sitemap(issues):
     except Exception:  # noqa
         known = {}
     # Prompt library pages live beside the older routes. products.html is not published.
-    library = [("/explore.html", "explore.html"), ("/about.html", "about.html"),
+    library = [("/explore.html", "explore.html"),
                ("/prompt-packs/", "prompt-packs/index.html"), ("/favourites.html", "favourites.html")]
     library += [(f"/{p.name}", p.name) for p in sorted(ROOT.glob("collection-*.html"))]
     library += [(f"/{p.name}", p.name) for p in sorted(ROOT.glob("prompt-*.html"))]
@@ -1038,7 +1022,7 @@ def main():
     versions = asset_versions()
     if "<!--BUILD:" in page:
         page = replace_block(page, "NEWSLETTER", render_archive(issues))
-        page = replace_block(page, "NLALL", f'<a class="nl-all" href="/newsletter/">All {len(issues)} issues →</a>' if issues else "")
+        page = replace_block(page, "NLALL", f'<a class="nl-all" href="/what-the-ai/">All {len(issues)} issues →</a>' if issues else "")
         page_path.write_text(stamp_assets(page, versions), encoding="utf-8")
     else:
         print("homepage has no daily markers; leaving the prompt library index.html unchanged")

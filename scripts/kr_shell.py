@@ -31,7 +31,7 @@ NAV = [
     ("Learn", "/learn/", "learn"),
     ("Brain Gym", "/brain-gym/", "braingym"),
     ("\u2661 Saved", "/favourites.html", "saved"),
-    ("About", "/about.html", "about"),
+    ("About", "/about/", "about"),
 ]
 MORE = [
     ("Things I've built", "/built/"), ("Today", "/today/"), ("The Check", "/check/"), ("Your job", "/jobs/"),

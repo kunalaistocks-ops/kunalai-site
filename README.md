@@ -1,6 +1,6 @@
 # kunalai.in
 
-The personal site of Kunal Mukherjee, Human + AI Strategist for marketing and brand teams. Hosted on GitHub Pages and rebuilt every morning at 6 AM IST by a GitHub Action.
+The personal site of Kunal Mukherjee, Human + AI strategist and business builder for people, brands and businesses. Hosted on GitHub Pages and rebuilt every morning at 6 AM IST by a GitHub Action.
 
 ## Pages
 | Address | File | What it is |
@@ -10,12 +10,11 @@ The personal site of Kunal Mukherjee, Human + AI Strategist for marketing and br
 | /prompt-packs/ | `prompt-packs/index.html` | Prompt Packs, prompts grouped by role. collection-0.html to collection-10.html are the groups. /collections.html redirects here. |
 | /prompt-*.html | `prompt-*.html` | One page per prompt. |
 | /favourites.html | `favourites.html` | Prompts saved in this browser. |
-| /about.html | `about.html` | Short about page in the prompt library. The full bio stays at /about/. |
 | /about/ | `about/index.html` | Bio, career, disambiguation, Person schema |
 | /human-line/ | `human-line/index.html` | The Human Line by Kunal Mukherjee (DefinedTermSet schema) |
 | /the-human-line/ | `the-human-line/index.html` | Redirects to /human-line/ |
 | /check/ | `check/index.html` | The Human Line Check, with an optional email of the result |
-| /newsletter/ | built by the robot | What the AI!? archive, from `newsletter/links.txt` |
+| /newsletter/ | redirect stub written by the robot | Retired. Points to /what-the-ai/, the single archive (issues come from `newsletter/links.txt`) |
 | /learn/ | `learn/index.html` | Learn by doing: 45 tasks, Prompt Guru and Prompt Master |
 | /brain-gym/ | built by `scripts/build_brain_gym.py` | The 10-Minute Brain Gym, a permanent tool. Copy and prompts live in `data/brain-gym/core.json`; a new edition (leaders, students, kids) is a new JSON file with its own `path`. Run `python scripts/build_brain_gym.py` after editing. /learn/brain-gym/ redirects here. |
 | /built/ | built by `scripts/build_built.py` | Things I've built: one block per tool, prompt set, newsletter and site. Edit `data/built.json`, then run `python scripts/build_built.py`. The same file feeds the Featured tools strip on the homepage (items with a `rank`) and the newsletter block. |
@@ -37,7 +36,7 @@ The robot (`scripts/build.py`, run by `.github/workflows/daily.yml`) rewrites `/
 ## Rules for any agent working on this site
 - Facts about Kunal come only from `about/index.html` and `llms.txt`. Say "20+ years".
 - Always write the framework's full name: "The Human Line by Kunal Mukherjee".
-- No em or en dashes. Never mention Google, Gemini, Times Network or CMO in copy about Kunal, and never name his current employer. Use "Emotix" for the kids-robot startup, never its earlier name.
+- No em or en dashes. Never mention Google or Gemini in copy about Kunal, never name his current employer, and follow the banned-word list in scripts/build_kai.py and scripts/build_prompts.py. Use "Emotix" for the kids-robot startup, never its earlier name.
 
 ## Search and AI-answer files (SEO and GEO)
 - `robots.txt`: allows all crawlers, with search and AI crawlers named.

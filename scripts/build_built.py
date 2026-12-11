@@ -98,7 +98,7 @@ def news_html(data):
         '<p class="kr-news-line">Think, Learn, Do, every Saturday.</p>'
         '<p class="kr-news-p">A weekly note that explains AI for non-technical managers: one task, one verdict on where the line sits, one tested tool and one thing to try on Monday.</p>'
         '<div class="kr-news-cta"><a class="kr-news-btn" href="%s" target="_blank" rel="noopener" data-kr-ev="newsletter_click" data-item="home-follow">Follow on LinkedIn</a>'
-        '<a class="kr-news-link" href="/newsletter/" data-kr-ev="newsletter_click" data-item="home-archive">Read past issues \u2192</a></div></div>'
+        '<a class="kr-news-link" href="/what-the-ai/" data-kr-ev="newsletter_click" data-item="home-archive">Read past issues \u2192</a></div></div>'
         '<ol class="kr-news-tdd" aria-label="Think, Learn, Do"><li><b>Think</b><span>Where does the line sit?</span></li>'
         '<li><b>Learn</b><span>One tested tool.</span></li><li><b>Do</b><span>One thing to try on Monday.</span></li></ol>'
         '</div></section><!--/KR-NEWS-->' % E(url)

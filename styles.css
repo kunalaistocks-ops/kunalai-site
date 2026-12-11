@@ -1158,5 +1158,6 @@ button.ynbt-dot.is-on::after{background:#E62117;width:14px;border-radius:8px}
 /* Headshot is a 400x400 JPEG. Never display it larger than the source. */
 .id-photo{margin:8px 0 28px}
 .id-photo img{display:block;width:min(400px,100%);height:auto;border:1px solid #2D4A3F}
+.id-photo figcaption{margin-top:8px;max-width:400px;font-size:14px;line-height:1.4;color:#5B6B63}
 .id-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:28px 0 0;padding:0;list-style:none}
 .id-links a{font-weight:700;color:#0E5A43;text-decoration:none}

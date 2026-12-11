@@ -542,7 +542,7 @@ def main():
     (ROOT / "index.html").write_text(index2, encoding="utf-8")
 
     update_llms(prompts, catalog_rows)
-    added = update_sitemap(["prompt-" + row["id"] + ".html" for row in catalog_rows] + [c["file"] for c in cols] + ["explore.html", "prompt-packs/index.html", "favourites.html", "about.html"])
+    added = update_sitemap(["prompt-" + row["id"] + ".html" for row in catalog_rows] + [c["file"] for c in cols] + ["explore.html", "prompt-packs/index.html", "favourites.html"])
 
     buckets = {}
     formats = {}
