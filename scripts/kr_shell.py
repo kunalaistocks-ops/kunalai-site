@@ -35,7 +35,7 @@ NAV = [
 ]
 MORE = [
     ("Things I've built", "/built/"), ("Today", "/today/"), ("The Check", "/check/"), ("Your job", "/jobs/"),
-    ("Newsletter", "/newsletter/"), ("The Human Line", "/human-line/"),
+    ("What the AI!?", "/what-the-ai/"), ("The Human Line", "/human-line/"),
 ]
 
 # Pages that already show this item as a card, section or primary CTA.
