@@ -1155,10 +1155,8 @@ button.ynbt-dot.is-on::after{background:#E62117;width:14px;border-radius:8px}
   .ynbt-deck-track{transition:none}
 }
 
-/* Headshot slot. The photo covers the note once /assets/kunal-mukherjee.jpg is in place. */
+/* Headshot is a 400x400 JPEG. Never display it larger than the source. */
 .id-photo{margin:8px 0 28px}
-.id-photo-frame{position:relative;width:min(280px,72vw);aspect-ratio:1;border:1px dashed #2D4A3F;background:#F1F4F1;overflow:hidden}
-.id-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.id-photo-pending{position:absolute;inset:0;margin:0;padding:16px;display:flex;align-items:flex-end;font-size:var(--fs-sm);line-height:1.45;color:#3A3B40;overflow-wrap:anywhere}
+.id-photo img{display:block;width:min(400px,100%);height:auto;border:1px solid #2D4A3F}
 .id-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:28px 0 0;padding:0;list-style:none}
 .id-links a{font-weight:700;color:#0E5A43;text-decoration:none}
