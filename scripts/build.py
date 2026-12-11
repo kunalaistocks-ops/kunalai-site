@@ -511,7 +511,7 @@ def title_from_url(url):
         parts = parts[:-1]
     if parts[-2:] == ["kunal", "mukherjee"]:
         parts = parts[:-2]
-    caps = {"ai": "AI", "hr": "HR", "cfo": "CFO", "ceo": "CEO", "cmo": "CMO", "cxo": "CXO",
+    caps = {"ai": "AI", "hr": "HR", "cfo": "CFO", "ceo": "CEO", "cmo": "marketing", "cxo": "CXO",
             "llm": "LLM", "llms": "LLMs", "genai": "GenAI", "india": "India", "indian": "Indian"}
     words = [caps.get(w.lower(), w) for w in parts if w]
     text = " ".join(words).strip() or "What the AI!? issue"
