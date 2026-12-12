@@ -41,6 +41,7 @@ on:
       - "404.html"
       - "data/llms-full.md"
       - "scripts/**"
+      - "desk/**"
 
 permissions:
   contents: write
