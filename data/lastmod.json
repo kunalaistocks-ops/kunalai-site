@@ -5,7 +5,7 @@
  },
  "about/index.html": {
   "date": "2026-12-12",
-  "sha": "9b08a00c16a2206e34e42ac27be14c5c0cabd7cc"
+  "sha": "46d56c1f25bdd357fbe33eca5a5c8c69bb55c8bc"
  },
  "brain-gym/index.html": {
   "date": "2026-12-11",
@@ -140,12 +140,12 @@
   "sha": "f8398d7f603c4a85fca2f082c827288694e791da"
  },
  "human-line/index.html": {
-  "date": "2026-12-11",
-  "sha": "8dadf2352b17b18f8e6ab68b66df8ab11ed96785"
+  "date": "2026-12-12",
+  "sha": "f50ca4a1ea6f041d719798257ef22d23ebeb55ed"
  },
  "index.html": {
   "date": "2026-12-12",
-  "sha": "cbdd815ceb532ca27eef7c3537444a5443e96a8a"
+  "sha": "ba4560daab612be232376f3c7d5bcb5446310324"
  },
  "jobs/index.html": {
   "date": "2026-12-11",
@@ -4593,7 +4593,7 @@
  },
  "today/index.html": {
   "date": "2026-12-12",
-  "sha": "966fbd1076949181967557ae79559ded08eaff5a"
+  "sha": "cd4b0a06e87281b8f73a27a77b816490380a4e63"
  },
  "what-the-ai/index.html": {
   "date": "2026-12-11",
