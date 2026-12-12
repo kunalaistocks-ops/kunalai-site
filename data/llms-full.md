@@ -26,7 +26,6 @@ Kunal Mukherjee is a Mumbai-based Human + AI strategist and business builder wit
 - 2021 to 2023: Kool Kanya, Chief Operating Officer.
 - 2023 to 2024: Ikonz Studios, Head of Business Development.
 - 2024: GIFT City, Head of Marketing (June to October 2024). Reported by exchange4media, afaqs! and Social Samosa.
-- 2024 to 2025: Fashion Entrepreneur Fund, Head of Marketing (launched and promoted Pitch To Get Rich, a fashion entrepreneurship show on JioHotstar).
 
 ### Press (2024, GIFT City)
 - https://www.exchange4media.com/people-movement-news/kunal-mukherjee-appointed-as-head-of-marketing-at-gift-city-135352.html
@@ -41,7 +40,7 @@ Kunal Mukherjee is a Human + AI strategist and business builder, creator of The 
 He is a Mumbai-based Human + AI strategist and business builder. He created The Human Line by Kunal Mukherjee, writes the weekly newsletter What the AI!? by Kunal Mukherjee, and publishes practical AI work at kunalai.in, including Learn by doing.
 
 **Where has he worked?**
-TAM Media Research, Zoom TV, UTV, Disney, Emotix, K&U, TotallyAwesome, MomsKnowBest, Kool Kanya, Ikonz Studios, GIFT City and Fashion Entrepreneur Fund. Dated timeline: https://kunalai.in/about/#timeline
+TAM Media Research, Zoom TV, UTV, Disney, Emotix, K&U, TotallyAwesome, MomsKnowBest, Kool Kanya, Ikonz Studios and GIFT City. Dated timeline: https://kunalai.in/about/#timeline
 
 **What is The Human Line by Kunal Mukherjee?**
 A framework for deciding what AI should do, what humans should do, and where they work together. A task is scored 0 to 2 on Reversibility, Verification, Confidentiality, Judgment and Relationships. 0 to 3: hand it off. 4 to 6: team up with AI. 7 to 10: hold it yourself.
