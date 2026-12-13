@@ -1,47 +1,47 @@
 {
  "whats": {
-  "How AI Is Transforming the Enterprise: Key Insights": "A report on how AI is changing large companies is a handy way to check where your own team stands.",
-  "Cognizant B-School Case Quest 2026 equips India’s future business leaders to build with AI": "Future business leaders are being trained to build with AI, so expect new hires who are comfortable using it.",
-  "How to get free AI support from OpenAI for your small business – in 18 US states": "OpenAI is offering free support to small businesses in 18 US states, a sign that AI help for small firms is growing.",
-  "IFFK-2026: 'AI is destroying cinema, India protecting it,' says Iranian filmmaker Mohsen Makhmalbaf": "Creative people are debating what AI means for their craft, so be clear on how your team uses it in creative work.",
-  "New AI platform Wise Labs targets 100 businesses in two years": "A new AI platform is aiming at 100 businesses in two years, so more AI options for companies like yours are coming."
+  "India-Canada CEPA: Big Tech Opportunities in AI, Quantum": "A trade deal between India and Canada could open new business and job opportunities in AI and quantum tech for Indian firms.",
+  "AI-powered NHAI 1033 helpline to unify platform for accident response, ambulance dispatch": "Highways helpline 1033 will use AI to bring accident alerts and ambulance dispatch onto one system, which could speed up emergency response.",
+  "Amazon's Quick AI tool took off internally. Its advantage was knowing how employees work.": "Amazon's internal AI tool succeeded because it was built around how employees actually work, a reminder that fit matters more than features.",
+  "BEL and AI: Centres, Policy and Partners": "Reports on AI centres, policy and partnerships suggest more structured planning around AI is taking shape, worth tracking for managers.",
+  "OpenAI misses Q4 revenue target by 42% as sales growth slows: Report": "OpenAI reportedly missed its own revenue target by a wide margin, a sign that even leading AI firms face growth pressure and uncertainty."
  },
  "term": {
-  "term": "Large language model",
-  "def": "The kind of AI behind tools like ChatGPT. It learns patterns from huge amounts of text, so it can read, write and answer questions in plain language."
+  "term": "AI detector",
+  "def": "A tool that tries to guess if text was written by a human or an AI. These tools often make mistakes, so treat their results as a hint, not proof."
  },
  "prompt": {
-  "for": "Founders",
-  "prompt": "Act as an advisor to a small business. I run a [type of business] with [number] staff. List five routine tasks in [department] that AI could help with this month, and how to start each one safely."
+  "for": "Operations",
+  "prompt": "Draft a simple checklist to merge [two separate helplines or systems] into one unified process, covering intake, response and follow up steps."
  },
  "quiz": [
   {
-   "q": "Deccan Herald reports that a new AI platform called Wise Labs is targeting 100 businesses in two years.",
+   "q": "The New Indian Express reports that NHAI's 1033 helpline will use AI to unify accident response and ambulance dispatch on one platform.",
    "a": true,
-   "why": "This is what the headline says. It shows that new AI tools are being built for business customers."
+   "why": "This directly restates what the headline says about the helpline upgrade."
   },
   {
-   "q": "The Paypers reports that Tide has launched an AI business agent called Tide Assist for SMEs.",
+   "q": "ET Enterprise AI reports that OpenAI missed its Q4 revenue target by 42% as sales growth slowed.",
    "a": true,
-   "why": "This is what the headline says. It shows AI help is now being offered to smaller businesses."
+   "why": "This restates the reported figure and reason from the headline."
   },
   {
-   "q": "AI tools always give correct answers, so you never need to check their work.",
+   "q": "AI detectors can always tell with complete certainty whether a piece of text was written by a human or a machine.",
    "a": false,
-   "why": "AI tools can sound confident and still be wrong. Check important facts, numbers and names before you use them."
+   "why": "AI detectors give probabilities, not proof, and they regularly flag human writing as AI and miss AI writing."
   },
   {
-   "q": "You need to know programming to use AI tools at work.",
-   "a": false,
-   "why": "Most AI tools work with plain language. If you can write a clear email, you can write a useful prompt."
-  },
-  {
-   "q": "The way you word your prompt changes the quality of the answer you get.",
+   "q": "AI tools can sound very confident while still giving wrong or made up answers.",
    "a": true,
-   "why": "Clear context, a goal and the format you want usually give better answers than a short, vague request."
+   "why": "Confidence in tone is not the same as accuracy, so outputs still need human checking."
+  },
+  {
+   "q": "You need to know computer programming before you can use everyday AI tools at work.",
+   "a": false,
+   "why": "Most workplace AI tools today just need plain written instructions, no coding required."
   }
  ],
  "source": "ai",
- "date": "2026-12-12",
- "model": "claude-sonnet-5-5"
+ "date": "2026-12-13",
+ "model": "claude-sonnet-5"
 }
