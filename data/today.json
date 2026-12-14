@@ -1,47 +1,47 @@
 {
  "whats": {
-  "India-Canada CEPA: Big Tech Opportunities in AI, Quantum": "A trade deal between India and Canada could open new business and job opportunities in AI and quantum tech for Indian firms.",
-  "AI-powered NHAI 1033 helpline to unify platform for accident response, ambulance dispatch": "Highways helpline 1033 will use AI to bring accident alerts and ambulance dispatch onto one system, which could speed up emergency response.",
-  "Amazon's Quick AI tool took off internally. Its advantage was knowing how employees work.": "Amazon's internal AI tool succeeded because it was built around how employees actually work, a reminder that fit matters more than features.",
-  "BEL and AI: Centres, Policy and Partners": "Reports on AI centres, policy and partnerships suggest more structured planning around AI is taking shape, worth tracking for managers.",
-  "OpenAI misses Q4 revenue target by 42% as sales growth slows: Report": "OpenAI reportedly missed its own revenue target by a wide margin, a sign that even leading AI firms face growth pressure and uncertainty."
+  "AI agents now run more than half of shell commands on enterprise endpoints, Bloom finds": "If AI agents run many commands on company devices, managers should ask what those tools are allowed to do and who watches them.",
+  "Enterprise hits and misses - are CIOs fed up with AI security scaremongering? Let's check the data - and get some advisory. Plus: a year end agentic challenge - where is the control, and the ROI?": "Leaders are asking where control sits and what return AI gives, so expect the same questions in your own budget reviews.",
+  "Denodo Platform 9.6 Expands Business Understanding for Enterprise AI": "Tools that help AI understand business data are a growing focus, so ask your tech team how your data is explained to AI.",
+  "Mindbreeze Unveils the Seven Defining AI Trends Shaping the Enterprise in 2027": "Vendors are publishing AI trend lists for 2027. They are useful reading, but check each claim against your own needs.",
+  "Bajaj Finance invests $1 mn in Vaani AI to scale multilingual voice tech": "Bajaj Finance is putting $1 mn into multilingual voice tech, a sign that talking to customers in their own language matters."
  },
  "term": {
-  "term": "AI detector",
-  "def": "A tool that tries to guess if text was written by a human or an AI. These tools often make mistakes, so treat their results as a hint, not proof."
+  "term": "Endpoint",
+  "def": "An endpoint is any device that connects to a company network, such as a laptop, phone or server. Each one is a door that needs protecting."
  },
  "prompt": {
-  "for": "Operations",
-  "prompt": "Draft a simple checklist to merge [two separate helplines or systems] into one unified process, covering intake, response and follow up steps."
+  "for": "Leadership",
+  "prompt": "Act as my chief of staff. I am about to review [AI tool or project] with my team. List five plain questions I should ask about cost, risk and results."
  },
  "quiz": [
   {
-   "q": "The New Indian Express reports that NHAI's 1033 helpline will use AI to unify accident response and ambulance dispatch on one platform.",
+   "q": "SiliconANGLE reports that Bloom found AI agents now run more than half of shell commands on enterprise endpoints.",
    "a": true,
-   "why": "This directly restates what the headline says about the helpline upgrade."
+   "why": "This restates the SiliconANGLE headline. It shows AI tools are doing real work on company devices, so managers should know what they are allowed to do."
   },
   {
-   "q": "ET Enterprise AI reports that OpenAI missed its Q4 revenue target by 42% as sales growth slowed.",
-   "a": true,
-   "why": "This restates the reported figure and reason from the headline."
-  },
-  {
-   "q": "AI detectors can always tell with complete certainty whether a piece of text was written by a human or a machine.",
+   "q": "If an AI chatbot sounds confident, its answer is almost certainly correct.",
    "a": false,
-   "why": "AI detectors give probabilities, not proof, and they regularly flag human writing as AI and miss AI writing."
+   "why": "AI tools can sound sure and still be wrong. Always check important facts, numbers and names before you use them."
   },
   {
-   "q": "AI tools can sound very confident while still giving wrong or made up answers.",
+   "q": "Giving an AI tool clear context and a specific task usually gives you a better answer.",
    "a": true,
-   "why": "Confidence in tone is not the same as accuracy, so outputs still need human checking."
+   "why": "AI works from the words you give it. Details such as your goal, audience and format help it produce more useful results."
   },
   {
-   "q": "You need to know computer programming before you can use everyday AI tools at work.",
+   "q": "AI tools understand your words the way a human colleague does.",
    "a": false,
-   "why": "Most workplace AI tools today just need plain written instructions, no coding required."
+   "why": "AI finds patterns in large amounts of text. It can seem to understand, but it does not think or know things like a person."
+  },
+  {
+   "q": "An AI tool that works well in English will work equally well in every Indian language.",
+   "a": false,
+   "why": "Quality often varies by language, because tools learn from different amounts of data. Test the tool in the language your customers actually use."
   }
  ],
  "source": "ai",
- "date": "2026-12-13",
- "model": "claude-sonnet-5"
+ "date": "2026-12-14",
+ "model": "claude-sonnet-5-5"
 }
