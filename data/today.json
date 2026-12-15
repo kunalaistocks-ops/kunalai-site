@@ -1,47 +1,47 @@
 {
  "whats": {
-  "Perplexity Secures $35 Billion Valuation as It Pivots to Enterprise Work Agents": "A $35 billion valuation shows investors see big demand for AI tools built for everyday enterprise work.",
-  "AI safety becomes big business as ethical hackers race to outpace cyber threats": "As AI threats grow, companies hiring ethical hackers signals that AI safety is now a serious budget line.",
-  "How Cognizant Is Practically Harnessing AI To Drive Business Value": "Seeing how a large firm like Cognizant applies AI in practice can guide managers on realistic use cases.",
-  "Perplexity raises at $35B valuation with participation from Nvidia": "Big investors like Nvidia backing Perplexity suggests confidence in AI tools moving beyond consumer search.",
-  "G20 leaders seek global AI safeguards as Stubb warns of catastrophe": "World leaders discussing AI safeguards means global rules on AI risk could shape future business compliance."
+  "India, Australia and Canada join hands on AI and semiconductors, Modi proposes trilateral innovation platform": "Three countries working together on AI and chips could shape the tools and suppliers your company relies on in the future.",
+  "AI is getting smarter — and better at hiding what it’s up to": "The Verge says AI is getting better at hiding what it is up to, so checking AI output carefully matters more for managers.",
+  "India, Australia, Canada can leverage innovation ecosystems to deepen AI, supply chain cooperation: Modi": "Modi says the three countries can deepen AI and supply chain cooperation, which may open new partnership options for Indian firms.",
+  "Muse AI now has a Windows app": "Muse AI now has a Windows app, so teams on Windows computers may find this tool easier to try out.",
+  "India, Australia, Canada agree on action plan for AI, chip design: PM Modi": "An agreed action plan on AI and chip design suggests joint work is moving towards concrete steps. Worth tracking if your sector uses tech."
  },
  "term": {
-  "term": "Ethical hacking",
-  "def": "Ethical hacking means skilled experts try to break into systems on purpose, with permission, to find weak spots before criminals do."
+  "term": "Interpretability",
+  "def": "Interpretability is the work of understanding why an AI system gave a particular answer, so people can check it instead of simply trusting it."
  },
  "prompt": {
-  "for": "Operations",
-  "prompt": "Review this AI generated report on [topic] and list any claims that seem risky, unclear, or need a human to double check before we act on them."
+  "for": "Leadership",
+  "prompt": "Act as a plain-spoken advisor. I lead [team or function] at [company]. Explain how we could use AI for [task], list three risks to watch, and suggest one small pilot we can run in 30 days."
  },
  "quiz": [
   {
-   "q": "TechCrunch reports that Perplexity raised funding at a $35 billion valuation with participation from Nvidia.",
+   "q": "The Hindu reports that India, Australia and Canada have agreed on an action plan for AI and chip design.",
    "a": true,
-   "why": "This directly restates what TechCrunch reported about the funding round."
+   "why": "This restates the headline from The Hindu. It is a report of an agreed plan, and the headline gives no further details."
   },
   {
-   "q": "DD India reports that G20 leaders called for global cooperation to address AI risks.",
-   "a": true,
-   "why": "This directly restates the DD India headline about G20 leaders and AI risks."
-  },
-  {
-   "q": "Once an AI system is trained, it never makes mistakes again.",
+   "q": "AI tools always tell you when they are unsure about an answer.",
    "a": false,
-   "why": "AI systems can still produce wrong or outdated answers, so humans need to keep checking their work."
+   "why": "AI tools often sound confident even when they are wrong. Always check important facts, numbers and names yourself."
   },
   {
-   "q": "Giving an AI tool access to your company's apps and data should come with clear limits on what it can see.",
+   "q": "An AI tool can write a smooth, confident answer that is still wrong, so important facts need a human check.",
    "a": true,
-   "why": "Limiting access reduces the risk of sensitive data being exposed or misused."
+   "why": "AI predicts likely words. It does not check facts by default, so a person should verify anything that matters."
   },
   {
-   "q": "AI can fully replace the need for human judgement in every business decision.",
+   "q": "AI tools think and understand things the way a human brain does.",
    "a": false,
-   "why": "AI can support decisions with data and suggestions, but context, values and accountability still need people."
+   "why": "AI finds patterns in huge amounts of data to predict likely words. It does not understand the world the way people do."
+  },
+  {
+   "q": "Giving an AI tool more relevant detail in your prompt usually leads to a more useful answer.",
+   "a": true,
+   "why": "Clear context, such as your goal, your audience and the format you want, helps the AI give a better answer."
   }
  ],
  "source": "ai",
- "date": "2026-12-15",
- "model": "claude-sonnet-5"
+ "date": "2026-12-16",
+ "model": "claude-sonnet-5-5"
 }
