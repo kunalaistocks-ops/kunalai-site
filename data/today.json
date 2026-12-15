@@ -1,47 +1,47 @@
 {
  "whats": {
-  "AI agents now run more than half of shell commands on enterprise endpoints, Bloom finds": "If AI agents run many commands on company devices, managers should ask what those tools are allowed to do and who watches them.",
-  "Enterprise hits and misses - are CIOs fed up with AI security scaremongering? Let's check the data - and get some advisory. Plus: a year end agentic challenge - where is the control, and the ROI?": "Leaders are asking where control sits and what return AI gives, so expect the same questions in your own budget reviews.",
-  "Denodo Platform 9.6 Expands Business Understanding for Enterprise AI": "Tools that help AI understand business data are a growing focus, so ask your tech team how your data is explained to AI.",
-  "Mindbreeze Unveils the Seven Defining AI Trends Shaping the Enterprise in 2027": "Vendors are publishing AI trend lists for 2027. They are useful reading, but check each claim against your own needs.",
-  "Bajaj Finance invests $1 mn in Vaani AI to scale multilingual voice tech": "Bajaj Finance is putting $1 mn into multilingual voice tech, a sign that talking to customers in their own language matters."
+  "Perplexity Secures $35 Billion Valuation as It Pivots to Enterprise Work Agents": "A $35 billion valuation shows investors see big demand for AI tools built for everyday enterprise work.",
+  "AI safety becomes big business as ethical hackers race to outpace cyber threats": "As AI threats grow, companies hiring ethical hackers signals that AI safety is now a serious budget line.",
+  "How Cognizant Is Practically Harnessing AI To Drive Business Value": "Seeing how a large firm like Cognizant applies AI in practice can guide managers on realistic use cases.",
+  "Perplexity raises at $35B valuation with participation from Nvidia": "Big investors like Nvidia backing Perplexity suggests confidence in AI tools moving beyond consumer search.",
+  "G20 leaders seek global AI safeguards as Stubb warns of catastrophe": "World leaders discussing AI safeguards means global rules on AI risk could shape future business compliance."
  },
  "term": {
-  "term": "Endpoint",
-  "def": "An endpoint is any device that connects to a company network, such as a laptop, phone or server. Each one is a door that needs protecting."
+  "term": "Ethical hacking",
+  "def": "Ethical hacking means skilled experts try to break into systems on purpose, with permission, to find weak spots before criminals do."
  },
  "prompt": {
-  "for": "Leadership",
-  "prompt": "Act as my chief of staff. I am about to review [AI tool or project] with my team. List five plain questions I should ask about cost, risk and results."
+  "for": "Operations",
+  "prompt": "Review this AI generated report on [topic] and list any claims that seem risky, unclear, or need a human to double check before we act on them."
  },
  "quiz": [
   {
-   "q": "SiliconANGLE reports that Bloom found AI agents now run more than half of shell commands on enterprise endpoints.",
+   "q": "TechCrunch reports that Perplexity raised funding at a $35 billion valuation with participation from Nvidia.",
    "a": true,
-   "why": "This restates the SiliconANGLE headline. It shows AI tools are doing real work on company devices, so managers should know what they are allowed to do."
+   "why": "This directly restates what TechCrunch reported about the funding round."
   },
   {
-   "q": "If an AI chatbot sounds confident, its answer is almost certainly correct.",
-   "a": false,
-   "why": "AI tools can sound sure and still be wrong. Always check important facts, numbers and names before you use them."
-  },
-  {
-   "q": "Giving an AI tool clear context and a specific task usually gives you a better answer.",
+   "q": "DD India reports that G20 leaders called for global cooperation to address AI risks.",
    "a": true,
-   "why": "AI works from the words you give it. Details such as your goal, audience and format help it produce more useful results."
+   "why": "This directly restates the DD India headline about G20 leaders and AI risks."
   },
   {
-   "q": "AI tools understand your words the way a human colleague does.",
+   "q": "Once an AI system is trained, it never makes mistakes again.",
    "a": false,
-   "why": "AI finds patterns in large amounts of text. It can seem to understand, but it does not think or know things like a person."
+   "why": "AI systems can still produce wrong or outdated answers, so humans need to keep checking their work."
   },
   {
-   "q": "An AI tool that works well in English will work equally well in every Indian language.",
+   "q": "Giving an AI tool access to your company's apps and data should come with clear limits on what it can see.",
+   "a": true,
+   "why": "Limiting access reduces the risk of sensitive data being exposed or misused."
+  },
+  {
+   "q": "AI can fully replace the need for human judgement in every business decision.",
    "a": false,
-   "why": "Quality often varies by language, because tools learn from different amounts of data. Test the tool in the language your customers actually use."
+   "why": "AI can support decisions with data and suggestions, but context, values and accountability still need people."
   }
  ],
  "source": "ai",
- "date": "2026-12-14",
- "model": "claude-sonnet-5-5"
+ "date": "2026-12-15",
+ "model": "claude-sonnet-5"
 }
