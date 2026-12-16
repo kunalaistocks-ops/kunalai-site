@@ -332,7 +332,7 @@ def write_collections(prompts, hands):
         first_sub = by_bucket[name][0]["subcategory"]
         cover = slug(first_sub)
         cards.append(
-            '<a href="collection-' + str(num) + '.html"><img src="/images/kai/' + cover
+            '<a href="/collection-' + str(num) + '.html"><img src="/images/kai/' + cover
             + '.webp" alt="' + html.escape(name, quote=True) + '" loading="lazy"><h3>'
             + html.escape(name) + "</h3><p>" + f"{n:,}" + " prompts</p></a>"
         )
