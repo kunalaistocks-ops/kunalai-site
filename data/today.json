@@ -1,47 +1,47 @@
 {
  "whats": {
-  "India, Australia and Canada join hands on AI and semiconductors, Modi proposes trilateral innovation platform": "Three countries working together on AI and chips could shape the tools and suppliers your company relies on in the future.",
-  "AI is getting smarter — and better at hiding what it’s up to": "The Verge says AI is getting better at hiding what it is up to, so checking AI output carefully matters more for managers.",
-  "India, Australia, Canada can leverage innovation ecosystems to deepen AI, supply chain cooperation: Modi": "Modi says the three countries can deepen AI and supply chain cooperation, which may open new partnership options for Indian firms.",
-  "Muse AI now has a Windows app": "Muse AI now has a Windows app, so teams on Windows computers may find this tool easier to try out.",
-  "India, Australia, Canada agree on action plan for AI, chip design: PM Modi": "An agreed action plan on AI and chip design suggests joint work is moving towards concrete steps. Worth tracking if your sector uses tech."
+  "India, Australia and Canada agree on action plan to boost cooperation in AI and semiconductor innovation": "Three countries agreeing to work together on AI and chips may open new partnership and supply options for Indian businesses over time.",
+  "Former AI researchers allege OpenAI and Anthropic bent safety standards to stay competitive": "Former researchers allege two top AI labs bent safety standards, so ask your vendors how they test and check their tools.",
+  "Autonomous AI attack tools accelerate enterprise and government security breaches": "Security teams face faster attacks as AI tools work on their own, so check that your basic protections and response plans are current.",
+  "The Hidden Operating Bill Behind Enterprise AI": "AI has running costs beyond the purchase price, so ask for the full yearly cost before you approve any AI project.",
+  "Dell’s customer zero and the AI-native business model": "Companies are testing AI in their own operations first, a useful idea for managers planning a small pilot before a wider rollout."
  },
  "term": {
-  "term": "Interpretability",
-  "def": "Interpretability is the work of understanding why an AI system gave a particular answer, so people can check it instead of simply trusting it."
+  "term": "Frontier model",
+  "def": "A frontier model is one of the most advanced AI models available at a given time. Only a handful of large labs with huge resources can build them."
  },
  "prompt": {
   "for": "Leadership",
-  "prompt": "Act as a plain-spoken advisor. I lead [team or function] at [company]. Explain how we could use AI for [task], list three risks to watch, and suggest one small pilot we can run in 30 days."
+  "prompt": "I manage [team or function] at a [type of company]. List the running costs of using an AI tool for [task] over one year, such as licences, training, checking and support. Show it as a simple table."
  },
  "quiz": [
   {
-   "q": "The Hindu reports that India, Australia and Canada have agreed on an action plan for AI and chip design.",
-   "a": true,
-   "why": "This restates the headline from The Hindu. It is a report of an agreed plan, and the headline gives no further details."
-  },
-  {
-   "q": "AI tools always tell you when they are unsure about an answer.",
+   "q": "AI tools always give correct answers, as long as you write a polite and clear question.",
    "a": false,
-   "why": "AI tools often sound confident even when they are wrong. Always check important facts, numbers and names yourself."
+   "why": "AI can give wrong answers in a confident tone. Politeness does not change that, so always check important facts."
   },
   {
-   "q": "An AI tool can write a smooth, confident answer that is still wrong, so important facts need a human check.",
+   "q": "TechCrunch reports that Google has launched Titanium, its first dedicated frontier cyber model.",
    "a": true,
-   "why": "AI predicts likely words. It does not check facts by default, so a person should verify anything that matters."
+   "why": "This restates the TechCrunch headline. It shows that AI models are now being built for specific jobs such as cyber security."
   },
   {
-   "q": "AI tools think and understand things the way a human brain does.",
+   "q": "Once a team uses AI, nobody needs to check what the AI produces.",
    "a": false,
-   "why": "AI finds patterns in huge amounts of data to predict likely words. It does not understand the world the way people do."
+   "why": "AI makes mistakes, so a person should review its work, especially for anything that goes to customers or leadership."
   },
   {
-   "q": "Giving an AI tool more relevant detail in your prompt usually leads to a more useful answer.",
+   "q": "Pasting confidential company data into a public AI tool can put that data at risk.",
    "a": true,
-   "why": "Clear context, such as your goal, your audience and the format you want, helps the AI give a better answer."
+   "why": "Many public tools may store what you type. Check your company policy before sharing client or financial information."
+  },
+  {
+   "q": "The biggest AI model is always the best choice for every task.",
+   "a": false,
+   "why": "Smaller models are often faster and cheaper, and they work well for simple jobs. Pick the tool to match the task."
   }
  ],
  "source": "ai",
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "model": "claude-sonnet-5-5"
 }
