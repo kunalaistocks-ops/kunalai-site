@@ -424,7 +424,7 @@ def page(ed):
         n = d["n"]
         a('<details class="day card" id="day-%d" data-kt="brain-gym-day-%d"><summary><span class="dhd"><span class="dn">Day %d / %s</span><span class="dt" id="day-%d-h">%s</span></span><span class="dstate" id="dstate-%d">Not done yet</span></summary>\n<div class="dbody"><ol class="rounds">\n' % (n, n, n, E(d["skill"]), n, E(d["title"]), n))
         a('<li class="t"><span class="m"><b>2</b>min</span><div><h4>Think alone</h4><p>%s</p></div></li>\n' % E(d["think"]))
-        a('<li class="s"><span class="m"><b>5</b>min</span><div><h4>Spar. Paste this into your AI:</h4><div class="pbox"><div class="ph"><span class="small">Day %d prompt</span><button type="button" class="btn sm" id="copy-%d" aria-label="Copy the Day %d prompt">Copy prompt</button></div><pre class="pr" id="p-%d">%s</pre></div></div></li>\n' % (n, n, n, n, esc_pre(d["prompt"])))
+        a('<li class="s"><span class="m"><b>5</b>min</span><div><h4>Spar. Paste this into your AI:</h4><div class="pbox"><div class="ph"><span class="small">Day %d prompt</span><button type="button" class="btn sm" id="copy-%d" aria-label="Copy prompt for day %d">Copy prompt</button></div><pre class="pr" id="p-%d">%s</pre></div></div></li>\n' % (n, n, n, n, esc_pre(d["prompt"])))
         a('<li class="r"><span class="m"><b>3</b>min</span><div><h4>Recall, chat closed</h4><p>%s</p></div></li>\n</ol>\n' % E(d["recall"]))
         a('<div class="dact"><button type="button" class="btn sm ghost" id="done-%d" aria-pressed="false">Mark Day %d done</button><p class="msg" id="msg-%d" role="status" aria-live="polite"></p></div>\n' % (n, n, n))
         a(more_html(str(n), ed["newsletter_url"]))

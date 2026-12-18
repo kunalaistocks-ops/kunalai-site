@@ -12,16 +12,24 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CSS_VERSION = "20261209d"
-JS_VERSION = "20261209d"
+CSS_VERSION = "20261218a"
+JS_VERSION = "20261218a"
 
 FONT_HREF = ("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400"
              "&family=Noto+Serif+Display:ital,wght@0,500;1,500&display=swap")
+# Discoverable by answer engines. llms-full.txt is the Markdown-length mirror.
+AI_LINKS = (
+    '<link rel="author" href="https://kunalai.in/about/">'
+    '<link rel="alternate" type="text/plain" href="/llms.txt" title="Guide for AI assistants">'
+    '<link rel="alternate" type="text/markdown" href="/llms-full.txt" title="Full site text">'
+    '<meta property="og:updated_time" content="2026-12-18">'
+)
 HEAD_BLOCK = (
     '<link rel="preconnect" href="https://fonts.googleapis.com">'
     '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
     '<link rel="stylesheet" href="' + FONT_HREF + '">'
-    '<link rel="stylesheet" href="/kai-refresh.css?v=' + CSS_VERSION + '"><!--KR-->'
+    '<link rel="stylesheet" href="/kai-refresh.css?v=' + CSS_VERSION + '">'
+    + AI_LINKS + '<!--KR-->'
     '<script defer src="/kai-analytics.js?v=' + JS_VERSION + '"></script>'
 )
 
@@ -30,7 +38,7 @@ NAV = [
     ("Prompt Packs", "/prompt-packs/", "packs"),
     ("Learn", "/learn/", "learn"),
     ("Brain Gym", "/brain-gym/", "braingym"),
-    ("\u2661 Saved", "/favourites.html", "saved"),
+    ("Saved", "/favourites.html", "saved"),
     ("About", "/about/", "about"),
 ]
 MORE = [
@@ -289,11 +297,21 @@ def feedback_html(slug, title):
     ) % {"s": slug, "t": t}
 
 
+def ensure_ai_links(page):
+    """Answer engines look for llms.txt from the document head, not only from robots.txt."""
+    if 'href="/llms.txt"' in page:
+        return page
+    if "<!--KR-->" in page:
+        return page.replace("<!--KR-->", AI_LINKS + "<!--KR-->", 1)
+    return page
+
+
 def refresh_shared(page, rel):
     """Idempotent upgrades for pages that already carry the shell: css version, analytics script,
     the footer link lists and the feedback block."""
     if "<!--KR-->" not in page:
         return page
+    page = ensure_ai_links(page)
     page = re.sub(r"/kai-refresh\.css\?v=[0-9a-z]+", "/kai-refresh.css?v=" + CSS_VERSION, page)
     if "/kai-analytics.js" not in page:
         page = page.replace("<!--KR-->", "<!--KR--><script defer src=\"/kai-analytics.js?v=" + JS_VERSION + "\"></script>", 1)
