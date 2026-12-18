@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CSS_VERSION = "20261218a"
+CSS_VERSION = "20261218b"
 JS_VERSION = "20261218a"
 
 FONT_HREF = ("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400"
@@ -163,7 +163,8 @@ def more_items(rel=""):
 
 
 def footer_html(rel=""):
-    main = "".join('<a href="%s">%s</a>' % (h, l) for l, h, _ in NAV)
+    # Prompt Packs stays in the header only, so that name appears once per page.
+    main = "".join('<a href="%s">%s</a>' % (h, l) for l, h, _ in NAV if l != "Prompt Packs")
     more = "".join('<a href="%s">%s</a>' % (h, l) for l, h in more_items(rel))
     return ('<footer class="kn-footer"><div class="kn-foot">'
             '<span class="kn-copy">\u00a9 2026 kunalai.in</span>'
