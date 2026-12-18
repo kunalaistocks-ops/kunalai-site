@@ -1,5 +1,7 @@
 # kunalai.in welcomes search engines and AI assistants.
 # Everything here is public and may be read, indexed, quoted and cited with a link.
+# Content Signals: search, answer-engine input, and training are all allowed.
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 User-agent: *
 Allow: /
