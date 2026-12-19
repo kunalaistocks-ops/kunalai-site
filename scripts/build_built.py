@@ -80,8 +80,8 @@ def strip_html(data):
             % (E(it["href"]), ext(it), E(it["id"]), bar, i, E(it["tag"]), new, E(it["title"]), E(it["benefit"]), E(it["cta"])))
     return (
         '<!--KR-TOOLS--><section class="wrap kr-tools" aria-labelledby="kr-tools-h" data-open="false">'
-        '<div class="kr-tools-head"><div><p class="kr-eyebrow">Free tools and prompts</p>'
-        '<h2 id="kr-tools-h">Things I\'ve built, ready to use.</h2></div>'
+        '<div class="kr-tools-head"><div><p class="kr-eyebrow">Free, no sign-up</p>'
+        '<h2 id="kr-tools-h">Things I\'ve built.</h2></div>'
         '<div class="kr-tools-ctl"><a class="kr-tools-all" href="/built/" data-kr-ev="featured_click" data-item="see-all">See all tools \u2192</a></div></div>'
         '<div class="kr-tools-view"><ul class="kr-tools-track" id="kr-tools-track" role="list" tabindex="0" aria-label="Featured tools. Scroll sideways on a phone.">'
         + "".join(cards) +
@@ -95,8 +95,8 @@ def news_html(data):
         '<!--KR-NEWS--><section class="wrap kr-news" aria-labelledby="kr-news-h"><div class="kr-news-in">'
         '<div class="kr-news-copy"><p class="kr-news-eyebrow">The newsletter \u00b7 Every Saturday</p>'
         '<h2 id="kr-news-h">What the AI!?</h2>'
-        '<p class="kr-news-line">Think, Learn, Do, every Saturday.</p>'
-        '<p class="kr-news-p">A weekly note that explains AI for non-technical managers: one task, one verdict on where the line sits, one tested tool and one thing to try on Monday.</p>'
+        '<p class="kr-news-line">Every Saturday, from Mumbai.</p>'
+        '<p class="kr-news-p">One task, one tested tool, and one thing to try on Monday. AI should make humans more capable, not merely more efficient.</p>'
         '<div class="kr-news-cta"><a class="kr-news-btn" href="%s" target="_blank" rel="noopener" data-kr-ev="newsletter_click" data-item="home-follow">Follow on LinkedIn</a>'
         '<a class="kr-news-link" href="/what-the-ai/" data-kr-ev="newsletter_click" data-item="home-archive">Read past issues \u2192</a></div></div>'
         '<ol class="kr-news-tdd" aria-label="Think, Learn, Do"><li><b>Think</b><span>Where does the line sit?</span></li>'
