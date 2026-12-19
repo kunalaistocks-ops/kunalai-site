@@ -45,7 +45,7 @@ The personal site of Kunal Mukherjee, Human + AI strategist and business builder
 ## Pages
 | Address | File | What it is |
 |---|---|---|
-| / | `index.html` | Homepage: the prompt library. Cards change on each visit. Not rewritten by the daily robot. |
+| / | `index.html` | Homepage, person-led: hero, Featured tools strip, The Human Line in eight scored tasks, newsletter, prompt search, FAQ. Built by `scripts/build_home.py` then `scripts/build_built.py`. Not rewritten by the daily robot. |
 | /explore.html | `explore.html` | All prompts. Different page from the field guide at /explore/. |
 | /prompt-packs/ | `prompt-packs/index.html` | Prompt Packs, prompts grouped by role. collection-0.html to collection-10.html are the groups. /collections.html redirects here. |
 | /prompt-*.html | `prompt-*.html` | One page per prompt. |

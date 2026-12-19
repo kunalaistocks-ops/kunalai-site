@@ -34,16 +34,15 @@ HEAD_BLOCK = (
 )
 
 NAV = [
-    ("Explore", "/explore.html", "explore"),
-    ("Prompt Packs", "/prompt-packs/", "packs"),
+    ("Tools", "/built/", "built"),
+    ("Prompts", "/explore.html", "explore"),
     ("Learn", "/learn/", "learn"),
-    ("Brain Gym", "/brain-gym/", "braingym"),
-    ("Saved", "/favourites.html", "saved"),
+    ("Newsletter", "/what-the-ai/", "news"),
     ("About", "/about/", "about"),
 ]
 MORE = [
-    ("Things I've built", "/built/"), ("Today", "/today/"), ("The Check", "/check/"), ("Your job", "/jobs/"),
-    ("What the AI!?", "/what-the-ai/"), ("The Human Line", "/human-line/"),
+    ("The Human Line", "/human-line/"), ("The Check", "/check/"), ("Brain Gym", "/brain-gym/"),
+    ("Prompt Packs", "/prompt-packs/"), ("Saved prompts", "/favourites.html"), ("Today", "/today/"), ("Your job", "/jobs/"),
 ]
 
 # Pages that already show this item as a card, section or primary CTA.
@@ -87,16 +86,14 @@ def kind_of(rel):
 
 
 def active_of(rel):
-    if rel.startswith(("prompt-packs/", "collection-")):
-        return "packs"
-    if rel.startswith(("explore.html", "prompt-", "kai/")):
+    if rel.startswith(("prompt-packs/", "collection-", "explore.html", "prompt-", "kai/", "favourites.html")):
         return "explore"
-    if rel.startswith("brain-gym/"):
-        return "braingym"
+    if rel.startswith(("built/", "brain-gym/", "check/", "jobs/", "family-cookbook/", "work-wrapped/")):
+        return "built"
     if rel.startswith("learn/"):
         return "learn"
-    if rel.startswith("favourites.html"):
-        return "saved"
+    if rel.startswith(("what-the-ai/", "newsletter/")):
+        return "news"
     if rel in ("about.html", "about/index.html"):
         return "about"
     return ""
