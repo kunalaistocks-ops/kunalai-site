@@ -1,47 +1,47 @@
 {
  "whats": {
-  "a16z star Martin Casado on why we shouldn’t fear an AI security apocalypse": "A well-known investor argues that AI security fears are overblown. It is a useful reminder to plan calmly rather than panic.",
-  "Surviving and thriving in the AI job crunch": "The headline points to a tighter job market shaped by AI. Managers can help their teams by encouraging new skills early.",
-  "Techie earning Rs 50 LPA in remote job regrets staying in India for family: 'I want to leave India, but t": "Career choices around remote work and family are personal and complex. Managers should expect talent to weigh location and flexibility carefully.",
-  "India, U.S. and eight other nations sign declaration to safeguard AI supply chains": "India and nine other nations signed a declaration on protecting AI supply chains. It shows that where AI comes from is starting to matter.",
-  "ChatGPT’s Skydive voice control is now on Windows": "Voice control for ChatGPT is reaching Windows computers. More of your team may soon speak to AI tools at their desks."
+  "Reuters: Youth Employment in AI-Exposed US Jobs Trails Peers by 19%, Down 28% in France Since 2022": "Young people in jobs exposed to AI face bigger employment drops than older workers. This signals you may need to reskill or redeploy junior staff faster.",
+  "Claude Opus 5.5 '[bio]' tag blocks postdoc's blood-cell code": "An AI system blocked a researcher's legitimate work. This shows safety rules can sometimes prevent valid uses, requiring careful policy design.",
+  "FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’": "Air traffic controllers report confusion with an AI rollout. Rolling out AI too fast without proper training leads to errors and staff distrust.",
+  "From AI To Space: India’s Biggest Indigenous Technology Breakthroughs In 2026": "India achieved major technology breakthroughs in AI this year. This highlights India's growing role in AI development and competitive opportunity.",
+  "Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?": "Questions arise about whether AI safety rules are genuinely protective or anti-competitive. This matters as regulations shape which tools your team can adopt."
  },
  "term": {
-  "term": "Reverse acquihire",
-  "def": "A big company hires the key people of a startup and often licenses its technology, instead of buying the whole company. It is a way to gain talent and tools quickly."
+  "term": "Safety restriction",
+  "def": "Rules built into an AI system to prevent it from helping with harmful tasks. For example, refusing to write code for weapons or help with illegal activities."
  },
  "prompt": {
-  "for": "Leadership",
-  "prompt": "Act as a careful business analyst. Summarise this article about [topic] in five simple bullet points. Then list two questions I should ask my [team or function] this week."
+  "for": "Operations",
+  "prompt": "List five ways our team can use AI tools safely without breaking company policy or legal rules. Focus on [your department's main task]."
  },
  "quiz": [
   {
-   "q": "The Verge reports that ChatGPT's Skydive voice control is now available on Windows.",
+   "q": "TechCrunch reports that air traffic controllers are confused and frustrated by an AI rollout.",
    "a": true,
-   "why": "This restates the headline from The Verge. It shows that talking to AI by voice is reaching more everyday computers."
+   "why": "The headline states this directly. Poor AI implementation can disrupt workflows and frustrate staff."
   },
   {
-   "q": "News On AIR reports that India, the U.S. and eight other nations signed a declaration to safeguard AI supply chains.",
-   "a": true,
-   "why": "This restates the headline from News On AIR. It shows governments are paying attention to how AI systems are built and delivered."
-  },
-  {
-   "q": "If an AI tool sounds very confident, its answer is almost certainly correct.",
+   "q": "Reuters reports that youth employment in AI-exposed US jobs is down 28% since 2022.",
    "a": false,
-   "why": "AI can write wrong answers in a very confident tone. Always check important facts, numbers and names before you use them."
+   "why": "Reuters reports youth employment trails peers by 19%, and France saw a 28% decline. The US figure is 19%, not 28%."
   },
   {
-   "q": "You need to know how to code before AI tools can be useful in your daily work.",
+   "q": "AI tools can never make mistakes or give wrong answers.",
    "a": false,
-   "why": "Most AI tools work with plain language. Managers can use them for emails, summaries and planning without writing any code."
+   "why": "AI systems regularly produce incorrect information, especially on topics outside their training data. Human review is always needed."
   },
   {
-   "q": "The clearer and more specific your prompt is, the better an AI answer usually is.",
+   "q": "Restricting what an AI can do protects both users and the company from legal trouble.",
    "a": true,
-   "why": "AI tools work from the instructions you give. Adding context, the goal and the format you want usually improves the result."
+   "why": "Safety rules prevent misuse, reduce liability, and help comply with laws. They are good business practice."
+  },
+  {
+   "q": "Once you buy an AI tool, you own all the data you put into it.",
+   "a": false,
+   "why": "Most AI services retain data for training or other purposes unless you have a special contract. Always check terms before sharing sensitive information."
   }
  ],
  "source": "ai",
- "date": "2026-12-19",
- "model": "claude-sonnet-5-5"
+ "date": "2026-12-20",
+ "model": "claude-haiku-4-5"
 }
