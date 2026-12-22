@@ -58,6 +58,7 @@
   "Human in the loop",
   "Reverse acquihire",
   "Safety restriction",
-  "Context window"
+  "Context window",
+  "Role-based access control"
  ]
 }

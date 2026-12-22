@@ -1,47 +1,47 @@
 {
  "whats": {
-  "AI moving fast, needs measured regulation, not innovation-stifling heavy-handed rules: Zscaler CEO": "Zscaler's CEO wants measured AI rules that do not stifle innovation. Expect the debate on regulation to keep shaping how your company can use AI.",
-  "India tops 15 countries with 7.3 lakh AI professionals, ahead of US and China; Bengaluru beats San Francisco Bay Area: CBRE": "CBRE says India has more AI professionals than 14 other countries. That could make it easier for Indian managers to find and build AI talent.",
-  "Rahul Kapil Appointed Chief AI Officer at Newgen Software": "Newgen Software has named a Chief AI Officer. More companies are giving AI a senior owner, so ask who leads AI in your own organisation.",
-  "‘Dune’ director says ‘there’s no AI in the film’": "The Dune director says there is no AI in the film. People care about where AI is used, so be ready to say clearly how your team uses it.",
-  "SemiAnalysis: Inner Mongolia Delivered Only ~4 GW of ~34 GW Committed AI Data-Center Capacity": "SemiAnalysis says Inner Mongolia delivered about 4 GW of 34 GW promised for AI data centres. Big AI plans can fall short, so check what is actually delivered."
+  "Matter of trust: Meta’s Muse AI agent tests India’s consent and payment rules": "Any manager using AI tools that handle payments or personal data should expect closer checks on consent rules in India.",
+  "Nvidia scandal propels Congress to crack down on chip exports": "Tighter export controls on chips could affect how companies plan budgets for AI hardware going forward.",
+  "OWASP Expands Generative AI Security Guidance To Address AI Agents and Enterprise Data Protection": "New security guidance means IT and ops teams should soon update how they protect AI tools and company data.",
+  "Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it": "A top tech leader questioning AI vendors on security raises real questions managers should ask their own AI suppliers.",
+  "Meet Nate Herk, the 24-year-old left Goldman Sachs after matching his $70,000 salary; his AI business now": "This story shows how quickly a small AI-focused business can grow, useful context for anyone considering a similar move."
  },
  "term": {
-  "term": "Context window",
-  "def": "The amount of text an AI model can read and keep in mind at one time. It includes your question, your documents and the answer it writes."
+  "term": "Role-based access control",
+  "def": "A system that limits what data or tools each employee can see in an app or dashboard based on their job role, not their personal request."
  },
  "prompt": {
-  "for": "Anyone",
-  "prompt": "Here is the background: [paste notes or document]. Act as a [role]. Write a [email, summary or plan] for [audience] in under [number] words. Ask me questions first if anything is unclear."
+  "for": "Operations",
+  "prompt": "List the different job roles in [your team] and suggest what data each role should and should not see in our new AI dashboard."
  },
  "quiz": [
   {
-   "q": "PropNewsTime reports that a CBRE study puts India at the top of 15 countries with 7.3 lakh AI professionals.",
+   "q": "Livemint reports that Meta's Muse AI agent is being tested against India's consent and payment rules.",
    "a": true,
-   "why": "This restates the headline. It shows India has a large pool of AI talent for managers who are hiring or building teams."
+   "why": "This matches what the Livemint headline states about the agent facing scrutiny under local rules."
   },
   {
-   "q": "TechCrunch reports that the director of the film Dune says there is no AI in the film.",
+   "q": "TechCrunch reports that OpenAI is loosening restrictions on its models for cybersecurity professionals.",
    "a": true,
-   "why": "This restates the TechCrunch headline. Many people now want to know whether AI was used in creative work."
+   "why": "This directly reflects the TechCrunch headline about relaxed rules for security experts."
   },
   {
-   "q": "AI tools always tell you when they are unsure about an answer.",
+   "q": "The same AI chatbot can give slightly different answers to the exact same question asked twice.",
+   "a": true,
+   "why": "AI models work with probabilities, so small variations in wording are normal even for identical prompts."
+  },
+  {
+   "q": "AI tools always know when the information they are giving you is wrong.",
    "a": false,
-   "why": "AI tools can sound confident even when they are wrong. Always check important facts, numbers and names before you use them."
+   "why": "AI models cannot reliably judge their own accuracy, which is why human checks still matter."
   },
   {
-   "q": "The longer your prompt is, the better the AI answer will be.",
+   "q": "Once you set access rules for an AI dashboard, you never need to review them again.",
    "a": false,
-   "why": "Clear and relevant background helps. Extra padding does not. A short, focused prompt often beats a long, messy one."
-  },
-  {
-   "q": "Giving an AI tool clear background about your task usually improves its answer.",
-   "a": true,
-   "why": "The tool cannot guess your situation. Context such as your audience, goal and format helps it give a more useful reply."
+   "why": "Roles, staff and data change over time, so access rules need regular review to stay safe."
   }
  ],
  "source": "ai",
- "date": "2026-12-21",
- "model": "claude-sonnet-5-5"
+ "date": "2026-12-22",
+ "model": "claude-sonnet-5"
 }
