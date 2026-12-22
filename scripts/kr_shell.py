@@ -12,8 +12,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CSS_VERSION = "20261218a"
-JS_VERSION = "20261218a"
+CSS_VERSION = "20261222a"
+JS_VERSION = "20261222a"
 
 FONT_HREF = ("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400"
              "&family=Noto+Serif+Display:ital,wght@0,500;1,500&display=swap")
@@ -22,7 +22,7 @@ AI_LINKS = (
     '<link rel="author" href="https://kunalai.in/about/">'
     '<link rel="alternate" type="text/plain" href="/llms.txt" title="Guide for AI assistants">'
     '<link rel="alternate" type="text/markdown" href="/llms-full.txt" title="Full site text">'
-    '<meta property="og:updated_time" content="2026-12-18">'
+    '<meta property="og:updated_time" content="2026-12-22">'
 )
 HEAD_BLOCK = (
     '<link rel="preconnect" href="https://fonts.googleapis.com">'

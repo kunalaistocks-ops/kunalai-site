@@ -415,7 +415,7 @@ def render_top3(news, whats):
 
 
 def render_term(t):
-    return f'<h3>{E(t["term"])}</h3><p>{E(t["def"])}</p>'
+    return f'<h2>{E(t["term"])}</h2><p>{E(t["def"])}</p>'
 
 
 def render_prompt(p):

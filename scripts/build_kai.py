@@ -414,10 +414,12 @@ function cardHTML(c,i){
   if(c.kai) return `<a class="card" href="kai/${c.id}.html" style="animation-delay:${Math.min(i,10)*40}ms">
    <div class="ph" style="aspect-ratio:4/3"><img src="/images/kai/${c.img}.webp" alt="${esc(c.t)}" loading="lazy" decoding="async"></div>
    <div class="ct">${esc(c.t)}</div><div class="cs">${esc(c.s)}</div></a>`;
-  return `<div class="card" data-open="${c.id}" style="animation-delay:${Math.min(i,10)*40}ms" role="button" tabindex="0" aria-label="${esc(V(c.t))}">
-   <div class="ph" style="aspect-ratio:${c.ar}"><img src="${IMG(c.img)}" alt="${esc(V(c.t))}" loading="lazy" decoding="async"></div>
-   <button class="heart ${saved.has(c.id)?"on":""}" data-save="${c.id}" aria-label="Save">${HEART}</button>
-   <div class="ct">${esc(V(c.t))}</div><div class="cs">${esc(c.s)}</div></div>`;
+  return `<article class="card" data-open="${c.id}" style="animation-delay:${Math.min(i,10)*40}ms">
+   <a class="card-link" href="prompt-${c.id}.html">
+   <div class="ph" style="aspect-ratio:${c.ar}"><img src="${IMG(c.img)}" alt="" loading="lazy" decoding="async"></div>
+   <div class="ct">${esc(V(c.t))}</div><div class="cs">${esc(c.s)}</div></a>
+   <button class="heart ${saved.has(c.id)?"on":""}" type="button" data-save="${c.id}" aria-label="Save ${esc(V(c.t))}">${HEART}</button>
+   </article>`;
 }
 function renderGrid(){
   const L=list();
