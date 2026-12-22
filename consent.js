@@ -34,9 +34,8 @@
     var b = document.createElement("div");
     b.id = "kmConsent"; b.setAttribute("role", "dialog"); b.setAttribute("aria-label", "Cookie choice");
     b.innerHTML =
-      '<p class="kc-t">Can I use a LinkedIn cookie?</p>' +
-      '<p class="kc-p">It helps me show What the AI!? to people who visited this site, on LinkedIn. It doesn\'t affect the quiz or your answers. ' +
-      '<a href="/privacy.html">Privacy</a></p>' +
+      '<p class="kc-t">LinkedIn cookie?</p>' +
+      '<p class="kc-p">Helps show What the AI!? to people who visited. <a href="/privacy.html">Privacy</a></p>' +
       '<div class="kc-b"><button type="button" data-kc="no">No thanks</button><button type="button" data-kc="yes" class="kc-yes">Accept</button></div>';
     document.body.appendChild(b);
     b.addEventListener("click", function (e) {

@@ -58,8 +58,8 @@ Free hands-on AI practice by Kunal Mukherjee at kunalai.in/learn/: 45 real tasks
 - YouTube (What the AI!?): https://www.youtube.com/@whattheai2027
 - Email: kunalai.in@gmail.com
 
-## Prompt library (source: https://kunalai.in/)
-The homepage of kunalai.in is a free prompt library. Pick a prompt, answer a few questions, and copy it into ChatGPT or Claude. The prompt cards on the homepage change on each visit.
+## Homepage (source: https://kunalai.in/)
+The homepage of kunalai.in introduces Kunal Mukherjee and his free tools and prompts. Pick a prompt on the prompt library, personalise it, and copy it into ChatGPT or Claude.
 
 - Explore every prompt: https://kunalai.in/explore.html
 - Prompt Packs: https://kunalai.in/prompt-packs/
