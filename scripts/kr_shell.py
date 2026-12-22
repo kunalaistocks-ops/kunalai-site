@@ -12,11 +12,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CSS_VERSION = "20261218a"
-JS_VERSION = "20261218a"
+CSS_VERSION = "20261222e"
+JS_VERSION = "20261222e"
 
-FONT_HREF = ("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400"
-             "&family=Noto+Serif+Display:ital,wght@0,500;1,500&display=swap")
+FONT_HREF = "/assets/fonts/kai-fonts.css"
 # Discoverable by answer engines. llms-full.txt is the Markdown-length mirror.
 AI_LINKS = (
     '<link rel="author" href="https://kunalai.in/about/">'
@@ -25,12 +24,15 @@ AI_LINKS = (
     '<meta property="og:updated_time" content="2026-12-18">'
 )
 HEAD_BLOCK = (
-    '<link rel="preconnect" href="https://fonts.googleapis.com">'
-    '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+    '<link rel="preload" href="/assets/fonts/f1.woff2" as="font" type="font/woff2" crossorigin>'
+    '<link rel="preload" href="/assets/fonts/f10.woff2" as="font" type="font/woff2" crossorigin>'
     '<link rel="stylesheet" href="' + FONT_HREF + '">'
     '<link rel="stylesheet" href="/kai-refresh.css?v=' + CSS_VERSION + '">'
     + AI_LINKS + '<!--KR-->'
     '<script defer src="/kai-analytics.js?v=' + JS_VERSION + '"></script>'
+    '<script defer src="/vendor/motion.js?v=' + JS_VERSION + '"></script>'
+    '<script defer src="/vendor/lenis.min.js?v=' + JS_VERSION + '"></script>'
+    '<script defer src="/kai-alive.js?v=' + JS_VERSION + '"></script>'
 )
 
 NAV = [
@@ -54,6 +56,9 @@ _HUMAN_LINE_ON_PAGE = {
 _CHECK_ON_PAGE = {
     "index.html", "built/index.html", "about/index.html", "check/index.html",
     "human-line/index.html",  # page already has a Check CTA
+}
+_PACKS_ON_PAGE = {
+    "index.html", "prompt-packs/index.html", "explore.html",
 }
 
 GUIDE_LEGAL_RE = re.compile(
@@ -154,6 +159,8 @@ def more_items(rel=""):
         if label == "The Human Line" and rel in _HUMAN_LINE_ON_PAGE:
             continue
         if label == "The Check" and rel in _CHECK_ON_PAGE:
+            continue
+        if label == "Prompt Packs" and rel in _PACKS_ON_PAGE:
             continue
         out.append((label, href))
     return out
@@ -310,9 +317,42 @@ def refresh_shared(page, rel):
         return page
     page = ensure_ai_links(page)
     page = re.sub(r"/kai-refresh\.css\?v=[0-9a-z]+", "/kai-refresh.css?v=" + CSS_VERSION, page)
+    page = re.sub(
+        r'<link rel="preconnect" href="https://fonts\.googleapis\.com"\s*/?>\s*'
+        r'<link rel="preconnect" href="https://fonts\.gstatic\.com" crossorigin\s*/?>\s*'
+        r'<link rel="stylesheet" href="https://fonts\.googleapis\.com/css2\?[^"]+"\s*/?>',
+        '<link rel="stylesheet" href="' + FONT_HREF + '">',
+        page,
+    )
+    page = re.sub(
+        r'<link[^>]+href="https://fonts\.googleapis\.com/css2\?[^"]+"[^>]*>',
+        '<link rel="stylesheet" href="' + FONT_HREF + '">',
+        page,
+    )
+    page = re.sub(r'<link rel="preconnect" href="https://fonts\.googleapis\.com"\s*/?>\s*', '', page)
+    page = re.sub(r'<link rel="preconnect" href="https://fonts\.gstatic\.com"\s+crossorigin\s*/?>\s*', '', page)
+    preload = (
+        '<link rel="preload" href="/assets/fonts/f1.woff2" as="font" type="font/woff2" crossorigin>'
+        '<link rel="preload" href="/assets/fonts/f10.woff2" as="font" type="font/woff2" crossorigin>'
+    )
+    if '/assets/fonts/f1.woff2' not in page:
+        page = page.replace('<link rel="stylesheet" href="' + FONT_HREF + '">', preload + '<link rel="stylesheet" href="' + FONT_HREF + '">', 1)
+    if FONT_HREF not in page:
+        page = page.replace("<!--KR-->", '<link rel="stylesheet" href="' + FONT_HREF + '"><!--KR-->', 1)
     if "/kai-analytics.js" not in page:
         page = page.replace("<!--KR-->", "<!--KR--><script defer src=\"/kai-analytics.js?v=" + JS_VERSION + "\"></script>", 1)
     page = re.sub(r"/kai-analytics\.js\?v=[0-9a-z]+", "/kai-analytics.js?v=" + JS_VERSION, page)
+    alive = (
+        '<script defer src="/vendor/motion.js?v=' + JS_VERSION + '"></script>'
+        '<script defer src="/vendor/lenis.min.js?v=' + JS_VERSION + '"></script>'
+        '<script defer src="/kai-alive.js?v=' + JS_VERSION + '"></script>'
+    )
+    if "/kai-alive.js" not in page:
+        page = page.replace("<!--KR-->", "<!--KR-->" + alive, 1)
+    else:
+        page = re.sub(r"/vendor/motion\.js\?v=[0-9a-z]+", "/vendor/motion.js?v=" + JS_VERSION, page)
+        page = re.sub(r"/vendor/lenis\.min\.js\?v=[0-9a-z]+", "/vendor/lenis.min.js?v=" + JS_VERSION, page)
+        page = re.sub(r"/kai-alive\.js\?v=[0-9a-z]+", "/kai-alive.js?v=" + JS_VERSION, page)
     page = re.sub(r'<footer class="kn-footer">[\s\S]*?</footer>', lambda m: footer_html(rel), page)
     page = re.sub(r'<nav class="kn-guide-more"[\s\S]*?</nav><!--KRMORE-->', lambda m: guide_more_html(rel), page)
     page = GUIDE_LEGAL_RE.sub(lambda m: guide_legal_span(rel), page)
