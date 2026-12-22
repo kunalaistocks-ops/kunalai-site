@@ -1373,6 +1373,7 @@ What the AI!? is Kunal Mukherjee's weekly newsletter. AI should make humans more
 A site by Kunal Mukherjee that makes it easy for brand marketers to understand Gen Alpha, the AI-native generation. It is listed with the other things he has built at https://kunalai.in/built/.
 
 ## What the AI!? issues (newest first)
+- [What Has AI Solved So Far?](https://www.linkedin.com/pulse/what-has-ai-solved-so-far-kunal-mukherjee-fztpf/) (2026-12-12): Answers got cheaper. Understanding did not.
 - [Are You Safe from AI?](https://www.linkedin.com/pulse/you-safe-from-ai-kunal-mukherjee-h3tof/) (2026-12-05): Why break someone's password when you can convince them to hand it over? The changing nature of trust.
 - [You don't need more AI. You need more from AI.](https://www.linkedin.com/pulse/you-dont-need-more-ai-from-kunal-mukherjee-z8ouf/) (2026-11-30): The most expensive AI subscription is the one that hasn't changed anything about your life.
 - [The Great Unhiring: Nobody Got Fired. Nobody Got Hired.](https://www.linkedin.com/pulse/great-unhiring-nobody-got-fired-hired-kunal-mukherjee-smpue/) (2026-11-28): The most invisible casualty of AI may be the job that never existed.
