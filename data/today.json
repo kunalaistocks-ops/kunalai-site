@@ -1,47 +1,47 @@
 {
  "whats": {
-  "Matter of trust: Meta’s Muse AI agent tests India’s consent and payment rules": "Any manager using AI tools that handle payments or personal data should expect closer checks on consent rules in India.",
-  "Nvidia scandal propels Congress to crack down on chip exports": "Tighter export controls on chips could affect how companies plan budgets for AI hardware going forward.",
-  "OWASP Expands Generative AI Security Guidance To Address AI Agents and Enterprise Data Protection": "New security guidance means IT and ops teams should soon update how they protect AI tools and company data.",
-  "Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it": "A top tech leader questioning AI vendors on security raises real questions managers should ask their own AI suppliers.",
-  "Meet Nate Herk, the 24-year-old left Goldman Sachs after matching his $70,000 salary; his AI business now": "This story shows how quickly a small AI-focused business can grow, useful context for anyone considering a similar move."
+  "As AI agents act independently, how can India build safeguards? An Anthropic policy head explains": "As AI tools start to act on their own, managers should ask what safeguards are needed before giving them real work.",
+  "Noida to develop three business parks for AI, IT and robotics industries": "Noida plans three business parks for AI, IT and robotics, a sign of growing space for these industries.",
+  "What Indian Enterprises Actually Put Into Production in 2026": "Seeing what Indian companies actually put into production, not just tested, helps you compare it with your own AI plans.",
+  "Grammarly settles lawsuit from authors over its AI ‘expert review’ feature": "Authors sued over an AI feature and the case was settled, a reminder to check the AI tools your team uses.",
+  "AI in 2027: Trends, Predictions and Business Impact": "Predictions help you plan next year's AI priorities and budget, but treat them as guides and not promises."
  },
  "term": {
-  "term": "Role-based access control",
-  "def": "A system that limits what data or tools each employee can see in an app or dashboard based on their job role, not their personal request."
+  "term": "In production",
+  "def": "When an AI tool is live and used for real work by staff or customers. It is no longer just a demo or a small trial."
  },
  "prompt": {
-  "for": "Operations",
-  "prompt": "List the different job roles in [your team] and suggest what data each role should and should not see in our new AI dashboard."
+  "for": "Leadership",
+  "prompt": "I lead [team or function]. We are testing AI for [task]. Give me a checklist of 8 questions to decide if it is ready to move from trial to daily use. Cover cost, risk and staff training."
  },
  "quiz": [
   {
-   "q": "Livemint reports that Meta's Muse AI agent is being tested against India's consent and payment rules.",
-   "a": true,
-   "why": "This matches what the Livemint headline states about the agent facing scrutiny under local rules."
-  },
-  {
-   "q": "TechCrunch reports that OpenAI is loosening restrictions on its models for cybersecurity professionals.",
-   "a": true,
-   "why": "This directly reflects the TechCrunch headline about relaxed rules for security experts."
-  },
-  {
-   "q": "The same AI chatbot can give slightly different answers to the exact same question asked twice.",
-   "a": true,
-   "why": "AI models work with probabilities, so small variations in wording are normal even for identical prompts."
-  },
-  {
-   "q": "AI tools always know when the information they are giving you is wrong.",
+   "q": "If an AI tool sounds confident, its answer is probably correct.",
    "a": false,
-   "why": "AI models cannot reliably judge their own accuracy, which is why human checks still matter."
+   "why": "AI can sound sure and still be wrong. Always check important facts, numbers and names before you use them."
   },
   {
-   "q": "Once you set access rules for an AI dashboard, you never need to review them again.",
+   "q": "The Verge reports that Grammarly has settled a lawsuit from authors over its AI 'expert review' feature.",
+   "a": true,
+   "why": "This is what the headline says. It shows that how AI features use people's work can end up in court."
+  },
+  {
+   "q": "You need to know coding to get useful results from an AI chatbot.",
    "a": false,
-   "why": "Roles, staff and data change over time, so access rules need regular review to stay safe."
+   "why": "You write to AI in plain language. Clear instructions about your goal and context matter far more than coding skill."
+  },
+  {
+   "q": "The Times of India reports that Noida will develop three business parks for AI, IT and robotics industries.",
+   "a": true,
+   "why": "This is what the headline says. It shows that AI is shaping where companies and offices are planned."
+  },
+  {
+   "q": "A prompt that gives context, a clear task and the format you want usually gets a better answer than a short, vague one.",
+   "a": true,
+   "why": "AI works from what you give it. More clear detail about what you need usually means a more useful reply."
   }
  ],
  "source": "ai",
- "date": "2026-12-22",
- "model": "claude-sonnet-5"
+ "date": "2026-12-23",
+ "model": "claude-sonnet-5-5"
 }
