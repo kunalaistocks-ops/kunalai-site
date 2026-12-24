@@ -1,47 +1,47 @@
 {
  "whats": {
-  "As AI agents act independently, how can India build safeguards? An Anthropic policy head explains": "As AI tools start to act on their own, managers should ask what safeguards are needed before giving them real work.",
-  "Noida to develop three business parks for AI, IT and robotics industries": "Noida plans three business parks for AI, IT and robotics, a sign of growing space for these industries.",
-  "What Indian Enterprises Actually Put Into Production in 2026": "Seeing what Indian companies actually put into production, not just tested, helps you compare it with your own AI plans.",
-  "Grammarly settles lawsuit from authors over its AI ‘expert review’ feature": "Authors sued over an AI feature and the case was settled, a reminder to check the AI tools your team uses.",
-  "AI in 2027: Trends, Predictions and Business Impact": "Predictions help you plan next year's AI priorities and budget, but treat them as guides and not promises."
+  "India’s sovereign AI ambitions hit a chip supply wall": "Chip supply is a hurdle for India's AI plans. Managers should remember that hardware limits can affect how fast AI projects grow.",
+  "India leads global AI adoption on Samsung devices: top exec": "A Samsung executive says India leads in AI adoption on its devices. Your staff and customers may already be using AI on their phones.",
+  "India Proposes Age-Based Limits on Social Media and AI for Children": "India has proposed age-based limits on social media and AI for children. If your product reaches young users, watch how these rules develop.",
+  "India's exports of AI-enabling input materials & parts double to $8.8 billion in Apr-Sept": "Exports of AI-enabling materials and parts doubled to $8.8 billion in April to September. AI growth is also a hardware and supply story.",
+  "Inside India newsletter: One of the world’s biggest digital markets moves to curb social media, AI use by children": "CNBC says India is moving to curb social media and AI use by children. Firms serving young people should be ready for rule changes."
  },
  "term": {
-  "term": "In production",
-  "def": "When an AI tool is live and used for real work by staff or customers. It is no longer just a demo or a small trial."
+  "term": "AI chip",
+  "def": "A computer chip built to handle the heavy maths that AI needs. Without enough of them, even well-funded AI plans slow down."
  },
  "prompt": {
   "for": "Leadership",
-  "prompt": "I lead [team or function]. We are testing AI for [task]. Give me a checklist of 8 questions to decide if it is ready to move from trial to daily use. Cover cost, risk and staff training."
+  "prompt": "I manage [team] at [company]. Explain in plain English how [new rule or technology] could affect our work. List three risks and three actions for the next 30 days."
  },
  "quiz": [
   {
-   "q": "If an AI tool sounds confident, its answer is probably correct.",
+   "q": "The Economic Times reports that India's exports of AI-enabling input materials and parts doubled to $8.8 billion in April to September.",
+   "a": true,
+   "why": "This is what the headline says. It points to hardware as a big part of the AI economy, not only software."
+  },
+  {
+   "q": "CNBC's Inside India newsletter says one of the world's biggest digital markets is moving to curb social media and AI use by children.",
+   "a": true,
+   "why": "This restates the headline. Rules about young users and AI are a topic managers should keep an eye on."
+  },
+  {
+   "q": "AI tools always tell you when they are unsure about an answer.",
    "a": false,
-   "why": "AI can sound sure and still be wrong. Always check important facts, numbers and names before you use them."
+   "why": "AI can sound confident even when it is wrong. Always check important facts, numbers and names yourself."
   },
   {
-   "q": "The Verge reports that Grammarly has settled a lawsuit from authors over its AI 'expert review' feature.",
-   "a": true,
-   "why": "This is what the headline says. It shows that how AI features use people's work can end up in court."
-  },
-  {
-   "q": "You need to know coding to get useful results from an AI chatbot.",
+   "q": "If an AI tool writes something, it must be correct, because it has read the whole internet.",
    "a": false,
-   "why": "You write to AI in plain language. Clear instructions about your goal and context matter far more than coding skill."
+   "why": "AI predicts likely words. It does not check truth. It can produce wrong answers that sound very convincing."
   },
   {
-   "q": "The Times of India reports that Noida will develop three business parks for AI, IT and robotics industries.",
+   "q": "Rewording the same question can change the answer an AI tool gives you.",
    "a": true,
-   "why": "This is what the headline says. It shows that AI is shaping where companies and offices are planned."
-  },
-  {
-   "q": "A prompt that gives context, a clear task and the format you want usually gets a better answer than a short, vague one.",
-   "a": true,
-   "why": "AI works from what you give it. More clear detail about what you need usually means a more useful reply."
+   "why": "Small changes in wording can lead to different answers. Clear, specific prompts usually give better results."
   }
  ],
  "source": "ai",
- "date": "2026-12-23",
+ "date": "2026-12-24",
  "model": "claude-sonnet-5-5"
 }
