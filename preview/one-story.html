@@ -84,7 +84,8 @@ footer p{flex-basis:100%;opacity:.85;font-size:15px}
  nav{display:flex;gap:30px}nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600;font-size:18px}nav .m{display:none}
  .story{background:none}
  .track{overflow:hidden;height:min(690px,calc(100vh - 86px));min-height:600px}
- .p{flex:1 1 0;height:100%;min-height:0;padding:28px 26px;cursor:pointer;transition:flex-grow .55s cubic-bezier(.2,.7,.2,1)}
+ .p{flex:1 1 0;height:100%;min-height:0;padding:28px 26px;cursor:pointer}
+ .track.mv .p{transition:flex-grow .55s cubic-bezier(.2,.7,.2,1)}
  .p.on{flex-grow:3.6;cursor:default;padding:32px 44px}
  .p h1,.p h2{font-size:clamp(56px,5.6vw,88px)}
  .p:not(.on) h1,.p:not(.on) h2,.p:not(.on) .say,.p:not(.on) .src,.p:not(.on) .pick,.p:not(.on) .ans{display:none}
@@ -107,11 +108,12 @@ footer p{flex-basis:100%;opacity:.85;font-size:15px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}}
 .tag{transform-origin:200px 20px;animation:sw 1.5s cubic-bezier(.3,.6,.3,1) 1 .2s both}
 @keyframes sw{0%{transform:rotate(-13deg)}35%{transform:rotate(8deg)}65%{transform:rotate(-4deg)}100%{transform:none}}
+ .shut{display:none}@media(min-width:900px){.p:not(.on) .shut{display:flex}}
 </style></head><body>
 <header><div class="wrap"><a class="brand" href="#top" id="top">kunalai<b>.</b>in</a>
 <nav aria-label="Main"><a href="#today">Today in AI</a><a href="#work">Future of work</a><a href="#letter">Newsletter</a><a href="#tools">Tools</a><a href="https://kunalai.in/about/" target="_blank" rel="noopener">About</a><a class="m" href="#today">Today</a><a class="m" href="#letter">Newsletter</a></nav></div></header>
 <main>
-<div class="story" id="story" aria-label="This week's story, in four answers">
+<div class="story" id="story" aria-label="Today's story, in four answers">
 <div class="track" id="track" tabindex="0" aria-label="Swipe for the next answer">
 
 <article class="p p1 on" data-i="0"><p class="q">Today in AI: what happened?</p>
@@ -154,6 +156,7 @@ footer p{flex-basis:100%;opacity:.85;font-size:15px}
 
 <article class="p p4" data-i="3"><p class="q">What can you do about it?</p>
 <h2>Which one is you?</h2>
+<div class="art shut"><svg viewBox="0 0 400 300" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="7"><rect x="60" y="112" width="280" height="50" rx="25"/><rect x="60" y="176" width="280" height="50" rx="25"/></g><rect x="57" y="45" width="286" height="56" rx="28" fill="#F6B12C"/><path d="M178 73l16 15 30-31" fill="none" stroke="#171411" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 <div class="cols"><div class="pick" role="group" aria-label="Which one is you?">
 <button aria-pressed="true" data-a="0">My phone is dying</button><button aria-pressed="false" data-a="1">Mine still works</button><button aria-pressed="false" data-a="2">I saw a sale</button></div>
 <div class="ans" id="ans" aria-live="polite"></div></div>
@@ -195,7 +198,7 @@ const A=[["Buy the one you need now.","AI's part: compare three phones in your b
 const track=document.getElementById('track'),ps=[...track.children],tabs=[...document.getElementById('tabs').children],story=document.getElementById('story'),ans=document.getElementById('ans'),wide=matchMedia('(min-width:900px)');
 const cols=['#F6B12C','#0B5560','#C01F5B','#1C6B40'];let cur=0;
 const mark=i=>{cur=i;tabs.forEach((t,j)=>t.setAttribute('aria-current',j===i));if(!wide.matches)story.style.background=cols[i]};
-const go=i=>{i=Math.max(0,Math.min(3,i));if(wide.matches){ps.forEach((p,j)=>p.classList.toggle('on',j===i));mark(i)}else track.scrollTo({left:i*track.clientWidth,behavior:'smooth'})};
+const go=i=>{i=Math.max(0,Math.min(3,i));if(wide.matches){track.classList.add('mv');ps.forEach((p,j)=>p.classList.toggle('on',j===i));mark(i)}else track.scrollTo({left:i*track.clientWidth,behavior:'smooth'})};
 tabs.forEach((t,i)=>t.addEventListener('click',()=>go(i)));
 ps.forEach((p,i)=>{const q=p.querySelector('.q');q.tabIndex=-1;p.addEventListener('click',()=>{if(wide.matches&&cur!==i)go(i)});q.addEventListener('keydown',e=>{if(wide.matches&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(i)}})});
 const keys=()=>ps.forEach(p=>{const q=p.querySelector('.q');q.tabIndex=wide.matches?0:-1;wide.matches?q.setAttribute('role','button'):q.removeAttribute('role')});keys();

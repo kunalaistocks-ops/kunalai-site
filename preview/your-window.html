@@ -42,7 +42,7 @@ h1{font-size:clamp(33px,9vw,62px);line-height:1;font-weight:800}
 .s .do dt{color:#fff}
 .s small{display:block;font-size:14px;color:#4A5563;margin-top:10px;line-height:1.4}
 .flip{animation:fl .38s ease-out both}@keyframes fl{from{opacity:.1;transform:translateY(9px)}}
-.dock.off{opacity:0;visibility:hidden}.dock{transition:opacity .2s,visibility .2s;position:sticky;bottom:10px;z-index:5;display:flex;gap:4px;background:var(--ink);border-radius:30px;padding:5px;width:max-content;max-width:100%;margin:18px auto 0}
+.dock.hid{opacity:0;visibility:hidden}.dock{transition:opacity .2s,visibility .2s;position:sticky;bottom:10px;z-index:5;display:flex;gap:4px;background:var(--ink);border-radius:30px;padding:5px;width:max-content;max-width:100%;margin:18px auto 0}
 .dock button{font:600 15px/1 Mukta,Arial;color:#fff;background:none;border:0;border-radius:24px;min-height:46px;padding:0 12px;cursor:pointer;white-space:nowrap}
 .dock button[aria-pressed=true]{background:#FFD66B;color:var(--ink)}
 .dock :focus-visible{outline-color:#fff;outline-offset:-4px}
@@ -132,5 +132,5 @@ $('who').textContent=p.h;$('intro').textContent=p.i;
 $('cards').replaceChildren(...Y[p.k].map(([k,you,eff,act],j)=>{const n=N[k],s=T('article','s flip');s.style.animationDelay=j*60+'ms';s.append(T('h3','you',you));const dl=T('dl');[["What happened?",n.w],["Why does it matter?",n.y],["How does it affect you?",eff],["What can you do about it?",act,'do']].forEach(([a,b,c])=>{const w=T('div',c);w.append(T('dt','',a),T('dd','',b));dl.append(w)});const sm=T('small'),l=T('a','',n.s[0]);l.href=n.s[1];l.target='_blank';l.rel='noopener';sm.append('Source: ',l);s.append(dl,sm);return s}));
 if(go&&!matchMedia('(min-width:900px)').matches)$('for').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 pick(0,false);
-new IntersectionObserver(([e])=>dock.classList.toggle("off",!(e.isIntersecting||e.boundingClientRect.top<0)),{rootMargin:"0px 0px -45% 0px"}).observe($("cards"));
+new IntersectionObserver(([e])=>dock.classList.toggle("hid",!(e.isIntersecting||e.boundingClientRect.top<0)),{rootMargin:"0px 0px -45% 0px"}).observe($("cards"));
 }</script></body></html>
