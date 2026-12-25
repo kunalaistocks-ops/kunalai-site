@@ -88,7 +88,7 @@ for f in('pro.css','front.css','pro.js','front.js','roles.js','kunal-bw.jpg'):
     if OUT.resolve()!=H:shutil.copy(H/f,OUT/f)
 def curly(h):
     # typographic apostrophes in visible text only, never inside tags or scripts
-    return ''.join(p if p.startswith('<') else re.sub(r"(?<=\w)'(?=\w)|(?<=s)'(?= )",'\u2019',p) for p in re.split(r'(<script.*?</script>|<[^>]+>)',h,flags=re.S))
+    return ''.join(p if p.startswith('<') else re.sub(r"(?<=\w)'(?=\w)|(?<=s)'(?= )",'\u2019',re.sub(r'\{([a-z]\w*)\}',r'[your \1]',p)) for p in re.split(r'(<script.*?</script>|<[^>]+>)',h,flags=re.S))
 (OUT/'ix.js').write_text('window.IX='+json.dumps(IX,ensure_ascii=False)+';')
 for n,a in P.items():(OUT/f'{n}.html').write_text(curly(page(n,*a)))
 print(len(ISS),'issues,',len(P),'pages')
