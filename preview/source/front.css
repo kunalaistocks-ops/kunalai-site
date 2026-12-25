@@ -55,3 +55,4 @@ dialog{border:0;padding:0;color:var(--body);background:#fff;width:100%;max-width
 .lv{display:none}.nc.dc{grid-template-columns:1fr;background:var(--wash);border-top:0;padding:18px 20px 14px;margin-top:8px}.dc .bt{margin-top:12px;justify-self:start}
 @media(min-width:760px){.nc.dc{margin-top:18px;align-self:start}}
 @media(min-width:1000px){.nc.ld .lv{display:block;font-size:16.5px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.lv b{color:var(--ink)}}
+.two>*,.sg2>*,.tps>*,.fg>*,.ss>*{min-width:0}footer .ln{display:flex;flex-wrap:wrap;gap:4px 26px;margin:14px 0 18px}footer .ln a{font-weight:600;font-size:16px;padding:9px 0;text-decoration:none}footer .ln a:hover{text-decoration:underline}.mh .si{margin-right:4px}
