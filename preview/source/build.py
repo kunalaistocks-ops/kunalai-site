@@ -17,7 +17,7 @@ def page(n,title,desc,body,js=''):
     cur=lambda k:k==n or (k=='today' and n.startswith('story-')) or (k=='newsletter' and n.startswith('issue-'))
     nav=''.join(f'<a href="{k}.html"{" aria-current=page" if cur(k) else ""}>{t}</a>' for k,t in NAV)
     home=n=='index'
-    mh=f'''<header class="mh{' big' if home else ''}"><div class="w"><a class="wm" href="index.html" aria-label="kunalai.in, home">kunalai<b>.</b>in</a><a class="sb" href="newsletter.html#get">Subscribe</a></div>{'<div class="w tag-w"><p class="tag">What AI changes for business, work and daily life. Reported from India, for readers anywhere.</p></div>' if home else ''}</header>'''
+    mh=f'''<header class="mh{' big' if home else ''}"><div class="w"><a class="wm" href="index.html" aria-label="kunalai.in, home">kunalai<b>.</b>in</a><a class="sb" href="newsletter.html#get">Subscribe</a></div>{'<div class="w tag-w"><p class="tag">What AI changes for business, work and daily life. Written in India, for readers anywhere.</p></div>' if home else ''}</header>'''
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0F172A">
 <title>{title} | kunalai.in</title><meta name="description" content="{e(desc)}">
@@ -105,5 +105,8 @@ P['about']=("About Kunal Mukherjee","Kunal Mukherjee is a Human + AI strategist 
 OUT.mkdir(parents=True,exist_ok=True)
 for f in('pro.css','pro.js','roles.js','kunal-bw.jpg'):
     if OUT.resolve()!=H:shutil.copy(H/f,OUT/f)
-for n,a in P.items():(OUT/f'{n}.html').write_text(page(n,*a))
+def curly(h):
+    # typographic apostrophes in visible text only, never inside tags or scripts
+    return ''.join(p if p.startswith('<') else re.sub(r"(?<=\w)'(?=\w)|(?<=s)'(?= )",'\u2019',p) for p in re.split(r'(<script.*?</script>|<[^>]+>)',h,flags=re.S))
+for n,a in P.items():(OUT/f'{n}.html').write_text(curly(page(n,*a)))
 print(len(ISS),'issues,',len(P),'pages')
