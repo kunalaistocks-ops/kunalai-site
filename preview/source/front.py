@@ -50,7 +50,7 @@ def add(P,E,S,ISS,T,EV,panel,by,news,x,ROLES,SUB,LI,day):
     pls={}
     for p in list(PL.values())+[b['pl'] for b in B]:
         for q in (p.split(' and ')):q='United Kingdom' if q=='UK' else q;pls[q]=pls.get(q,0)+1
-    tl=lambda d:''.join(f'<button data-q="{k}">{k}<span>{v}</span></button>' for k,v in sorted(d.items(),key=lambda a:(-a[1],a[0])))
+    tl=lambda d:''.join(f'<button data-q="{k}">{k}</button>' for k,v in sorted(d.items(),key=lambda a:(-a[1],a[0])))
     start=[('job-score.html','Score your job','Ten questions, two scores and a next step.','5 minutes'),('human-line.html','Decide what to hand to AI','Score any task with The Human Line by Kunal Mukherjee.','1 minute a task'),('course.html','Learn to prompt in 20 steps','From a first question to a template you reuse.','At your own pace'),('issue-17.html',ISS[0]['title'],f'The latest issue of What the AI!?, number {ISS[0]["no"]}.','Newsletter')]
     P['index']=("What AI changes for business, work and daily life","AI and technology news with clear analysis by Kunal Mukherjee: what happened, why it matters, how it affects you and what you can do.",f'''<section class="w front">{fr}{chips("Show stories about")}<a id="cont" hidden></a>
 <div class="fg"><div class="ss" id="ss">{"".join(item(i,s) for i,s in enumerate(st))}<aside class="nc dc" data-t="" data-o="99"><div><p class="k">Do this today</p>{"".join(f'<h2 data-do="{d["t"]}"{"" if i==0 else " hidden"}><a href="#do">{d["h"]}</a></h2>' for i,d in enumerate(DO))}<a class="bt" href="#do">Get the prompt</a></div></aside></div>
