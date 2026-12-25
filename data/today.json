@@ -1,47 +1,47 @@
 {
  "whats": {
-  "India’s sovereign AI ambitions hit a chip supply wall": "Chip supply is a hurdle for India's AI plans. Managers should remember that hardware limits can affect how fast AI projects grow.",
-  "India leads global AI adoption on Samsung devices: top exec": "A Samsung executive says India leads in AI adoption on its devices. Your staff and customers may already be using AI on their phones.",
-  "India Proposes Age-Based Limits on Social Media and AI for Children": "India has proposed age-based limits on social media and AI for children. If your product reaches young users, watch how these rules develop.",
-  "India's exports of AI-enabling input materials & parts double to $8.8 billion in Apr-Sept": "Exports of AI-enabling materials and parts doubled to $8.8 billion in April to September. AI growth is also a hardware and supply story.",
-  "Inside India newsletter: One of the world’s biggest digital markets moves to curb social media, AI use by children": "CNBC says India is moving to curb social media and AI use by children. Firms serving young people should be ready for rule changes."
+  "India to share AI banking surveillance expertise with UK to combat financial crimes: Report": "India helping the UK with AI based financial crime tools shows AI is becoming a shared tool for regulators, not just companies.",
+  "Google Bets Big on Chips With Search Revenue Under Pressure": "Google investing heavily in chips while search income is squeezed shows how costly AI ambitions can strain even big firms.",
+  "Your AI Tools Have Keys to Your Business: How to Keep AI Agents in Check": "As AI tools get more access to company systems, managers need clear checks on what those tools can actually do.",
+  "In defense of OpenAI’s anti-capitalist poet AI agents": "Debate over unusual AI personalities shows companies are still figuring out how AI agents should behave in public.",
+  "Meta's Muse Video 2 Fuels 'Circular Dead Internet' of AI Ads": "AI generated video ads multiplying online is a reminder to check if content you see was made by a real person or a machine."
  },
  "term": {
-  "term": "AI chip",
-  "def": "A computer chip built to handle the heavy maths that AI needs. Without enough of them, even well-funded AI plans slow down."
+  "term": "Anomaly Detection",
+  "def": "A way for AI to spot transactions or patterns that look unusual, without being told exactly what to search for. Banks use it to catch fraud and money laundering."
  },
  "prompt": {
-  "for": "Leadership",
-  "prompt": "I manage [team] at [company]. Explain in plain English how [new rule or technology] could affect our work. List three risks and three actions for the next 30 days."
+  "for": "Operations",
+  "prompt": "List every AI tool my team uses, what business data or systems each one can access, and whether that access is more than it actually needs for [task or process]."
  },
  "quiz": [
   {
-   "q": "The Economic Times reports that India's exports of AI-enabling input materials and parts doubled to $8.8 billion in April to September.",
+   "q": "Firstpost reports that India will share its AI banking surveillance expertise with the UK to help fight financial crimes.",
    "a": true,
-   "why": "This is what the headline says. It points to hardware as a big part of the AI economy, not only software."
+   "why": "This directly restates the Firstpost headline about India and UK cooperating on AI based financial crime detection."
   },
   {
-   "q": "CNBC's Inside India newsletter says one of the world's biggest digital markets is moving to curb social media and AI use by children.",
+   "q": "The Economic Times reports that Indian companies are finding human judgement valuable even as AI use grows inside businesses.",
    "a": true,
-   "why": "This restates the headline. Rules about young users and AI are a topic managers should keep an eye on."
+   "why": "This restates the Economic Times headline on India Inc valuing human judgement as AI adoption increases."
   },
   {
-   "q": "AI tools always tell you when they are unsure about an answer.",
+   "q": "AI tools connected to business systems can act on their own and never need any human oversight once set up.",
    "a": false,
-   "why": "AI can sound confident even when it is wrong. Always check important facts, numbers and names yourself."
+   "why": "AI tools follow instructions and permissions given by people, and still need regular checks to make sure they behave as expected."
   },
   {
-   "q": "If an AI tool writes something, it must be correct, because it has read the whole internet.",
+   "q": "An AI system can make a fully informed judgement call in every situation without any human review.",
    "a": false,
-   "why": "AI predicts likely words. It does not check truth. It can produce wrong answers that sound very convincing."
+   "why": "AI works from patterns in data and can miss context, so important or risky decisions still benefit from a human check."
   },
   {
-   "q": "Rewording the same question can change the answer an AI tool gives you.",
+   "q": "Anomaly detection tools are built to flag patterns that look different from normal behaviour, such as an odd transaction.",
    "a": true,
-   "why": "Small changes in wording can lead to different answers. Clear, specific prompts usually give better results."
+   "why": "This is the basic, well established idea behind anomaly detection in fraud and risk monitoring."
   }
  ],
  "source": "ai",
- "date": "2026-12-24",
- "model": "claude-sonnet-5-5"
+ "date": "2026-12-25",
+ "model": "claude-sonnet-5"
 }
