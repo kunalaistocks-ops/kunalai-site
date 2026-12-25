@@ -1,7 +1,7 @@
 """Builds the clickable preview. One edition file, one stylesheet, three looks.
 Usage: python3 build.py OUTDIR. A new day only needs a new edition.json."""
 import json,re,html,sys,pathlib,shutil
-H=pathlib.Path(__file__).parent;OUT=pathlib.Path(sys.argv[1]);E=json.load(open(H/'edition.json'))
+H=pathlib.Path(__file__).resolve().parent;OUT=pathlib.Path(sys.argv[1]);E=json.load(open(H/'edition.json'))
 REPO=pathlib.Path(sys.argv[2]) if len(sys.argv)>2 else H.parent.parent
 e=html.escape
 LI="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7396425243105329152";SUB="https://vadersasaint.substack.com";K="https://kunalai.in"
@@ -111,7 +111,8 @@ def concept(k):
     return s.replace('src="roles.js"','src="../roles.js"').replace('src="kunal.jpg"','src="../kunal.jpg"')
 ROLES=json.loads('['+re.search(r'const ROLES=\[(.*?)\];',(H/'roles.js').read_text(),re.S)[1]+']')
 OUT.mkdir(parents=True,exist_ok=True)
-for f in('site.css','site.js','roles.js','kunal.jpg'):shutil.copy(H/f,OUT/f)
+if OUT.resolve()!=H.resolve():
+    for f in('site.css','site.js','roles.js','kunal.jpg'):shutil.copy(H/f,OUT/f)
 for k in LOOKS:
     (OUT/k).mkdir(exist_ok=True)
     for n,fn in P.items():

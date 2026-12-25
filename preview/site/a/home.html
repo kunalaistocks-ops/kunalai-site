@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en-IN"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>kunalai.in concept A: One story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,100..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#171411;--gold:#F6B12C;--sea:#0B5560;--rani:#C01F5B;--leaf:#1C6B40;--paper:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 "Anek Latin","Arial Narrow",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:800;font-stretch:75%;line-height:.96;letter-spacing:-.012em;text-wrap:balance}
+p{margin:0}a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 18px}
+header .wrap{display:flex;align-items:center;gap:18px;height:58px}
+.brand{font-weight:800;font-size:25px;font-stretch:88%;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+.brand b{color:var(--rani)}
+nav a{display:none}
+nav{display:flex;gap:18px}nav .m{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
+/* the story */
+.story{position:relative;background:var(--gold);transition:background .35s}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.p{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;height:min(600px,calc(100svh - 176px));min-height:530px;padding:18px 18px 14px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.p1{background:var(--gold)}.p2{background:var(--sea);color:#fff}.p3{background:var(--rani);color:#fff}.p4{background:var(--leaf);color:#fff}
+.q{font-size:18px;font-weight:600}
+.p h1,.p h2{font-size:clamp(42px,12.4vw,58px);margin:4px 0 0}
+.art{flex:1 1 0;min-height:0;margin:8px 0;display:flex;align-items:center;justify-content:center}
+.art svg{width:100%;height:100%;max-height:330px;overflow:visible}
+.say{font-size:18px;line-height:1.4;max-width:34em}
+.src{font-size:14px;margin-top:8px;opacity:.86}
+.src a{display:inline-block;padding:3px 0}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px 12px 12px;background:var(--ink)}
+.tabs button{font:600 14px/1.1 "Anek Latin",Arial,sans-serif;font-stretch:80%;color:#fff;background:none;border:0;border-top:5px solid rgba(255,255,255,.34);padding:8px 2px 2px;min-height:48px;text-align:left;cursor:pointer;vertical-align:top}
+.tabs button[aria-current=true]{border-color:var(--c);color:var(--c)}
+.tabs :focus-visible{outline-color:#fff}
+.pick{display:grid;gap:8px;margin:12px 0}
+.pick button{font:700 19px/1.15 "Anek Latin",Arial,sans-serif;font-stretch:85%;text-align:left;min-height:50px;padding:10px 16px;border-radius:26px;border:2px solid #fff;background:none;color:#fff;cursor:pointer}
+.pick button[aria-pressed=true]{background:#fff;color:var(--leaf)}
+.ans{background:#fff;color:var(--ink);border-radius:4px;padding:14px 16px;font-size:17px;line-height:1.38}
+.ans b{display:block;font-weight:700}
+.ans span{display:block}
+.ans span+span{margin-top:7px;padding-top:7px;border-top:2px solid var(--gold)}
+.p4 :focus-visible,.p2 :focus-visible,.p3 :focus-visible{outline-color:#fff}
+/* earlier */
+section.b{padding:52px 0 8px}
+.b h2{font-size:clamp(38px,8vw,64px)}
+.b .lead{font-size:18px;margin:8px 0 20px;max-width:36em}
+.past{display:grid;gap:14px}
+.past details{color:#fff;background:var(--bg);border-radius:4px;overflow:hidden}
+.past details.lt{color:var(--ink)}
+.past summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center;padding:16px;min-height:132px}
+.past summary::-webkit-details-marker{display:none}
+.past h3{font-size:29px;line-height:1}
+.past summary p{font-size:15px;margin-top:6px}
+.past dl{margin:0;padding:0 16px 18px}
+.past dt{font-weight:700;margin-top:12px}.past dd{margin:0}
+.tools{display:grid;gap:0;border-top:3px solid var(--ink)}
+.tools a{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:16px 0;border-bottom:1px solid var(--ink);text-decoration:none;align-items:center}
+.tools h3{font-size:28px}.tools p{grid-column:1;max-width:38em}
+.tools i{font-style:normal;font-weight:700;grid-row:1/3;grid-column:2;background:var(--gold);border-radius:22px;padding:10px 16px;min-height:44px}
+.tools a:hover i{background:var(--ink);color:#fff}
+.let{background:var(--ink);color:#fff;padding:34px 0 38px}.let .wrap{display:grid;gap:18px;align-items:center}.let h2{font-size:clamp(34px,8.4vw,54px);max-width:15em}.let p{margin-top:8px;font-size:18px}.bt{display:flex;flex-wrap:wrap;gap:10px}
+.let .btn{background:var(--gold);color:var(--ink)}.let .btn.o{background:none;color:#fff;border:2px solid #fff}.let :focus-visible{outline-color:#fff}
+.all{margin-top:18px;font-weight:700;font-size:18px}.all a{display:inline-flex;min-height:44px;align-items:center}
+.fw{background:var(--sea);color:#fff;margin-top:46px;padding:48px 0 52px}.fw h2{font-size:clamp(44px,11vw,84px)}.fw .lead{margin-top:8px;font-size:19px}
+.rp{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:20px 0 16px;font-size:18px;font-weight:600}
+.rp select{font:700 19px "Anek Latin",Arial,sans-serif;min-height:50px;padding:6px 14px;border:0;border-radius:4px;background:#fff;color:var(--ink);max-width:100%}
+.rp strong{background:var(--gold);color:var(--ink);padding:9px 14px 7px;border-radius:22px;line-height:1.1}
+.tri{display:grid;gap:3px}.tri div{padding:18px;color:var(--ink);background:#fff}.tri .t2{background:var(--gold)}.tri .t3{background:var(--ink);color:#fff}.tri h3{font-size:27px;margin-bottom:6px}.tri p{font-size:18px;line-height:1.4}
+.more{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}.tx{min-height:44px;display:inline-flex;align-items:center;font-weight:600}.fw :focus-visible{outline-color:#fff}
+.who{background:var(--gold);margin-top:56px;padding:40px 0 44px}
+.who .wrap{display:grid;gap:18px}
+.who img{justify-self:start;object-fit:cover;width:84px;height:84px;border-radius:50%;display:block}
+.who h2{font-size:clamp(34px,7vw,56px);max-width:16em}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:25px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:18px}
+footer{background:var(--ink);color:#fff;padding:26px 0 34px;font-size:16px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:4px 22px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+footer p{flex-basis:100%;opacity:.85;font-size:15px}
+@media(min-width:900px){
+ header .wrap{height:76px}.brand{font-size:30px}
+ nav{display:flex;gap:30px}nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600;font-size:18px}nav .m{display:none}
+ .story{background:none}
+ .track{overflow:hidden;height:min(690px,calc(100vh - 86px));min-height:600px}
+ .p{flex:1 1 0;height:100%;min-height:0;padding:28px 26px;cursor:pointer}
+ .track.mv .p{transition:flex-grow .55s cubic-bezier(.2,.7,.2,1)}
+ .p.on{flex-grow:3.6;cursor:default;padding:32px 44px}
+ .p h1,.p h2{font-size:clamp(56px,5.6vw,88px)}
+ .p:not(.on) h1,.p:not(.on) h2,.p:not(.on) .say,.p:not(.on) .src,.p:not(.on) .pick,.p:not(.on) .ans{display:none}
+ .p:not(.on) .q{font-size:30px;font-weight:800;font-stretch:75%;line-height:1}
+ .p:not(.on) .art{align-items:flex-end}
+ .p:not(.on) .art svg{max-height:210px}
+ .q{font-size:22px}.say{font-size:21px}.src{font-size:15px}
+ .art svg{max-height:380px}
+ .tabs{display:none}
+ .p4 .cols{display:grid;grid-template-columns:1fr 1.1fr;gap:26px;align-items:start;margin-top:20px}
+ .past{grid-template-columns:repeat(3,1fr);align-items:start}
+ .past summary{grid-template-columns:1fr;align-content:space-between;min-height:350px;padding:22px}
+ .past summary svg{height:150px;width:100%}
+ .past h3{font-size:38px}.past dl{padding:0 22px 24px}
+ .tools a{grid-template-columns:minmax(240px,1fr) 1.4fr auto;padding:20px 0}.tools p{grid-column:2}.tools i{grid-column:3;grid-row:1}
+ .tools h3{font-size:34px}
+ section.b{padding:84px 0 8px}.let .wrap{grid-template-columns:1fr auto}.let{padding:48px 0}.fw{margin-top:70px;padding:78px 0 84px}.tri{grid-template-columns:1.1fr 1.1fr 1fr}.tri div{padding:28px 28px 36px;min-height:230px}.tri h3{font-size:38px}.tri p{font-size:21px}
+ .who .wrap{grid-template-columns:140px 1fr;align-items:center;gap:36px}.who img{justify-self:start;object-fit:cover;width:140px;height:140px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}}
+.tag{transform-origin:200px 20px;animation:sw 1.5s cubic-bezier(.3,.6,.3,1) 1 .2s both}
+@keyframes sw{0%{transform:rotate(-13deg)}35%{transform:rotate(8deg)}65%{transform:rotate(-4deg)}100%{transform:none}}
+ .shut{display:none}@media(min-width:900px){.p:not(.on) .shut{display:flex}}
+</style><style>.strip{background:#1D2530;color:#fff;font:400 14px/1.3 Lato,Arial,sans-serif}.strip .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;justify-content:space-between}.strip span{padding:8px 0 0}.strip div div{display:flex;gap:2px}.strip a{color:#fff;min-height:44px;display:inline-flex;align-items:center;padding:0 10px;font-weight:700;text-decoration:none}.strip a:first-child{margin-left:-10px}.strip a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px;text-decoration-color:#F6B12C}.strip :focus-visible{outline-color:#F6B12C}.hub .strip{display:none}</style><script>if(window.name==='hub')document.documentElement.className='hub'</script></head><body><div class="strip"><div class="wrap"><span>Preview, not the live site. See it as:</span><div><div><a href="../b/home.html">Marked up</a><a href="../a/home.html" aria-current=true>One story</a><a href="../c/home.html">Your window</a></div></div></div></div>
+<header><div class="wrap"><a class="brand" href="#top" id="top">kunalai<b>.</b>in</a>
+<nav aria-label="Main"><a href="today.html">Today in AI</a><a href="work.html">Future of work</a><a href="newsletter.html">Newsletter</a><a href="#tools">Tools</a><a href="about.html">About</a><a class="m" href="today.html">Today</a><a class="m" href="newsletter.html">Newsletter</a></nav></div></header>
+<main>
+<div class="story" id="story" aria-label="Today's story, in four answers">
+<div class="track" id="track" tabindex="0" aria-label="Swipe for the next answer">
+
+<article class="p p1 on" data-i="0"><p class="q">Today in AI: what happened?</p>
+<h1>The phone you were waiting for got costlier.</h1>
+<div class="art"><svg viewBox="0 0 400 300" role="img" aria-label="A price tag. 30,999 rupees is struck out, 37,999 rupees is the new price.">
+<path d="M0 20H400" stroke="#171411" stroke-width="7"/>
+<g class="tag"><path d="M200 20C196 44 204 52 200 76" fill="none" stroke="#171411" stroke-width="4"/>
+<path d="M200 56L318 104Q328 108 328 118V276Q328 288 316 288H84Q72 288 72 276V118Q72 108 82 104Z" fill="#fff"/>
+<circle cx="200" cy="82" r="10" fill="#F6B12C"/>
+<text x="200" y="150" text-anchor="middle" font-family="Anek Latin,Arial" font-weight="600" font-size="38" fill="#171411">₹30,999</text>
+<path d="M126 141L274 133" stroke="#C01F5B" stroke-width="7" stroke-linecap="round"/>
+<text x="200" y="224" text-anchor="middle" font-family="Anek Latin,Arial" font-weight="800" font-size="74" style="font-stretch:75%" fill="#171411">₹37,999</text>
+<text x="200" y="262" text-anchor="middle" font-family="Anek Latin,Arial" font-weight="500" font-size="19" fill="#171411">Motorola Edge 70 Fusion</text></g></svg></div>
+<p class="say">It went up by ₹7,000 on 1 December. More than 20 other phones got costlier in India this month too.</p>
+<p class="src">Base model prices. <a href="https://www.gizbot.com/mobile/news/phone-price-hike-india-december-2026-full-list-samsung-motorola-oneplus-poco-nothing-130481.html" target="_blank" rel="noopener">Gizbot, 18 December 2026</a></p></article>
+
+<article class="p p2" data-i="1"><p class="q">Why does it matter?</p>
+<h2>Your phone and AI want the same chip.</h2>
+<div class="art"><svg viewBox="0 0 400 300" role="img" aria-label="One memory chip, pulled from one side by a data centre and from the other by a phone.">
+<g stroke="#F6B12C" stroke-width="6" stroke-linecap="round"><path d="M96 150H140M260 150H318"/></g>
+<g fill="#fff"><rect x="8" y="52" width="88" height="196" rx="5"/></g>
+<g fill="#0B5560"><rect x="20" y="66" width="64" height="24"/><rect x="20" y="100" width="64" height="24"/><rect x="20" y="134" width="64" height="24"/><rect x="20" y="168" width="64" height="24"/><rect x="20" y="202" width="64" height="24"/></g>
+<g fill="#F6B12C"><circle cx="30" cy="78" r="4"/><circle cx="30" cy="112" r="4"/><circle cx="30" cy="146" r="4"/><circle cx="30" cy="180" r="4"/><circle cx="30" cy="214" r="4"/></g>
+<g stroke="#fff" stroke-width="7"><path d="M160 88V106M187 88V106M214 88V106M241 88V106M160 194V212M187 194V212M214 194V212M241 194V212"/></g>
+<rect x="140" y="104" width="120" height="92" rx="6" fill="#F6B12C"/><text x="200" y="146" text-anchor="middle" font-family="Anek Latin,Arial" font-weight="800" font-size="25" fill="#171411">Memory</text><text x="200" y="172" text-anchor="middle" font-family="Anek Latin,Arial" font-weight="500" font-size="20" fill="#171411">chip</text>
+<rect x="318" y="92" width="66" height="122" rx="11" fill="#fff"/><rect x="325" y="104" width="52" height="92" fill="#0B5560"/><circle cx="351" cy="205" r="4" fill="#0B5560"/>
+<text x="52" y="280" text-anchor="middle" font-family="Anek Latin,Arial" font-weight="600" font-size="20" fill="#fff">AI data centre</text><text x="351" y="248" text-anchor="middle" font-family="Anek Latin,Arial" font-weight="600" font-size="20" fill="#fff">You</text></svg></div>
+<p class="say">AI orders and long supply deals now take about half of the world's memory chips. A weaker rupee adds to the bill.</p>
+<p class="src"><a href="https://www.idc.com/resource-center/blog/smartphones-and-pcs-forecast-to-drop-by-double-digits-in-2027/" target="_blank" rel="noopener">IDC, 2 December 2026</a>, and Gizbot</p></article>
+
+<article class="p p3" data-i="2"><p class="q">How does it affect you?</p>
+<h2>Waiting may not save you money.</h2>
+<div class="art"><svg viewBox="0 0 400 300" role="img" aria-label="Average phone price worldwide: 586 dollars in 2026, 682 dollars forecast for 2027.">
+<path d="M10 262H390" stroke="#fff" stroke-width="4"/>
+<rect x="62" y="96" width="92" height="166" rx="13" fill="none" stroke="#fff" stroke-width="6"/><text x="108" y="188" text-anchor="middle" font-family="Anek Latin,Arial" font-weight="800" font-size="36" fill="#fff">$586</text><text x="108" y="290" text-anchor="middle" font-family="Anek Latin,Arial" font-weight="600" font-size="21" fill="#fff">2026</text>
+<rect x="232" y="69" width="107" height="193" rx="14" fill="#F6B12C"/><text x="286" y="175" text-anchor="middle" font-family="Anek Latin,Arial" font-weight="800" font-size="43" fill="#171411">$682</text><text x="286" y="290" text-anchor="middle" font-family="Anek Latin,Arial" font-weight="600" font-size="21" fill="#fff">2027 forecast</text>
+<text x="286" y="50" text-anchor="middle" font-family="Anek Latin,Arial" font-weight="800" font-size="34" fill="#fff">+16.5%</text></svg></div>
+<p class="say">That's the average phone, worldwide. IDC doesn't expect memory prices to settle before the second half of 2028.</p>
+<p class="src">A forecast, and it can be wrong. IDC, 2 December 2026</p></article>
+
+<article class="p p4" data-i="3"><p class="q">What can you do about it?</p>
+<h2>Which one is you?</h2>
+<div class="art shut"><svg viewBox="0 0 400 300" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="7"><rect x="60" y="112" width="280" height="50" rx="25"/><rect x="60" y="176" width="280" height="50" rx="25"/></g><rect x="57" y="45" width="286" height="56" rx="28" fill="#F6B12C"/><path d="M178 73l16 15 30-31" fill="none" stroke="#171411" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="cols"><div class="pick" role="group" aria-label="Which one is you?">
+<button aria-pressed="true" data-a="0">My phone is dying</button><button aria-pressed="false" data-a="1">Mine still works</button><button aria-pressed="false" data-a="2">I saw a sale</button></div>
+<div class="ans" id="ans" aria-live="polite"></div></div>
+<p class="src" style="margin-top:auto">Draft advice for Kunal to edit. Not financial advice.</p></article>
+</div>
+<div class="tabs" id="tabs"><button style="--c:#F6B12C" aria-current="true">What happened?</button><button style="--c:#8FD6DE">Why does it matter?</button><button style="--c:#FF9CBF">How does it affect you?</button><button style="--c:#8FDDAF">What can you do?</button></div>
+</div>
+
+<section class="let" id="letter"><div class="wrap"><div><h2>One story a day here. The best of them every Saturday.</h2><p>What the AI!? is my free newsletter for people who aren't technical.</p></div><div class="bt"><a class="btn" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7396425243105329152" target="_blank" rel="noopener">Get it on LinkedIn</a><a class="btn o" href="https://vadersasaint.substack.com" target="_blank" rel="noopener">Get it by email</a></div></div></section>
+<section class="b" id="today"><div class="wrap"><h2>Also in AI today</h2>
+<p class="lead">Only stories that change something for you. Open one for its four answers.</p>
+<div class="past">
+<details style="--bg:#0B5560"><summary><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M20 66a40 40 0 0 1 80 0" fill="none" stroke="#fff" stroke-width="9"/><rect x="10" y="60" width="22" height="36" rx="9" fill="#F6B12C"/><rect x="88" y="60" width="22" height="36" rx="9" fill="#F6B12C"/><path d="M100 96q-4 16-30 16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="66" cy="112" r="7" fill="#fff"/></svg><div><h3>The job AI was meant to kill hired more people</h3><p>Naukri, 16 December</p></div></summary>
+<dl><dt>What happened?</dt><dd>BPO hiring in India rose 11% from January to November. IT stayed flat.</dd><dt>Why does it matter?</dt><dd>It's the opposite of what most of us expected. The report doesn't say why.</dd><dt>How does it affect you?</dt><dd>In software company job ads, 33% of roles for 15+ years ask for AI skills. For freshers it's 24%. (foundit, 10 December)</dd><dt>What can you do about it?</dt><dd>Put one real task you did with AI on your CV.</dd><dt>Sources</dt><dd><a style="color:inherit" href="https://www.business-standard.com/amp/india-news/ai-roles-non-it-sectors-drive-white-collar-hiring-growth-in-2026-report-126121600557_1.html" target="_blank" rel="noopener">Naukri, in Business Standard</a>, and <a style="color:inherit" href="https://cxotoday.com/ai/foundit-dec-2026-24-6-of-india-saas-jobs-seek-ai-skills-amid-7-hiring-dip/" target="_blank" rel="noopener">foundit, in CXOToday</a></dd></dl></details>
+<details style="--bg:#C01F5B"><summary><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="16" y="26" width="88" height="62" rx="12" fill="#fff"/><path d="M36 88v18l20-18" fill="#fff"/><path d="M50 44v26l22-13z" fill="#C01F5B"/><path d="M14 104L106 14" stroke="#F6B12C" stroke-width="9" stroke-linecap="round"/></svg><div><h3>India may limit chatbots for children</h3><p>Child rights commission draft, 18 December</p></div></summary>
+<dl><dt>What happened?</dt><dd>India's child rights commission published draft rules on autoplay, feeds and AI chatbots for under-18s.</dd><dt>Why does it matter?</dt><dd>Apps would need safer settings for children from the start. It's a draft, so it can change.</dd><dt>How does it affect you?</dt><dd>If your child uses a chatbot, access could look different next year.</dd><dt>What can you do about it?</dt><dd>Comments are open until 20 January. Parents can write in.</dd><dt>Source</dt><dd><a style="color:inherit" href="https://blog.rudrakasturi.com/india-ncpcr-draft-child-safety-guidelines-social-media-ai-platforms-december-2026/" target="_blank" rel="noopener">Summary of the draft</a></dd></dl></details>
+<details class="lt" style="--bg:#F6B12C"><summary><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="26" y="12" width="68" height="78" rx="14" fill="#171411"/><rect x="36" y="24" width="48" height="28" rx="3" fill="#fff"/><circle cx="42" cy="72" r="6" fill="#F6B12C"/><circle cx="78" cy="72" r="6" fill="#F6B12C"/><path d="M36 90L20 112M84 90l16 22M28 101h64" stroke="#171411" stroke-width="6" stroke-linecap="round"/></svg><div><h3>One person mapped India's trains in a day</h3><p>YourStory, 24 December</p></div></summary>
+<dl><dt>What happened?</dt><dd>Sarthak Aggarwal built a map of 12,411 train services. AI wrote nearly all the code.</dd><dt>Why does it matter?</dt><dd>It took about a day. It had more than 8.5 lakh visits by 21 December.</dd><dt>How does it affect you?</dt><dd>The idea in your notes app may no longer need a team to try.</dd><dt>What can you do about it?</dt><dd>Write what it should do in five lines. Give that to an AI tonight.</dd><dt>Source</dt><dd><a style="color:inherit" href="https://yourstory.com/2026/12/yc-backed-founder-built-flightradar24-trains" target="_blank" rel="noopener">YourStory</a></dd></dl></details>
+</div><p class="all"><a href="today.html">All of today's headlines, a word and a quiz</a></p></div></section>
+
+<section class="fw" id="work"><div class="wrap"><h2>Will your job exist?</h2><p class="lead">Most jobs won't disappear, but almost every job will change shape.</p>
+<div class="rp"><label for="role">Your job</label><select id="role"></select><strong id="verdict"></strong></div>
+<div class="tri"><div class="t1"><h3>AI will absorb</h3><p id="absorb"></p></div><div class="t2"><h3>Stays human</h3><p id="stays"></p></div><div class="t3"><h3>Your next skill</h3><p id="skill"></p></div></div>
+<p class="more"><a class="btn" href="https://kunalai.in/jobs/#score" target="_blank" rel="noopener">Score my own job in 2 minutes</a><a class="tx" href="human-line.html">Score my team's work with The Human Line</a></p></div></section>
+
+<section class="b" id="tools"><div class="wrap"><h2>Free tools for the last question.</h2><p class="lead">AI does the legwork. You make the call.</p>
+<div class="tools">
+<a href="https://kunalai.in/learn/think-like-buffett/" target="_blank" rel="noopener"><h3>The Buffett Check</h3><p>Phone on EMI? Paste any money decision and get seven checks, in rupees.</p><i>Run it</i></a>
+<a href="https://kunalai.in/learn/price-of-laziness/" target="_blank" rel="noopener"><h3>The Price of Laziness</h3><p>See what quick commerce habits really cost you.</p><i>Do the sums</i></a>
+<a href="https://kunalai.in/work-wrapped/" target="_blank" rel="noopener"><h3>Work Wrapped</h3><p>Your year at work in six lines, before your appraisal.</p><i>Wrap my year</i></a>
+</div></div></section>
+
+<section class="who" id="who"><div class="wrap"><img src="../kunal.jpg" alt="Kunal Mukherjee" width="140" height="140"><div><h2>I read the AI news. You get the one story worth your time.</h2><p style="margin-top:10px;font-size:18px">Kunal Mukherjee, Mumbai. 20+ years in media, brands and technology.</p></div></div></section>
+</main>
+<footer><div class="wrap"><a href="https://kunalai.in/built/" target="_blank" rel="noopener">All tools</a><a href="https://kunalai.in/explore.html" target="_blank" rel="noopener">Prompts</a><a href="human-line.html">The Human Line</a><a href="about.html">About</a><a href="https://kunalai.in/privacy.html" target="_blank" rel="noopener">Privacy</a><p>Concept A, v1.0, 25 December 2026. A design draft. Facts link to their source. "Will your job exist?" uses the live page's own words. The advice and the lines in Kunal's voice are drafts for Kunal to edit.</p></div></footer>
+<script src="../roles.js"></script>
+<script>{rolePick(0);
+const A=[["Buy the one you need now.","AI's part: compare three phones in your budget on battery, repair cost and years of updates.","Your part: decide what you'll really use."],["Keep it. Change the battery.","AI's part: find what a genuine battery costs for your model.","Your part: say no to the upgrade itch."],["Check November's price first.","AI's part: look up what this phone cost last month.","Your part: walk away if the \"discount\" only undoes the hike."]];
+const track=document.getElementById('track'),ps=[...track.children],tabs=[...document.getElementById('tabs').children],story=document.getElementById('story'),ans=document.getElementById('ans'),wide=matchMedia('(min-width:900px)');
+const cols=['#F6B12C','#0B5560','#C01F5B','#1C6B40'];let cur=0;
+const mark=i=>{cur=i;tabs.forEach((t,j)=>t.setAttribute('aria-current',j===i));if(!wide.matches)story.style.background=cols[i]};
+const go=i=>{i=Math.max(0,Math.min(3,i));if(wide.matches){track.classList.add('mv');ps.forEach((p,j)=>p.classList.toggle('on',j===i));mark(i)}else track.scrollTo({left:i*track.clientWidth,behavior:'smooth'})};
+tabs.forEach((t,i)=>t.addEventListener('click',()=>go(i)));
+ps.forEach((p,i)=>{const q=p.querySelector('.q');q.tabIndex=-1;p.addEventListener('click',()=>{if(wide.matches&&cur!==i)go(i)});q.addEventListener('keydown',e=>{if(wide.matches&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(i)}})});
+const keys=()=>ps.forEach(p=>{const q=p.querySelector('.q');q.tabIndex=wide.matches?0:-1;wide.matches?q.setAttribute('role','button'):q.removeAttribute('role')});keys();
+track.addEventListener('scroll',()=>{if(!wide.matches)mark(Math.round(track.scrollLeft/track.clientWidth))},{passive:true});
+track.addEventListener('keydown',e=>{if(e.target.closest('button,a'))return;if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+const show=n=>{ans.replaceChildren(...A[n].map((s,i)=>Object.assign(document.createElement(i?'span':'b'),{textContent:s})))};
+document.querySelectorAll('.pick button').forEach((b,i,all)=>b.addEventListener('click',()=>{all.forEach(x=>x.setAttribute('aria-pressed',x===b));show(i)}));show(0);
+wide.addEventListener('change',()=>{track.scrollLeft=0;go(0);mark(0);keys()});
+}</script></body></html>
