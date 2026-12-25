@@ -5,23 +5,23 @@ const keep=()=>{try{localStorage.setItem('kunalai',JSON.stringify(D))}catch(e){}
 const by=u=>IX.find(i=>i.u===u),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 let tt;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)};
 const marks=()=>{$$('[data-save]').forEach(b=>{const y=D.saved.includes(b.dataset.save);b.setAttribute('aria-pressed',y);const s=$('span',b);if(s)s.textContent=y?'Saved':'Save'});$$('[data-n]').forEach(n=>{n.hidden=!D.saved.length;n.textContent=D.saved.length});
-$$('.s,.b').forEach(a=>a.classList.toggle('rd',D.read.includes(a.dataset.id)));const c=$('#cat');if(c){const t=+c.dataset.total,n=IX.filter(i=>(i.k==='Story'||i.k==='In brief')&&D.read.includes(i.u)).length;c.textContent=n?(n>=t?'All '+t+' read':n+' of '+t+' read'):t+' stories'}};
+$$('.nc[data-id],.nb').forEach(a=>a.classList.toggle('rd',D.read.includes(a.dataset.id)));const c=$('#cat');if(c){const t=+c.dataset.total,n=IX.filter(i=>(i.k==='Story'||i.k==='In brief')&&D.read.includes(i.u)).length;c.textContent=n?(n>=t?'All '+t+' read':n+' of '+t+' read'):t+' stories'}};
 const readIt=u=>{D.read=[u,...D.read.filter(x=>x!==u)].slice(0,60);keep()};
 const row=(i,sv)=>{const r=el('div','si2'),a=el('a');a.href=i.u;if(/^http/.test(i.u)){a.target='_blank';a.rel='noopener'}a.append(el('span','k',i.k),el('b','',i.t),el('span','m',i.d));r.append(a);if(sv){const b=el('button','sv');b.dataset.save=i.u;b.setAttribute('aria-label','Remove from saved: '+i.t);b.append(el('span','','Remove'));r.append(b)}return r};
 const lists=()=>{const l=$('#sl');if(!l)return;l.textContent='';D.saved.map(by).filter(Boolean).forEach(i=>l.append(row(i,1)));$('#se').hidden=!!l.children.length;const h=$('#hl2'),v=D.read.map(by).filter(Boolean).slice(0,8);h.textContent='';v.forEach(i=>h.append(row(i)));$('#hr').hidden=!v.length};
 // interests: matching stories move to the front, nothing is removed from the briefing
 const sortBy=()=>{const k=D.int,hit=a=>k==='all'||a.dataset.t.split(' ').includes(k);$$('[data-int]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.int===k));
-['#ss','#bs'].forEach(q=>{const w=$(q);if(!w)return;const a=[...w.children].sort((x,y)=>(hit(y)-hit(x))||(x.dataset.o-y.dataset.o));a.forEach(x=>w.append(x));if(q==='#ss'&&!w.classList.contains('al'))a.forEach((x,i)=>x.classList.toggle('ld',!i));if(w.closest('.front')&&$('.al'))a.forEach(x=>x.hidden=!hit(x))});
+['#ss','#bs'].forEach(q=>{const w=$(q);if(!w)return;const a=[...w.children].sort((x,y)=>((x.dataset.o==99)-(y.dataset.o==99))||(hit(y)-hit(x))||(x.dataset.o-y.dataset.o));a.forEach(x=>w.append(x));if(q==='#ss'&&!w.classList.contains('al'))a.forEach((x,i)=>x.classList.toggle('ld',!i));if(w.closest('.front')&&$('.al'))a.forEach(x=>x.hidden=!hit(x))});
 const y=$('#ys');if(y){const a=[...y.children];a.forEach(x=>x.hidden=!hit(x));$('#yh').textContent=k==='all'?'How today affects you':'How today affects your '+({careers:'career',business:'business',money:'money',family:'family'})[k]}
-const d=$$('[data-do]');if(d.length)d.forEach((x,i)=>x.hidden=k==='all'?!!i:x.dataset.do!==k)};
+$$('[data-do]').forEach(x=>x.hidden=x.dataset.do!==(k==='all'?'careers':k))};
 let hook=null;
 window.front=n=>{ // runs for every page shown
 marks();lists();sortBy();
 const r=$('#role');if(r){if(D.role!==null&&r.options[D.role]){r.value=D.role;r.dispatchEvent(new Event('change'))}r.addEventListener('change',()=>{D.role=+r.value;keep()})}
 const c=$('#cont');if(c&&D.last&&by(D.last.u)&&D.last.p>.08&&D.last.p<.85){c.hidden=false;c.href=D.last.u;c.append('Pick up where you left off',el('b','',by(D.last.u).t))}
-$$('.b').forEach(b=>b.addEventListener('toggle',()=>{if(b.open&&!D.read.includes(b.dataset.id)){readIt(b.dataset.id);marks()}}));
+$$('.nb').forEach(b=>b.addEventListener('toggle',()=>{if(b.open&&!D.read.includes(b.dataset.id)){readIt(b.dataset.id);marks()}}));
 const m=$('#mb');if(m)m.addEventListener('click',()=>{$('#bs').classList.add('all');m.hidden=true});
-$$('[data-nextdo]').forEach(b=>b.addEventListener('click',()=>{const a=$$('[data-do]'),i=a.findIndex(x=>!x.hidden);a[i].hidden=true;a[(i+1)%a.length].hidden=false}));
+$$('[data-nextdo]').forEach(b=>b.addEventListener('click',()=>{const a=$$('.dob [data-do]'),i=a.findIndex(x=>!x.hidden),t=a[(i+1)%a.length].dataset.do;$$('[data-do]').forEach(x=>x.hidden=x.dataset.do!==t)}));
 const cl=$('#clr');if(cl)cl.addEventListener('click',()=>{D.read=[];D.last=null;keep();lists();marks()});
 if(hook)removeEventListener('scroll',hook);hook=null;const u=n+'.html';
 if(/^story-/.test(n)){readIt(u);const back=D.last&&D.last.u===u?D.last.p:0,H=()=>document.documentElement.scrollHeight-innerHeight;if(back>.08&&back<.85&&!location.hash.includes('q'))setTimeout(()=>scrollTo(0,back*H()),60);let t;hook=()=>{clearTimeout(t);t=setTimeout(()=>{D.last={u,p:H()>0?scrollY/H():0};keep()},150)};addEventListener('scroll',hook,{passive:true})}};
