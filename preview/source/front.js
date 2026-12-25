@@ -4,7 +4,7 @@ let D={role:null,int:'all',saved:[],read:[],last:null};try{D=Object.assign(D,JSO
 const keep=()=>{try{localStorage.setItem('kunalai',JSON.stringify(D))}catch(e){}};
 const by=u=>IX.find(i=>i.u===u),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 let tt;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)};
-const marks=()=>{$$('[data-save]').forEach(b=>{const y=D.saved.includes(b.dataset.save);b.setAttribute('aria-pressed',y);const s=$('span',b);if(s)s.textContent=y?'Saved':'Save'});$$('[data-n]').forEach(n=>{n.hidden=!D.saved.length;n.textContent=D.saved.length});
+const marks=()=>{$$('[data-save]').forEach(b=>{const y=D.saved.includes(b.dataset.save);b.setAttribute('aria-pressed',y);const s=$('span',b);if(s&&!b.closest('#sl'))s.textContent=y?'Saved':'Save'});$$('[data-n]').forEach(n=>{n.hidden=!D.saved.length;n.textContent=D.saved.length});
 $$('.nc[data-id],.nb').forEach(a=>a.classList.toggle('rd',D.read.includes(a.dataset.id)));const c=$('#cat');if(c){const t=+c.dataset.total,n=IX.filter(i=>(i.k==='Story'||i.k==='In brief')&&D.read.includes(i.u)).length;c.textContent=n?(n>=t?'All '+t+' read':n+' of '+t+' read'):t+' stories'}};
 const readIt=u=>{D.read=[u,...D.read.filter(x=>x!==u)].slice(0,60);keep()};
 const row=(i,sv)=>{const r=el('div','si2'),a=el('a');a.href=i.u;if(/^http/.test(i.u)){a.target='_blank';a.rel='noopener'}a.append(el('span','k',i.k),el('b','',i.t),el('span','m',i.d));r.append(a);if(sv){const b=el('button','sv');b.dataset.save=i.u;b.setAttribute('aria-label','Remove from saved: '+i.t);b.append(el('span','','Remove'));r.append(b)}return r};
