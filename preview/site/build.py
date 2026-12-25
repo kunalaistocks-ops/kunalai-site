@@ -26,7 +26,7 @@ def page(look,name,title,desc,body,js=''):
 <div class="strip"><div class="wrap"><span>Preview, not the live site. See it as:</span><div><div>{sw}</div></div></div></div>
 <header class="hdr"><div class="wrap hd1"><a class="brand" href="home.html">kunalai<b>.</b>in</a><a class="sub" href="newsletter.html#get">Subscribe</a></div><nav class="main" aria-label="Main"><div class="wrap">{nav}</div></nav></header>
 <main id="main">{body}</main>
-<footer><div class="wrap">{x(K+'/built/','All tools')}{x(K+'/explore.html','Prompts')}{x(K+'/learn/','Learn')}{x('https://www.linkedin.com/in/kunal--mukherjee/','LinkedIn')}{x('https://www.instagram.com/whattheai2027/','Instagram')}{x('https://www.youtube.com/@whattheai2027','YouTube')}{x(K+'/privacy.html','Privacy')}<p>Preview v1.0, 25 December 2026. The notes on the news are drafts for Kunal to edit. Facts link to their source.</p></div></footer>
+<footer><div class="wrap">{x(K+'/built/','All tools')}{x(K+'/explore.html','Prompts')}{x(K+'/learn/','Learn')}{x('https://www.linkedin.com/in/kunal--mukherjee/','LinkedIn')}{x('https://www.instagram.com/whattheai2027/','Instagram')}{x('https://www.youtube.com/@whattheai2027','YouTube')}{x(K+'/privacy.html','Privacy')}<p>Preview v1.1, 25 December 2026. The notes on the news are drafts for Kunal to edit. Facts link to their source.</p></div></footer>
 {js}<script src="../site.js"></script></body></html>'''
 srcs=lambda s:'Source: '+'. '.join(x(u,t) for t,u in s['src'])+'.'+(' '+s['caveat'] if s['caveat'] else '')
 CIRC='<svg viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><path fill="none" d="M58 4C24 0 3 12 4 27S28 48 56 46 97 36 95 22 70 3 44 6"/></svg>'

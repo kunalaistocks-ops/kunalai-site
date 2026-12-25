@@ -1,4 +1,4 @@
-/* kunalai.in preview, v1.0, 25 December 2026. One stylesheet for every page.
+/* kunalai.in preview, v1.1, 25 December 2026. One stylesheet for every page.
    The look lives in the tokens below. html[data-look] picks a set; nothing else changes. */
 :root{color-scheme:light;
 --ink:#242B26;--mute:#55615A;--desk:#E4EBE5;--paper:#fff;--key:#173b29;--link:#285B46;--pen:#CF2C40;--line:#b9c7bd;--margin:#EFA9B1;--onkey:#DCE8E0;--soft:#F1F5F2;

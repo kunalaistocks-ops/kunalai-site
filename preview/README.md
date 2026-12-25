@@ -1,4 +1,4 @@
-# Preview of the AI-news-first kunalai.in (v1.0, 25 December 2026)
+# Preview of the AI-news-first kunalai.in (v1.1, 25 December 2026)
 
 This folder is a preview. Nothing here is on the live site, and every page is marked noindex.
 

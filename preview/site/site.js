@@ -1,4 +1,4 @@
-// kunalai.in preview, v1.0, 25 December 2026. Plain script, no library. Every page works without it except the pickers.
+// kunalai.in preview, v1.1, 25 December 2026. Plain script, no library. Every page works without it except the pickers.
 {const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const press=(all,b)=>all.forEach(x=>x.setAttribute('aria-pressed',x===b));
 // news with and without the notes
