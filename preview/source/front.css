@@ -57,3 +57,5 @@ dialog{border:0;padding:0;color:var(--body);background:#fff;width:100%;max-width
 @media(min-width:1000px){.nc.ld .lv{display:block;font-size:16.5px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.lv b{color:var(--ink)}}
 .two>*,.sg2>*,.tps>*,.fg>*,.ss>*{min-width:0}footer .ln{display:flex;flex-wrap:wrap;gap:4px 26px;margin:14px 0 18px}footer .ln a{font-weight:600;font-size:16px;padding:9px 0;text-decoration:none}footer .ln a:hover{text-decoration:underline}.mh .si{margin-right:4px}
 .fil:has([data-set]){flex-wrap:wrap;overflow:visible;margin:10px 0 0;padding:0}.fil [data-set]{flex:0 1 auto;text-align:left}
+.nb.rd .ft>.m:first-child:before{content:none}.nb.rd .k:after{content:". Read";font-weight:400}
+@media(min-width:1140px){.fg:has(.al){display:block}.fg:has(.al) .bf{border-left:0;padding-left:0;margin:44px 0 0}.fg:has(.al) .bf .sh{border-top:2px solid var(--ink);padding-top:12px}.ss.al,.fg:has(.al) #bs{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;align-items:start}.fg:has(.al) #bs .nb:nth-child(-n+3){border-top:0}}
