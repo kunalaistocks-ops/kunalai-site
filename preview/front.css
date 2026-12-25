@@ -56,3 +56,4 @@ dialog{border:0;padding:0;color:var(--body);background:#fff;width:100%;max-width
 @media(min-width:760px){.nc.dc{margin-top:18px;align-self:start}}
 @media(min-width:1000px){.nc.ld .lv{display:block;font-size:16.5px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.lv b{color:var(--ink)}}
 .two>*,.sg2>*,.tps>*,.fg>*,.ss>*{min-width:0}footer .ln{display:flex;flex-wrap:wrap;gap:4px 26px;margin:14px 0 18px}footer .ln a{font-weight:600;font-size:16px;padding:9px 0;text-decoration:none}footer .ln a:hover{text-decoration:underline}.mh .si{margin-right:4px}
+.fil:has([data-set]){flex-wrap:wrap;overflow:visible;margin:10px 0 0;padding:0}.fil [data-set]{flex:0 1 auto;text-align:left}

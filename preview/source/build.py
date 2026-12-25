@@ -82,6 +82,7 @@ P['about']=("About Kunal Mukherjee","Kunal Mukherjee is a Human + AI strategist 
 IX=front.add(P,E,S,ISS,T,EV,panel,by,news,x,ROLES,SUB,LI,day)
 import pages2;pages2.add(P,REPO,H,x,by,news,S,E)
 front.rest(P,IX)
+for n in('learn-work','learn-life'):t=P[n];P[n]=(t[0],t[1],t[2].replace('₹3 lakh','₹300,000').replace('exactly what you typed: &quot;{goal}&quot;','exactly what you typed above'),t[3])
 OUT.mkdir(parents=True,exist_ok=True)
 for f in('pro.css','front.css','pro.js','front.js','roles.js','kunal-bw.jpg'):
     if OUT.resolve()!=H:shutil.copy(H/f,OUT/f)
