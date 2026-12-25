@@ -57,3 +57,4 @@ footer{margin-top:clamp(56px,7vw,96px);border-top:2px solid var(--ink);padding:2
 @media(min-width:1000px){.br{grid-template-columns:repeat(4,1fr);margin-top:44px;border-top:1px solid var(--line)}.br div{border:0}.lead .an{height:100%;display:flex;flex-direction:column;justify-content:center}}
 .tw2 h3 a{color:inherit;text-decoration:none}.tw2 h3 a:hover,.as h3 a:hover{text-decoration:underline;text-decoration-thickness:2px}.as h3 a{color:inherit;text-decoration:none}
 .pr .srcs{font:400 15.5px/1.5 var(--sa);color:var(--mute)}@media(max-width:699px){.tag span{display:none}}
+.ev .cols span{min-height:2.6em}
