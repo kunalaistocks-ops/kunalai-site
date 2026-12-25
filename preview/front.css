@@ -59,3 +59,5 @@ dialog{border:0;padding:0;color:var(--body);background:#fff;width:100%;max-width
 .fil:has([data-set]){flex-wrap:wrap;overflow:visible;margin:10px 0 0;padding:0}.fil [data-set]{flex:0 1 auto;text-align:left}
 .nb.rd .ft>.m:first-child:before{content:none}.nb.rd .k:after{content:". Read";font-weight:400}
 @media(min-width:1140px){.fg:has(.al){display:block}.fg:has(.al) .bf{border-left:0;padding-left:0;margin:44px 0 0}.fg:has(.al) .bf .sh{border-top:2px solid var(--ink);padding-top:12px}.ss.al,.fg:has(.al) #bs{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;align-items:start}.fg:has(.al) #bs .nb:nth-child(-n+3){border-top:0}}
+.o3{clear:both}.jump a{flex:none;white-space:nowrap}
+@media(min-width:1000px){.two.b:has(#ys)>div:first-child{position:sticky;top:76px;align-self:start}}
