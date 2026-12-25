@@ -59,3 +59,5 @@ footer{margin-top:clamp(56px,7vw,96px);border-top:2px solid var(--ink);padding:2
 .pr .srcs{font:400 15.5px/1.5 var(--sa);color:var(--mute)}@media(max-width:699px){.tag span{display:none}}
 .ev .cols span{min-height:2.6em}
 @media(min-width:1000px){.lead .ev{justify-content:space-between}.lead .ev .bar{margin:12px 0}.lead .an{justify-content:flex-start}.lead .an .by{margin-top:auto;padding-top:20px}}
+@media(max-width:999px){nav .dt{display:none}}
+@media(min-width:700px) and (max-width:999px){.cards.t{grid-template-columns:repeat(3,1fr);gap:24px}.cards.t h3{font-size:20px}.th{padding:16px}.th .sl b{font-size:17px}}
