@@ -1,6 +1,6 @@
 // kunalai.in professional edition, v2.0, 25 December 2026. Plain script, no library.
 {const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-if($('#role'))rolePick(0,()=>{const r=ROLES[+$('#role').value];$('#verdict').textContent='Assessment: '+r[1].toLowerCase()+'. AI exposure '+r[2]+' out of 5.'});
+if($('#role'))rolePick(0,()=>{const r=ROLES[+$('#role').value];$('#verdict').textContent='Assessment: '+r[1].toLowerCase()+'. AI exposure '+r[2]+' of 5.'});
 const c=$('nav [aria-current]');if(c)c.parentNode.scrollLeft=c.offsetLeft-c.parentNode.offsetLeft-24;
 const f=$$('[data-f]');f.forEach(b=>b.addEventListener('click',()=>{f.forEach(x=>x.setAttribute('aria-pressed',x===b));let n=0;$$('[data-t]').forEach(s=>{const y=b.dataset.f==='all'||s.dataset.t.split(' ').includes(b.dataset.f);s.hidden=!y;n+=y});$('#count').textContent=n+(n===1?' story':' stories')}));
 $$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const t=$(b.dataset.copy),k=b.textContent;try{await navigator.clipboard.writeText(t.textContent);b.textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents(t);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected. Now copy it'}setTimeout(()=>b.textContent=k,2200)}));
