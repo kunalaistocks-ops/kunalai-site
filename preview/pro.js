@@ -1,0 +1,9 @@
+// kunalai.in professional edition, v2.0, 25 December 2026. Plain script, no library.
+{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+if($('#role'))rolePick(0);
+const f=$$('[data-f]');f.forEach(b=>b.addEventListener('click',()=>{f.forEach(x=>x.setAttribute('aria-pressed',x===b));let n=0;$$('[data-t]').forEach(s=>{const y=b.dataset.f==='all'||s.dataset.t.split(' ').includes(b.dataset.f);s.hidden=!y;n+=y});$('#count').textContent=n+(n===1?' story':' stories')}));
+$$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const t=$(b.dataset.copy),k=b.textContent;try{await navigator.clipboard.writeText(t.textContent);b.textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents(t);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected. Now copy it'}setTimeout(()=>b.textContent=k,2200)}));
+const h=$('#hl');if(h){const Z=['Hand it off','Team up with AI','Hold it yourself'],S=['AI does the task. A person spot-checks it.','AI drafts. A person challenges, edits and approves.','AI may inform the work. A person decides.'];
+const go=()=>{const v=$$('input:checked',h).map(x=>+x.value),t=v.reduce((a,b)=>a+b,0),d=v.length===5,z=t<4?0:t<7?1:2,n=$('#task').value.trim();$$('.mt i').forEach((e,i)=>e.classList.toggle('on',d&&i===z));$('#tot').textContent=d?'Score: '+t+' out of 10':v.length+' of 5 answered';$('#zone').textContent=d?Z[z]:'Your result';$('#say').textContent=d?(n?n+'. ':'')+S[z]:'Answer the five questions to see where the task belongs.'};
+h.addEventListener('input',go);h.addEventListener('submit',e=>e.preventDefault());$('[data-ex]').addEventListener('click',e=>{const[n,...s]=e.currentTarget.dataset.ex.split('|');$('#task').value=n;s.forEach((v,i)=>{h.elements['f'+i][+v].checked=true});go()});go()}
+}

@@ -1,12 +1,10 @@
-# Preview of the AI-news-first kunalai.in (v1.1, 25 December 2026)
+# kunalai.in preview, professional edition
 
-This folder is a preview. Nothing here is on the live site, and every page is marked noindex.
+Version 2.0, 25 December 2026. Private preview branch. Nothing here is live; every page is marked noindex.
 
-- `index.html` shows the three homepages side by side.
-- `site/a`, `site/b` and `site/c` are the same seven pages in three looks: One story, Marked up (recommended) and Your window.
-- `site/edition.json` holds the day's stories: what happened, why it matters, how it affects you, what to do, and sources. This is the only file that changes daily.
-- `site/build.py` turns that file into the pages. Run `python3 preview/site/build.py preview/site` from the top of the repo.
-- `site/site.css` holds the three looks as one set of colours and fonts each. Dropping a look means deleting its block.
-- `qa.html` is a test sheet that shows several pages side by side at one width.
-
-The notes in Kunal's voice are drafts for Kunal to edit.
+- `index.html` is the new homepage. Every other page is one click away.
+- `earlier.html` and `site/` hold the three earlier designs, kept for reference.
+- `source/` holds the builder. `python3 preview/source/build.py preview .` rebuilds every page.
+- A new day needs a new `source/edition.json`. Newsletter issues, the term and the prompt are read from the live site's own files.
+- Every figure in a panel comes from a source linked on the same page.
+- `qa.html?p=../index,../today&w=375` shows pages side by side at phone width.

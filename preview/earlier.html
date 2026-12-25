@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en-IN"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three homepages for kunalai.in</title>
+<meta name="claude:search" content="Three clickable homepage concepts for an editorial AI news site, side by side. A bar at the top switches between a one-story swipe page, a news page marked up in red pen, and an illustrated apartment building where the reader picks a window. Concept review, website mock-up, design options.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;font:400 17px/1.5 Lato,Arial,sans-serif;color:#1D2530;background:#fff;display:flex;flex-direction:column}
+.bar{display:grid;grid-template-columns:repeat(4,1fr);background:#1D2530;flex:none}
+.bar a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;line-height:1.15;min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px}
+.bar a[aria-current=page]{background:#fff;color:#1D2530}
+:focus-visible{outline:3px solid #F6B12C;outline-offset:-3px}
+iframe{border:0;flex:1;width:100%;display:block;background:#fff}
+main{flex:1;overflow:auto;padding:24px 16px 48px}[hidden]{display:none!important}
+.in{max-width:1120px;margin:0 auto}h1{font-size:clamp(30px,6vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px;font-weight:900}
+.in>p{margin:0 0 22px;max-width:40em}
+.c{display:grid;gap:16px}.c a{display:flex;flex-direction:column;padding:22px 20px;text-decoration:none;color:#fff;border-radius:6px;min-height:220px}
+.c h2{margin:0 0 6px;font-size:29px;line-height:1.08;font-weight:900;letter-spacing:-.015em}.c p{margin:0 0 12px}.c b{margin-top:auto;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.a1{background:#F6B12C;color:#171411!important}.a2{background:#173b29}.a3{background:#1F4E9E}
+.ft{font-size:15px;color:#4A5563;margin-top:24px!important}
+@media(min-width:800px){.bar{display:flex;justify-content:center}.bar a{padding:0 26px;font-size:16px}.c{grid-template-columns:repeat(3,1fr)}.c a{min-height:330px;padding:28px 26px}main{padding-top:48px}}
+</style></head><body>
+<nav class="bar" aria-label="Concepts"><a href="#compare">Compare</a><a href="#one-story">A. One story</a><a href="#marked-up">B. Marked up</a><a href="#your-window">C. Your window</a></nav>
+<main id="cmp"><div class="in"><h1>Three homepages for kunalai.in</h1><p>All three put AI news and what it changes for people first. They differ in how a reader takes it in. Each one opens as a small working site, so tap through the pages.</p>
+<div class="c"><a class="a1" href="#one-story"><h2>A. One story</h2><p>One big story a day. Swipe through your four questions, one per screen.</p><p>Closest to your carousels and Reels.</p><b>Open A</b></a><a class="a2" href="#marked-up"><h2>B. Marked up</h2><p>The news in plain print, with your notes on top in red pen. Switch the notes off to see the difference you make.</p><p>My pick. You are the reason to visit.</p><b>Open B</b></a><a class="a3" href="#your-window"><h2>C. Your window</h2><p>A Mumbai building with four homes. Pick yours, and the same news is rewritten for you.</p><p>The most personal for the reader, and the most writing.</p><b>Open C</b></a></div>
+<p class="ft">Version 1.1, 25 December 2026. Design drafts. Nothing here is on the live site. Lines in Kunal's voice are drafts for Kunal to edit.</p></div></main>
+<script>{const m=document.getElementById('cmp'),v=['one-story','marked-up','your-window'],fr={};
+const go=()=>{const h=location.hash.slice(1),k=v.includes(h)?h:'compare';m.hidden=k!=='compare';for(const x in fr)fr[x].hidden=x!==k;
+if(k!=='compare'&&!fr[k]){const f=document.createElement('iframe');f.name='hub';f.src='site/'+{'one-story':'a','marked-up':'b','your-window':'c'}[k]+'/home.html';f.title=k.replace('-',' ');document.body.append(f);fr[k]=f}
+document.querySelectorAll('.bar a').forEach(a=>a.getAttribute('href')==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};addEventListener('hashchange',go);go()}</script></body></html>
