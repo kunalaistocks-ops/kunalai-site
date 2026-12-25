@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en-IN"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>kunalai.in concept C: Your window</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1D2530;--sky:#BFE3EE;--wall:#F2A48F;--wall2:#E08A74;--trim:#FFF4DF;--c:#1F4E9E;--ct:#E3ECFA}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:14px}
+body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.55 Mukta,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font:700 30px/1.08 "Baloo 2",Arial,sans-serif;letter-spacing:-.012em;text-wrap:balance}p{margin:0}a{color:inherit}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.top{background:var(--sky);position:relative;overflow:hidden}
+header{display:flex;align-items:center;height:58px;gap:14px}
+.brand{font:800 25px/1 "Baloo 2",Arial;letter-spacing:-.03em;text-decoration:none;margin-right:auto;min-height:44px;display:inline-flex;align-items:center}.brand b{color:#C2334A}
+nav{display:flex;gap:18px}nav a{font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}nav .d{display:none}
+h1{font-size:clamp(33px,9vw,62px);line-height:1;font-weight:800}
+.sub{font-size:18px;line-height:1.4;margin-top:8px;max-width:32em}
+/* building */
+.bld{max-width:460px;margin:12px auto 0;position:relative}
+.roof{display:block;width:100%;height:auto;margin-bottom:-1px}
+.wall{background:var(--wall);border-left:7px solid var(--wall2);border-right:7px solid var(--wall2);padding:10px 12px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.w{border:0;background:none;padding:0;cursor:pointer;font:700 17px/1.1 "Baloo 2",Arial;color:var(--ink);text-align:center;display:block;position:relative}
+.w svg{display:block;width:100%;height:auto;border-radius:3px}
+.w .nm{display:inline-block;padding:5px 12px 3px;border-radius:15px;margin:4px 0 6px;background:none}
+.w[aria-pressed=true] .nm{background:var(--ink);color:#fff}
+.w .shade{transition:transform .5s cubic-bezier(.3,.8,.3,1)}
+.w[aria-pressed=true] .shade{transform:translateY(-72px)}
+.w .lit{fill:#8FB4BE;transition:fill .4s}.w[aria-pressed=true] .lit{fill:#FFD66B}
+.st{height:16px;background:#8A8F96;border-top:4px solid #6E737B}
+/* stories */
+.for{background:var(--ct);transition:background .35s;padding:26px 0 40px}
+.for h2{color:var(--c);font-size:clamp(32px,8.4vw,50px);font-weight:800}
+.for .in{margin-top:4px}
+.cards{display:grid;gap:14px;margin-top:18px}
+.s{background:#fff;border-radius:16px 16px 16px 3px;padding:18px 18px 16px}
+.s .you{font:700 25px/1.16 "Baloo 2",Arial;color:var(--c)}
+.s dl{margin:12px 0 0;display:grid;gap:9px}
+.s dt{font-weight:700;font-size:16px;line-height:1.3}.s dd{margin:0;line-height:1.45}
+.s .do{background:var(--c);color:#fff;border-radius:10px;padding:11px 14px;margin-top:3px}
+.s .do dt{color:#fff}
+.s small{display:block;font-size:14px;color:#4A5563;margin-top:10px;line-height:1.4}
+.flip{animation:fl .38s ease-out both}@keyframes fl{from{opacity:.1;transform:translateY(9px)}}
+.dock{position:sticky;bottom:10px;z-index:5;display:flex;gap:4px;background:var(--ink);border-radius:30px;padding:5px;width:max-content;max-width:100%;margin:18px auto 0}
+.dock button{font:600 15px/1 Mukta,Arial;color:#fff;background:none;border:0;border-radius:24px;min-height:46px;padding:0 12px;cursor:pointer;white-space:nowrap}
+.dock button[aria-pressed=true]{background:#FFD66B;color:var(--ink)}
+.dock :focus-visible{outline-color:#fff;outline-offset:-4px}
+.lb{background:#FFD66B;padding:36px 0 40px}.lb .wrap{display:grid;gap:14px;align-items:center}.lb svg{width:104px}.lb h2{font-size:clamp(34px,8.6vw,50px);font-weight:800}.lb p{margin-top:6px;max-width:30em}.bt{display:flex;flex-wrap:wrap;gap:10px}.btn.o{background:none;color:var(--ink);border:2px solid var(--ink)}
+.off{padding:46px 0 52px}.off h2{font-size:clamp(34px,8.6vw,54px);font-weight:800}
+.rp{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-weight:600;margin:18px 0 14px}.rp select{font:600 18px Mukta,Arial,sans-serif;min-height:48px;padding:6px 12px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);max-width:100%}.rp strong{background:var(--ink);color:#fff;border-radius:20px;padding:8px 14px;line-height:1.1}
+.tri{display:grid;gap:12px}.tri div{background:#ECEFF3;border-radius:16px;padding:18px}.tri .hu{background:#FFD66B}.tri h3{font-size:24px;margin-bottom:4px}
+.more{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-top:20px}.more a:not(.btn){display:inline-flex;min-height:44px;align-items:center;font-weight:600}
+/* notice board */
+.nb{background:#21523F;padding:46px 0 54px}
+.nb h2{color:#fff;font-size:clamp(34px,8vw,54px);font-weight:800}
+.nb .wrap>p{color:#E2EFE8;margin-top:4px}
+.pins{display:grid;gap:22px;margin-top:24px}
+.pin{background:#FFF9EA;padding:24px 18px 18px;position:relative;text-decoration:none;display:block;border-radius:2px}
+.pin:nth-child(2){background:#FFE39A}.pin:nth-child(3){background:#DCEBFF}.pin:nth-child(4){background:#FFD9CF}
+.pin:before{content:"";position:absolute;top:-8px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#C2334A;box-shadow:inset -3px -3px 0 rgba(0,0,0,.22)}
+.pin h3{font-size:25px}.pin p{margin:6px 0 10px;line-height:1.42}.pin b{text-decoration:underline;text-underline-offset:4px}
+.nb :focus-visible{outline-color:#FFD66B}
+.kn{padding:46px 0 50px}.kn .wrap{display:grid;gap:18px;align-items:center}.kn img{justify-self:start;object-fit:cover;width:92px;height:92px;border-radius:50%}
+.kn h2{font-size:clamp(30px,7vw,46px);font-weight:800}.kn p{max-width:38em;margin-top:8px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:25px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700}
+footer{border-top:2px solid var(--ink);padding:14px 0 30px;font-size:16px}footer .wrap{display:flex;flex-wrap:wrap;gap:0 22px}footer a{min-height:44px;display:inline-flex;align-items:center}footer p{flex-basis:100%;font-size:15px;line-height:1.5;color:#4A5563}
+@media(min-width:900px){
+ header{height:80px}.brand{font-size:30px}nav{gap:26px}nav .d{display:inline-flex}nav .m{display:none}
+ .top .wrap.g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:50px;align-items:end}
+ .txt{align-self:center;padding-bottom:40px}h1{font-size:clamp(54px,6vw,84px)}.sub{font-size:21px;margin-top:18px}
+ .bld{max-width:600px;margin:0 0 0 auto;width:100%}
+ .wall{gap:14px 26px;padding:16px 26px 0}.w .nm{font-size:20px}
+ .for{padding:46px 0 56px}.cards{grid-template-columns:repeat(3,1fr);gap:20px}.s{display:flex;flex-direction:column;padding:24px 24px 20px}.s .you{font-size:29px}.s dl{flex:1;align-content:space-between}
+ .dock button{font-size:17px;padding:0 20px}
+ .pins{grid-template-columns:repeat(4,1fr);gap:22px}.pin:nth-child(odd){transform:rotate(-1deg)}.pin:nth-child(even){transform:rotate(1.1deg)}
+ .kn .wrap{grid-template-columns:120px 1fr;gap:34px}.kn img{justify-self:start;object-fit:cover;width:120px;height:120px}.nb,.kn,.off{padding:72px 0}.lb .wrap{grid-template-columns:150px 1fr auto;gap:34px}.lb svg{width:150px}.tri{grid-template-columns:repeat(3,1fr);gap:18px}.tri div{padding:24px}.tri h3{font-size:29px}.tri p{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<div class="top"><div class="wrap"><header><a class="brand" id="top" href="#top">kunalai<b>.</b>in</a><nav aria-label="Main"><a class="d" href="#for">Today in AI</a><a class="d" href="#work">Future of work</a><a class="d" href="#letter">Newsletter</a><a class="d" href="#board">Tools</a><a class="d" href="https://kunalai.in/about/" target="_blank" rel="noopener">About</a><a class="m" href="#for">Today</a><a class="m" href="#letter">Newsletter</a></nav></header></div>
+<div class="wrap g"><div class="txt"><h1>Same AI news. Which window is yours?</h1><p class="sub">Tap a home. The news stays the same. What it means for you doesn't.</p></div>
+<div class="bld"><svg class="roof" viewBox="0 0 460 74" aria-hidden="true">
+<g><path d="M66 74V44M106 74V44" stroke="#4A5563" stroke-width="5"/><rect x="56" y="10" width="60" height="38" rx="5" fill="#1D2530"/><path d="M56 22H116M56 34H116" stroke="#43505F" stroke-width="3"/><rect x="74" y="4" width="24" height="8" rx="3" fill="#1D2530"/></g>
+<path d="M190 74V30M330 74V30" stroke="#4A5563" stroke-width="4"/><path d="M190 34Q260 46 330 34" fill="none" stroke="#4A5563" stroke-width="2"/><path d="M206 37h26v26h-26z" fill="#C2334A"/><path d="M244 39h20l8 7-6 6v14h-24V52l-6-6z" fill="#fff"/><path d="M286 38h24v30h-9V50h-6v18h-9z" fill="#1F4E9E"/>
+<path d="M392 74V20M378 26H408M382 35H404" stroke="#4A5563" stroke-width="4"/><rect x="0" y="66" width="460" height="8" fill="#FFF4DF"/></svg>
+<div class="wall" id="wall" role="group" aria-label="Choose whose window you are looking through"></div><div class="st"></div></div></div></div>
+<main>
+<section class="for" id="for"><div class="wrap"><div aria-live="polite"><h2 id="who"></h2><p class="in" id="intro"></p><div class="cards" id="cards"></div></div><div class="dock" id="dock" role="group" aria-label="Change window"></div></div></section>
+<section class="lb" id="letter"><div class="wrap"><svg viewBox="0 0 150 130" aria-hidden="true"><rect x="8" y="24" width="134" height="98" rx="8" fill="#C2334A"/><rect x="26" y="44" width="98" height="13" rx="6" fill="#5F1220"/><path d="M34 50V4H116V50Z" fill="#fff"/><path d="M34 4L75 34L116 4" fill="none" stroke="#1D2530" stroke-width="3"/><path d="M26 50h98" stroke="#5F1220" stroke-width="13" stroke-linecap="round"/><circle cx="75" cy="90" r="7" fill="#FFD66B"/></svg><div><h2>In your letterbox, every Saturday</h2><p>What the AI!? is my free newsletter. The week's AI news, and what it changes at your place.</p></div><div class="bt"><a class="btn" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7396425243105329152" target="_blank" rel="noopener">Get it on LinkedIn</a><a class="btn o" href="https://vadersasaint.substack.com" target="_blank" rel="noopener">Get it by email</a></div></div></section>
+<section class="off" id="work"><div class="wrap"><h2>And at the office?</h2><p>Most jobs won't disappear, but almost every job will change shape.</p>
+<div class="rp"><label for="role">Your job</label><select id="role"></select><strong id="verdict"></strong></div>
+<div class="tri"><div><h3>AI will absorb</h3><p id="absorb"></p></div><div class="hu"><h3>Stays human</h3><p id="stays"></p></div><div><h3>Your next skill</h3><p id="skill"></p></div></div>
+<p class="more"><a class="btn" href="https://kunalai.in/jobs/#score" target="_blank" rel="noopener">Score my own job in 2 minutes</a><a href="https://kunalai.in/check/" target="_blank" rel="noopener">Score my team's work with The Human Line</a></p></div></section>
+<section class="nb" id="board"><div class="wrap"><h2>Notice board</h2><p>Free tools, no sign-up.</p><div class="pins">
+<a class="pin" href="https://kunalai.in/work-wrapped/" target="_blank" rel="noopener"><h3>Work Wrapped</h3><p>Your year at work in six lines, before your appraisal.</p><b>Wrap my year</b></a>
+<a class="pin" href="https://kunalai.in/family-cookbook/" target="_blank" rel="noopener"><h3>Andaaz Se</h3><p>Your mother's recipe, written down from a voice note.</p><b>Save a recipe</b></a>
+<a class="pin" href="https://kunalai.in/today/" target="_blank" rel="noopener"><h3>All of today's AI news</h3><p>Eight headlines, one word to learn and a quick quiz.</p><b>Read today's edition</b></a>
+<a class="pin" href="https://kunalai.in/learn/price-of-laziness/" target="_blank" rel="noopener"><h3>The Price of Laziness</h3><p>What quick commerce habits really cost you.</p><b>Do the sums</b></a></div></div></section>
+<section class="kn" id="kunal"><div class="wrap"><img src="kunal.jpg" width="120" height="120" alt="Kunal Mukherjee"><div><h2>The neighbour who reads the AI news.</h2><p>I'm Kunal Mukherjee, in Mumbai. I spent 20+ years in media, brands and technology. Now I read what's new in AI and tell you what it changes at your place.</p></div></div></section>
+</main>
+<footer><div class="wrap"><a href="https://kunalai.in/built/" target="_blank" rel="noopener">All tools</a><a href="https://kunalai.in/explore.html" target="_blank" rel="noopener">Prompts</a><a href="https://kunalai.in/human-line/" target="_blank" rel="noopener">The Human Line</a><a href="https://kunalai.in/about/" target="_blank" rel="noopener">About</a><a href="https://kunalai.in/privacy.html" target="_blank" rel="noopener">Privacy</a><p>Concept C, v1.0, 25 December 2026. A design draft. The people are illustrations. Facts link to their source. "And at the office?" uses the live page's own words. The advice and the lines in Kunal's voice are drafts for Kunal to edit.</p></div></footer>
+<script src="roles.js"></script>
+<script>{rolePick(0);
+const P=[
+{k:'manager',n:'The manager',s:'Manager',c:'#1F4E9E',ct:'#E3ECFA',h:"If you run a team",i:"Three stories today. Start with the one about your own CV."},
+{k:'shop',n:'The shop owner',s:'Shop owner',c:'#1D6B45',ct:'#E2F1E8',h:"If you run a business",i:"Three stories today. The first could bring you a customer."},
+{k:'parent',n:'The parent',s:'Parent',c:'#9C2A66',ct:'#FAE6F0',h:"If you're raising children",i:"Three stories today. One could change what you spend."},
+{k:'fresher',n:'The first-jobber',s:'First job',c:'#A5420F',ct:'#FDEBDD',h:"If you're just starting out",i:"Three stories today. Start with the good news."}];
+const N={
+shop:{w:"In India, 39% of urban online shoppers used AI while buying something in the past year. In 71% of those trips, a brand they hadn't considered turned up.",y:"Shoppers are asking an AI before they ask a search box or a salesperson.",s:["CII and BCG, Business Standard, 10 December","https://www.business-standard.com/amp/industry/news/ai-assisted-shopping-journey-new-brand-discovery-india-cii-bcg-report-126121000395_1.html"]},
+phone:{w:"More than 20 phone models got costlier in India this month. IDC expects the average phone to cost 16.5% more worldwide in 2027.",y:"AI data centres and phones need the same memory chips, and there aren't enough.",s:["Gizbot, 18 December, and IDC, 2 December","https://www.idc.com/resource-center/blog/smartphones-and-pcs-forecast-to-drop-by-double-digits-in-2027/"]},
+job:{w:"White-collar hiring in India rose 5% this year. Outsourcing rose 11%, IT stayed flat and education fell 7%.",y:"The jobs people expected AI to take first are growing. The report doesn't say why.",s:["Naukri, Business Standard, 16 December","https://www.business-standard.com/amp/india-news/ai-roles-non-it-sectors-drive-white-collar-hiring-growth-in-2026-report-126121600557_1.html"]}};
+const Y={
+manager:[['job',"The job ads are asking the boss, not the trainee.","In software firms' ads, 33% of roles for 15+ years want AI skills. For juniors it's 24%. (foundit)","Put one real task you did with AI on your CV. One is enough."],['shop',"A customer may meet your brand inside an AI's answer.","If the AI doesn't know you, you're not on the list.","Ask two AI tools to recommend something in your category. Note who gets named."],['phone',"Next year's new phones for the team will cost more.","A budget made on this year's prices may fall short.","List which phones truly need replacing. Get those quotes in January."]],
+shop:[['shop',"A small name now gets a chance against a big one.","AI is showing shoppers brands they weren't looking for. That can be you.","Write one plain page: what you sell, prices, area, hours. AI can only repeat what it can read."],['phone',"The phone at your billing counter is worth looking after.","Replacing it next year could cost more than fixing it now.","Back it up tonight. Then ask the price of a new battery."],['job',"You're competing for good people again.","Hiring is up, so your best person has choices too.","Give the dull paperwork to AI. Keep the talk with your team for yourself."]],
+parent:[['phone',"Your child's first phone just got costlier.","Waiting for prices to fall may not help before late 2028.","Pass down an old phone with a new battery. Decide the rules before you hand it over."],['job',"Don't choose a career off one year's chart.","Teaching jobs fell this year and insurance jobs rose. Next year may flip.","Find one person who does the job your child likes. Let your child ask the questions."],['shop',"The AI helping you shop also decides what you see first.","That goes for school bags as much as phones.","Ask it for three options, and one reason to say no to each."]],
+fresher:[['job',"Hiring of freshers grew 8% this year.","That's better than last year's 6%. The door is open.","Read five ads for the job you want. Write down the skills that repeat."],['phone',"A costlier phone on EMI is costlier for longer.","Your first salary has better things to do.","Run it through the Buffett Check before you sign."],['shop',"AI can find you a brand you've never heard of.","Good for your wallet, if you check before you pay.","Set your budget first. Then ask which option is easiest to repair."]]};
+const grill='<g stroke="#FFF4DF" stroke-width="4" fill="none"><path d="M6 122H154M6 146H154M20 122v24M40 122v24M60 122v24M80 122v24M100 122v24M120 122v24M140 122v24"/></g>';
+const eye=(x,y)=>`<g fill="#1D2530"><circle cx="${x-7}" cy="${y}" r="2"/><circle cx="${x+7}" cy="${y}" r="2"/></g><path d="M${x-5} ${y+8}q5 4 10 0" fill="none" stroke="#1D2530" stroke-width="2" stroke-linecap="round"/>`;
+const A={
+manager:`<path d="M44 150V112Q46 92 80 92T116 112V150Z" fill="#1F4E9E"/><path d="M72 92L80 104L88 92Z" fill="#fff"/><rect x="73" y="78" width="14" height="18" fill="#B9784F"/><ellipse cx="80" cy="66" rx="20" ry="23" fill="#C98A5F"/><path d="M59 64Q56 40 80 39Q105 40 101 66Q96 54 86 53Q68 55 61 54Z" fill="#241A17"/>${eye(80,67)}<g stroke="#1D2530" stroke-width="2" fill="none"><circle cx="73" cy="67" r="6.5"/><circle cx="87" cy="67" r="6.5"/></g><path d="M50 104h60l6 32H44z" fill="#3B4654"/><circle cx="80" cy="120" r="4" fill="#fff"/>`,
+shop:`<path d="M42 150V114Q46 94 80 94T118 114V150Z" fill="#1D6B45"/><rect x="73" y="80" width="14" height="18" fill="#8A5636"/><ellipse cx="80" cy="67" rx="21" ry="23" fill="#9E6540"/><path d="M59 62Q58 42 80 42T101 62Q92 52 80 52T59 62Z" fill="#33302E"/>${eye(80,66)}<path d="M69 76Q80 69 91 76Q80 81 69 76Z" fill="#33302E"/><g><path d="M112 78V122M92 84H134" stroke="#8C6A1A" stroke-width="4" stroke-linecap="round"/><path d="M84 104L94 84L104 104ZM122 104L132 84L142 104Z" fill="none" stroke="#8C6A1A" stroke-width="2"/><path d="M82 104H106Q104 113 94 113T82 104ZM120 104H144Q142 113 132 113T120 104Z" fill="#D9A520"/><circle cx="94" cy="99" r="6" fill="#C2334A"/></g>`,
+parent:`<path d="M26 150V112Q30 92 62 92T98 112V150Z" fill="#9C2A66"/><rect x="55" y="78" width="14" height="18" fill="#C08457"/><path d="M38 70Q36 36 62 36T86 70Q90 96 84 104H78V60H46V104H40Q34 94 38 70Z" fill="#1F1715"/><ellipse cx="62" cy="65" rx="19" ry="22" fill="#D29A6C"/><path d="M43 58Q48 44 62 44T81 58Q70 54 62 47Q54 54 43 58Z" fill="#1F1715"/>${eye(62,66)}<circle cx="62" cy="54" r="2.4" fill="#C2334A"/><path d="M94 150V130Q96 116 114 116T134 130V150Z" fill="#F2B632"/><ellipse cx="114" cy="99" rx="16" ry="18" fill="#D29A6C"/><path d="M98 98Q96 78 114 78T130 98Q124 88 114 89T98 98Z" fill="#1F1715"/><circle cx="97" cy="90" r="7" fill="#1F1715"/><circle cx="131" cy="90" r="7" fill="#1F1715"/>${eye(114,100)}`,
+fresher:`<path d="M44 150V114Q48 94 80 94T116 114V150Z" fill="#D9652A"/><path d="M58 97V150M102 97V150" stroke="#7A3513" stroke-width="7"/><rect x="73" y="80" width="14" height="18" fill="#A96F49"/><ellipse cx="80" cy="67" rx="19" ry="22" fill="#BF8459"/><path d="M60 66Q56 34 78 40Q92 28 102 48Q105 58 100 68Q98 54 88 54Q74 60 66 54Q61 58 60 66Z" fill="#201816"/>${eye(80,68)}<path d="M59 70Q57 44 80 42T101 70" fill="none" stroke="#1D2530" stroke-width="4"/><rect x="54" y="62" width="9" height="16" rx="4" fill="#FFD66B"/><rect x="97" y="62" width="9" height="16" rx="4" fill="#FFD66B"/><rect x="106" y="98" width="19" height="33" rx="4" fill="#1D2530"/><rect x="109" y="102" width="13" height="23" fill="#8FE0F2"/>`};
+const $=i=>document.getElementById(i),T=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+const wall=$('wall'),dock=$('dock');
+P.forEach((p,i)=>{const b=T('button','w');b.type='button';b.innerHTML=`<svg viewBox="0 0 160 152" aria-hidden="true"><rect width="160" height="152" fill="#FFF4DF"/><clipPath id="k${i}"><rect x="8" y="8" width="144" height="144"/></clipPath><g clip-path="url(#k${i})"><rect class="lit" x="8" y="8" width="144" height="144"/>${A[p.k]}<path class="shade" d="M8 8H152V34H8Z M8 34H152" fill="${p.c}"/></g><rect x="8" y="8" width="144" height="10" fill="${p.c}"/>${grill}</svg><span class="nm">${p.n}</span>`;b.addEventListener('click',()=>pick(i,true));wall.append(b);
+const d=T('button','',p.s);d.type='button';d.addEventListener('click',()=>pick(i,false));dock.append(d)});
+const pick=(i,go)=>{const p=P[i],r=document.documentElement.style;r.setProperty('--c',p.c);r.setProperty('--ct',p.ct);[wall,dock].forEach(g=>[...g.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i)));
+$('who').textContent=p.h;$('intro').textContent=p.i;
+$('cards').replaceChildren(...Y[p.k].map(([k,you,eff,act],j)=>{const n=N[k],s=T('article','s flip');s.style.animationDelay=j*60+'ms';s.append(T('h3','you',you));const dl=T('dl');[["What happened?",n.w],["Why does it matter?",n.y],["How does it affect you?",eff],["What can you do about it?",act,'do']].forEach(([a,b,c])=>{const w=T('div',c);w.append(T('dt','',a),T('dd','',b));dl.append(w)});const sm=T('small'),l=T('a','',n.s[0]);l.href=n.s[1];l.target='_blank';l.rel='noopener';sm.append('Source: ',l);s.append(dl,sm);return s}));
+if(go&&!matchMedia('(min-width:900px)').matches)$('for').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+pick(0,false);
+}</script></body></html>
