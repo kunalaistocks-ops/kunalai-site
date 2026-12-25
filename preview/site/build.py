@@ -41,7 +41,7 @@ def lead(s,h='h2'):
 <div class="row"><p class="src">{srcs(s)}</p><p class="n"{t(s,3)}><span class="q">What you can do tonight</span><strong>{s['do'][0]}</strong> {s['do'][1]}</p></div>
 <div class="split"><div class="ai"><b>Give this to AI</b>{s['ai']}</div><div class="me"><b>Keep this for yourself</b>{s['me']}</div></div></article>'''
 def story(s):
-    return f'''<details class="sheet story pen" id="{s['id']}" data-t="{' '.join(s['touches'])}"><summary><h3><span class="x">{s['head']}</span></h3><p class="big">{s['note']}</p><span class="more1"><span class="c1">What it means and what to do</span><span class="c0">Close</span></span></summary>
+    return f'''<details class="sheet story pen" id="{s['id']}" data-t="{' '.join(s['touches'])}"><summary><h3>{s['head']}</h3><p class="big">{s['note']}</p><span class="more1"><span class="c1">What it means and what to do</span><span class="c0">Close</span></span></summary>
 <div class="in">{''.join(f'<p>{p}</p>' for p in s['what'])}<div class="row"><p class="n"><span class="q">Why it matters</span>{s['why']}</p><p class="n"><span class="q">How it affects you</span>{s['you']}</p><p class="n"><span class="q">What you can do</span><strong>{s['do'][0]}</strong> {s['do'][1]}</p></div>
 <div class="split"><div class="ai"><b>Give this to AI</b>{s['ai']}</div><div class="me"><b>Keep this for yourself</b>{s['me']}</div></div><p class="src" style="margin-top:14px">{srcs(s)}</p></div></details>'''
 S={s['id']:s for s in E['stories']}
