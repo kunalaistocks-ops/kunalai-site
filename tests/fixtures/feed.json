@@ -1,0 +1,1283 @@
+{
+ "contract_version": "1.0",
+ "generated_at": "2026-01-15T08:00:00+05:30",
+ "edition_date": "2026-01-15",
+ "sample": true,
+ "settings": {
+  "title_line": {
+   "value": "Editor, KunalAI.in"
+  },
+  "disclosure_text": {
+   "value": null
+  }
+ },
+ "daily_one": {
+  "story_id": "KA-2026-0115-01",
+  "event_id": "EV-0899cd856f",
+  "label": "The Daily One",
+  "status": "checked",
+  "section": "Work",
+  "headline": "Example Labs is hiring a training head at up to $405,000. It hints at a school for business leaders.",
+  "deck": "A sample second fact that adds to the headline, at the length a real one would have on this page.",
+  "what_it_changes": "Managers: a sample line that says what changes, at the length of a real one, for a named reader.",
+  "body_blocks": [
+   {
+    "kind": "what_happened",
+    "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.\n\nThis is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.",
+    "source_refs": [
+     1,
+     2
+    ]
+   },
+   {
+    "kind": "why_it_matters",
+    "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.",
+    "source_refs": [
+     1
+    ]
+   },
+   {
+    "kind": "how_it_affects_you",
+    "reader": "Manager",
+    "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.",
+    "source_refs": [
+     2
+    ]
+   },
+   {
+    "kind": "how_it_affects_you",
+    "reader": "Job seeker",
+    "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.",
+    "source_refs": []
+   },
+   {
+    "kind": "what_you_can_do",
+    "text": [
+     "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as ",
+     "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the n",
+     "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so"
+    ],
+    "source_refs": []
+   },
+   {
+    "kind": "give_to_ai",
+    "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.",
+    "source_refs": []
+   },
+   {
+    "kind": "keep_for_yourself",
+    "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about a",
+    "source_refs": []
+   }
+  ],
+  "source_list": [
+   {
+    "publisher": "Example Publisher 1",
+    "title": "Sample headline number 1 about sample-1",
+    "date": "2026-01-15",
+    "url": "https://example.com/sample-1/1"
+   },
+   {
+    "publisher": "Example Publisher 2",
+    "title": "Sample headline number 2 about sample-1",
+    "date": "2026-01-15",
+    "url": "https://example.com/sample-1/2"
+   },
+   {
+    "publisher": "Example Publisher 3",
+    "title": "Sample headline number 3 about sample-1",
+    "date": "2026-01-15",
+    "url": "https://example.com/sample-1/3"
+   },
+   {
+    "publisher": "Example Publisher 4",
+    "title": "Sample headline number 4 about sample-1",
+    "date": "2026-01-15",
+    "url": "https://example.com/sample-1/4"
+   },
+   {
+    "publisher": "Example Publisher 5",
+    "title": "Sample headline number 5 about sample-1",
+    "date": "2026-01-15",
+    "url": "https://example.com/sample-1/5"
+   }
+  ],
+  "published_at": "2026-01-15T08:00:00+05:30",
+  "updated_at": "2026-01-15T18:20:00+05:30",
+  "minutes": 3,
+  "approver": null,
+  "kunals_take": null,
+  "image": null,
+  "unknowns": "Sample line on what the sources do not say."
+ },
+ "stories": [
+  {
+   "story_id": "KA-2026-0115-02",
+   "event_id": "EV-2be9fec91c",
+   "label": "Story",
+   "status": "checked",
+   "section": "Work",
+   "headline": "Sampleland has no official count of jobs lost to AI. Ministry cites 1.35 lakh jobs added last year.",
+   "deck": "A sample second fact that adds to the headline, at the length a real one would have on this page.",
+   "what_it_changes": "Managers: a sample line that says what changes, at the length of a real one, for a named reader.",
+   "body_blocks": [
+    {
+     "kind": "what_happened",
+     "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.\n\nThis is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.",
+     "source_refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "kind": "why_it_matters",
+     "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.",
+     "source_refs": [
+      1
+     ]
+    },
+    {
+     "kind": "how_it_affects_you",
+     "reader": "Manager",
+     "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.",
+     "source_refs": [
+      2
+     ]
+    },
+    {
+     "kind": "how_it_affects_you",
+     "reader": "Job seeker",
+     "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.",
+     "source_refs": []
+    },
+    {
+     "kind": "what_you_can_do",
+     "text": [
+      "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as ",
+      "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the n",
+      "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so"
+     ],
+     "source_refs": []
+    },
+    {
+     "kind": "give_to_ai",
+     "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.",
+     "source_refs": []
+    },
+    {
+     "kind": "keep_for_yourself",
+     "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about a",
+     "source_refs": []
+    }
+   ],
+   "source_list": [
+    {
+     "publisher": "Example Publisher 1",
+     "title": "Sample headline number 1 about sample-2",
+     "date": "2026-01-15",
+     "url": "https://example.com/sample-2/1"
+    },
+    {
+     "publisher": "Example Publisher 2",
+     "title": "Sample headline number 2 about sample-2",
+     "date": "2026-01-15",
+     "url": "https://example.com/sample-2/2"
+    },
+    {
+     "publisher": "Example Publisher 3",
+     "title": "Sample headline number 3 about sample-2",
+     "date": "2026-01-15",
+     "url": "https://example.com/sample-2/3"
+    },
+    {
+     "publisher": "Example Publisher 4",
+     "title": "Sample headline number 4 about sample-2",
+     "date": "2026-01-15",
+     "url": "https://example.com/sample-2/4"
+    }
+   ],
+   "published_at": "2026-01-15T08:00:00+05:30",
+   "updated_at": "2026-01-15T18:20:00+05:30",
+   "minutes": 3,
+   "approver": null,
+   "kunals_take": null,
+   "image": null,
+   "unknowns": "Sample line on what the sources do not say.",
+   "figure": {
+    "title": "A sample comparison of two invented numbers",
+    "rows": [
+     {
+      "label": "First group",
+      "value": 83100,
+      "show": "83,100"
+     },
+     {
+      "label": "Second group",
+      "value": 31921,
+      "show": "31,921"
+     }
+    ],
+    "note": "Source 1."
+   }
+  },
+  {
+   "story_id": "KA-2026-0115-03",
+   "event_id": "EV-7301467130",
+   "label": "Story",
+   "status": "checked",
+   "section": "Work",
+   "headline": "Ministry floats notice and human review when AI influences hiring decisions. Comments due in a month",
+   "deck": "A sample second fact that adds to the headline, at the length a real one would have on this page.",
+   "what_it_changes": "Managers: a sample line that says what changes, at the length of a real one, for a named reader.",
+   "body_blocks": [
+    {
+     "kind": "what_happened",
+     "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.\n\nThis is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.",
+     "source_refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "kind": "why_it_matters",
+     "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.",
+     "source_refs": [
+      1
+     ]
+    },
+    {
+     "kind": "how_it_affects_you",
+     "reader": "Manager",
+     "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.",
+     "source_refs": [
+      2
+     ]
+    },
+    {
+     "kind": "how_it_affects_you",
+     "reader": "Job seeker",
+     "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.",
+     "source_refs": []
+    },
+    {
+     "kind": "what_you_can_do",
+     "text": [
+      "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as ",
+      "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the n",
+      "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so"
+     ],
+     "source_refs": []
+    },
+    {
+     "kind": "give_to_ai",
+     "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.",
+     "source_refs": []
+    },
+    {
+     "kind": "keep_for_yourself",
+     "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about a",
+     "source_refs": []
+    }
+   ],
+   "source_list": [
+    {
+     "publisher": "Example Publisher 1",
+     "title": "Sample headline number 1 about sample-3",
+     "date": "2026-01-15",
+     "url": "https://example.com/sample-3/1"
+    },
+    {
+     "publisher": "Example Publisher 2",
+     "title": "Sample headline number 2 about sample-3",
+     "date": "2026-01-15",
+     "url": "https://example.com/sample-3/2"
+    }
+   ],
+   "published_at": "2026-01-15T08:00:00+05:30",
+   "updated_at": "2026-01-15T18:20:00+05:30",
+   "minutes": 3,
+   "approver": null,
+   "kunals_take": null,
+   "image": null,
+   "unknowns": "Sample line on what the sources do not say."
+  },
+  {
+   "story_id": "KA-2026-0115-04",
+   "event_id": "EV-6e16930f10",
+   "label": "Story",
+   "status": "checked",
+   "section": "Money",
+   "headline": "Placeholder Data files for an IPO of up to Rs 3,000 crore, and none of that money goes to the company",
+   "deck": "A sample second fact that adds to the headline, at the length a real one would have on this page.",
+   "what_it_changes": "Managers: a sample line that says what changes, at the length of a real one, for a named reader.",
+   "body_blocks": [
+    {
+     "kind": "what_happened",
+     "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.\n\nThis is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.",
+     "source_refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "kind": "why_it_matters",
+     "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.",
+     "source_refs": [
+      1
+     ]
+    },
+    {
+     "kind": "how_it_affects_you",
+     "reader": "Manager",
+     "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.",
+     "source_refs": [
+      2
+     ]
+    },
+    {
+     "kind": "how_it_affects_you",
+     "reader": "Job seeker",
+     "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.",
+     "source_refs": []
+    },
+    {
+     "kind": "what_you_can_do",
+     "text": [
+      "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as ",
+      "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the n",
+      "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so"
+     ],
+     "source_refs": []
+    },
+    {
+     "kind": "give_to_ai",
+     "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.",
+     "source_refs": []
+    },
+    {
+     "kind": "keep_for_yourself",
+     "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about a",
+     "source_refs": []
+    }
+   ],
+   "source_list": [
+    {
+     "publisher": "Example Publisher 1",
+     "title": "Sample headline number 1 about sample-4",
+     "date": "2026-01-15",
+     "url": "https://example.com/sample-4/1"
+    },
+    {
+     "publisher": "Example Publisher 2",
+     "title": "Sample headline number 2 about sample-4",
+     "date": "2026-01-15",
+     "url": "https://example.com/sample-4/2"
+    },
+    {
+     "publisher": "Example Publisher 3",
+     "title": "Sample headline number 3 about sample-4",
+     "date": "2026-01-15",
+     "url": "https://example.com/sample-4/3"
+    }
+   ],
+   "published_at": "2026-01-15T08:00:00+05:30",
+   "updated_at": "2026-01-15T18:20:00+05:30",
+   "minutes": 3,
+   "approver": null,
+   "kunals_take": null,
+   "image": null,
+   "unknowns": "Sample line on what the sources do not say."
+  },
+  {
+   "story_id": "KA-2026-0115-05",
+   "event_id": "EV-d069ad2efe",
+   "label": "Story",
+   "status": "checked",
+   "section": "Business",
+   "headline": "Four example banks seek more cyber insurance as AI attacks rise, says a sample report from this week",
+   "deck": "A sample second fact that adds to the headline, at the length a real one would have on this page.",
+   "what_it_changes": "Managers: a sample line that says what changes, at the length of a real one, for a named reader.",
+   "body_blocks": [
+    {
+     "kind": "what_happened",
+     "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.\n\nThis is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.",
+     "source_refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "kind": "why_it_matters",
+     "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.",
+     "source_refs": [
+      1
+     ]
+    },
+    {
+     "kind": "how_it_affects_you",
+     "reader": "Manager",
+     "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.",
+     "source_refs": [
+      2
+     ]
+    },
+    {
+     "kind": "how_it_affects_you",
+     "reader": "Job seeker",
+     "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.",
+     "source_refs": []
+    },
+    {
+     "kind": "what_you_can_do",
+     "text": [
+      "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as ",
+      "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the n",
+      "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so"
+     ],
+     "source_refs": []
+    },
+    {
+     "kind": "give_to_ai",
+     "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.",
+     "source_refs": []
+    },
+    {
+     "kind": "keep_for_yourself",
+     "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about a",
+     "source_refs": []
+    }
+   ],
+   "source_list": [
+    {
+     "publisher": "Example Publisher 1",
+     "title": "Sample headline number 1 about sample-5",
+     "date": "2026-01-15",
+     "url": "https://example.com/sample-5/1"
+    },
+    {
+     "publisher": "Example Publisher 2",
+     "title": "Sample headline number 2 about sample-5",
+     "date": "2026-01-15",
+     "url": "https://example.com/sample-5/2"
+    },
+    {
+     "publisher": "Example Publisher 3",
+     "title": "Sample headline number 3 about sample-5",
+     "date": "2026-01-15",
+     "url": "https://example.com/sample-5/3"
+    },
+    {
+     "publisher": "Example Publisher 4",
+     "title": "Sample headline number 4 about sample-5",
+     "date": "2026-01-15",
+     "url": "https://example.com/sample-5/4"
+    }
+   ],
+   "published_at": "2026-01-15T08:00:00+05:30",
+   "updated_at": "2026-01-15T18:20:00+05:30",
+   "minutes": 3,
+   "approver": null,
+   "kunals_take": null,
+   "image": null,
+   "unknowns": "Sample line on what the sources do not say."
+  },
+  {
+   "story_id": "KA-2026-0115-06",
+   "event_id": "EV-78dddd3d59",
+   "label": "Story",
+   "status": "checked",
+   "section": "Life and family",
+   "headline": "Schools will need more maths teachers, two professors argue. Fixing the training takes 5 to 10 years",
+   "deck": "A sample second fact that adds to the headline, at the length a real one would have on this page.",
+   "what_it_changes": "Managers: a sample line that says what changes, at the length of a real one, for a named reader.",
+   "body_blocks": [
+    {
+     "kind": "what_happened",
+     "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.\n\nThis is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.",
+     "source_refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "kind": "why_it_matters",
+     "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.",
+     "source_refs": [
+      1
+     ]
+    },
+    {
+     "kind": "how_it_affects_you",
+     "reader": "Manager",
+     "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.",
+     "source_refs": [
+      2
+     ]
+    },
+    {
+     "kind": "how_it_affects_you",
+     "reader": "Job seeker",
+     "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.",
+     "source_refs": []
+    },
+    {
+     "kind": "what_you_can_do",
+     "text": [
+      "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as ",
+      "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the n",
+      "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so"
+     ],
+     "source_refs": []
+    },
+    {
+     "kind": "give_to_ai",
+     "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.",
+     "source_refs": []
+    },
+    {
+     "kind": "keep_for_yourself",
+     "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about a",
+     "source_refs": []
+    }
+   ],
+   "source_list": [
+    {
+     "publisher": "Example Publisher 1",
+     "title": "Sample headline number 1 about sample-6",
+     "date": "2026-01-15",
+     "url": "https://example.com/sample-6/1"
+    },
+    {
+     "publisher": "Example Publisher 2",
+     "title": "Sample headline number 2 about sample-6",
+     "date": "2026-01-15",
+     "url": "https://example.com/sample-6/2"
+    }
+   ],
+   "published_at": "2026-01-15T08:00:00+05:30",
+   "updated_at": "2026-01-15T18:20:00+05:30",
+   "minutes": 3,
+   "approver": null,
+   "kunals_take": null,
+   "image": null,
+   "unknowns": "Sample line on what the sources do not say."
+  },
+  {
+   "story_id": "KA-2026-0115-07",
+   "event_id": "EV-df06dfe9f5",
+   "label": "Story",
+   "status": "checked",
+   "section": "Work",
+   "headline": "Example Group says AI could enlarge the IT services opportunity, if companies reinvent themselves",
+   "deck": "A sample second fact that adds to the headline, at the length a real one would have on this page.",
+   "what_it_changes": "Managers: a sample line that says what changes, at the length of a real one, for a named reader.",
+   "body_blocks": [
+    {
+     "kind": "what_happened",
+     "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.\n\nThis is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.",
+     "source_refs": [
+      1,
+      2
+     ]
+    },
+    {
+     "kind": "why_it_matters",
+     "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.",
+     "source_refs": [
+      1
+     ]
+    },
+    {
+     "kind": "how_it_affects_you",
+     "reader": "Manager",
+     "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.",
+     "source_refs": [
+      2
+     ]
+    },
+    {
+     "kind": "how_it_affects_you",
+     "reader": "Job seeker",
+     "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.",
+     "source_refs": []
+    },
+    {
+     "kind": "what_you_can_do",
+     "text": [
+      "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as ",
+      "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the n",
+      "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so"
+     ],
+     "source_refs": []
+    },
+    {
+     "kind": "give_to_ai",
+     "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about as long as a real paragraph, so that line breaks, spacing and page weight behave as they would on the live site.",
+     "source_refs": []
+    },
+    {
+     "kind": "keep_for_yourself",
+     "text": "This is sample text, written only to test the layout. The company in this example does not exist, and neither does the number. It is about a",
+     "source_refs": []
+    }
+   ],
+   "source_list": [
+    {
+     "publisher": "Example Publisher 1",
+     "title": "Sample headline number 1 about sample-7",
+     "date": "2026-01-15",
+     "url": "https://example.com/sample-7/1"
+    },
+    {
+     "publisher": "Example Publisher 2",
+     "title": "Sample headline number 2 about sample-7",
+     "date": "2026-01-15",
+     "url": "https://example.com/sample-7/2"
+    },
+    {
+     "publisher": "Example Publisher 3",
+     "title": "Sample headline number 3 about sample-7",
+     "date": "2026-01-15",
+     "url": "https://example.com/sample-7/3"
+    }
+   ],
+   "published_at": "2026-01-15T08:00:00+05:30",
+   "updated_at": "2026-01-15T18:20:00+05:30",
+   "minutes": 3,
+   "approver": null,
+   "kunals_take": null,
+   "image": null,
+   "unknowns": "Sample line on what the sources do not say."
+  }
+ ],
+ "briefs": [
+  {
+   "story_id": "KA-2026-0115-08",
+   "event_id": "EV-cf382d0002",
+   "label": "Brief",
+   "status": "checked",
+   "section": "Money",
+   "headline": "Sample brief 1: an invented bank will change its alerts for payments up to Rs 500 from next month",
+   "summary": "Two sample sentences sit here, at the length of a real brief. They repeat no real event and no real number, so the page can be tested in public.",
+   "what_it_changes": "Shop owners: a sample line of about twenty words that says what to do about it today.",
+   "deck": "",
+   "body_blocks": [],
+   "source_list": [
+    {
+     "publisher": "Example Publisher 1",
+     "title": "Sample headline number 1 about brief-0",
+     "date": "2026-01-15",
+     "url": "https://example.com/brief-0/1"
+    }
+   ],
+   "published_at": "2026-01-15T08:00:00+05:30",
+   "updated_at": "2026-01-15T08:00:00+05:30",
+   "approver": null,
+   "kunals_take": null,
+   "image": null
+  },
+  {
+   "story_id": "KA-2026-0115-09",
+   "event_id": "EV-f6e3bd0bea",
+   "label": "Brief",
+   "status": "checked",
+   "section": "Life and family",
+   "headline": "Sample brief 2: an invented bank will change its alerts for payments up to Rs 500 from next month",
+   "summary": "Two sample sentences sit here, at the length of a real brief. They repeat no real event and no real number, so the page can be tested in public.",
+   "what_it_changes": "Shop owners: a sample line of about twenty words that says what to do about it today.",
+   "deck": "",
+   "body_blocks": [],
+   "source_list": [
+    {
+     "publisher": "Example Publisher 1",
+     "title": "Sample headline number 1 about brief-1",
+     "date": "2026-01-15",
+     "url": "https://example.com/brief-1/1"
+    },
+    {
+     "publisher": "Example Publisher 2",
+     "title": "Sample headline number 2 about brief-1",
+     "date": "2026-01-15",
+     "url": "https://example.com/brief-1/2"
+    }
+   ],
+   "published_at": "2026-01-15T08:00:00+05:30",
+   "updated_at": "2026-01-15T08:00:00+05:30",
+   "approver": null,
+   "kunals_take": null,
+   "image": null
+  },
+  {
+   "story_id": "KA-2026-0115-10",
+   "event_id": "EV-710055e0d3",
+   "label": "Brief",
+   "status": "checked",
+   "section": "Business",
+   "headline": "Sample brief 3: an invented bank will change its alerts for payments up to Rs 500 from next month",
+   "summary": "Two sample sentences sit here, at the length of a real brief. They repeat no real event and no real number, so the page can be tested in public.",
+   "what_it_changes": "Shop owners: a sample line of about twenty words that says what to do about it today.",
+   "deck": "",
+   "body_blocks": [],
+   "source_list": [
+    {
+     "publisher": "Example Publisher 1",
+     "title": "Sample headline number 1 about brief-2",
+     "date": "2026-01-15",
+     "url": "https://example.com/brief-2/1"
+    },
+    {
+     "publisher": "Example Publisher 2",
+     "title": "Sample headline number 2 about brief-2",
+     "date": "2026-01-15",
+     "url": "https://example.com/brief-2/2"
+    },
+    {
+     "publisher": "Example Publisher 3",
+     "title": "Sample headline number 3 about brief-2",
+     "date": "2026-01-15",
+     "url": "https://example.com/brief-2/3"
+    }
+   ],
+   "published_at": "2026-01-15T08:00:00+05:30",
+   "updated_at": "2026-01-15T08:00:00+05:30",
+   "approver": null,
+   "kunals_take": null,
+   "image": null
+  },
+  {
+   "story_id": "KA-2026-0115-11",
+   "event_id": "EV-8991a78860",
+   "label": "Brief",
+   "status": "checked",
+   "section": "Money",
+   "headline": "Sample brief 4: an invented bank will change its alerts for payments up to Rs 500 from next month",
+   "summary": "Two sample sentences sit here, at the length of a real brief. They repeat no real event and no real number, so the page can be tested in public.",
+   "what_it_changes": "Shop owners: a sample line of about twenty words that says what to do about it today.",
+   "deck": "",
+   "body_blocks": [],
+   "source_list": [
+    {
+     "publisher": "Example Publisher 1",
+     "title": "Sample headline number 1 about brief-3",
+     "date": "2026-01-15",
+     "url": "https://example.com/brief-3/1"
+    }
+   ],
+   "published_at": "2026-01-15T08:00:00+05:30",
+   "updated_at": "2026-01-15T08:00:00+05:30",
+   "approver": null,
+   "kunals_take": null,
+   "image": null
+  },
+  {
+   "story_id": "KA-2026-0115-12",
+   "event_id": "EV-f8822476ec",
+   "label": "Brief",
+   "status": "checked",
+   "section": "Life and family",
+   "headline": "Sample brief 5: an invented bank will change its alerts for payments up to Rs 500 from next month",
+   "summary": "Two sample sentences sit here, at the length of a real brief. They repeat no real event and no real number, so the page can be tested in public.",
+   "what_it_changes": "Shop owners: a sample line of about twenty words that says what to do about it today.",
+   "deck": "",
+   "body_blocks": [],
+   "source_list": [
+    {
+     "publisher": "Example Publisher 1",
+     "title": "Sample headline number 1 about brief-4",
+     "date": "2026-01-15",
+     "url": "https://example.com/brief-4/1"
+    },
+    {
+     "publisher": "Example Publisher 2",
+     "title": "Sample headline number 2 about brief-4",
+     "date": "2026-01-15",
+     "url": "https://example.com/brief-4/2"
+    }
+   ],
+   "published_at": "2026-01-15T08:00:00+05:30",
+   "updated_at": "2026-01-15T08:00:00+05:30",
+   "approver": null,
+   "kunals_take": null,
+   "image": null
+  },
+  {
+   "story_id": "KA-2026-0115-13",
+   "event_id": "EV-ce0e4440be",
+   "label": "Brief",
+   "status": "checked",
+   "section": "Work",
+   "headline": "Sample brief 6: an invented bank will change its alerts for payments up to Rs 500 from next month",
+   "summary": "Two sample sentences sit here, at the length of a real brief. They repeat no real event and no real number, so the page can be tested in public.",
+   "what_it_changes": "Shop owners: a sample line of about twenty words that says what to do about it today.",
+   "deck": "",
+   "body_blocks": [],
+   "source_list": [
+    {
+     "publisher": "Example Publisher 1",
+     "title": "Sample headline number 1 about brief-5",
+     "date": "2026-01-15",
+     "url": "https://example.com/brief-5/1"
+    },
+    {
+     "publisher": "Example Publisher 2",
+     "title": "Sample headline number 2 about brief-5",
+     "date": "2026-01-15",
+     "url": "https://example.com/brief-5/2"
+    },
+    {
+     "publisher": "Example Publisher 3",
+     "title": "Sample headline number 3 about brief-5",
+     "date": "2026-01-15",
+     "url": "https://example.com/brief-5/3"
+    }
+   ],
+   "published_at": "2026-01-15T08:00:00+05:30",
+   "updated_at": "2026-01-15T08:00:00+05:30",
+   "approver": null,
+   "kunals_take": null,
+   "image": null
+  },
+  {
+   "story_id": "KA-2026-0115-14",
+   "event_id": "EV-8b7b70837d",
+   "label": "Brief",
+   "status": "checked",
+   "section": "Work",
+   "headline": "Sample brief 7: an invented bank will change its alerts for payments up to Rs 500 from next month",
+   "summary": "Two sample sentences sit here, at the length of a real brief. They repeat no real event and no real number, so the page can be tested in public.",
+   "what_it_changes": "Shop owners: a sample line of about twenty words that says what to do about it today.",
+   "deck": "",
+   "body_blocks": [],
+   "source_list": [
+    {
+     "publisher": "Example Publisher 1",
+     "title": "Sample headline number 1 about brief-6",
+     "date": "2026-01-15",
+     "url": "https://example.com/brief-6/1"
+    }
+   ],
+   "published_at": "2026-01-15T08:00:00+05:30",
+   "updated_at": "2026-01-15T08:00:00+05:30",
+   "approver": null,
+   "kunals_take": null,
+   "image": null
+  },
+  {
+   "story_id": "KA-2026-0115-15",
+   "event_id": "EV-327964fd34",
+   "label": "Brief",
+   "status": "checked",
+   "section": "Money",
+   "headline": "Sample brief 8: an invented bank will change its alerts for payments up to Rs 500 from next month",
+   "summary": "Two sample sentences sit here, at the length of a real brief. They repeat no real event and no real number, so the page can be tested in public.",
+   "what_it_changes": "Shop owners: a sample line of about twenty words that says what to do about it today.",
+   "deck": "",
+   "body_blocks": [],
+   "source_list": [
+    {
+     "publisher": "Example Publisher 1",
+     "title": "Sample headline number 1 about brief-7",
+     "date": "2026-01-15",
+     "url": "https://example.com/brief-7/1"
+    },
+    {
+     "publisher": "Example Publisher 2",
+     "title": "Sample headline number 2 about brief-7",
+     "date": "2026-01-15",
+     "url": "https://example.com/brief-7/2"
+    }
+   ],
+   "published_at": "2026-01-15T08:00:00+05:30",
+   "updated_at": "2026-01-15T08:00:00+05:30",
+   "approver": null,
+   "kunals_take": null,
+   "image": null
+  },
+  {
+   "story_id": "KA-2026-0115-16",
+   "event_id": "EV-ff3119eccc",
+   "label": "Brief",
+   "status": "checked",
+   "section": "Work",
+   "headline": "Sample brief 9: an invented bank will change its alerts for payments up to Rs 500 from next month",
+   "summary": "Two sample sentences sit here, at the length of a real brief. They repeat no real event and no real number, so the page can be tested in public.",
+   "what_it_changes": "Shop owners: a sample line of about twenty words that says what to do about it today.",
+   "deck": "",
+   "body_blocks": [],
+   "source_list": [
+    {
+     "publisher": "Example Publisher 1",
+     "title": "Sample headline number 1 about brief-8",
+     "date": "2026-01-15",
+     "url": "https://example.com/brief-8/1"
+    },
+    {
+     "publisher": "Example Publisher 2",
+     "title": "Sample headline number 2 about brief-8",
+     "date": "2026-01-15",
+     "url": "https://example.com/brief-8/2"
+    },
+    {
+     "publisher": "Example Publisher 3",
+     "title": "Sample headline number 3 about brief-8",
+     "date": "2026-01-15",
+     "url": "https://example.com/brief-8/3"
+    }
+   ],
+   "published_at": "2026-01-15T08:00:00+05:30",
+   "updated_at": "2026-01-15T08:00:00+05:30",
+   "approver": null,
+   "kunals_take": null,
+   "image": null
+  },
+  {
+   "story_id": "KA-2026-0115-17",
+   "event_id": "EV-d209de0cf3",
+   "label": "Brief",
+   "status": "checked",
+   "section": "Business",
+   "headline": "Sample brief 10: an invented bank will change its alerts for payments up to Rs 500 from next month",
+   "summary": "Two sample sentences sit here, at the length of a real brief. They repeat no real event and no real number, so the page can be tested in public.",
+   "what_it_changes": "Shop owners: a sample line of about twenty words that says what to do about it today.",
+   "deck": "",
+   "body_blocks": [],
+   "source_list": [
+    {
+     "publisher": "Example Publisher 1",
+     "title": "Sample headline number 1 about brief-9",
+     "date": "2026-01-15",
+     "url": "https://example.com/brief-9/1"
+    }
+   ],
+   "published_at": "2026-01-15T08:00:00+05:30",
+   "updated_at": "2026-01-15T08:00:00+05:30",
+   "approver": null,
+   "kunals_take": null,
+   "image": null
+  },
+  {
+   "story_id": "KA-2026-0115-18",
+   "event_id": "EV-c9ab80ffb1",
+   "label": "Brief",
+   "status": "checked",
+   "section": "Business",
+   "headline": "Sample brief 11: an invented bank will change its alerts for payments up to Rs 500 from next month",
+   "summary": "Two sample sentences sit here, at the length of a real brief. They repeat no real event and no real number, so the page can be tested in public.",
+   "what_it_changes": "Shop owners: a sample line of about twenty words that says what to do about it today.",
+   "deck": "",
+   "body_blocks": [],
+   "source_list": [
+    {
+     "publisher": "Example Publisher 1",
+     "title": "Sample headline number 1 about brief-10",
+     "date": "2026-01-15",
+     "url": "https://example.com/brief-10/1"
+    },
+    {
+     "publisher": "Example Publisher 2",
+     "title": "Sample headline number 2 about brief-10",
+     "date": "2026-01-15",
+     "url": "https://example.com/brief-10/2"
+    }
+   ],
+   "published_at": "2026-01-15T08:00:00+05:30",
+   "updated_at": "2026-01-15T08:00:00+05:30",
+   "approver": null,
+   "kunals_take": null,
+   "image": null
+  },
+  {
+   "story_id": "KA-2026-0115-19",
+   "event_id": "EV-93215d09d0",
+   "label": "Brief",
+   "status": "checked",
+   "section": "Work",
+   "headline": "Sample brief 12: an invented bank will change its alerts for payments up to Rs 500 from next month",
+   "summary": "Two sample sentences sit here, at the length of a real brief. They repeat no real event and no real number, so the page can be tested in public.",
+   "what_it_changes": "Shop owners: a sample line of about twenty words that says what to do about it today.",
+   "deck": "",
+   "body_blocks": [],
+   "source_list": [
+    {
+     "publisher": "Example Publisher 1",
+     "title": "Sample headline number 1 about brief-11",
+     "date": "2026-01-15",
+     "url": "https://example.com/brief-11/1"
+    },
+    {
+     "publisher": "Example Publisher 2",
+     "title": "Sample headline number 2 about brief-11",
+     "date": "2026-01-15",
+     "url": "https://example.com/brief-11/2"
+    },
+    {
+     "publisher": "Example Publisher 3",
+     "title": "Sample headline number 3 about brief-11",
+     "date": "2026-01-15",
+     "url": "https://example.com/brief-11/3"
+    }
+   ],
+   "published_at": "2026-01-15T08:00:00+05:30",
+   "updated_at": "2026-01-15T08:00:00+05:30",
+   "approver": null,
+   "kunals_take": null,
+   "image": null
+  }
+ ],
+ "tracker": [
+  {
+   "tracker_id": "SH-901",
+   "claim_id": "CL-901",
+   "original": {
+    "speaker": "Sample Speaker 1",
+    "role": "Chief executive, Example Labs",
+    "exact_words": "Most of the sample tasks in this invented claim will be automated within the next 12 to 18 months",
+    "words_are": "paraphrase",
+    "source_name": "Example Publisher",
+    "source_url": "https://example.com/claim/1",
+    "date_said": "2025-05-28",
+    "window_text": "The far end of the range is used.",
+    "deadline": "2030-05-28",
+    "how_judged": "A sample test that was written down before the deadline, with a number and a named source.",
+    "frozen_at": "2026-01-15T08:00:00+05:30",
+    "where": "Sample interview",
+    "context": ""
+   },
+   "original_hash": "78e5d4ead2cf9223cfd43251fde233f76d90b443c7993f6783f9447f835f480f",
+   "deadline": "2030-05-28",
+   "how_judged": "A sample test that was written down before the deadline, with a number and a named source.",
+   "status": "Too early to call",
+   "status_reviewed_on": "2026-01-15",
+   "status_reason": "A sample reason for the present status, in one sentence with one number.",
+   "section": "Work",
+   "section_tag": "careers",
+   "change_history": [],
+   "next_review_date": "2026-02-01",
+   "approved": false,
+   "evidence": [
+    {
+     "evidence_id": "E-1",
+     "parent_id": "SH-901",
+     "what": "A sample piece of evidence.",
+     "source_url": "https://example.com/evidence/1",
+     "source_name": "Example Publisher",
+     "source_date": "2026-01-15",
+     "added_at": "2026-01-15",
+     "approved": false
+    }
+   ]
+  },
+  {
+   "tracker_id": "SH-902",
+   "claim_id": "CL-902",
+   "original": {
+    "speaker": "Sample Speaker 2",
+    "role": "Chief executive, Example Labs",
+    "exact_words": "Most of the sample tasks in this invented claim will be automated within the next 12 to 18 months",
+    "words_are": "quotation",
+    "source_name": "Example Publisher",
+    "source_url": "https://example.com/claim/2",
+    "date_said": "2025-08-19",
+    "window_text": "The far end of the range is used.",
+    "deadline": "2026-01-31",
+    "how_judged": "A sample test that was written down before the deadline, with a number and a named source.",
+    "frozen_at": "2026-01-15T08:00:00+05:30",
+    "where": "Sample interview",
+    "context": ""
+   },
+   "original_hash": "28c17bd67025a44f5c560fd49bd4b611ccdd5f4cc0aa69e49042bc240c265d45",
+   "deadline": "2026-01-31",
+   "how_judged": "A sample test that was written down before the deadline, with a number and a named source.",
+   "status": "On track",
+   "status_reviewed_on": "2026-01-15",
+   "status_reason": "A sample reason for the present status, in one sentence with one number.",
+   "section": "Business",
+   "section_tag": "business",
+   "change_history": [],
+   "next_review_date": "2026-02-01",
+   "approved": false,
+   "evidence": [
+    {
+     "evidence_id": "E-2",
+     "parent_id": "SH-902",
+     "what": "A sample piece of evidence.",
+     "source_url": "https://example.com/evidence/2",
+     "source_name": "Example Publisher",
+     "source_date": "2026-01-15",
+     "added_at": "2026-01-15",
+     "approved": false
+    }
+   ]
+  },
+  {
+   "tracker_id": "SH-903",
+   "claim_id": "CL-903",
+   "original": {
+    "speaker": "Sample Speaker 3",
+    "role": "Chief executive, Example Labs",
+    "exact_words": "Most of the sample tasks in this invented claim will be automated within the next 12 to 18 months",
+    "words_are": "quotation",
+    "source_name": "Example Publisher",
+    "source_url": "https://example.com/claim/3",
+    "date_said": "2025-01-29",
+    "window_text": "The far end of the range is used.",
+    "deadline": "2025-12-31",
+    "how_judged": "A sample test that was written down before the deadline, with a number and a named source.",
+    "frozen_at": "2026-01-15T08:00:00+05:30",
+    "where": "Sample interview",
+    "context": ""
+   },
+   "original_hash": "5328e9547c3d33ed57ef75270a9cce80d7c5a926cbff84f89ac3caf098e8cbc5",
+   "deadline": "2025-12-31",
+   "how_judged": "A sample test that was written down before the deadline, with a number and a named source.",
+   "status": "Happened",
+   "status_reviewed_on": "2026-01-15",
+   "status_reason": "A sample reason for the present status, in one sentence with one number.",
+   "section": "Life and family",
+   "section_tag": "family",
+   "change_history": [],
+   "next_review_date": "2026-02-01",
+   "approved": false,
+   "evidence": [
+    {
+     "evidence_id": "E-3",
+     "parent_id": "SH-903",
+     "what": "A sample piece of evidence.",
+     "source_url": "https://example.com/evidence/3",
+     "source_name": "Example Publisher",
+     "source_date": "2026-01-15",
+     "added_at": "2026-01-15",
+     "approved": false
+    }
+   ]
+  },
+  {
+   "tracker_id": "SH-904",
+   "claim_id": "CL-904",
+   "original": {
+    "speaker": "Sample Speaker 4",
+    "role": "Chief executive, Example Labs",
+    "exact_words": "Most of the sample tasks in this invented claim will be automated within the next 12 to 18 months",
+    "words_are": "quotation",
+    "source_name": "Example Publisher",
+    "source_url": "https://example.com/claim/4",
+    "date_said": "2025-07-23",
+    "window_text": "The far end of the range is used.",
+    "deadline": "2025-12-31",
+    "how_judged": "A sample test that was written down before the deadline, with a number and a named source.",
+    "frozen_at": "2026-01-15T08:00:00+05:30",
+    "where": "Sample interview",
+    "context": ""
+   },
+   "original_hash": "d5b8cacf54c8ac5bd9c7adbbcf41ed727696eda1a35204213c0737c06c4f8330",
+   "deadline": "2025-12-31",
+   "how_judged": "A sample test that was written down before the deadline, with a number and a named source.",
+   "status": "Did not happen by the date",
+   "status_reviewed_on": "2026-01-15",
+   "status_reason": "A sample reason for the present status, in one sentence with one number.",
+   "section": "Work",
+   "section_tag": "careers",
+   "change_history": [],
+   "next_review_date": "2026-02-01",
+   "approved": false,
+   "evidence": [
+    {
+     "evidence_id": "E-4",
+     "parent_id": "SH-904",
+     "what": "A sample piece of evidence.",
+     "source_url": "https://example.com/evidence/4",
+     "source_name": "Example Publisher",
+     "source_date": "2026-01-15",
+     "added_at": "2026-01-15",
+     "approved": false
+    }
+   ]
+  },
+  {
+   "tracker_id": "SH-905",
+   "claim_id": "CL-905",
+   "original": {
+    "speaker": "Sample Speaker 5",
+    "role": "Chief executive, Example Labs",
+    "exact_words": "Most of the sample tasks in this invented claim will be automated within the next 12 to 18 months",
+    "words_are": "quotation",
+    "source_name": "Example Publisher",
+    "source_url": "https://example.com/claim/5",
+    "date_said": "2024-01-20",
+    "window_text": "The far end of the range is used.",
+    "deadline": "2027-12-31",
+    "how_judged": "A sample test that was written down before the deadline, with a number and a named source.",
+    "frozen_at": "2026-01-15T08:00:00+05:30",
+    "where": "Sample interview",
+    "context": ""
+   },
+   "original_hash": "8858197088ce6d38fa3506d249031cc69aad70cd20eb31fc5aa9c25af2a4e91b",
+   "deadline": "2027-12-31",
+   "how_judged": "A sample test that was written down before the deadline, with a number and a named source.",
+   "status": "Cannot be measured",
+   "status_reviewed_on": "2026-01-15",
+   "status_reason": "A sample reason for the present status, in one sentence with one number.",
+   "section": "Money",
+   "section_tag": "money",
+   "change_history": [],
+   "next_review_date": "2026-02-01",
+   "approved": false,
+   "evidence": [
+    {
+     "evidence_id": "E-5",
+     "parent_id": "SH-905",
+     "what": "A sample piece of evidence.",
+     "source_url": "https://example.com/evidence/5",
+     "source_name": "Example Publisher",
+     "source_date": "2026-01-15",
+     "added_at": "2026-01-15",
+     "approved": false
+    }
+   ]
+  }
+ ],
+ "conversations": [
+  {
+   "conversation_id": "sample-1",
+   "show": "The Sample Podcast",
+   "episode_title": "An invented episode about first jobs",
+   "date": "2026-01-15",
+   "url": "https://example.com/episode",
+   "guest_role": "country head, Example Education",
+   "claim": {
+    "exact_words": "It is a sample quotation of fifteen words or fewer.",
+    "speaker": "Sample Guest",
+    "timecode": "00:12:30"
+   },
+   "evidence_for": [
+    {
+     "point": "A sample survey says one thing.",
+     "url": "https://example.com/for",
+     "source": "Example Institute"
+    }
+   ],
+   "evidence_against": [
+    {
+     "point": "A sample report says another.",
+     "url": "https://example.com/against",
+     "source": "Example Publisher"
+    }
+   ],
+   "what_nobody_asked": "If the jobs stay, which sample company hired more this year than last?",
+   "interest": "The guest sells courses.",
+   "approved": false,
+   "timecode_checked": false
+  }
+ ],
+ "corrections": [
+  {
+   "correction_id": "CO-20260115-01",
+   "story_id": "KA-2026-0115-01",
+   "what_changed": "The sample figure was 40 and is now 45.",
+   "why": "The source was misread.",
+   "when": "2026-01-15T16:05:00+05:30",
+   "who": "k",
+   "approved": true
+  }
+ ]
+}

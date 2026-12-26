@@ -11,7 +11,7 @@ pages and the search index.
 What it does:
   1. Stamps today's date (IST) as the edition date.
   2. Pulls fresh AI headlines from the feeds in site.config.json
-     (headline, source and link only; never article text).
+     and reads what the publisher itself offers (feed summary, and the page where robots.txt allows it).
   3. Picks today's term, prompt and quiz from data/daily.json.
   4. Turns every newsletter/*.md file into its own page and an archive list.
   5. Rebuilds sitemap.xml and feed.xml (RSS of the newsletter).
@@ -110,6 +110,7 @@ def fetch_news():
                 continue
             seen.add(key)
             items.append({"title": title, "link": link, "source": source,
+                          "summary": strip_tags(en.get("summary", ""))[:1500],
                           "when": when, "region": feed.get("region", "World"),
                           "set": feed.get("set", "world")})
           except Exception as e:  # noqa
@@ -917,7 +918,10 @@ SITEMAP_PAGES = [("/", "index.html"), ("/today.html", "today.html"), ("/today/",
                  ("/learn/mental-maths/", "learn/mental-maths/index.html"),
                  ("/learn/mental-maths/play/", "learn/mental-maths/play/index.html"),
                  ("/family-cookbook/", "family-cookbook/index.html"), ("/work-wrapped/", "work-wrapped/index.html"),
-                 ("/privacy.html", "privacy.html")]
+                 ("/privacy.html", "privacy.html"),
+                 ("/standards.html", "standards.html"), ("/next-24-months.html", "next-24-months.html"),
+                 ("/conversations.html", "conversations.html")]
+SITEMAP_PAGES = [(u, f) for u, f in SITEMAP_PAGES if (ROOT / f).exists() or f in ("standards.html",)]
 
 
 def page_lastmod(rel, known):
@@ -956,7 +960,11 @@ def write_sitemap(issues):
     urls += [(f"{SITE}/newsletter/{i['slug']}.html", i["date"]) for i in issues if i.get("slug")]
     urls += [(f"{SITE}/newsletter/{slugify_issue(i)}.html", i["date"]) for i in issues if not i.get("slug")]
     for story in sorted((ROOT / "stories").glob("*.html")):
-        urls.append((f"{SITE}/stories/{story.name}", TODAY))
+        rel = f"stories/{story.name}"
+        urls.append((f"{SITE}/{rel}", page_lastmod(rel, known)))
+    for page in sorted((ROOT / "today").glob("20*.html")):
+        urls.append((f"{SITE}/today/{page.name}", dt.date.fromisoformat(page.stem)))
+    LASTMOD_FILE.write_text(json.dumps(known, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     body = "".join(f"<url><loc>{u}</loc><lastmod>{d.isoformat()}</lastmod></url>" for u, d in urls)
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -1078,7 +1086,7 @@ def main():
         print("homepage has no daily markers; Discover is written by the v5.4 edition builder")
     if tpage:
         today_path.write_text(stamp_assets(tpage, versions), encoding="utf-8")
-    for extra in ["privacy.html", "404.html", "about/index.html", "what-the-ai/index.html",
+    for extra in ["privacy.html", "about/index.html", "what-the-ai/index.html",
                   "explore/index.html", "explore/perspectives/index.html", "explore/what-to-study/index.html",
                   "explore/people/index.html", "explore/reads/index.html"]:
         f = ROOT / extra
@@ -1094,6 +1102,8 @@ def main():
     from key_developments import collect_key_developments
     if news:
         resolve_links(news)
+        from read_sources import read_articles
+        read_articles(news)
     developments = collect_key_developments(TODAY)
     build_v54(news, picks, issues, TODAY, developments)
     write_sitemap(issues)

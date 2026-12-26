@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Generate the Discovery v5.4 pages and today's news edition for kunalai.in."""
+"""Build the kunalai.in pages: Discover, Today in AI, stories, trust pages, tools and the search index.
+
+What goes on the site is decided in edition.py. How it looks is in blueprint_pages.py and daily.css.
+"""
 from __future__ import annotations
 
 import datetime as dt
@@ -10,34 +13,14 @@ import re
 import urllib.request
 from pathlib import Path
 
+import blueprint_pages as bp
+import editorial as ed
+import edition as edn
+
 ROOT = Path(__file__).resolve().parent.parent
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 E = html.escape
 SITE = "https://kunalai.in"
-SAVE_SVG = (
-    '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">'
-    '<path d="M6 3.5h12v17l-6-4.6-6 4.6z"/></svg>'
-)
-CAT_IMG = {
-    "careers": "/assets/discovery/img-01.jpg",
-    "business": "/assets/discovery/img-03.jpg",
-    "money": "/assets/discovery/img-02.jpg",
-    "family": "/assets/discovery/img-05.jpg",
-}
-STORY_IMGS = [
-    "/assets/discovery/img-01.jpg",
-    "/assets/discovery/img-02.jpg",
-    "/assets/discovery/img-03.jpg",
-    "/assets/discovery/img-04.jpg",
-    "/assets/discovery/img-05.jpg",
-    "/assets/discovery/img-06.jpg",
-]
-INTEREST_WORDS = {
-    "careers": ("job", "jobs", "hiring", "career", "work", "worker", "employee", "layoff", "skill", "office", "manager"),
-    "business": ("business", "company", "startup", "market", "brand", "retail", "enterprise", "ceo", "firm", "industry"),
-    "money": ("price", "bank", "money", "cost", "pay", "fraud", "invest", "rupee", "phone", "subscription", "finance"),
-    "family": ("child", "children", "school", "family", "parent", "home", "privacy", "student", "teen", "health"),
-}
 
 
 def nice_date(d):
@@ -54,51 +37,11 @@ def clean(t):
     return re.sub(r"\s+", " ", t).strip()
 
 
-def interests_for(title, region=""):
-    blob = (title or "").lower()
-    tags = [k for k, words in INTEREST_WORDS.items() if any(w in blob for w in words)]
-    if region == "India" and "business" not in tags:
-        tags.append("business")
-    return tags or ["business"]
-
-
-def category_label(tags):
-    return {
-        "careers": "Work & careers",
-        "business": "Business",
-        "money": "Money & technology",
-        "family": "Life & family",
-    }.get(tags[0], "AI & technology")
-
-
 def load_json(path, default):
     try:
         return json.loads(Path(path).read_text(encoding="utf-8"))
     except Exception:
         return default
-
-
-def approved_map(today):
-    data = load_json(ROOT / "data" / "approved_analysis.json", {})
-    if not data:
-        return {}
-    if data.get("date") and data.get("date") != today.isoformat():
-        return {}
-    out = {}
-    stories = data.get("stories") or data.get("items") or data
-    if isinstance(stories, dict) and "stories" not in data and "items" not in data:
-        # allow {slug: {...}}
-        if all(isinstance(v, (dict, list, str)) for v in stories.values()):
-            stories = [{"id": k, **(v if isinstance(v, dict) else {"analysis": v})} for k, v in stories.items()]
-    if isinstance(stories, list):
-        for item in stories:
-            if not isinstance(item, dict):
-                continue
-            key = item.get("slug") or item.get("id") or item.get("title") or ""
-            if key:
-                out[key] = item
-                out[slugify(key)] = item
-    return out
 
 
 def anthropic(system, user, max_tokens=3500):
@@ -134,164 +77,7 @@ def anthropic(system, user, max_tokens=3500):
     return None
 
 
-def fallback_story(item, n, today):
-    title = clean(item["title"])
-    tags = interests_for(title, item.get("region", ""))
-    slug = slugify(title)
-    dek = f"{item.get('source', 'News')} · {item.get('region', 'World')}"
-    happened = (
-        f"{item.get('source', 'The publisher')} published this report: {title}. "
-        "This page restates the headline only. Open the original story for the full account."
-    )
-    return {
-        "slug": slug,
-        "url": f"/stories/{slug}.html",
-        "title": title,
-        "short_title": title,
-        "dek": dek,
-        "category": category_label(tags),
-        "tags": tags,
-        "minutes": 2,
-        "source": item.get("source", "News"),
-        "link": item["link"],
-        "region": item.get("region", "World"),
-        "when": item["when"].isoformat() if hasattr(item.get("when"), "isoformat") else str(item.get("when", "")),
-        "image": STORY_IMGS[n % len(STORY_IMGS)],
-        "image_alt": title,
-        "image_credit": "",
-        "image_license": "",
-        "image_source": "",
-        "happened": [happened],
-        "matters": ["The original report is the source of record. This briefing points you to it and names why a reader in India might care."],
-        "affects": ["If this touches your work, money or household, read the source before you act on a forwarded summary."],
-        "todo": [
-            "Open the original report and note the date, the publisher and the claim.",
-            "Write one sentence on what would change for you if the report is right.",
-            "Share the source link, not a screenshot without context.",
-        ],
-        "give_ai": "Summarise only what this source page says, and list any claim you cannot verify from the page.",
-        "keep": "Decide whether the claim is solid enough to act on.",
-        "why": dek,
-        "order": n,
-    }
-
-
-def fallback_brief(item, n):
-    title = clean(item["title"])
-    tags = interests_for(title, item.get("region", ""))
-    bid = slugify(title)[:40]
-    return {
-        "id": bid,
-        "title": title,
-        "kicker": f"{category_label(tags)}, {item.get('region', 'World')}",
-        "tags": tags,
-        "summary": f"{item.get('source', 'News')} reports: {title}.",
-        "changes": "Read the original report before you treat a headline as settled.",
-        "source": item.get("source", "News"),
-        "link": item["link"],
-        "when": item["when"].strftime("%-d %B") if hasattr(item.get("when"), "strftime") else "",
-        "order": n,
-    }
-
-
-AI_SYSTEM = """You write the daily AI news edition for kunalai.in, edited in Mumbai by Kunal Mukherjee.
-Plain, warm English. Short sentences. No em dashes or en dashes. No politics.
-Use ONLY facts present in the headline and source name. Never invent numbers, quotes, dates or names.
-If a detail is not in the headline, stay general.
-
-Reply with JSON only:
-{"stories":[{"n":1,"title":"...","short_title":"...","dek":"...","category":"...","tags":["careers"],
- "happened":["..."],"matters":["..."],"affects":["..."],"todo":["...","...","..."],
- "give_ai":"...","keep":"...","why":"..."}],
- "briefs":[{"n":1,"title":"...","kicker":"...","tags":["business"],"summary":"...","changes":"..."}]}
-
-Rules:
-- stories: one object per featured headline, n matching the number given.
-- title is a clear rewrite of the headline, under 90 characters.
-- dek is one sentence under 140 characters.
-- tags from: careers, business, money, family.
-- happened, matters, affects: one or two short paragraphs each, headline facts only.
-- todo: three practical steps a reader can take without inventing facts.
-- briefs: one object per brief headline.
-- Nothing under Kunal's name. Analysis is added later only if he approves it."""
-
-
-def synthesise(features, briefs, today):
-    lines = ["Featured headlines:"]
-    for i, it in enumerate(features, 1):
-        lines.append(f"{i}. {it['title']} ({it['source']}, {it.get('region', 'World')})")
-    lines.append("Brief headlines:")
-    for i, it in enumerate(briefs, 1):
-        lines.append(f"{i}. {it['title']} ({it['source']}, {it.get('region', 'World')})")
-    data = anthropic(AI_SYSTEM, f"Date: {nice_date(today)}\n\n" + "\n".join(lines), max_tokens=9000)
-    stories = [fallback_story(it, i, today) for i, it in enumerate(features)]
-    brief_out = [fallback_brief(it, i) for i, it in enumerate(briefs)]
-    if not data:
-        return stories, brief_out
-    by_n = {int(s.get("n", 0)): s for s in data.get("stories") or [] if isinstance(s, dict)}
-    for i, story in enumerate(stories, 1):
-        src = by_n.get(i) or {}
-        for key in ("title", "short_title", "dek", "category", "give_ai", "keep", "why"):
-            if src.get(key):
-                story[key] = clean(src[key])
-        if src.get("tags"):
-            story["tags"] = [t for t in src["tags"] if t in INTEREST_WORDS] or story["tags"]
-        for key in ("happened", "matters", "affects", "todo"):
-            vals = src.get(key)
-            if isinstance(vals, list) and vals:
-                story[key] = [clean(v) for v in vals if clean(v)]
-        story["slug"] = slugify(story["title"])
-        story["url"] = f"/stories/{story['slug']}.html"
-        story.setdefault("image", STORY_IMGS[(i - 1) % len(STORY_IMGS)])
-    b_n = {int(s.get("n", 0)): s for s in data.get("briefs") or [] if isinstance(s, dict)}
-    for i, brief in enumerate(brief_out, 1):
-        src = b_n.get(i) or {}
-        for key in ("title", "kicker", "summary", "changes"):
-            if src.get(key):
-                brief[key] = clean(src[key])
-        if src.get("tags"):
-            brief["tags"] = [t for t in src["tags"] if t in INTEREST_WORDS] or brief["tags"]
-        brief["id"] = slugify(brief["title"])[:40]
-    return stories, brief_out
-
-
-def attach_analysis(stories, today):
-    approved = approved_map(today)
-    if not approved:
-        return stories
-    for story in stories:
-        hit = approved.get(story["slug"]) or approved.get(story["title"]) or approved.get(story.get("short_title", ""))
-        if not hit:
-            continue
-        analysis = hit.get("analysis") or hit.get("text") or hit.get("paragraphs")
-        if isinstance(analysis, str):
-            analysis = [p.strip() for p in re.split(r"\n\s*\n", analysis) if p.strip()]
-        if analysis:
-            story["analysis"] = [clean(p) for p in analysis]
-            story["take"] = clean(hit.get("take") or analysis[0])
-    return stories
-
-
-def pick_edition(news):
-    cfg = load_json(ROOT / "site.config.json", {})
-    feat_max = int(cfg.get("story_count_max", 15))
-    brief_max = int(cfg.get("brief_count_max", 20))
-    features, briefs, used = [], [], set()
-    india = [n for n in news if n.get("region") == "India"]
-    rest = [n for n in news if n.get("region") != "India"]
-    ordered = india[:6] + rest + india[6:]
-    for it in ordered:
-        key = it["title"].lower()
-        if key in used:
-            continue
-        used.add(key)
-        if len(features) < feat_max:
-            features.append(it)
-        elif len(briefs) < brief_max:
-            briefs.append(it)
-        if len(features) >= feat_max and len(briefs) >= brief_max:
-            break
-    return features, briefs
+RIBBON = '<p class="x-rib"><b>Preview, not live.</b> Drafts waiting for Kunal.</p>'
 
 
 def shell(title, desc, canonical, body, page, date_label, extra_head=""):
@@ -318,6 +104,7 @@ def shell(title, desc, canonical, body, page, date_label, extra_head=""):
         "saved": "/saved.html",
         "privacy": "/privacy.html",
         "search": "/",
+        "standards": "", "tracker": "", "conversations": "", "404": "",
     }.get(page, "/")
     nav_html = "".join(
         f'<a href="{href}"{" aria-current=\"page\"" if href == current or (page == "story" and href == "/today.html") else ""}>{label}</a>'
@@ -327,6 +114,7 @@ def shell(title, desc, canonical, body, page, date_label, extra_head=""):
         f'<a href="{href}">{label}</a>'
         for href, label in [
             ("/today.html", "Today in AI"),
+            ("/next-24-months.html", "Said vs Happened"),
             ("/work.html", "Future of Work"),
             ("/human-line.html", "The Human Line by Kunal Mukherjee"),
             ("/tools.html", "Free Tools"),
@@ -336,6 +124,7 @@ def shell(title, desc, canonical, body, page, date_label, extra_head=""):
             ("/about/", "About"),
             ("/for-you.html", "For you"),
             ("/saved.html", "Saved"),
+            ("/standards.html", "Standards"),
             ("/privacy.html", "Privacy"),
         ]
     )
@@ -353,7 +142,7 @@ def shell(title, desc, canonical, body, page, date_label, extra_head=""):
 <link rel="canonical" href="{E(canonical)}">
 <meta name="theme-color" content="#195840">
 <meta name="author" content="Kunal Mukherjee">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="{"noindex, nofollow" if edn.preview() else "index, follow, max-image-preview:large"}">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{E(canonical)}">
@@ -361,13 +150,12 @@ def shell(title, desc, canonical, body, page, date_label, extra_head=""):
 <meta property="og:type" content="website">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="What the AI!?" href="/feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="preload" href="/assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/v54.css">
+<link rel="stylesheet" href="/daily.css">
 {extra_head}
 </head>
-<body data-page="{E(page)}">
+<body data-page="{E(page)}">{RIBBON if edn.preview() else ""}
 <a class="skip" href="#main">Skip to content</a>
 <header class="mh"><div class="w">
 <a class="wm" href="/" aria-label="kunalai.in, home">kunalai<b>.</b>in</a>
@@ -383,13 +171,13 @@ def shell(title, desc, canonical, body, page, date_label, extra_head=""):
 <footer><div class="w">
 <a class="wm" href="/">kunalai<b>.</b>in</a>
 <div class="ln">
-<a href="/about/">About</a><a href="/tools.html">Free Tools</a><a href="/prompts.html">Prompts</a><a href="/learn/">Learn</a>
+<a href="/standards.html">Standards</a><a href="/standards.html#corrections">Corrections</a><a href="/next-24-months.html">Said vs Happened</a><a href="/about/">About</a><a href="/tools.html">Free Tools</a><a href="/prompts.html">Prompts</a><a href="/learn/">Learn</a>
 <a href="https://www.linkedin.com/in/kunal--mukherjee/" target="_blank" rel="noopener">LinkedIn</a>
 <a href="https://www.instagram.com/whattheai2027/" target="_blank" rel="noopener">Instagram</a>
 <a href="https://www.youtube.com/@whattheai2027" target="_blank" rel="noopener">YouTube</a>
 <a href="/privacy.html">Privacy</a>
 </div>
-<p class="m">Every news story links to its source. Edited in Mumbai by Kunal Mukherjee.</p>
+<p class="m">Published in Mumbai by Kunal Mukherjee. Every item links to its sources and says how it was made.</p>
 <p class="m">What the AI!? by Kunal Mukherjee. The Human Line by Kunal Mukherjee. Draw the line.</p>
 </div></footer>
 <div class="bar5" role="navigation" aria-label="Mobile">
@@ -404,41 +192,14 @@ def shell(title, desc, canonical, body, page, date_label, extra_head=""):
 <div id="toast" role="status"></div>
 <script src="/ix.js"></script>
 <script src="/v54.js"></script>
+<script src="/daily.js"></script>
+<script src="/kai-analytics.js" defer></script>
 </body></html>
 """
 
 
 def save_btn(url, title):
-    return (
-        f'<button class="sv" data-save="{E(url)}" aria-pressed="false" aria-label="Save: {E(title)}">'
-        f"{SAVE_SVG}<span>Save</span></button>"
-    )
-
-
-def card(story, lead=False):
-    tags = " ".join(story["tags"])
-    load = "eager" if lead else "lazy"
-    prio = ' fetchpriority="high"' if lead else ""
-    alt = E(story.get("image_alt") or story["title"])
-    return f"""<article class="nc discovery-card{" ld" if lead else ""}" data-t="{E(tags)}" data-id="{E(story["url"])}" data-o="{story["order"]}">
-<div class="image-wrap"><a class="card-photo" href="{E(story["url"])}" tabindex="-1" aria-hidden="true"><img src="{E(story["image"])}" alt="{alt}" width="627" height="418" loading="{load}"{prio}></a>{save_btn(story["url"], story["title"])}</div>
-<div class="card-body"><div class="card-meta"><span class="category">{E(story["category"])}</span><span>{story["minutes"]} min</span></div>
-<h2><a href="{E(story["url"])}">{E(story.get("short_title") or story["title"])}</a></h2>
-<p>{E(story["dek"])}</p></div></article>"""
-
-
-def brief_html(brief, today_href="/today.html"):
-    tags = " ".join(brief["tags"])
-    save_id = f"{today_href}#{brief['id']}"
-    return f"""<details class="nb" id="{E(brief["id"])}" data-t="{E(tags)}" data-id="{E(save_id)}" data-o="{brief["order"]}">
-<summary><span><span class="k">{E(brief["kicker"])}</span><b>{E(brief["title"])}</b></span></summary>
-<div class="bb"><p>{E(brief["summary"])}</p><p class="ch"><b>What it changes.</b> {E(brief["changes"])}</p>
-<div class="ft"><span class="m"><a href="{E(brief["link"])}" target="_blank" rel="noopener">{E(brief["source"])}</a>{(", " + E(brief["when"])) if brief.get("when") else ""}</span>
-{save_btn(save_id, brief["title"])}</div></div></details>"""
-
-
-def paras(items):
-    return "".join(f"<p>{E(p)}</p>" for p in items)
+    return bp.save_btn(url, title)
 
 
 def write(path, text):
@@ -492,116 +253,74 @@ def render_key_developments(developments):
 </section>"""
 
 
+def head_story(s, edition):
+    extra = f'<meta property="article:published_time" content="{E(str(s.get("published_at") or edition["date"]))}">' + bp.story_ld(s, edition)
+    return extra
+
+
 def render_home(edition):
-    date_label = edition["date_label"]
-    stories = edition["stories"]
-    briefs = edition["briefs"]
-    cards = "".join(card(s, i == 0) for i, s in enumerate(stories))
-    brief_block = "".join(brief_html(b) for b in briefs)
-    takes = [s for s in stories if s.get("take")]
-    take_html = ""
-    if takes:
-        first = takes[0]
-        more = "".join(
-            f'<figure class="vq"><blockquote id="vq{i}">{E(s["take"])}</blockquote><figcaption><a href="{E(s["url"])}">{E(s["title"])}</a>'
-            f'<button class="tb" data-copy="#vq{i}" data-by=" Kunal Mukherjee, kunalai.in">Copy this line</button></figcaption></figure>'
-            for i, s in enumerate(takes[1:], 1)
-        )
-        take_html = f"""<section class="w discovery-section take-section"><div class="discovery-heading"><h2>Kunal’s Take</h2><span class="m">Approved analysis</span></div>
-<div class="take-feature"><figure class="vq"><blockquote id="vq0">{E(first["take"])}</blockquote><figcaption><a href="{E(first["url"])}">{E(first["title"])}</a>
-<button class="tb" data-copy="#vq0" data-by=" Kunal Mukherjee, kunalai.in">Copy this line</button></figcaption></figure></div>
-{"<details class='more-takes'><summary>More perspectives</summary><div class='more-take-list'>" + more + "</div></details>" if more else ""}
-</section>"""
-    latest = edition.get("latest_issue") or {}
-    latest_href = latest.get("href") or "/what-the-ai/"
-    body = f"""<div class="discovery-page">
-<section class="w discovery-intro"><div class="discovery-hero"><div><h1>A changing world.<br class="mobile-break"> A better informed you.</h1><p>AI and technology. Discover what matters to you.</p></div><a class="personal-link" href="/for-you.html">Make it personal <span aria-hidden="true">→</span></a></div>
-<div class="discovery-nav" role="group" aria-label="Filter today's stories by interest">
-<button data-int="all" aria-pressed="true">All stories</button><button data-int="careers" aria-pressed="false">Work</button><button data-int="business" aria-pressed="false">Business</button><button data-int="money" aria-pressed="false">Money</button><button data-int="family" aria-pressed="false">Life &amp; family</button></div>
-<a id="cont" hidden></a>
-<div class="discovery-heading"><div><h2>Worth knowing today</h2><p class="edition-date">{E(date_label)}</p></div><span id="discovery-count" class="m" aria-live="polite">{len(stories)} stories</span></div>
-<div class="ss discovery-grid" id="ss">{cards}</div>
-<details class="headline-disclosure"><summary><div><b>More headlines</b><span class="m">Quick updates for the curious.</span></div><span class="headline-count" id="discovery-brief-count">{len(briefs)} briefs</span></summary><div id="bs" class="discovery-brief-list">{brief_block}</div></details>
-</section>
-{render_key_developments(edition.get("key_developments"))}
-<section class="w discover-newsletter" aria-label="Newsletter"><div class="newsletter-content"><p class="newsletter-overline">THE SATURDAY NEWSLETTER</p><h2>WHAT THE AI!?</h2><p>One human perspective on an AI world. Think, Learn, Do.</p></div><div class="newsletter-cta"><a class="subscribe-link" href="/what-the-ai/#get">Subscribe free</a><a class="latest-issue" href="{E(latest_href)}">Read the latest issue →</a></div></section>
-{take_html}
-</div>"""
-    html_page = shell(
-        "What AI changes for business, work and daily life | kunalai.in",
-        "AI and technology news with clear sourcing: what happened, why it matters, and what you can do. Edited in Mumbai by Kunal Mukherjee.",
-        SITE + "/",
-        body,
-        "index",
-        date_label,
-    )
-    write("index.html", html_page)
+    body = bp.home(edition, render_key_developments(edition.get("key_developments")), edn.preview())
+    write("index.html", shell(
+        "AI news, and what it changes for you | kunalai.in",
+        "One AI story a day done properly, with the briefs worth knowing: what happened, what it changes for your work, money and family, and every source.",
+        SITE + "/", body, "index", edition["date_label"]))
 
 
 def render_today(edition, picks):
-    date_label = edition["date_label"]
-    stories = edition["stories"]
-    briefs = edition["briefs"]
-    rows = []
-    for s in stories:
-        rows.append(f"""<article class="nc rw" data-t="{E(" ".join(s["tags"]))}" data-id="{E(s["url"])}" data-o="{s["order"]}">
-<div class="tx"><p class="k">{E(s["category"])}</p><h2><a href="{E(s["url"])}">{E(s["title"])}</a></h2>
-<p class="sl1">{E(s["dek"])}</p><p class="lv"><b>Why it matters.</b> {E(s.get("why") or s["dek"])}</p>
-<div class="ft"><span class="m">{s["minutes"]} min read · <a href="{E(s["link"])}" target="_blank" rel="noopener">{E(s["source"])}</a></span>{save_btn(s["url"], s["title"])}</div></div></article>""")
-    term = picks.get("term") or {}
-    prompt = picks.get("prompt") or {}
-    body = f"""<div class="w pg"><h1>Today in AI</h1><p class="deck">Everything for {E(date_label)}: {len(stories)} stories, and {len(briefs)} in brief. Edition date {E(date_label)}.</p></div>
-<section class="w front" style="padding-top:22px"><div class="fil" role="group" aria-label="Show stories about"><button data-int="all" aria-pressed="true">All</button><button data-int="careers" aria-pressed="false">Careers</button><button data-int="business" aria-pressed="false">Business</button><button data-int="money" aria-pressed="false">Money</button><button data-int="family" aria-pressed="false">Family</button></div>
-<div class="fg"><div class="ss al" id="ss">{"".join(rows)}</div>
-<div class="bf"><h2 class="sh">In brief</h2><div id="bs">{"".join(brief_html(b) for b in briefs)}</div></div></div></section>
-{render_key_developments(edition.get("key_developments"))}
-<section class="sec w"><div class="two"><div><div class="hd"><h2>A term worth knowing</h2></div><h3>{E(term.get("term", "Prompt"))}</h3><p style="margin-top:8px">{E(term.get("def", "A clear instruction you give an AI tool."))}</p></div>
-<div><div class="hd"><h2>A prompt to use today</h2></div><p class="m">For {E((prompt.get("for") or "anyone").lower())}</p><p class="an" id="pr" style="margin:10px 0 14px;font-size:16.5px">{E(prompt.get("prompt", "Explain today's most important AI headline in plain English, then list one action I can take."))}</p><button class="bt" data-copy="#pr">Copy the prompt</button></div></div></section>
-<section class="band"><div class="w s"><div class="stack"><h2>The week in AI, explained in five minutes</h2><p>What the AI!? is a free newsletter by Kunal Mukherjee, sent every Saturday.</p></div><div class="bts"><a class="bt p" href="https://vadersasaint.substack.com" target="_blank" rel="noopener">Get it by email</a><a class="bt o" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7396425243105329152" target="_blank" rel="noopener">Get it on LinkedIn</a></div></div></section>"""
-    page = shell(f"Today in AI, {date_label} | kunalai.in", f"Today in AI for {date_label}: sourced stories and briefs on work, business and daily life.", SITE + "/today.html", body, "today", date_label)
+    label = edition["date_label"]
+    term, prompt = picks.get("term") or {}, picks.get("prompt") or {}
+    extra = f"""<section class="w x-sec"><div class="two"><div><div class="hd"><h2>A term worth knowing</h2></div><h3>{E(term.get("term", "Prompt"))}</h3><p style="margin-top:8px">{E(term.get("def", "A clear instruction you give an AI tool."))}</p></div>
+<div><div class="hd"><h2>A prompt to use today</h2></div><p class="m">For {E((prompt.get("for") or "anyone").lower())}</p><p class="an" id="pr" style="margin:10px 0 14px">{E(prompt.get("prompt", "Explain today's most important AI headline in plain English, then list one action I can take."))}</p><button class="bt" type="button" data-copy="#pr">Copy the prompt</button></div></div></section>"""
+    kd, past = render_key_developments(edition.get("key_developments")), edn.past()
+    desc = f"AI and technology news for {ed.day(edition['date'])}: one card for each event, with every source."
+    page = shell(f"Today in AI, {label} | kunalai.in", desc, SITE + "/today.html", bp.today(edition, kd, extra, past, edn.preview()), "today", label)
     write("today.html", page)
     write("today/index.html", page.replace(SITE + "/today.html", SITE + "/today/"))
+    # A dated copy, so a link to a brief keeps working tomorrow.
+    write(f"today/{edition['date']}.html", shell(f"AI news, {ed.day(edition['date'])} | kunalai.in", desc, f"{SITE}/today/{edition['date']}.html",
+                                                 bp.today(edition, "", "", past, edn.preview(), dated=True), "today", label))
 
 
 def render_stories(edition):
-    stories = edition["stories"]
-    date_label = edition["date_label"]
-    outdir = ROOT / "stories"
-    outdir.mkdir(exist_ok=True)
-    keep = set()
-    for i, s in enumerate(stories):
-        keep.add(s["slug"] + ".html")
-        more = [x for x in stories if x["slug"] != s["slug"]][:3]
-        more_html = "".join(f'<div class="li"><p class="k">{E(x["category"])}</p><h3><a href="{E(x["url"])}">{E(x["title"])}</a></h3></div>' for x in more)
-        analysis = ""
-        if s.get("analysis"):
-            analysis = (
-                '<section class="an" aria-label="Analysis"><h2>Analysis</h2>'
-                + "".join(f'<p class="v">{E(p)}</p>' for p in s["analysis"])
-                + '<div class="by"><img src="/assets/kunal-mukherjee.jpg" alt="" width="44" height="44"><span><b>Kunal Mukherjee</b>Editor, kunalai.in</span></div></section>'
-            )
-        todos = "".join(f"<li>{E(t)}</li>" for t in s.get("todo") or [])
-        body = f"""<div class="w"><article><div class="pg ah"><p class="k"><a href="/today.html" style="color:inherit;text-decoration:none">{E(s["category"])}</a></p>
-<h1>{E(s["title"])}</h1><p class="deck">{E(s["dek"])}</p>
-<p class="m">{E(date_label)} · {s["minutes"]} minute read · Source: <a href="{E(s["link"])}" target="_blank" rel="noopener">{E(s["source"])}</a></p>
-<div class="svp">{save_btn(s["url"], s["title"])}</div></div>
-<div class="ag"><div class="pr">
-<figure><img src="{E(s["image"])}" alt="{E(s.get("image_alt") or s["title"])}" width="627" height="418" style="width:100%;border-radius:10px"><figcaption class="m">{E(s.get("image_credit") or "Photo")}{(" · " + E(s["image_license"])) if s.get("image_license") else ""}{(' · <a href="' + E(s["image_landing"]) + '" target="_blank" rel="noopener">Source</a>') if s.get("image_landing") else ""}</figcaption></figure>
-<h2 id="q1">What happened</h2>{paras(s.get("happened") or [])}
-<h2 id="q2">Why it matters</h2>{paras(s.get("matters") or [])}
-<h2 id="q3">How it affects you</h2>{paras(s.get("affects") or [])}
-<h2 id="q4">What you can do</h2><ol>{todos}</ol>
-{analysis}
-<div class="dk"><div><b>Give to AI</b>{E(s.get("give_ai") or "")}</div><div><b>Keep for yourself</b>{E(s.get("keep") or "")}</div></div>
-<p class="srcs">Source: <a href="{E(s["link"])}" target="_blank" rel="noopener">{E(s["source"])}</a>. Every story on kunalai.in links to its original publisher.</p>
-</div><aside class="as"><div class="hd"><h2 style="font-size:24px">More from today</h2></div>{more_html}</aside></div></article></div>"""
-        page = shell(f'{s["title"]} | kunalai.in', s["dek"], SITE + s["url"], body, "story", date_label)
-        page = page.replace('data-page="story"', f'data-page="story" data-save="{E(s["url"])}"')
-        write(f"stories/{s['slug']}.html", page)
-    for old in outdir.glob("*.html"):
-        if old.name not in keep:
-            old.unlink()
+    """Story pages are added and updated, never deleted: a link shared today has to work next year."""
+    every = ([edition["daily_one"]] if edition.get("daily_one") else []) + edition["stories"]
+    for s in every:
+        page = shell(f'{s["headline"]} | kunalai.in', s.get("deck") or s["headline"], SITE + s["url"], bp.story(s, edition, edn.preview()),
+                     "story", edition["date_label"], head_story(s, edition))
+        write(s["url"].lstrip("/"), page.replace('property="og:type" content="website"', 'property="og:type" content="article"'))
 
+
+def all_corrections(edition):
+    """Every correction ever published, newest first, with a link to the story it fixed."""
+    urls, out = {}, {}
+    for e in [edition] + edn.past(3650):
+        for s in ([e["daily_one"]] if e.get("daily_one") else []) + (e.get("stories") or []) + (e.get("briefs") or []):
+            if s.get("story_id"):
+                urls.setdefault(s["story_id"], (s["url"], s["headline"]))
+        for c in e.get("corrections") or []:
+            out.setdefault(c["correction_id"], dict(c))
+    for c in out.values():
+        c["url"], c["headline"] = urls.get(c["story_id"], ("", ""))
+    return sorted(out.values(), key=lambda c: c["when"], reverse=True)
+
+
+def render_trust(edition):
+    label, pv = edition["date_label"], edn.preview()
+    write("standards.html", shell("Standards | kunalai.in", "What kunalai.in publishes, how AI is used, where facts come from and how mistakes are fixed.",
+                                  SITE + "/standards.html", bp.standards(edition, all_corrections(edition), pv), "standards", label))
+    tracker = edition.get("tracker") or []
+    if tracker or not (ROOT / "next-24-months.html").exists():
+        n = len(tracker) or "The first"
+        write("next-24-months.html", shell("Said vs Happened: dated AI predictions, checked | kunalai.in",
+                                           f"{n} dated predictions about AI by named leaders, with the source, the deadline and what actually happened.",
+                                           SITE + "/next-24-months.html", bp.tracker(edition, pv), "tracker", label))
+    if edition.get("conversations"):
+        write("conversations.html", shell("Conversations | kunalai.in", "One claim from a long interview, the evidence, and the question nobody asked next.",
+                                          SITE + "/conversations.html", bp.conversations(edition, pv), "conversations", label))
+    missing = """<div class="w pg x-pg"><h1>This page is not here</h1><p class="deck">The link may be old, or the address may have a typo.</p>
+<p class="bts" style="margin-top:22px"><a class="x-btn" href="/">Today\u2019s news</a> <button class="x-btn x-ghost" type="button" data-open="find">Search the site</button></p></div>"""
+    page = shell("Page not found | kunalai.in", "This page is not here.", SITE + "/404.html", missing, "404", label)
+    write("404.html", page.replace('content="index, follow, max-image-preview:large"', 'content="noindex, follow"'))
 
 def render_for_you(edition):
     date_label = edition["date_label"]
@@ -634,6 +353,12 @@ def render_for_you(edition):
     write("for-you.html", shell("For you | kunalai.in", "A personal briefing of today's AI stories for your role and interests.", SITE + "/for-you.html", body, "for-you", date_label))
 
 
+def title_line(edition):
+    """Decision 1 of the blueprint. One title, set in one place."""
+    t = ((edition.get("settings") or {}).get("title_line") or {}).get("value")
+    return t or "Editor, KunalAI.in"
+
+
 def render_static(edition, issues):
     date_label = edition["date_label"]
     # Future of Work
@@ -660,7 +385,7 @@ def render_static(edition, issues):
     write("work.html", shell("Future of Work | kunalai.in", "What AI is changing in ten professional roles, what stays with people and the skill to build next.", SITE + "/work.html", work, "work", date_label))
 
     # About — facts from the live About page
-    about = f"""<div class="w pg"><div class="ed"><img src="/assets/kunal-mukherjee.jpg" alt="Kunal Mukherjee" width="400" height="400"><div class="stack"><h1>Kunal Mukherjee</h1><p class="deck">Human + AI strategist and business builder. Editor of kunalai.in. Mumbai, India.</p></div></div></div>
+    about = f"""<div class="w pg"><div class="ed"><img src="/assets/kunal-mukherjee.jpg" alt="Kunal Mukherjee" width="400" height="400"><div class="stack"><h1>Kunal Mukherjee</h1><p class="deck">{E(title_line(edition))}. Mumbai, India.</p><p class="m"><a href="/standards.html">How kunalai.in is made: our standards</a></p></div></div></div>
 <section class="w" style="margin-top:44px"><div class="two a"><div class="pr"><p>Kunal Mukherjee is a Human + AI strategist and business builder, creator of The Human Line by Kunal Mukherjee and writer of What the AI!? by Kunal Mukherjee.</p>
 <p>He spent 20+ years building brands and businesses in Indian media, technology and consumer companies, including Disney, UTV and Zoom TV.</p>
 <p>The Human Line by Kunal Mukherjee is a framework for deciding what AI should do, what humans should do, and where they work together. The sign-off is Draw the line.</p></div>
@@ -779,18 +504,37 @@ def render_static(edition, issues):
             ),
         )
 
-    approve = """<div class="w pg"><p class="k">Editor workflow</p><h1 style="margin-top:8px">How you would approve each day</h1>
-<p class="deck">Nothing appears under your name until you approve it. Put approved analysis in data/approved_analysis.json. If that file is missing, the day’s news still publishes without personal analysis.</p></div>
-<section class="w s2"><ol class="nl big3"><li><b>6 AM IST.</b> The day’s news is gathered from the feeds.</li><li><b>Then.</b> Story pages and the Discover homepage are rebuilt.</li><li><b>You.</b> Approve analysis drafts into data/approved_analysis.json.</li><li><b>Readers.</b> Approved analysis appears under Kunal Mukherjee.</li></ol></section>"""
-    write("approve.html", shell("Approve today’s analysis | kunalai.in", "How approved analysis is added to the daily edition.", SITE + "/approve.html", approve, "about", date_label))
+    # Approval now happens on the Desk. The old public page about it points to the standards page.
+    write("approve.html", redirect_page("/standards.html"))
+
+
+def redirect_page(target):
+    return f"""<!doctype html>
+<html lang="en-IN"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url={target}">
+<link rel="canonical" href="{SITE}{target}"><title>Redirecting | kunalai.in</title>
+<script>location.replace({json.dumps(target)});</script></head>
+<body><p><a href="{target}">Continue</a></p></body></html>
+"""
 
 
 def write_index(edition, issues):
-    ix = []
-    for s in edition["stories"]:
-        ix.append({"u": s["url"], "t": s["title"], "k": "Story", "d": s["dek"], "s": " ".join([s["title"], s["dek"], s.get("why", ""), s["source"]]).lower()})
-    for b in edition["briefs"]:
-        ix.append({"u": f"/today.html#{b['id']}", "t": b["title"], "k": "In brief", "d": b["kicker"], "s": (b["title"] + " " + b["summary"]).lower()})
+    """The search index: this edition, the last 60 days of stories, predictions, then the standing pages."""
+    ix, seen = [], set()
+
+    def add(url, title, kind, line, more=""):
+        if url not in seen:
+            seen.add(url)
+            ix.append({"u": url, "t": title, "k": kind, "d": line, "s": " ".join([title, line, more]).lower()})
+
+    for n, e in enumerate([edition] + edn.past(60)):
+        for s in ([e["daily_one"]] if e.get("daily_one") else []) + (e.get("stories") or []):
+            pubs = " ".join(x["publisher"] for x in s["source_list"])
+            add(s["url"], s["headline"], "Story" if n == 0 else "Earlier story", s.get("deck") or "", f"{s.get('what_it_changes') or ''} {pubs}")
+        for b in e.get("briefs") or []:
+            add(b["url"], b["headline"], "In brief" if n == 0 else "Earlier brief", b["section"], b["summary"])
+    for t in edition.get("tracker") or []:
+        o = t["original"]
+        add(f"/next-24-months.html#{t['tracker_id']}", f"{o['speaker']}: {o.get('short') or o['exact_words']}", "Said vs Happened", f"{t['status']}. Judged by {ed.day(t['deadline'])}")
     tabs = ((edition.get("key_developments") or {}).get("tabs") or {})
     for tab in tabs.values():
         for item in tab.get("items") or []:
@@ -815,11 +559,12 @@ def write_index(edition, issues):
         ("/work-wrapped.html", "Work Wrapped", "Tool", "Your year at work in six lines."),
         ("/course.html", "Prompting in 20 steps", "Guide", "From a first question to a template you can reuse."),
         ("/what-the-ai/", "What the AI!? newsletter", "Page", "A weekly newsletter by Kunal Mukherjee."),
-        ("/about/", "About Kunal Mukherjee", "Page", "Human + AI strategist and business builder in Mumbai."),
+        ("/about/", "About Kunal Mukherjee", "Page", "Editor of kunalai.in, in Mumbai."),
         ("/tools.html", "Free Tools", "Page", "Free tools for work, thinking, money and family."),
         ("/prompts.html", "Prompts", "Prompts", "Prompt Packs and everyday prompts."),
         ("/learn/", "Learn", "Guide", "Learn AI on work you already have to do."),
         ("/privacy.html", "Privacy", "Page", "What this site collects, and why."),
+        ("/standards.html", "Standards", "Page", "What we publish, how AI is used, sources and corrections."),
         ("/saved.html", "Saved", "Page", "Stories saved on this device."),
         ("/for-you.html", "For you", "Page", "Today’s briefing for your role."),
     ]:
@@ -896,6 +641,10 @@ def emit_v54_tools(edition):
         if name == "tools":
             body = _enable_curious_kid(body)
             body = _refresh_tool_stories(body, edition)
+        if name == "work" and edition.get("tracker"):
+            jobs = [t for t in edition["tracker"] if t.get("section") == "Work"]
+            if jobs:
+                body += '<div class="w x-sec">' + bp.tracker_card(jobs, edition.get("tracker_lead"), "Predictions about jobs, checked") + "</div>"
         if name in PAGE_META:
             title, desc, canon, page = PAGE_META[name]
         else:
@@ -914,56 +663,35 @@ def emit_v54_tools(edition):
         "learn/think-like-buffett/index.html": "/buffett.html",
     }
     for path, target in redirects.items():
-        write(path, f"""<!doctype html>
-<html lang="en-IN"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url={target}">
-<link rel="canonical" href="{SITE}{target}"><title>Redirecting | kunalai.in</title>
-<script>location.replace({json.dumps(target)});</script></head>
-<body><p><a href="{target}">Continue</a></p></body></html>
-""")
+        write(path, redirect_page(target))
 
 
 def build_v54(news, picks, issues, today, developments=None):
-    features, briefs = pick_edition(news)
-    if not features:
-        # keep yesterday if present
-        prev = load_json(ROOT / "data" / "edition.json", {})
-        if prev.get("stories"):
-            print("no fresh news; rebuilding pages from the last edition")
-            stories, brief_out = prev["stories"], prev.get("briefs") or []
-            if any(not str(s.get("image", "")).startswith("/assets/daily/") for s in stories):
-                from image_match import attach_images
-                stories = attach_images(stories, today)
-        else:
-            stories, brief_out = [], []
-    else:
-        stories, brief_out = synthesise(features, briefs, today)
-        stories = attach_analysis(stories, today)
-        from image_match import attach_images
-        stories = attach_images(stories, today)
+    cfg = load_json(ROOT / "site.config.json", {})
+    now = dt.datetime.now(IST)
+    edition, why = edn.choose(news, lambda system, user: anthropic(system, user, 9000), now, cfg)
+    print("edition: " + why)
+    if not edition:
+        print("nothing to publish yet; the pages are left as they are")
+        return None
+    edn.record(edition)
     latest = None
     if issues:
         it = issues[0]
         latest = {"href": f"/newsletter/{it.get('slug') or slugify(it['title'])}.html", "title": it["title"]}
-    edition = {
-        "date": today.isoformat(),
-        "date_label": nice_date(today),
-        "stories": stories,
-        "briefs": brief_out,
-        "latest_issue": latest,
-        "key_developments": developments or load_json(ROOT / "data" / "daily.json", {}).get("key_developments") or {},
-    }
-    write("data/edition.json", json.dumps(edition, ensure_ascii=False, indent=1, default=str))
+    edition = dict(edition, date_label=nice_date(dt.date.fromisoformat(edition["date"])), latest_issue=latest,
+                   key_developments=developments or load_json(ROOT / "data" / "daily.json", {}).get("key_developments") or {})
+    # Older pages read one list of stories, so give them the lead, the stories, then the briefs.
+    lead = [edition["daily_one"]] if edition.get("daily_one") else []
+    flat = dict(edition, stories=(lead + edition["stories"]) or edition["briefs"][:6])
     render_home(edition)
     render_today(edition, picks or {})
     render_stories(edition)
-    render_for_you(edition)
+    render_trust(edition)
+    render_for_you(flat)
     render_static(edition, issues)
-    emit_v54_tools(edition)
+    emit_v54_tools(flat)
     write_index(edition, issues)
-    kd = edition.get("key_developments") or {}
-    kd_counts = ", ".join(
-        f"{(kd.get('tabs') or {}).get(tab_id, {}).get('label', tab_id)} {len(((kd.get('tabs') or {}).get(tab_id) or {}).get('items') or [])}"
-        for tab_id, _ in KD_TABS
-    )
-    print(f"v5.4 edition {today}: {len(stories)} stories, {len(brief_out)} briefs; key developments: {kd_counts}")
+    print(f"built {edition['date']}: {len(lead)} Daily One, {len(edition['stories'])} stories, {len(edition['briefs'])} briefs, "
+          f"{len(edition.get('tracker') or [])} predictions")
     return edition

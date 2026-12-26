@@ -1,0 +1,67 @@
+name: Site tests
+# Tests the page code on a branch, with invented sample news. It publishes nothing and cannot write to the repository.
+on:
+  push:
+    branches: ["build/**"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: site-tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Rules and page tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Build the sample site
+        run: |
+          cp tests/fixtures/feed.json data/site-feed.json
+          KUNALAI_PREVIEW=1 python3 scripts/build.py
+      - name: Install the browser tools
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1 @axe-core/playwright@4 html-validate@9 lighthouse@12
+          npx playwright install --with-deps chromium webkit
+      - name: Browser checks and screenshots
+        id: visual
+        continue-on-error: true
+        run: |
+          python3 -m http.server 8080 >/dev/null 2>&1 &
+          sleep 2
+          node tests/visual/check.mjs
+      - name: HTML check
+        id: html
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          npx html-validate --config tests/visual/htmlvalidate.json index.html today.html next-24-months.html standards.html conversations.html about/index.html 404.html stories/example-labs*.html | tee visual-out/html.txt
+      - name: Speed check on a mid-range phone profile
+        id: speed
+        continue-on-error: true
+        run: |
+          s=$(ls stories/example-labs*.html | head -1)
+          for p in "home /" "story /$s" "tracker /next-24-months.html"; do
+            set -- $p
+            npx lighthouse "http://127.0.0.1:8080$2" --quiet --chrome-flags="--headless=new" --output=json --output-path="visual-out/lh-$1.json"
+          done
+          node -e 'const fs=require("fs");for(const n of ["home","story","tracker"]){const r=JSON.parse(fs.readFileSync("visual-out/lh-"+n+".json"));const c=r.categories,a=r.audits;console.log(n,Object.entries(c).map(([k,v])=>k+" "+Math.round(v.score*100)).join(", "),"| LCP",a["largest-contentful-paint"].displayValue,"CLS",a["cumulative-layout-shift"].displayValue,"weight",Math.round(a["total-byte-weight"].numericValue/1024)+" KB")}' | tee visual-out/speed.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-out
+          path: visual-out
+          retention-days: 7
+      - name: Result
+        run: |
+          echo "visual=${{ steps.visual.outcome }} html=${{ steps.html.outcome }} speed=${{ steps.speed.outcome }}"
+          test "${{ steps.visual.outcome }}" = success && test "${{ steps.html.outcome }}" = success && test "${{ steps.speed.outcome }}" = success
