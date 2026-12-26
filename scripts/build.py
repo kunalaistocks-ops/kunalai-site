@@ -5,8 +5,8 @@ Daily build for kunalai.in
 Runs every morning via GitHub Actions (see .github/workflows/daily.yml).
 It rewrites the marked blocks inside index.html when those markers are present,
 so the published page is plain HTML that search engines and AI assistants can read.
-The homepage is now the prompt library and has no markers; the daily edition
-is written only into /today/.
+The homepage is Discover. The daily edition also writes Today in AI, story
+pages and the search index.
 
 What it does:
   1. Stamps today's date (IST) as the edition date.
@@ -116,14 +116,15 @@ def fetch_news():
     items.sort(key=lambda x: x["when"], reverse=True)
     picked, per = [], {}
     limit, per_max = CFG.get("news_count", 8), CFG.get("news_max_per_source", 2)
-    # Make sure India gets at least two slots
+    # Make sure India gets at least four slots in the larger daily edition
+    india_min = min(4, limit)
     for want_india in (True, False):
         for it in items:
             if len(picked) >= limit:
                 break
             if it in picked:
                 continue
-            if want_india and (it["region"] != "India" or sum(p["region"] == "India" for p in picked) >= 2):
+            if want_india and (it["region"] != "India" or sum(p["region"] == "India" for p in picked) >= india_min):
                 continue
             if per.get(it["source"], 0) >= per_max:
                 continue
@@ -866,7 +867,10 @@ def write_feed(issues):
 
 
 LASTMOD_FILE = ROOT / "data" / "lastmod.json"
-SITEMAP_PAGES = [("/", "index.html"), ("/today/", "today/index.html"), ("/jobs/", "jobs/index.html"),
+SITEMAP_PAGES = [("/", "index.html"), ("/today.html", "today.html"), ("/today/", "today/index.html"),
+                 ("/for-you.html", "for-you.html"), ("/work.html", "work.html"), ("/tools.html", "tools.html"),
+                 ("/prompts.html", "prompts.html"), ("/saved.html", "saved.html"), ("/search.html", "search.html"),
+                 ("/jobs/", "jobs/index.html"),
                  ("/explore/", "explore/index.html"), ("/explore/perspectives/", "explore/perspectives/index.html"),
                  ("/explore/what-to-study/", "explore/what-to-study/index.html"), ("/explore/people/", "explore/people/index.html"),
                  ("/explore/reads/", "explore/reads/index.html"),
@@ -899,6 +903,11 @@ def page_lastmod(rel, known):
     return dt.date.fromisoformat(known[rel]["date"])
 
 
+def slugify_issue(it):
+    s = re.sub(r"[^a-z0-9]+", "-", (it.get("title") or "issue").lower()).strip("-")
+    return (s[:60] or "issue")
+
+
 def write_sitemap(issues):
     try:
         known = json.loads(LASTMOD_FILE.read_text(encoding="utf-8"))
@@ -913,6 +922,9 @@ def write_sitemap(issues):
     urls = [(SITE + path, page_lastmod(rel, known)) for path, rel in SITEMAP_PAGES + library]
     LASTMOD_FILE.write_text(json.dumps(known, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     urls += [(f"{SITE}/newsletter/{i['slug']}.html", i["date"]) for i in issues if i.get("slug")]
+    urls += [(f"{SITE}/newsletter/{slugify_issue(i)}.html", i["date"]) for i in issues if not i.get("slug")]
+    for story in sorted((ROOT / "stories").glob("*.html")):
+        urls.append((f"{SITE}/stories/{story.name}", TODAY))
     body = "".join(f"<url><loc>{u}</loc><lastmod>{d.isoformat()}</lastmod></url>" for u, d in urls)
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -988,19 +1000,22 @@ def apply_site_shell():
 
 
 def main():
-    # Today's edition lives on /today/. The homepage is the prompt library unless it still has BUILD markers.
+    # Today's edition is written to Discover, Today in AI and the story pages.
     page_path = ROOT / "index.html"
     page = page_path.read_text(encoding="utf-8")
     today_path = ROOT / "today" / "index.html"
     tpage = today_path.read_text(encoding="utf-8") if today_path.exists() else ""
+    if tpage and "<!--BUILD:" not in tpage:
+        tpage = ""
     stamp = E(nice_date(TODAY).replace(",", "").upper())
 
     news = fetch_news()
     if news:
         note = E(render_newsnote(resolve_links(news)))
-        tpage = replace_block(tpage, "NEWSNOTE", note)
-        tpage = replace_block(tpage, "NEWS", render_news(news))
-        tpage = replace_block(tpage, "NEWSTIME", E(f"UPDATED {NOW.strftime('%-I:%M %p')} IST"))
+        if tpage:
+            tpage = replace_block(tpage, "NEWSNOTE", note)
+            tpage = replace_block(tpage, "NEWS", render_news(news))
+            tpage = replace_block(tpage, "NEWSTIME", E(f"UPDATED {NOW.strftime('%-I:%M %p')} IST"))
     else:
         print("no fresh news; keeping previous headlines", file=sys.stderr)
 
@@ -1009,15 +1024,17 @@ def main():
         # The prompt-library homepage has no TOP3 marker. Don't warn, and don't rewrite it.
         if "<!--BUILD:TOP3-->" in page:
             page = replace_block(page, "TOP3", render_top3(news, picks.get("whats", {})))
-        tpage = replace_block(tpage, "TOP5", render_top5(news, picks.get("whats", {})), quiet=True)
-        tpage = replace_block(tpage, "EDITIONLD", render_edition_ld(news, picks))
+        if tpage:
+            tpage = replace_block(tpage, "TOP5", render_top5(news, picks.get("whats", {})), quiet=True)
+            tpage = replace_block(tpage, "EDITIONLD", render_edition_ld(news, picks))
     if "<!--BUILD:T3DATE-->" in page:
         page = replace_block(page, "T3DATE", stamp)
-    tpage = replace_block(tpage, "DATE", stamp)
-    tpage = replace_block(tpage, "T5DATE", stamp, quiet=True)
-    tpage = replace_block(tpage, "TERM", render_term(picks["term"]))
-    tpage = replace_block(tpage, "PROMPT", render_prompt(picks["prompt"]))
-    tpage = replace_block(tpage, "QUIZ", render_quiz(picks["quiz"], picks["source"]))
+    if tpage:
+        tpage = replace_block(tpage, "DATE", stamp)
+        tpage = replace_block(tpage, "T5DATE", stamp, quiet=True)
+        tpage = replace_block(tpage, "TERM", render_term(picks["term"]))
+        tpage = replace_block(tpage, "PROMPT", render_prompt(picks["prompt"]))
+        tpage = replace_block(tpage, "QUIZ", render_quiz(picks["quiz"], picks["source"]))
 
     issues = load_issues()
     versions = asset_versions()
@@ -1026,7 +1043,7 @@ def main():
         page = replace_block(page, "NLALL", f'<a class="nl-all" href="/what-the-ai/">All {len(issues)} issues →</a>' if issues else "")
         page_path.write_text(stamp_assets(page, versions), encoding="utf-8")
     else:
-        print("homepage has no daily markers; leaving the prompt library index.html unchanged")
+        print("homepage has no daily markers; Discover is written by the v5.4 edition builder")
     if tpage:
         today_path.write_text(stamp_assets(tpage, versions), encoding="utf-8")
     for extra in ["privacy.html", "404.html", "about/index.html", "human-line/index.html", "what-the-ai/index.html", "check/index.html", "jobs/index.html",
@@ -1040,6 +1057,9 @@ def main():
     apply_site_shell()
     write_feed(issues)
     write_llms_full(issues)
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from v54_build import build_v54
+    build_v54(news, picks, issues, TODAY)
     write_sitemap(issues)
     print(f"built {TODAY}: {len(news)} headlines, {len(issues)} newsletter issues, daily picks from {picks['source']}")
 

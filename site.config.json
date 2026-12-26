@@ -6,8 +6,8 @@
   "x_handle": "mukherjee_kunal",
   "x_embed_timeline": false,
   "newsletter_rss": "",
-  "news_count": 8,
-  "news_max_per_source": 2,
+  "news_count": 20,
+  "news_max_per_source": 3,
   "news_feeds": [
     {
       "name": "Google News: AI in India",
@@ -38,6 +38,21 @@
       "name": "One Useful Thing",
       "url": "https://www.oneusefulthing.org/feed",
       "region": "World"
+    },
+    {
+      "name": "Google News: AI jobs and work",
+      "url": "https://news.google.com/rss/search?q=AI+jobs+OR+hiring+OR+workplace+when:2d&hl=en-IN&gl=IN&ceid=IN:en",
+      "region": "World"
+    },
+    {
+      "name": "Google News: AI daily life",
+      "url": "https://news.google.com/rss/search?q=AI+family+OR+school+OR+phone+OR+privacy+when:2d&hl=en-IN&gl=IN&ceid=IN:en",
+      "region": "World"
+    },
+    {
+      "name": "Google News: India AI business",
+      "url": "https://news.google.com/rss/search?q=AI+India+business+OR+startup+when:2d&hl=en-IN&gl=IN&ceid=IN:en",
+      "region": "India"
     }
   ],
   "ai_daily": true,
