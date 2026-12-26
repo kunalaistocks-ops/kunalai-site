@@ -127,6 +127,6 @@ How it decides what to show:
 
 Test it: `python3 -m unittest discover -s tests`. Build a preview: copy `tests/fixtures/feed.json` to `data/site-feed.json`, then run `KUNALAI_PREVIEW=1 python3 scripts/build.py`. Do this in a copy of the folder. `python3 tests/visual/bundle.py preview.html` packs it into one file.
 
-Settled by Kunal on 26 December 2026: his title is "Editor, KunalAI.in", predictions use only the five neutral labels in `editorial.py`, and a day carries at most one lead, six stories and twelve briefs (`VOLUME` in `edition.py`).
+Settled by Kunal on 26 December 2026: his title is "Editor, KunalAI.in", predictions use only the five neutral labels in `editorial.py`, and a day carries at most one lead, six stories and twelve briefs (`VOLUME` in `edition.py`). On a day with no approval the last approved edition stays up. His disclosure lines come from the feed (`settings.disclosure_text`) and are never edited by the build.
 
 Before going live, in `.github/workflows/daily.yml`: add `trafilatura` and `pillow` to the install line, and add `data/site-feed.json`, `daily.css` and `daily.js` to the paths that start a build. The robot already saves every new file, so `media/` needs no extra line.

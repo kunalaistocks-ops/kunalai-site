@@ -97,6 +97,11 @@ class Preview(unittest.TestCase):
             self.assertIn('href="/standards.html#corrections"', foot, p)
         self.assertIn('href="/standards.html"', self.read("about/index.html").split("<footer")[0])
 
+    def test_disclosure_shows_exactly_as_written(self):
+        page = html.unescape(self.read("standards.html"))
+        self.assertIn(FEED["settings"]["disclosure_text"]["value"], page)
+        self.assertNotIn("We take no payment for coverage", page)
+
     def test_no_view_is_written_for_kunal(self):
         for p in self.stories + ["index.html"]:
             self.assertNotIn("Picked and edited by Kunal", words(self.read(p)))

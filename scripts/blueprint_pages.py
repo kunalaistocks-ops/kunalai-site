@@ -413,7 +413,7 @@ def standards(e, corrections, preview=False):
 <section id="ai"><h2>How we use AI</h2><p>AI helps find news, group reports of the same event and draft summaries from the linked sources. It does not decide what matters.</p><p>Kunal Mukherjee picks The Daily One, writes or approves his take, and approves every prediction status and correction. An opinion appears only if he wrote it.</p></section>
 <section id="src"><h2>Sources</h2><p>Every item links to its original publisher. The source count is the number of different publishers, not links. Two publishers may be carrying the same agency report, and we say so in the story when we know it.</p><p>Quotes are short, exact and attributed. Summaries are shorter than the source and in our own words. A picture appears only if it shows the subject of the story.</p></section>
 <section id="corrections"><h2>Corrections</h2><p>We fix errors on the page, with the date and time, and list every fix here.</p>{f'<ul class="x-fix">{log}</ul>' if log else "<p><b>No corrections so far.</b></p>"}</section>
-<section id="disclosures"><h2>Disclosures</h2>{disc}<p>We take no payment for coverage. Anything sponsored is labelled and kept apart from news. When a story touches something Kunal owns or is paid by, the story says so.</p></section>
+<section id="disclosures"><h2>Disclosures</h2>{disc}<p>{"" if text else "We take no payment for coverage. Anything sponsored is labelled and kept apart from news. "}When a story touches something Kunal owns or is paid by, the story says so.</p></section>
 <section id="contact"><h2>Tips and contact</h2><p>Write to <a href="mailto:{EMAIL}">{EMAIL}</a>. Send a link or a document if you have one, and tell us if you do not want to be named.</p></section></div></div>"""
 
 

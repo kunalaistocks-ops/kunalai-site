@@ -104,6 +104,6 @@ briefs[11]["media"] = [video()]
 clip = {"type": "video", "url": "/tests/fixtures/media/clip.mp4", "poster": "/tests/fixtures/media/clip.jpg", "source_url": "", "licence": "Made for kunalai.in", "credit": "KunalAI.in", "alt": "A silent sample clip of a growing bar", "caption": "Sample Reel, silent"}
 for x in [one, *six, *briefs]:
     x.pop("image", None)
-feed = {"contract_version": "1.2", "reels": [clip], "generated_at": T, "edition_date": D, "sample": True, "settings": {"title_line": {"value": "Editor, KunalAI.in"}, "disclosure_text": {"value": None}},
+feed = {"contract_version": "1.2", "reels": [clip], "generated_at": T, "edition_date": D, "sample": True, "settings": {"title_line": {"value": "Editor, KunalAI.in"}, "disclosure_text": {"value": "Sample text for tests. The editor writes a newsletter and makes the free tools here. The editor is also building a sample product. The editor has a job outside this site and keeps that company out of the coverage. Nobody pays to be covered here, and anything sponsored is labelled."}},
         "daily_one": one, "stories": six, "briefs": briefs, "tracker": tracker, "conversations": conv, "corrections": fix}
 (HERE / "feed.json").write_text(json.dumps(feed, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
