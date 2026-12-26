@@ -161,6 +161,18 @@ def keep_good(items, problems, what, live):
     return out
 
 
+VOLUME = {"stories": 6, "briefs": 12}   # Decision 4, taken by Kunal on 26 December 2026: one lead, six stories, twelve briefs
+
+
+def within_volume(items, key, settings):
+    """The day's limit. The Desk's order decides which items stay, and the log names the rest."""
+    want = ((settings.get("site_volume") or {}).get("value") or {}).get(key)
+    limit = want if isinstance(want, int) and not isinstance(want, bool) and want >= 0 else VOLUME[key]
+    for it in items[limit:]:
+        print(f"::warning::left out, because the day already has {limit} {key}: {it['headline']}")
+    return items[:limit]
+
+
 def from_feed(feed):
     """Turn the Desk's file into an edition. Raises FeedError when the whole file must be refused."""
     if not isinstance(feed, dict) or str(feed.get("contract_version")) not in KNOWN:
@@ -203,6 +215,10 @@ def from_feed(feed):
     talks = keep_good(feed.get("conversations"), lambda c: ([] if _web(c.get("url")) and c.get("claim") else ["incomplete"]) + (["words_not_checked_by_ear"] if live and not c.get("timecode_checked") else []), "Conversation", live)
     fixes = keep_good(feed.get("corrections"), lambda c: [] if ed.parse(c.get("when")) and c.get("what_changed") and c.get("correction_id") else ["incomplete"], "Correction", live)
     slugs = {} if feed.get("sample") else dict(load(SLUGS, {}))
+    rules = feed.get("settings") or {}
+    unique = ([x for x in unique if x["label"] == "The Daily One"]
+              + within_volume([x for x in unique if x["label"] not in ("The Daily One", "Brief")], "stories", rules)
+              + within_volume([x for x in unique if x["label"] == "Brief"], "briefs", rules))
     done = [media.prepare(finish(it, n, date, slugs)) for n, it in enumerate(unique)]
     clips = media.prepare({"headline": "Reel", "media": [c for c in feed.get("reels") or [] if approved(c) or not live]})["media"]
     return {"date": date, "generated_at": feed.get("generated_at"), "settings": feed.get("settings") or {}, "sample": bool(feed.get("sample")), "origin": "desk",

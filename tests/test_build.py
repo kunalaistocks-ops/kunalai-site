@@ -209,6 +209,17 @@ class Live(unittest.TestCase):
         self.assertEqual(self.page("index.html").count('class="nb x-br"'), 10)
         self.assertFalse("javascript:" in self.page("index.html"))
 
+    def test_day_never_carries_more_than_six_stories_and_twelve_briefs(self):
+        import edition
+        items = [{"headline": f"Item {n}"} for n in range(20)]
+        self.assertEqual([x["headline"] for x in edition.within_volume(items, "stories", {})], [f"Item {n}" for n in range(6)])
+        self.assertEqual(len(edition.within_volume(items, "briefs", {"site_volume": {"value": {"stories": 6, "briefs": 12}}})), 12)
+        self.assertEqual(len(edition.within_volume(items[:3], "briefs", {})), 3)
+
+    def test_prediction_labels_stay_neutral(self):
+        import editorial as ed
+        self.assertEqual(ed.STATUSES, ("Too early to call", "On track", "Happened", "Did not happen by the date", "Cannot be measured"))
+
     def test_older_edition_is_not_called_today(self):
         build(self.site, self.real(), False)
         self.has("Latest edition, 15 Jan", "index.html")

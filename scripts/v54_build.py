@@ -408,7 +408,7 @@ def render_for_you(edition):
 
 
 def title_line(edition):
-    """Decision 1 of the blueprint. One title, set in one place."""
+    """Decision 1 of the blueprint, taken by Kunal on 26 December 2026. One title, set in one place."""
     t = ((edition.get("settings") or {}).get("title_line") or {}).get("value")
     return t or "Editor, KunalAI.in"
 
