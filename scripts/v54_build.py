@@ -543,9 +543,18 @@ def render_today(edition, picks):
     stories = edition["stories"]
     briefs = edition["briefs"]
     rows = []
-    for s in stories:
+    for i, s in enumerate(stories):
+        load = "eager" if i == 0 else "lazy"
+        prio = ' fetchpriority="high"' if i == 0 else ""
+        alt = E(s["title"])
+        photo = ""
+        if s.get("image"):
+            photo = (
+                f'<a class="rw-photo" href="{E(s["url"])}" tabindex="-1" aria-hidden="true">'
+                f'<img src="{E(s["image"])}" alt="{alt}" width="640" height="400" loading="{load}"{prio}></a>'
+            )
         rows.append(f"""<article class="nc rw" data-t="{E(" ".join(s["tags"]))}" data-id="{E(s["url"])}" data-o="{s["order"]}">
-<div class="tx"><p class="k">{E(s["category"])}</p><h2><a href="{E(s["url"])}">{E(s["title"])}</a></h2>
+{photo}<div class="tx"><p class="k">{E(s["category"])}</p><h2><a href="{E(s["url"])}">{E(s["title"])}</a></h2>
 <p class="sl1">{E(s["dek"])}</p><p class="lv"><b>Why it matters.</b> {E(s.get("why") or s["dek"])}</p>
 <div class="ft"><span class="m">{s["minutes"]} min read · <a href="{E(s["link"])}" target="_blank" rel="noopener">{E(s["source"])}</a></span>{save_btn(s["url"], s["title"])}</div></div></article>""")
     term = picks.get("term") or {}
