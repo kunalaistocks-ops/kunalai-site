@@ -223,7 +223,7 @@ def synthesise(features, briefs, today):
     lines.append("Brief headlines:")
     for i, it in enumerate(briefs, 1):
         lines.append(f"{i}. {it['title']} ({it['source']}, {it.get('region', 'World')})")
-    data = anthropic(AI_SYSTEM, f"Date: {nice_date(today)}\n\n" + "\n".join(lines))
+    data = anthropic(AI_SYSTEM, f"Date: {nice_date(today)}\n\n" + "\n".join(lines), max_tokens=9000)
     stories = [fallback_story(it, i, today) for i, it in enumerate(features)]
     brief_out = [fallback_brief(it, i) for i, it in enumerate(briefs)]
     if not data:
@@ -273,20 +273,23 @@ def attach_analysis(stories, today):
 
 
 def pick_edition(news):
+    cfg = load_json(ROOT / "site.config.json", {})
+    feat_max = int(cfg.get("story_count_max", 15))
+    brief_max = int(cfg.get("brief_count_max", 20))
     features, briefs, used = [], [], set()
     india = [n for n in news if n.get("region") == "India"]
     rest = [n for n in news if n.get("region") != "India"]
-    ordered = india[:3] + rest + india[3:]
+    ordered = india[:6] + rest + india[6:]
     for it in ordered:
         key = it["title"].lower()
         if key in used:
             continue
         used.add(key)
-        if len(features) < 6:
+        if len(features) < feat_max:
             features.append(it)
-        elif len(briefs) < 12:
+        elif len(briefs) < brief_max:
             briefs.append(it)
-        if len(features) >= 6 and len(briefs) >= 12:
+        if len(features) >= feat_max and len(briefs) >= brief_max:
             break
     return features, briefs
 
@@ -444,6 +447,51 @@ def write(path, text):
     path.write_text(text, encoding="utf-8")
 
 
+KD_TABS = [
+    ("openai", "OpenAI / ChatGPT"),
+    ("anthropic", "Anthropic / Claude"),
+    ("google", "Google / Gemini"),
+    ("frontier", "xAI, Meta & Frontier Labs"),
+]
+
+
+def render_key_developments(developments):
+    developments = developments or {}
+    tabs = developments.get("tabs") or {}
+    buttons, panels = [], []
+    for i, (tab_id, label) in enumerate(KD_TABS):
+        selected = i == 0
+        tab = tabs.get(tab_id) or {}
+        items = tab.get("items") or []
+        buttons.append(
+            f'<button type="button" role="tab" id="kd-tab-{E(tab_id)}" '
+            f'aria-controls="kd-panel-{E(tab_id)}" aria-selected="{"true" if selected else "false"}" '
+            f'tabindex="{0 if selected else -1}">{E(label)}</button>'
+        )
+        rows = []
+        for item in items:
+            rows.append(
+                f'<article class="kd-item">'
+                f'<p class="k">{E(item.get("lab") or label)} · {E(item.get("date_label") or "")}</p>'
+                f'<h3><a href="{E(item.get("link") or "#")}" target="_blank" rel="noopener">{E(item.get("title") or "")}</a></h3>'
+                f'<p>{E(item.get("summary") or "")}</p>'
+                f'<p class="m"><a href="{E(item.get("link") or "#")}" target="_blank" rel="noopener">Read the official post</a></p>'
+                f"</article>"
+            )
+        if not rows:
+            rows.append('<p class="m">Official updates for this lab will appear here after the morning edition.</p>')
+        hidden = "" if selected else " hidden"
+        panels.append(
+            f'<div class="kd-panel" role="tabpanel" id="kd-panel-{E(tab_id)}" '
+            f'aria-labelledby="kd-tab-{E(tab_id)}"{hidden}><div class="kd-list">{"".join(rows)}</div></div>'
+        )
+    return f"""<section class="w discovery-section key-developments" id="key-developments">
+<div class="discovery-heading"><div><h2>Key Developments</h2><p class="edition-date">Beyond the news</p></div><span class="m">Official lab updates</span></div>
+<div class="discovery-nav kd-tabs" role="tablist" aria-label="Key Developments by lab">{"".join(buttons)}</div>
+{"".join(panels)}
+</section>"""
+
+
 def render_home(edition):
     date_label = edition["date_label"]
     stories = edition["stories"]
@@ -475,6 +523,7 @@ def render_home(edition):
 <div class="ss discovery-grid" id="ss">{cards}</div>
 <details class="headline-disclosure"><summary><div><b>More headlines</b><span class="m">Quick updates for the curious.</span></div><span class="headline-count" id="discovery-brief-count">{len(briefs)} briefs</span></summary><div id="bs" class="discovery-brief-list">{brief_block}</div></details>
 </section>
+{render_key_developments(edition.get("key_developments"))}
 <section class="w discover-newsletter" aria-label="Newsletter"><div class="newsletter-content"><p class="newsletter-overline">THE SATURDAY NEWSLETTER</p><h2>WHAT THE AI!?</h2><p>One human perspective on an AI world. Think, Learn, Do.</p></div><div class="newsletter-cta"><a class="subscribe-link" href="/what-the-ai/#get">Subscribe free</a><a class="latest-issue" href="{E(latest_href)}">Read the latest issue →</a></div></section>
 {take_html}
 </div>"""
@@ -505,6 +554,7 @@ def render_today(edition, picks):
 <section class="w front" style="padding-top:22px"><div class="fil" role="group" aria-label="Show stories about"><button data-int="all" aria-pressed="true">All</button><button data-int="careers" aria-pressed="false">Careers</button><button data-int="business" aria-pressed="false">Business</button><button data-int="money" aria-pressed="false">Money</button><button data-int="family" aria-pressed="false">Family</button></div>
 <div class="fg"><div class="ss al" id="ss">{"".join(rows)}</div>
 <div class="bf"><h2 class="sh">In brief</h2><div id="bs">{"".join(brief_html(b) for b in briefs)}</div></div></div></section>
+{render_key_developments(edition.get("key_developments"))}
 <section class="sec w"><div class="two"><div><div class="hd"><h2>A term worth knowing</h2></div><h3>{E(term.get("term", "Prompt"))}</h3><p style="margin-top:8px">{E(term.get("def", "A clear instruction you give an AI tool."))}</p></div>
 <div><div class="hd"><h2>A prompt to use today</h2></div><p class="m">For {E((prompt.get("for") or "anyone").lower())}</p><p class="an" id="pr" style="margin:10px 0 14px;font-size:16.5px">{E(prompt.get("prompt", "Explain today's most important AI headline in plain English, then list one action I can take."))}</p><button class="bt" data-copy="#pr">Copy the prompt</button></div></div></section>
 <section class="band"><div class="w s"><div class="stack"><h2>The week in AI, explained in five minutes</h2><p>What the AI!? is a free newsletter by Kunal Mukherjee, sent every Saturday.</p></div><div class="bts"><a class="bt p" href="https://vadersasaint.substack.com" target="_blank" rel="noopener">Get it by email</a><a class="bt o" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7396425243105329152" target="_blank" rel="noopener">Get it on LinkedIn</a></div></div></section>"""
@@ -741,6 +791,16 @@ def write_index(edition, issues):
         ix.append({"u": s["url"], "t": s["title"], "k": "Story", "d": s["dek"], "s": " ".join([s["title"], s["dek"], s.get("why", ""), s["source"]]).lower()})
     for b in edition["briefs"]:
         ix.append({"u": f"/today.html#{b['id']}", "t": b["title"], "k": "In brief", "d": b["kicker"], "s": (b["title"] + " " + b["summary"]).lower()})
+    tabs = ((edition.get("key_developments") or {}).get("tabs") or {})
+    for tab in tabs.values():
+        for item in tab.get("items") or []:
+            ix.append({
+                "u": item.get("link") or "/#key-developments",
+                "t": item.get("title") or "",
+                "k": "Key Developments",
+                "d": f"{item.get('lab') or tab.get('label') or ''} · {item.get('date_label') or ''}".strip(" ·"),
+                "s": " ".join([item.get("title") or "", item.get("summary") or "", item.get("lab") or "", tab.get("label") or ""]).lower(),
+            })
     for it in issues:
         href = f"/newsletter/{it.get('slug') or slugify(it['title'])}.html"
         dek = it.get("summary") or f"Issue {it['no']}"
@@ -862,7 +922,7 @@ def emit_v54_tools(edition):
 """)
 
 
-def build_v54(news, picks, issues, today):
+def build_v54(news, picks, issues, today, developments=None):
     features, briefs = pick_edition(news)
     if not features:
         # keep yesterday if present
@@ -890,6 +950,7 @@ def build_v54(news, picks, issues, today):
         "stories": stories,
         "briefs": brief_out,
         "latest_issue": latest,
+        "key_developments": developments or load_json(ROOT / "data" / "daily.json", {}).get("key_developments") or {},
     }
     write("data/edition.json", json.dumps(edition, ensure_ascii=False, indent=1, default=str))
     render_home(edition)
@@ -899,5 +960,10 @@ def build_v54(news, picks, issues, today):
     render_static(edition, issues)
     emit_v54_tools(edition)
     write_index(edition, issues)
-    print(f"v5.4 edition {today}: {len(stories)} stories, {len(brief_out)} briefs")
+    kd = edition.get("key_developments") or {}
+    kd_counts = ", ".join(
+        f"{(kd.get('tabs') or {}).get(tab_id, {}).get('label', tab_id)} {len(((kd.get('tabs') or {}).get(tab_id) or {}).get('items') or [])}"
+        for tab_id, _ in KD_TABS
+    )
+    print(f"v5.4 edition {today}: {len(stories)} stories, {len(brief_out)} briefs; key developments: {kd_counts}")
     return edition

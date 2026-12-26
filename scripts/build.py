@@ -78,14 +78,14 @@ def fetch_news():
         print("feedparser missing; skipping news", file=sys.stderr)
         return []
     items, seen = [], set()
-    cutoff = NOW - dt.timedelta(days=3)
+    cutoff = NOW - dt.timedelta(days=4)
     for feed in CFG["news_feeds"]:
         try:
             parsed = feedparser.parse(feed["url"], agent="kunalai.in daily build")
         except Exception as e:  # noqa
             print(f"feed failed: {feed['name']}: {e}", file=sys.stderr)
             continue
-        for en in parsed.entries[:25]:
+        for en in parsed.entries[:40]:
           try:
             title = strip_tags(en.get("title", ""))
             link = en.get("link", "")
@@ -161,7 +161,7 @@ def rank_news(items):
     limit, per_max = CFG.get("news_count", 24), CFG.get("news_max_per_source", 3)
     ranked = sorted(items, key=lambda x: (score_item(x), x["when"]), reverse=True)
     picked, per = [], {}
-    india_min = min(6, limit)
+    india_min = min(8, limit)
     for want_india in (True, False):
         for it in ranked:
             if len(picked) >= limit:
@@ -1091,9 +1091,11 @@ def main():
     write_llms_full(issues)
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from v54_build import build_v54
+    from key_developments import collect_key_developments
     if news:
         resolve_links(news)
-    build_v54(news, picks, issues, TODAY)
+    developments = collect_key_developments(TODAY)
+    build_v54(news, picks, issues, TODAY, developments)
     write_sitemap(issues)
     print(f"built {TODAY}: {len(news)} headlines, {len(issues)} newsletter issues, daily picks from {picks['source']}")
 
