@@ -591,3 +591,22 @@ nav{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}nav .ns
 .kd-item p{font-size:13px}
 
 }
+
+/* Today in AI: verified story photos on full story cards */
+body[data-page="today"] .ss.al{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+body[data-page="today"] .nc.rw{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:16px 0 14px;align-items:start}
+body[data-page="today"] .nc.rw .rw-photo{display:block;grid-column:1;grid-row:1;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#EEE;aspect-ratio:16/9;isolation:isolate}
+body[data-page="today"] .nc.rw .rw-photo img{width:100%;height:100%;object-fit:cover}
+body[data-page="today"] .nc.rw .tx{grid-column:1;grid-row:2;min-width:0}
+@media(min-width:760px){
+body[data-page="today"] .ss.al{grid-template-columns:minmax(0,1fr)}
+body[data-page="today"] .nc.rw{grid-template-columns:200px minmax(0,1fr);gap:0 20px;padding:18px 0 16px}
+body[data-page="today"] .nc.rw .rw-photo{grid-column:1;grid-row:1;width:200px;aspect-ratio:16/10}
+body[data-page="today"] .nc.rw .tx{grid-column:2;grid-row:1}
+body[data-page="today"] .nc.rw h2{font-size:22px;line-height:1.2}
+}
+@media(max-width:759px){
+body[data-page="today"] .nc.rw{padding:14px 0 16px}
+body[data-page="today"] .nc.rw .rw-photo{width:100%;aspect-ratio:16/9}
+body[data-page="today"] .nc.rw .tx{position:relative}
+}
