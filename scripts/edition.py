@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FEED = ROOT / "data" / "site-feed.json"
 EDITIONS = ROOT / "data" / "editions"
 LEDGER = ROOT / "data" / "tracker-ledger.json"
+SLUGS = ROOT / "data" / "slugs.json"
 TAG = {"Work": "careers", "Business": "business", "Money": "money", "Life and family": "family"}
 KNOWN = {"1.0", "1.1", "1.2"}
 
@@ -41,6 +42,9 @@ def load(path, default):
         return json.loads(Path(path).read_text(encoding="utf-8"))
     except FileNotFoundError:
         return default
+    except json.JSONDecodeError:
+        print(f"::warning::{Path(path).name} is not complete JSON, so it was ignored")
+        return default
 
 
 def slugify(text):
@@ -56,10 +60,23 @@ def as_text(value):
     return " ".join(value) if isinstance(value, list) else (value or "")
 
 
-def finish(item, order, date):
+def address(it, slugs):
+    """A story keeps its first address, even if its headline changes later. Two stories never share one."""
+    sid = it.get("story_id")
+    if sid and sid in slugs:
+        return slugs[sid]
+    want = base = slugify(it.get("slug") or it["headline"])
+    n = 2
+    while want in slugs.values():
+        want, n = f"{base}-{n}", n + 1
+    slugs[sid or want] = want
+    return want
+
+
+def finish(item, order, date, slugs=None):
     """Fill the fields the pages need, including the older names other pages still read."""
     it = dict(item)
-    it["slug"] = it.get("slug") or slugify(it["headline"])
+    it["slug"] = address(it, slugs if slugs is not None else {})
     it["order"] = order
     it["tags"] = [TAG.get(it.get("section"), "business")]
     it["source_list"] = [s for s in it.get("source_list") or [] if str(s.get("url", "")).startswith("http")]
@@ -82,54 +99,113 @@ def finish(item, order, date):
     return it
 
 
-def check_feed(feed):
-    """Refuse a feed that should not reach readers. Raises FeedError with a plain reason."""
-    if str(feed.get("contract_version")) not in KNOWN:
-        raise FeedError(f"the feed uses contract version {feed.get('contract_version')}, which this build does not know")
-    if feed.get("sample") and not preview():
-        raise FeedError("the feed is marked as a sample")
-    items = ([feed["daily_one"]] if feed.get("daily_one") else []) + (feed.get("stories") or []) + (feed.get("briefs") or [])
-    seen = set()
-    for it in items:
-        bad = ed.rule_checks(it)
+def _web(u):
+    return str(u or "").startswith(("https://", "http://"))
+
+
+def _date(v):
+    return bool(re.fullmatch(r"\d{4}-\d\d-\d\d", str(v or ""))) and ed.parse(v) is not None
+
+
+def item_problems(it):
+    """Reasons a Daily One, story or brief cannot be shown. Empty means it is fine."""
+    bad = ed.rule_checks(it) if it.get("headline") else ["no_headline"]
+    if it.get("label") not in ed.LABELS or it.get("section") not in ed.SECTIONS:
+        bad.append("unknown_label_or_section")
+    src = it.get("source_list") or []
+    if not all(_web(x.get("url")) and x.get("publisher") for x in src):
+        bad.append("source_without_publisher_or_link")
+    if not it.get("what_it_changes"):
+        bad.append("no_what_it_changes")
+    if it.get("label") == "Brief":
+        if not (it.get("summary") or block(it, "what_happened") or it.get("deck")):
+            bad.append("no_summary")
+    elif not block(it, "what_happened"):
+        bad.append("no_what_happened")
+    if any(not isinstance(n, int) or not 0 < n <= len(src) for b in it.get("body_blocks") or [] for n in b.get("source_refs") or []):
+        bad.append("points_to_a_source_it_does_not_list")
+    if it.get("published_at") and not ed.parse(it["published_at"]):
+        bad.append("bad_date")
+    return bad
+
+
+def tracker_problems(e):
+    o = e.get("original") or {}
+    bad = [k for k in ("speaker", "role", "exact_words", "source_name", "how_judged") if not o.get(k)]
+    bad += [k for k in ("date_said", "deadline") if not _date(o.get(k))]
+    bad += [k for k in ("status_reviewed_on", "next_review_date") if not _date(e.get(k))]
+    if not _web(o.get("source_url")):
+        bad.append("source_url")
+    if e.get("status") not in ed.STATUSES:
+        bad.append("unknown_status")
+    return bad
+
+
+def approved(x):
+    """Approval has to be written on the item. A missing field means not approved."""
+    return x.get("approved") is True
+
+
+def keep_good(items, problems, what, live):
+    """One bad item must not stop the site: it is left out, and the log says why."""
+    out = []
+    for x in items or []:
+        bad = problems(x)
+        if live and not approved(x):
+            bad = bad + ["not_approved"]
         if bad:
-            raise FeedError(f"{it.get('headline', 'an item')!r} breaks: {', '.join(bad)}")
-        if it.get("label") not in ed.LABELS or it.get("section") not in ed.SECTIONS:
-            raise FeedError(f"{it.get('headline')!r} has an unknown label or section")
-        if any(not 0 < n <= len(it["source_list"]) for b in it.get("body_blocks") or [] for n in b.get("source_refs") or []):
-            raise FeedError(f"{it.get('headline')!r} points to a source it does not list")
-        if it.get("event_id") and it["event_id"] in seen:
-            raise FeedError(f"two cards cover the same event: {it.get('headline')!r}")
-        seen.add(it.get("event_id"))
-    for e in feed.get("tracker") or []:
-        if e.get("status") not in ed.STATUSES:
-            raise FeedError(f"{e.get('tracker_id')} has an unknown status")
-    return items
+            print(f"::warning::{what} left out ({', '.join(bad)}): {x.get('headline') or x.get('tracker_id') or x.get('conversation_id') or x.get('correction_id')}")
+        else:
+            out.append(x)
+    return out
 
 
 def from_feed(feed):
-    items = check_feed(feed)
-    date = feed["edition_date"]
-    # The Desk exports approved items only, so approval is implied unless this is a sample.
-    if not feed.get("sample"):
+    """Turn the Desk's file into an edition. Raises FeedError when the whole file must be refused."""
+    if not isinstance(feed, dict) or str(feed.get("contract_version")) not in KNOWN:
+        raise FeedError("the feed uses a contract version this build does not know")
+    if feed.get("sample") and not preview():
+        raise FeedError("the feed is marked as a sample")
+    date, live = feed.get("edition_date"), not preview()
+    if not _date(date):
+        raise FeedError("the feed has no edition date")
+    if feed.get("daily_one"):
+        feed["daily_one"]["label"] = "The Daily One"
+    one = keep_good([feed["daily_one"]] if feed.get("daily_one") else [], item_problems, "The Daily One", live)
+    if feed.get("daily_one") and not one:
+        raise FeedError("The Daily One is not approved or not complete")
+    stories, briefs = keep_good(feed.get("stories"), item_problems, "Story", live), keep_good(feed.get("briefs"), item_problems, "Brief", live)
+    seen, unique = set(), []
+    for it in one + stories + briefs:
+        if it.get("event_id") and it["event_id"] in seen:
+            print(f"::warning::left out, because another card covers the same event: {it['headline']}")
+            continue
+        seen.add(it.get("event_id"))
+        unique.append(it)
+    for g in ed.cluster([{"title": x["headline"], "summary": x.get("deck") or x.get("summary"), "when": x.get("published_at")} for x in unique]):
+        if len(g) > 1:
+            print("::warning::these cards may cover one event, please look: " + " | ".join(x["title"] for x in g))
+    tracker = feed.get("tracker") or []
+    for e in tracker:
+        o = e.get("original") or {}
+        if any(e.get(k) not in (None, o.get(k)) for k in ("deadline", "how_judged")):
+            raise FeedError(f"{e.get('tracker_id')}: the deadline or the test differs from the frozen original")
+    tracker = keep_good(tracker, tracker_problems, "Prediction", live)
+    if live:
         try:
-            ed.check_frozen(feed.get("tracker") or [], load(LEDGER, {}))
+            ed.check_frozen(tracker, load(LEDGER, {}))
         except ed.FrozenError as err:
             raise FeedError(str(err)) from err
-        for it in items:
-            it.setdefault("approved", True)
-    n = 0
-    out = {"daily_one": None, "stories": [], "briefs": []}
-    if feed.get("daily_one"):
-        out["daily_one"] = finish(feed["daily_one"], n, date)
-    for key in ("stories", "briefs"):
-        for it in feed.get(key) or []:
-            n += 1
-            out[key].append(finish(it, n, date))
-    out.update(date=date, generated_at=feed.get("generated_at"), settings=feed.get("settings") or {},
-               tracker=feed.get("tracker") or [], conversations=feed.get("conversations") or [],
-               corrections=feed.get("corrections") or [], sample=bool(feed.get("sample")), origin="desk")
-    return out
+    for e in tracker:
+        e["deadline"], e["how_judged"] = e["original"]["deadline"], e["original"]["how_judged"]
+        e["evidence"] = [x for x in e.get("evidence") or [] if _web(x.get("source_url")) and (approved(x) or not live)]
+    talks = keep_good(feed.get("conversations"), lambda c: ([] if _web(c.get("url")) and c.get("claim") else ["incomplete"]) + (["words_not_checked_by_ear"] if live and not c.get("timecode_checked") else []), "Conversation", live)
+    fixes = keep_good(feed.get("corrections"), lambda c: [] if ed.parse(c.get("when")) and c.get("what_changed") and c.get("correction_id") else ["incomplete"], "Correction", live)
+    slugs = {} if feed.get("sample") else dict(load(SLUGS, {}))
+    done = [finish(it, n, date, slugs) for n, it in enumerate(unique)]
+    return {"date": date, "generated_at": feed.get("generated_at"), "settings": feed.get("settings") or {}, "sample": bool(feed.get("sample")), "origin": "desk",
+            "daily_one": next((x for x in done if x["label"] == "The Daily One"), None), "stories": [x for x in done if x["label"] not in ("The Daily One", "Brief")],
+            "briefs": [x for x in done if x["label"] == "Brief"], "tracker": tracker, "conversations": talks, "corrections": fixes, "slugs": slugs}
 
 
 # ---------- The robot's own briefs ----------
@@ -169,7 +245,8 @@ def robot_briefs(news, ask, limit, now):
                 "body_blocks": [], "approver": None, "kunals_take": None, "image": None,
                 "source_list": [{"publisher": p["source"], "title": p["title"], "url": p["link"],
                                  "date": p["when"].date().isoformat() if hasattr(p.get("when"), "date") else ""} for p in picked],
-                "published_at": now.isoformat(timespec="minutes"), "updated_at": now.isoformat(timespec="minutes"), "sources_read": True}
+                "published_at": now.isoformat(timespec="minutes"), "updated_at": now.isoformat(timespec="minutes"),
+                "sources_read": all(p.get("text") for p in picked)}
         bad = ed.rule_checks(item, " ".join(_source_text(p) for p in picked))
         if bad or not item["summary"] or not item["what_it_changes"]:
             dropped.append((item["headline"], bad or ["empty_field"]))
@@ -190,8 +267,13 @@ def choose(news, ask, now, cfg):
         try:
             e = from_feed(feed)
             if e["daily_one"] or e["stories"] or e["briefs"]:
-                return e, f"Desk export for {e['date']}"
-            why = "the Desk export has nothing approved in it"
+                stale = e["date"] < today and not e["sample"]
+                if not (stale and cfg.get("briefs_may_publish_on_rules_alone") and news):
+                    return e, f"Desk export for {e['date']}" + (", still the newest approved edition" if stale else "")
+                record(e)
+                why = f"the Desk export is from {e['date']}"
+            else:
+                why = "the Desk export has nothing approved in it"
         except FeedError as err:
             why = f"Desk export refused: {err}"
     kept = load(EDITIONS / f"{today}.json", None)
@@ -223,7 +305,9 @@ def record(e):
     if e.get("sample"):
         return
     EDITIONS.mkdir(parents=True, exist_ok=True)
-    (EDITIONS / f"{e['date']}.json").write_text(json.dumps(e, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+    (EDITIONS / f"{e['date']}.json").write_text(json.dumps({k: v for k, v in e.items() if k != "slugs"}, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+    if e.get("slugs"):
+        SLUGS.write_text(json.dumps({**load(SLUGS, {}), **e["slugs"]}, indent=1, sort_keys=True), encoding="utf-8")
     if e.get("tracker"):
         ledger = ed.check_frozen(e["tracker"], load(LEDGER, {}))
         LEDGER.write_text(json.dumps(ledger, indent=1, sort_keys=True), encoding="utf-8")

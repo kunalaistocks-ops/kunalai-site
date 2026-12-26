@@ -134,10 +134,79 @@ class Live(unittest.TestCase):
         f = json.loads(json.dumps(FEED))
         f["sample"] = False
         for x in [f["daily_one"], *f["stories"], *f["briefs"]]:
-            x["approver"], x["status"] = "k", "approved"
-        for x in f["tracker"] + f["conversations"]:
+            x["approved"], x["status"] = True, "approved"
+        for x in f["tracker"] + f["conversations"] + f["corrections"] + [v for t in f["tracker"] for v in t["evidence"]]:
             x["approved"] = True
+        for x in f["conversations"]:
+            x["timecode_checked"] = True
         return f
+
+    def page(self, p):
+        return (self.site / p).read_text(encoding="utf-8")
+
+    def has(self, text, p):
+        self.assertTrue(text in self.page(p), f"{p} should say: {text}")
+
+    def test_nothing_without_a_written_approval_goes_live(self):
+        f = self.real()
+        del f["daily_one"]["approved"]
+        self.assertIn("The Daily One is not approved", build(self.site, f, False))
+        f = self.real()
+        f["stories"][0]["approved"], f["tracker"][0]["approved"], f["conversations"][0]["timecode_checked"] = False, None, False
+        log = build(self.site, f, False)
+        self.assertEqual(log.count("not_approved"), 2)
+        self.assertFalse(f["stories"][0]["headline"] in self.page("index.html"))
+        self.assertFalse("SH-901" in self.page("next-24-months.html"))
+        self.assertFalse((self.site / "conversations.html").exists())
+
+    def test_correction_reaches_an_older_story_and_brief(self):
+        f = self.real()
+        f["corrections"] = []
+        build(self.site, f, False)
+        g = self.real()
+        g["edition_date"] = "2026-01-16"
+        old_story, old_brief = f["stories"][0], f["briefs"][0]
+        for i, x in enumerate([g["daily_one"], *g["stories"], *g["briefs"]]):
+            x.update(headline=f"Day two item {i} is about something else entirely", event_id=f"EV-{i:010x}", story_id=f"KA-2026-0116-{i:02d}")
+        g["corrections"] = [{"correction_id": f"CO-20260116-0{i}", "story_id": x["story_id"], "what_changed": f"Fixed line {i}.", "why": "Misread.", "when": "2026-01-16T09:00:00+05:30", "approved": True,
+                             **({"corrected": {"headline": "A corrected headline that says the right thing now"}} if i == 0 else {})} for i, x in enumerate([old_story, old_brief])]
+        build(self.site, g, False)
+        page = next(p for p in (self.site / "stories").glob("sampleland*.html")).read_text(encoding="utf-8")
+        self.assertTrue("Fixed line 0." in page and "A corrected headline that says the right thing now" in page)
+        self.has("Fixed line 1.", "today/2026-01-15.html")
+        self.has("Fixed line 0.", "standards.html")
+
+    def test_changed_headline_keeps_its_address(self):
+        build(self.site, self.real(), False)
+        before = {p.name for p in (self.site / "stories").glob("*.html")}
+        f = self.real()
+        f["stories"][0]["headline"] = "A new headline for the same story after an edit"
+        build(self.site, f, False)
+        self.assertEqual(before, {p.name for p in (self.site / "stories").glob("*.html")})
+
+    def test_one_broken_item_does_not_stop_the_site(self):
+        f = self.real()
+        f["briefs"][0]["what_it_changes"], f["briefs"][1]["source_list"][0]["url"] = "", "javascript:alert(1)"
+        f["stories"][1]["deck"] = "A dash \u2014 here"
+        log = build(self.site, f, False)
+        self.assertEqual(log.count("left out"), 3)
+        self.assertEqual(self.page("index.html").count('class="nb x-br"'), 10)
+        self.assertFalse("javascript:" in self.page("index.html"))
+
+    def test_older_edition_is_not_called_today(self):
+        build(self.site, self.real(), False)
+        self.has("Latest edition, 15 Jan 2026", "index.html")
+        self.assertFalse("Worth knowing today" in self.page("index.html"))
+        self.has("Past its date, waiting for a ruling", "next-24-months.html")
+
+    def test_headline_only_pages_are_retired_not_deleted(self):
+        name = "stories/old-robot-page.html"
+        (self.site / name).write_text('<h1>An old headline</h1><a href="https://example.com/report">Source</a>', encoding="utf-8")
+        build(self.site, self.real(), False)
+        self.has("we have retired it", name)
+        self.has("https://example.com/report", name)
+        self.has("noindex", name)
+        self.assertFalse(name in self.page("sitemap.xml"))
 
     def test_sample_feed_never_reaches_the_live_site(self):
         log = build(self.site, FEED, False)
@@ -150,16 +219,15 @@ class Live(unittest.TestCase):
         f = self.real()
         build(self.site, f, False)
         home = (self.site / "index.html").read_text(encoding="utf-8")
-        self.assertIn("Example Labs", home)
-        self.assertNotIn("Waiting for Kunal", home)
-        self.assertNotIn("noindex", home)
+        self.assertTrue("Example Labs" in home)
+        self.assertFalse("Waiting for Kunal" in home or "noindex" in home)
         old = [p for p in (self.site / "stories").glob("*.html") if "Example Labs" in p.read_text(encoding="utf-8")]
         self.assertTrue(old)
         g = self.real()
         g["edition_date"] = "2026-01-16"
         for i, x in enumerate([g["daily_one"], *g["stories"], *g["briefs"]]):
             x["headline"] = f"Day two item {i} is about something else entirely"
-            x["event_id"] = f"EV-{i:010x}"
+            x["event_id"], x["story_id"] = f"EV-{i:010x}", f"KA-2026-0116-{i:02d}"
         build(self.site, g, False)
         self.assertTrue(all(p.exists() for p in old))
         self.assertTrue((self.site / "today/2026-01-15.html").exists())
@@ -178,7 +246,10 @@ class Live(unittest.TestCase):
         import editorial as ed
         f["tracker"][0]["original"]["exact_words"] = "Something softer"
         f["tracker"][0]["original_hash"] = ed.frozen_hash(f["tracker"][0]["original"])
-        self.assertIn("changed after publication", build(self.site, f, False))
+        self.assertTrue("changed after publication" in build(self.site, f, False))
+        f = self.real()
+        f["tracker"][0]["deadline"] = "2031-05-28"
+        self.assertTrue("differs from the frozen original" in build(self.site, f, False))
         self.assertNotIn("Something softer", (self.site / "next-24-months.html").read_text(encoding="utf-8"))
 
 

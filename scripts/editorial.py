@@ -174,7 +174,7 @@ def how_made(item):
             return "Based on the linked episode. Timecodes checked against the original."
         return "Based on the linked episode. Words and times not yet checked against the audio."
     if not read:
-        return "Automated summary of the headline only. The article was not read."
+        return "Automated summary of the publisher's own short description. The full article was not read."
     if item.get("rules_passed"):
         return "Automated summary of the linked source. Checked by rules."
     return "Automated summary of the linked source."
@@ -269,5 +269,5 @@ def day(value, short=False):
 
 
 def clock(value):
-    d = parse(value)
+    d = parse(value) if len(str(value or "")) > 10 else None
     return f"{d.strftime('%I').lstrip('0')}:{d.strftime('%M %p')} IST" if d else ""

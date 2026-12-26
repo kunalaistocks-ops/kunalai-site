@@ -153,6 +153,7 @@ def shell(title, desc, canonical, body, page, date_label, extra_head=""):
 <link rel="preload" href="/assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/v54.css">
 <link rel="stylesheet" href="/daily.css">
+<script>document.documentElement.classList.add("js")</script>
 {extra_head}
 </head>
 <body data-page="{E(page)}">{RIBBON if edn.preview() else ""}
@@ -234,9 +235,9 @@ def render_key_developments(developments):
             rows.append(
                 f'<article class="kd-item">'
                 f'<p class="k">{E(item.get("lab") or label)} · {E(item.get("date_label") or "")}</p>'
-                f'<h3><a href="{E(item.get("link") or "#")}" target="_blank" rel="noopener">{E(item.get("title") or "")}</a></h3>'
+                f'<h3><a href="{bp.U(item.get("link"))}" target="_blank" rel="noopener">{E(item.get("title") or "")}</a></h3>'
                 f'<p>{E(item.get("summary") or "")}</p>'
-                f'<p class="m"><a href="{E(item.get("link") or "#")}" target="_blank" rel="noopener">Read the official post</a></p>'
+                f'<p class="m"><a href="{bp.U(item.get("link"))}" target="_blank" rel="noopener">Read the official post</a></p>'
                 f"</article>"
             )
         if not rows:
@@ -276,9 +277,14 @@ def render_today(edition, picks):
     page = shell(f"Today in AI, {label} | kunalai.in", desc, SITE + "/today.html", bp.today(edition, kd, extra, past, edn.preview()), "today", label)
     write("today.html", page)
     write("today/index.html", page.replace(SITE + "/today.html", SITE + "/today/"))
-    # A dated copy, so a link to a brief keeps working tomorrow.
+    write_dated(edition)
+
+
+def write_dated(edition):
+    """A dated copy, so a link to a brief keeps working tomorrow."""
+    label, desc = edition["date_label"], f"AI and technology news for {ed.day(edition['date'])}: one card for each event, with every source."
     write(f"today/{edition['date']}.html", shell(f"AI news, {ed.day(edition['date'])} | kunalai.in", desc, f"{SITE}/today/{edition['date']}.html",
-                                                 bp.today(edition, "", "", past, edn.preview(), dated=True), "today", label))
+                                                 bp.today(dict(edition, as_of=edition["date"]), "", "", edn.past(), edn.preview(), dated=True), "today", label))
 
 
 def render_stories(edition):
@@ -288,6 +294,51 @@ def render_stories(edition):
         page = shell(f'{s["headline"]} | kunalai.in', s.get("deck") or s["headline"], SITE + s["url"], bp.story(s, edition, edn.preview()),
                      "story", edition["date_label"], head_story(s, edition))
         write(s["url"].lstrip("/"), page.replace('property="og:type" content="website"', 'property="og:type" content="article"'))
+
+
+def items_of(e):
+    return ([e["daily_one"]] if e.get("daily_one") else []) + (e.get("stories") or []) + (e.get("briefs") or [])
+
+
+def attach_corrections(edition):
+    """Put each correction on the item it fixes, whichever day that item was published."""
+    log = all_corrections(edition)
+    todo = {}
+    for c in log:
+        todo.setdefault(c.get("story_id"), []).append(c)
+    for it in items_of(edition):
+        it["fixes"] = todo.get(it.get("story_id"), [])
+    if edition.get("sample"):
+        return log
+    for old in edn.past(3650):
+        hit = [it for it in items_of(old) if it.get("story_id") in todo]
+        if old.get("date") == edition["date"] or not hit:
+            continue
+        for it in hit:
+            it["fixes"] = todo[it["story_id"]]
+            for c in it["fixes"]:
+                # The Desk may send the corrected fields with the correction. The address never changes.
+                it.update({k: v for k, v in (c.get("corrected") or {}).items() if k in ("headline", "deck", "summary", "what_it_changes", "body_blocks", "source_list", "updated_at")})
+        edn.record(old)
+        old = dict(old, date_label=nice_date(dt.date.fromisoformat(old["date"])), as_of=old["date"])
+        render_stories(old)
+        write_dated(old)
+    return log
+
+
+def retire_headline_pages():
+    """The old robot wrote stories from headlines alone. Their addresses keep working, but the page now says so and points to the source."""
+    for f in (ROOT / "stories").glob("*.html"):
+        s = f.read_text(encoding="utf-8")
+        if 'class="x-art"' in s or "x-retired" in s:
+            continue
+        title = re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S)
+        out = re.search(r'href="(https?://(?!kunalai\.in|fonts\.|www\.(?:flickr|instagram|linkedin|youtube|pexels)|unsplash|commons\.)[^"]+)"', s)
+        body = f"""<div class="w pg x-pg x-retired"><h1>{title.group(1) if title else "This page has been retired"}</h1>
+<p class="deck">This was an automated summary of a headline, and we have retired it. We now write from the full source.</p>
+<p class="bts" style="margin-top:22px">{f'<a class="x-btn" href="{out.group(1)}" target="_blank" rel="noopener">Read the original report</a> ' if out else ""}<a class="x-btn x-ghost" href="/">The latest news</a></p></div>"""
+        page = shell("Retired summary | kunalai.in", "An older automated summary, now retired.", f"{SITE}/stories/{f.name}", body, "story", "")
+        f.write_text(re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex, follow">', page), encoding="utf-8")
 
 
 def all_corrections(edition):
@@ -304,10 +355,10 @@ def all_corrections(edition):
     return sorted(out.values(), key=lambda c: c["when"], reverse=True)
 
 
-def render_trust(edition):
+def render_trust(edition, log=()):
     label, pv = edition["date_label"], edn.preview()
     write("standards.html", shell("Standards | kunalai.in", "What kunalai.in publishes, how AI is used, where facts come from and how mistakes are fixed.",
-                                  SITE + "/standards.html", bp.standards(edition, all_corrections(edition), pv), "standards", label))
+                                  SITE + "/standards.html", bp.standards(edition, log, pv), "standards", label))
     tracker = edition.get("tracker") or []
     if tracker or not (ROOT / "next-24-months.html").exists():
         n = len(tracker) or "The first"
@@ -683,11 +734,15 @@ def build_v54(news, picks, issues, today, developments=None):
                    key_developments=developments or load_json(ROOT / "data" / "daily.json", {}).get("key_developments") or {})
     # Older pages read one list of stories, so give them the lead, the stories, then the briefs.
     lead = [edition["daily_one"]] if edition.get("daily_one") else []
+    edition["as_of"] = edition["date"] if edition.get("sample") else max(now.date().isoformat(), edition["date"])
+    log = attach_corrections(edition)
     flat = dict(edition, stories=(lead + edition["stories"]) or edition["briefs"][:6])
     render_home(edition)
     render_today(edition, picks or {})
     render_stories(edition)
-    render_trust(edition)
+    render_trust(edition, log)
+    if not edition.get("sample"):
+        retire_headline_pages()
     render_for_you(flat)
     render_static(edition, issues)
     emit_v54_tools(flat)

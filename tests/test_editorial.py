@@ -44,7 +44,7 @@ class HowMade(unittest.TestCase):
                 self.assertNotIn(claim, line, label)
 
     def test_headline_only_is_said_out_loud(self):
-        self.assertIn("article was not read", ed.how_made({"label": "Brief", "sources_read": False}))
+        self.assertIn("full article was not read", ed.how_made({"label": "Brief", "sources_read": False}))
 
     def test_contract_wording_when_true(self):
         self.assertEqual(ed.how_made({"label": "Brief", "rules_passed": True}), "Automated summary of the linked source. Checked by rules.")

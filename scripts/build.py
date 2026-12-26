@@ -961,6 +961,8 @@ def write_sitemap(issues):
     urls += [(f"{SITE}/newsletter/{slugify_issue(i)}.html", i["date"]) for i in issues if not i.get("slug")]
     for story in sorted((ROOT / "stories").glob("*.html")):
         rel = f"stories/{story.name}"
+        if "x-retired" in story.read_text(encoding="utf-8"):
+            continue
         urls.append((f"{SITE}/{rel}", page_lastmod(rel, known)))
     for page in sorted((ROOT / "today").glob("20*.html")):
         urls.append((f"{SITE}/today/{page.name}", dt.date.fromisoformat(page.stem)))

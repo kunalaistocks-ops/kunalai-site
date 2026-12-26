@@ -101,3 +101,26 @@ Shared design tokens, the unified header and footer, and the card and layout ref
 - The "Was this useful?" block (`kai-feedback.js`) is stamped by `kr_shell.py` on the pages listed in its `FEEDBACK` map. Notes are emailed through FormSubmit; the first note triggers a one-time activation email to the site mailbox. The plan and the weekly read are in the agent notes (`site-tracking-plan.md`).
 - The homepage strip and newsletter block sit between `<!--KR-TOOLS-->` and `<!--KR-NEWS-->` markers in `index.html`; do not edit between them by hand, edit `data/built.json`.
 - The push filter in `.github/workflows/daily.yml` does not cover `built/**`, `brain-gym/**`, `kai-*.js` or `kai-refresh.css`. Run the "Daily update" workflow by hand (workflow_dispatch) after merging changes that only touch those.
+
+## Blueprint v2.0 pages (version 1.0, 26 December 2026)
+
+Status: on the branch `build/blueprint-v2` only. Not live.
+
+| Part | File |
+|---|---|
+| Rules: one event per card, source counts, how-made lines, frozen predictions | `scripts/editorial.py` |
+| Today's edition: reads approved items, refuses the rest | `scripts/edition.py` |
+| Pages: home, Today, stories, Standards, Said vs Happened, Conversations | `scripts/blueprint_pages.py`, `daily.css`, `daily.js` |
+| Reads article text, and respects each site's robots.txt | `scripts/read_sources.py` |
+| Tests | `tests/`, and the workflow `site-tests.yml` |
+
+How it decides what to show:
+
+1. It reads `data/site-feed.json`, the file the Desk exports. An item appears only if it carries `"approved": true`. A file marked `"sample": true` is refused.
+2. If nothing new is approved, the last approved edition stays up under its own date.
+3. Briefs written by rules alone are off. The switch is `briefs_may_publish_on_rules_alone` in `site.config.json`.
+4. A correction in the feed appears on the item it fixes, on any day, and in the log on the Standards page.
+
+Test it: `python3 -m unittest discover -s tests`. Build a preview: copy `tests/fixtures/feed.json` to `data/site-feed.json`, then run `KUNALAI_PREVIEW=1 python3 scripts/build.py`. Do this in a copy of the folder. `python3 tests/visual/bundle.py preview.html` packs it into one file.
+
+Before going live, in `.github/workflows/daily.yml`: add `trafilatura` to the install line, and add `data/site-feed.json`, `daily.css`, `daily.js` to the paths that start a build.
