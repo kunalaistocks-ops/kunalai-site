@@ -293,7 +293,9 @@ def render_stories(edition):
     for s in every:
         page = shell(f'{s["headline"]} | kunalai.in', s.get("deck") or s["headline"], SITE + s["url"], bp.story(s, edition, edn.preview()),
                      "story", edition["date_label"], head_story(s, edition))
-        write(s["url"].lstrip("/"), page.replace('property="og:type" content="website"', 'property="og:type" content="article"'))
+        page = page.replace('property="og:type" content="website"', 'property="og:type" content="article"')
+        photo = next((m["files"][-1][2] for m in s.get("media") or [] if m["type"] == "image"), None)
+        write(s["url"].lstrip("/"), page.replace(f"{SITE}/og-image.png", SITE + photo) if photo else page)
 
 
 def items_of(e):

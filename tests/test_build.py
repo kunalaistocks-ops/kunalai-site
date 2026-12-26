@@ -52,10 +52,10 @@ class Preview(unittest.TestCase):
 
     def test_home_order_and_volume(self):
         h = self.read("index.html")
-        marks = ["A changing world. A better informed you.", 'class="x-one"', 'class="x-fil"', "Worth knowing today", 'id="svh-h"', 'id="br-h"', "WHAT THE AI!?", 'id="key-developments"', 'id="to-h"', "<footer"]
+        marks = ["A changing world. A better informed you.", 'class="x-one"', 'class="x-fil"', "Worth knowing today", 'id="br-h"', 'id="svh-h"', "WHAT THE AI!?", 'id="key-developments"', 'id="to-h"', "<footer"]
         at = [h.index(m) for m in marks]
         self.assertEqual(at, sorted(at))
-        self.assertEqual((h.count('class="x-st"'), h.count("x-br")), (6, 12))
+        self.assertEqual((h.count('class="x-st"'), h.count('class="nb x-br"')), (6, 12))
         self.assertNotIn("A changing world. A better informed you. Know what matters", h)
 
     def test_every_card_has_label_and_source_count(self):

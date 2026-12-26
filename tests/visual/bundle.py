@@ -33,6 +33,14 @@ def uri(path, kind):
     return f"data:{kind};base64," + base64.b64encode(Path(path.lstrip("/")).read_bytes()).decode()
 
 
+MEDIA, BLANK = {}, "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+
+
+def keep(p):
+    MEDIA.setdefault(p, uri(p, {"mp4": "video/mp4", "webp": "image/webp"}.get(p.rsplit(".", 1)[-1], "image/jpeg")))
+    return list(MEDIA).index(p)
+
+
 def links(s):
     """A link to a page in this file becomes its name. Any other link opens the live site."""
     def fix(m):
@@ -42,6 +50,15 @@ def links(s):
             return f'href="#{where[path]}" data-go="{where[path]}"' + (f' data-at="{html.escape(frag)}"' if frag else "")
         return f'href="{LIVE}{m.group(1)}" target="_blank" rel="noopener"'
     s = re.sub(r'href="(/[^"]*)"', fix, s)
+    # News pictures are kept once each and put in place when a page opens, because one photo appears on several pages.
+    def pic(m):
+        t = re.sub(r'\s(?:srcset|sizes)="[^"]*"', "", m.group(0))
+        big = re.search(r'srcset="[^"]*?(/media/[^" ]+) \d+w"', m.group(0))
+        p = big.group(1) if big else re.search(r'src="(/media/[^"]+)"', t).group(1)
+        return re.sub(r'src="/media/[^"]+"', f'src="{BLANK}" data-m="{keep(p)}"', t, count=1)
+    s = re.sub(r'<img [^>]*src="/media/[^>]*>', pic, s)
+    s = re.sub(r'poster="(/media/[^"]+)"', lambda m: f'data-mp="{keep(m.group(1))}"', s)
+    s = re.sub(r'data-src="(/(?:media|tests)/[^"]+\.mp4)"', lambda m: f'data-mv="{keep(m.group(1))}"', s)
     return re.sub(r'src="(/assets/[^"?]+)(?:\?[^"]*)?"', lambda m: f'src="{uri(m.group(1), "image/png" if m.group(1).endswith("png") else "image/jpeg")}"', s)
 
 
@@ -81,7 +98,9 @@ router = """
       M.replaceChildren(T[name].content.cloneNode(true)); now = name; document.title = T[name].dataset.t;
       window.PATH = URLS[name];
       document.querySelectorAll('header a, nav a, .bar5 a, #menu a').forEach(a => { a.dataset.go === (a.closest('.bar5') && /^(story-|today)/.test(name) ? 'home' : name) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
-      window.start(); window.front(/^story-/.test(name) ? 'story' : name);
+      M.querySelectorAll('[data-m]').forEach(i => { i.src = MEDIA[i.dataset.m]; });
+      M.querySelectorAll('[data-mp]').forEach(v => { v.poster = MEDIA[v.dataset.mp]; v.dataset.src = MEDIA[v.dataset.mv]; });
+      window.look(); window.start(); window.front(/^story-/.test(name) ? 'story' : name);
       if (top) scrollTo(0, 0);
     } else if (top && !at) scrollTo(0, 0);
     if (at) { const e = document.getElementById(at); if (e) { const d = e.tagName === 'DETAILS' ? e : e.querySelector('.x-more'); if (d) d.open = true; setTimeout(() => e.scrollIntoView(), 40); } }
@@ -108,7 +127,7 @@ doc = f"""<!DOCTYPE html>
 <style>{css}
 {day}</style>{head_js}</head>
 <body data-page="index">{links(shell_top)}{main_tag}</main>{links(shell_end)}{tpl}
-<script>window.IX={json.dumps(ix, ensure_ascii=False).replace("</", "<" + chr(92) + "/")};window.ONEFILE=1;</script>
+<script>window.IX={json.dumps(ix, ensure_ascii=False).replace("</", "<" + chr(92) + "/")};window.ONEFILE=1;const MEDIA={json.dumps(list(MEDIA.values()))};</script>
 <script>{v54}</script><script>{js("daily.js")}</script><script>{router}</script></body></html>"""
 OUT.write_text(doc, encoding="utf-8")
 print(OUT.name, round(len(doc.encode()) / 1024), "KB", len(pages), "pages")

@@ -11,6 +11,7 @@ import json
 import re
 
 import editorial as ed
+import media
 from edition import as_text, block
 
 
@@ -93,27 +94,30 @@ def daily_card(s, preview=False):
         take = '<p class="x-take x-wait"><b>Kunal\u2019s take.</b> Waiting for Kunal. This line stays off the live site until he writes it.</p>'
     changes = f'<p class="x-one-w"><b>What it changes.</b> {E(s["what_it_changes"])}</p>' if s.get("what_it_changes") else ""
     return f"""<article class="x-one" data-id="{E(s["url"])}">
-<p class="x-lab"><b>The Daily One</b><span>{E(s["section"])}</span></p>
+<a class="x-shot" href="{E(s["url"])}" tabindex="-1" aria-hidden="true">{media.card(s, "(min-width:1240px) 780px, (min-width:1000px) 64vw, 100vw", True)}</a>
+<div class="x-slab"><p class="x-lab"><b>The Daily One</b><span>{E(s["section"])}</span></p>
 <h2><a href="{E(s["url"])}">{E(s["headline"])}</a></h2>
 {changes}{take}
-<div class="x-ft"><span class="x-m">{s["minutes"]} min read</span>{sources(s)}{save_btn(s["url"], s["headline"], "The Daily One", s.get("deck", ""))}</div>
+<div class="x-ft"><span class="x-m">{s["minutes"]} min read</span>{sources(s)}{save_btn(s["url"], s["headline"], "The Daily One", s.get("deck", ""))}</div></div>
 </article>"""
 
 
-def story_card(s, level="h3"):
+def story_card(s, level="h3", sizes="(min-width:1000px) 370px, (min-width:660px) 46vw, 100vw"):
     return f"""<article class="x-st" data-t="{tags(s)}" data-id="{E(s["url"])}" data-o="{s["order"]}">
-<p class="x-lab">{chip(s["label"])}<span>{E(s["section"])}</span></p>
+<a class="x-shot" href="{E(s["url"])}" tabindex="-1" aria-hidden="true">{media.card(s, sizes, tone=s["order"])}</a>
+<div class="x-tx"><p class="x-lab">{chip(s["label"])}<span>{E(s["section"])}</span></p>
 <{level}><a href="{E(s["url"])}">{E(s["headline"])}</a></{level}>
-<p class="x-ch">{E(s.get("what_it_changes") or s.get("deck") or "")}</p>
+<p class="x-ch">{E(s.get("what_it_changes") or s.get("deck") or "")}</p></div>
 <div class="x-ft"><span class="x-m">{s["minutes"]} min</span>{sources(s)}{save_btn(s["url"], s["headline"], "Story", s.get("deck", ""))}</div>
 </article>"""
 
 
 def brief_card(b):
+    clips = "".join(media.video_figure(m) for m in b.get("media") or [] if m["type"] == "embed")
     return f"""<details class="nb x-br" id="{E(b["id"])}" data-t="{tags(b)}" data-id="{E(b["url"])}" data-o="{b["order"]}">
-<summary><span class="x-bh"><span class="x-lab">{chip("Brief")}<span>{E(b["section"])}</span><span>{ed.sources_label(b["source_list"])}</span></span>
-<b>{E(b["headline"])}</b><span class="x-ch"><i>What it changes.</i> {E(b["what_it_changes"])}</span></span>{icon("down")}</summary>
-<div class="x-bb"><p>{E(b["summary"])}</p><ul class="x-sl">{src_items(b["source_list"])}</ul>
+<summary>{media.card(b, "112px", tone=b["order"])}<span class="x-bh"><span class="x-lab">{chip("Brief")}<span>{E(b["section"])}</span><span>{ed.sources_label(b["source_list"])}</span></span>
+<b>{E(b["headline"])}</b></span>{icon("down")}</summary>
+<div class="x-bb"><p>{E(b["summary"])}</p><p class="x-ch"><b>What it changes.</b> {E(b["what_it_changes"])}</p>{clips}<ul class="x-sl">{src_items(b["source_list"])}</ul>
 {f'<p class="x-m"><b>Corrected.</b></p><ul class="x-fix">{fixes(b)}</ul>' if b.get("fixes") else ""}<p class="x-how">{E(b["how_made"])}</p>{save_btn(b["url"], b["headline"], "Brief", b["section"])}</div></details>"""
 
 
@@ -133,7 +137,7 @@ def first_name_line(o):
     return f"{E(o['speaker'])}, {ed.day(o['date_said'])}{note}"
 
 
-def tracker_card(entries, pick=None, heading="Said vs Happened"):
+def tracker_card(entries, pick=None, heading="Said vs Happened", clip=None, today_=None):
     if not entries:
         return ""
     e = next((x for x in entries if x["tracker_id"] == pick), entries[0])
@@ -144,7 +148,8 @@ def tracker_card(entries, pick=None, heading="Said vs Happened"):
         n = sum(x["deadline"] == soon for x in entries if x["status"] not in ed.CLOSED)
         more += f" {'One closes' if n == 1 else str(n) + ' close'} on {ed.day(soon)}."
     return f"""<section class="x-svh" aria-labelledby="svh-h"><div class="x-hd"><h2 id="svh-h">{E(heading)}</h2>{pill(e["status"])}</div>
-<p class="x-claim">{claim_words(o)}</p><p class="x-m">{first_name_line(o)}. Deadline {ed.day(e["deadline"])}.</p>
+{f'<div class="x-sv2">' if clip else ""}<div><p class="x-claim">{claim_words(o)}</p><p class="x-m">{first_name_line(o)}. Deadline {ed.day(e["deadline"])}.</p>{bar(e, today_) if today_ else ""}</div>
+{f'<figure>{media.loop(clip)}<figcaption class="x-m">{E(clip.get("caption") or "")}</figcaption></figure></div>' if clip else ""}
 <a class="x-go" href="/next-24-months.html"><span>{more} See the scoreboard</span>{icon("next")}</a></section>"""
 
 
@@ -169,31 +174,54 @@ TOOLS = [("/check.html", "The Human Line Check", "Who should own this task: a pe
          ("/prompts.html", "Prompt Packs", "Free prompts, grouped by role.")]
 
 
+def shorts_band():
+    rows = media.shorts()
+    if not rows:
+        return ""
+    return f"""<section class="x-band" aria-labelledby="sh-h"><div class="x-hd"><div><h2 id="sh-h">What the AI!? in 30 seconds</h2><p>One new AI tool a day, shown and explained by Kunal.</p></div><a class="x-txt" href="https://www.youtube.com/@whattheai2027" target="_blank" rel="noopener">All shorts</a></div>
+<ul class="x-reel" tabindex="0" aria-label="Kunal\u2019s newest shorts">{"".join(media.short_tile(r) for r in rows)}</ul></section>"""
+
+
+def watch_band(e):
+    rows = media.watch(e)
+    if not rows:
+        return ""
+    def one(n, m, it):
+        by = f'{E(m["credit"])}, on YouTube'
+        return (f'<li>{media.player(m, "(min-width:1000px) 640px, 100vw" if n == 0 else "(min-width:1000px) 200px, 40vw")}<div><h3>{E(m.get("title") or m["alt"])}</h3><p class="x-m">{by}</p>'
+                f'<a class="x-with" href="{E(it["url"])}">{"Brief" if it["label"] == "Brief" else "Story"}: {E(it["headline"])}</a></div></li>')
+    return f"""<section class="w x-watch" aria-labelledby="wa-h"><div class="x-hd"><div><h2 id="wa-h">Watch the source</h2><p class="x-m">Official videos that go with today\u2019s news. Nothing plays until you press play.</p></div></div>
+<ul class="x-wl">{"".join(one(n, m, it) for n, (m, it) in enumerate(rows))}</ul></section>"""
+
+
 def home(e, key_developments, preview=False):
     one = e.get("daily_one")
     st, br, tr = e["stories"], e["briefs"], e.get("tracker") or []
-    left = [daily_card(one, preview)] if one else []
-    if st:
-        left.append(f"""<section aria-labelledby="wk-h"><div class="x-hd"><h2 id="wk-h">{"Worth knowing" if stale(e) else "Worth knowing today"}</h2><span class="x-m" id="discovery-count" aria-live="polite">{len(st)} {"story" if len(st) == 1 else "stories"}</span></div>
-<div class="x-grid" id="ss">{"".join(story_card(s) for s in st)}</div><p class="x-none" data-none="ss" hidden>No story in this section today. The briefs may have one.</p></section>""")
-    left.append(tracker_card(tr, e.get("tracker_lead")))
-    rail = f"""<section class="x-rail" aria-labelledby="br-h"><div class="x-hd"><h2 id="br-h">Briefs</h2><span class="x-m" id="discovery-brief-count" aria-live="polite">{len(br)} briefs</span></div>
+    front = f"""{daily_card(one, preview) if one else ""}
+<div class="x-fr">{filters("Show news about")}<span class="x-m" id="discovery-count" aria-live="polite">{len(st)} {"story" if len(st) == 1 else "stories"}</span></div><a id="cont" hidden></a>
+<h2 class="x-sr">{"Worth knowing" if stale(e) else "Worth knowing today"}</h2><div id="ss">{"".join(story_card(s) for s in st)}</div><p class="x-none" data-none="ss" hidden>No story in this section today. The briefs may have one.</p>
+{shorts_band()}"""
+    rail = f"""<section class="x-brs" aria-labelledby="br-h"><div class="x-hd"><h2 id="br-h">Briefs</h2><span class="x-m" id="discovery-brief-count" aria-live="polite">{len(br)} briefs</span></div>
 <div id="bs">{"".join(brief_card(b) for b in br)}</div>{f'<button class="x-btn x-ghost x-mb" id="mb" type="button">Show all {len(br)} briefs</button>' if len(br) > 6 else ""}<p class="x-none" data-none="bs" hidden>No brief in this section today.</p></section>""" if br else ""
     latest = (e.get("latest_issue") or {}).get("href") or "/what-the-ai/"
     tools = "".join(f'<a href="{h}"><b>{E(t)}</b><span>{E(d)}</span></a>' for h, t, d in TOOLS)
+    made = media.credits(e)
     return f"""<div class="discovery-page x-home">
 <div class="w x-prom"><h1>A changing world. A better informed you.</h1><p>{"Latest edition, " if stale(e) else ""}{ed.day(e["date"], True)[:-5]}<span> {e["date"][:4]}</span></p></div>
-<div class="w x-front"><div class="x-main">{left[0] if one else ""}{filters("Show news about")}<a id="cont" hidden></a>{"".join(left[1:] if one else left)}</div>{rail}
-<div class="x-low"><section class="x-news" aria-labelledby="nl-h"><div><h2 id="nl-h">WHAT THE AI!?</h2><p>One human perspective on an AI world. Saturdays.</p></div><div><a class="x-btn" href="/what-the-ai/#get">Subscribe free</a><a class="x-txt" href="{E(latest)}">Read the latest issue</a></div></section>
-{key_developments}
-<section class="x-tools" aria-labelledby="to-h"><div class="x-hd"><h2 id="to-h">Free tools</h2><a class="x-txt" href="/tools.html">See all</a></div><div class="x-tl">{tools}</div></section></div></div>
+<div class="w x-top">{front}</div>
+<div class="w x-mid">{rail}<div class="x-side">{tracker_card(tr, e.get("tracker_lead"), clip=e.get("clip"), today_=e["date"])}
+<section class="x-news" aria-labelledby="nl-h"><div><h2 id="nl-h">WHAT THE AI!?</h2><p>One human perspective on an AI world. Saturdays.</p></div><div><a class="x-btn" href="/what-the-ai/#get">Subscribe free</a><a class="x-txt" href="{E(latest)}">Read the latest issue</a></div></section></div></div>
+{watch_band(e)}
+<div class="w x-low">{key_developments}
+<section class="x-tools" aria-labelledby="to-h"><div class="x-hd"><h2 id="to-h">Free tools</h2><a class="x-txt" href="/tools.html">See all</a></div><div class="x-tl">{tools}</div></section>
+{f'<details class="x-more x-cr"><summary>Picture credits{icon("down")}</summary><ul class="x-fix">{made}</ul></details>' if made else ""}</div>
 </div>"""
 
 
 # ---------- Today ----------
 def today(e, key_developments, extra, past, preview=False, dated=False):
     st = ([e["daily_one"]] if e.get("daily_one") else []) + e["stories"]
-    rows = "".join(story_card(s, "h2") for s in st)
+    rows = "".join(story_card(s, "h2", "(min-width:660px) 300px, 100vw") for s in st)
     other = [p for p in past if p.get("date") and p["date"] != e["date"]][:14]
     earlier = ""
     if other:
@@ -223,15 +251,7 @@ def figure(f):
         return ""
     top = max(float(r["value"]) for r in f["rows"]) or 1
     rows = "".join(f'<div class="x-bar"><dt>{E(r["label"])}</dt><dd><span class="x-bt"><i style="width:{100 * float(r["value"]) / top:.1f}%"></i></span><b>{E(r["show"])}</b></dd></div>' for r in f["rows"])
-    return f'<figure class="x-fig"><figcaption>{E(f["title"])}</figcaption><dl>{rows}</dl><p class="x-ref">{E(f.get("note") or "")}</p></figure>'
-
-
-def picture(s):
-    im = s.get("image")
-    if not im:
-        return ""
-    return (f'<figure class="x-pic"><img src="{E(im["src"])}" alt="{E(s.get("image_alt") or "")}" width="{int(im.get("width", 1200))}" height="{int(im.get("height", 800))}">'
-            f'<figcaption>{E(s.get("image_credit") or "")}</figcaption></figure>')
+    return f'<figure class="x-fig v-ch"><figcaption>{E(f["title"])}</figcaption><dl>{rows}</dl><p class="x-ref">{E(f.get("note") or "")}</p></figure>'
 
 
 def story(s, e, preview=False):
@@ -248,6 +268,7 @@ def story(s, e, preview=False):
     out.append(figure(s.get("figure")))
     for b in block(s, "why_it_matters"):
         out.append(f'<h2 id="q2">Why it matters</h2>{paras(b["text"])}{refs(b)}')
+    out.append(media.rest(s))
     aff = block(s, "how_it_affects_you")
     if aff:
         out.append('<h2 id="q3">How it affects you</h2>' + "".join(
@@ -267,7 +288,7 @@ def story(s, e, preview=False):
     fix = fixes(s)
     src = "".join(f'<li id="source-{i}"><a href="{U(x["url"])}" target="_blank" rel="noopener">{E(x["publisher"])}</a><span>{E(x.get("title") or "")}. {ed.day(x.get("date")) or "Undated page"}.</span></li>' for i, x in enumerate(s["source_list"], 1))
     pool = ([e["daily_one"]] if e.get("daily_one") else []) + e["stories"]
-    more = "".join(f'<li><span class="x-m">{E(x["section"])}</span><a href="{E(x["url"])}">{E(x["headline"])}</a></li>' for x in pool if x["slug"] != s["slug"])
+    more = "".join(f'<li>{media.card(x, "112px", tone=x["order"])}<div><span class="x-m">{E(x["section"])}</span><a href="{E(x["url"])}">{E(x["headline"])}</a></div></li>' for x in pool if x["slug"] != s["slug"])
     line_tool = '<a class="x-go" href="/check.html"><span>Which tasks should your team hand to AI? Try The Human Line Check</span>' + icon("next") + "</a>" if s["section"] in ("Work", "Business") else ""
     return f"""<div class="w"><article class="x-art"><header class="pg">
 <p class="x-lab">{chip(s["label"])}<a href="/today.html">{E(s["section"])}</a></p>
@@ -276,7 +297,8 @@ def story(s, e, preview=False):
 <p class="x-how">{E(s["how_made"])} <a href="/standards.html#labels">What this means</a></p>
 {f'<p class="x-disc"><b>Disclosure.</b> {E(s["disclosure"])}</p>' if s.get("disclosure") else ""}
 <div class="x-acts">{save_btn(s["url"], s["headline"], s["label"], s.get("deck", ""))}<button class="sv" type="button" data-share="{E(s["url"])}" data-title="{E(s["headline"])}">{icon("share")}<span>Share</span></button></div></header>
-<div class="ag"><div class="pr x-pr">{picture(s)}{"".join(out)}{line_tool}
+{media.big_photo(s) or media.big_drawn(s)}
+<div class="ag"><div class="pr x-pr">{"".join(out)}{line_tool}
 <section id="sources" class="x-end"><h2>Sources</h2><ol class="x-sn">{src}</ol></section>
 <section id="corrections" class="x-end"><h2>Corrections</h2>{f'<ul class="x-fix">{fix}</ul>' if fix else "<p>None.</p>"}<p class="x-m">Seen a mistake? <a href="mailto:{EMAIL}?subject=Correction">Tell us</a>. Every fix is listed in the <a href="/standards.html#corrections">corrections log</a>.</p></section>
 </div><aside class="as x-as" aria-labelledby="mo-h"><h2 id="mo-h">More from this edition</h2><ul>{more}</ul></aside></div></article></div>"""

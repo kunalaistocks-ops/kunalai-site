@@ -20,6 +20,34 @@
     }
   });
 
+  // A video loads nothing from YouTube until play is pressed. In the one-file preview it opens on YouTube instead.
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-yt]');
+    if (!a || window.ONEFILE || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    const box = a.querySelector('.v') || a, f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.yt + '?autoplay=1&playsinline=1&rel=0';
+    f.title = a.dataset.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+    $$('iframe[data-on]').forEach(x => x.remove()); // one sound at a time
+    f.dataset.on = 1; box.append(f); f.focus();
+  });
+
+  // Clips play silently, only while they are on screen. Charts draw once. window.look runs again when the preview swaps pages.
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches || (navigator.connection && navigator.connection.saveData);
+  const turn = (box, on, held) => {
+    const v = box.querySelector('video'), b = box.querySelector('.x-pp');
+    if (held !== undefined) box.dataset.held = held ? 1 : '';
+    if (on && !v.src) v.src = v.dataset.src;
+    if (on) v.play().catch(() => box.classList.remove('on')); else v.pause();
+    box.classList.toggle('on', on); b.setAttribute('aria-label', on ? 'Pause the clip' : 'Play the clip');
+  };
+  document.addEventListener('click', e => { const b = e.target.closest('.x-pp'); if (b) { const box = b.closest('.x-loop'), on = !box.classList.contains('on'); turn(box, on, !on); } });
+  const seen = 'IntersectionObserver' in window ? new IntersectionObserver(l => l.forEach(x => {
+    if (x.target.classList.contains('v-ch')) { if (x.isIntersecting) { x.target.classList.add('in'); seen.unobserve(x.target); } } else if (!calm && !x.target.dataset.held) turn(x.target, x.isIntersecting);
+  }), { threshold: .35 }) : null;
+  window.look = () => $$('.v-ch,.x-loop').forEach(x => (seen ? seen.observe(x) : x.classList.add('in')));
+  window.look();
+
   // A link such as /next-24-months.html#SH-002 opens that prediction's evidence.
   window.openTarget = () => {
     let t = null;

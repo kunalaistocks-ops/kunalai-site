@@ -71,6 +71,36 @@ conv = [{"conversation_id": "sample-1", "show": "The Sample Podcast", "episode_t
          "evidence_against": [{"point": "A sample report says another.", "url": "https://example.com/against", "source": "Example Publisher"}],
          "what_nobody_asked": "If the jobs stay, which sample company hired more this year than last?", "interest": "The guest sells courses.", "approved": False, "timecode_checked": False}]
 fix = [{"correction_id": "CO-20260115-01", "story_id": one["story_id"], "what_changed": "The sample figure was 40 and is now 45.", "why": "The source was misread.", "when": "2026-01-15T16:05:00+05:30", "who": "k", "approved": True}]
-feed = {"contract_version": "1.0", "generated_at": T, "edition_date": D, "sample": True, "settings": {"title_line": {"value": "Editor, KunalAI.in"}, "disclosure_text": {"value": None}},
+C = "https://commons.wikimedia.org/wiki/File:"
+def photo(name, page, by, lic, alt, focus="50% 50%"):
+    return {"type": "image", "url": f"/tests/fixtures/media/{name}.jpg", "source_url": C + page, "licence": lic, "credit": f"Photo: {by}", "alt": alt, "caption": alt + ". A test photo, not part of this invented story.", "focus": focus}
+
+
+def video(poster=None):
+    return {"type": "embed", "url": "https://www.youtube.com/watch?v=4UTn7oWvSJc", "poster": f"/tests/fixtures/media/{poster}.jpg" if poster else None, "source_url": "https://www.youtube.com/watch?v=4UTn7oWvSJc",
+            "licence": "Official embed", "credit": "Sample channel", "title": "A sample official video title of the usual length", "alt": "A sample video", "caption": "A sample line about the video."}
+
+
+one["media"] = [photo("openai-hq", "1515_Third_Street.jpg", "Coolcaesar", "CC BY 4.0", "A glass office building in San Francisco", "50% 62%"), video("openai-hq")]
+six[0]["media"] = [photo("rajya-sabha-chamber", "New_Rajya_Sabha_chamber_in_the_New_Parliament_building.jpg", "Ministry of Parliamentary Affairs", "GODL-India", "An empty chamber with red seats"), {"type": "chart"}]
+six[1]["media"], six[1]["steps"] = [{"type": "steps"}], {"title": "What the draft suggests", "items": ["Tell people AI was used", "Explain the decision", "A person reviews it", "Check it is fair", "Let people challenge it"], "note": "Source 1."}
+six[2]["figure"] = {"title": "Where the invented money goes", "rows": [{"label": "To the present owner", "value": 3000, "show": "3,000"}, {"label": "To the company", "value": 0, "show": "0"}], "note": "Source 1."}
+six[2]["media"] = [{"type": "chart"}, photo("bse", "BSE_building_at_Dalal_Street.JPG", "BSEINDIA", "CC BY-SA 3.0", "The stock exchange tower in Mumbai"), video("bse")]
+six[3]["media"] = [photo("sbi-mumbai", "State_Bank_of_India_Corporate_Centre_Mumbai.jpg", "Ganesh Dhamodkar", "CC BY-SA 4.0", "A bank tower in Mumbai", "50% 22%")]
+six[4]["media"] = [photo("blackboard", "Tableau_noir_avec_maths_%C3%A0_Thi%C3%A8s_-_01.jpg", "GastelEtzwane", "CC BY-SA 4.0", "A blackboard with equations"), video("blackboard")]
+six[5]["media"] = [photo("infosys-pyramid", "Aerial_view_of_the_Glass_Pyramid_at_the_Infosys_Campus.jpg", "Vinu Thomas", "CC BY-SA 2.0", "A glass pyramid on a campus in Bengaluru")]
+HB = ["Small fraud victims can claim up to Rs 25,000 from sample banks from next month, once in a lifetime", "A messaging app alert comes from new sample rules and is not proof of a hack", "Example startups raise $184.7 million this week, down 27%, and shopping takes most of it",
+      "Sample banks can stop alerts for payments up to Rs 500 from next month", "A sample body proposes limits on AI companions for ages 13 to 15; comments open for a month", "49% of frontline staff say AI added to their workload, a sample survey finds",
+      "AI is now about 10% of revenue at two example companies, says one invented analyst", "Sample payment fraud reaches 19.45 lakh cases in eight months, above last year", "Recruiters seek chip and AI talent; one example campus logs 817 offers on day one",
+      "AI rollouts are the top risk for sample firms, say 46% of executives", "Example Labs to resume using a test model under tighter limits after a sample review", "An invented note taker falters on non-English speech, a sample review finds"]
+for b, h in zip(briefs, HB):
+    b["headline"] = h
+briefs[1]["media"] = [photo("whatsapp", "Whatsapp_texting.jpg", "Helar Lukats", "CC BY-SA 4.0", "Two hands typing on a phone")]
+briefs[8]["media"] = [photo("iit-kanpur-library", "P.K.kelkar_library_iit_kanpur.jpg", "Lalujbad", "CC BY-SA 3.0", "A library beside a pool")]
+briefs[11]["media"] = [video()]
+clip = {"type": "video", "url": "/tests/fixtures/media/clip.mp4", "poster": "/tests/fixtures/media/clip.jpg", "source_url": "", "licence": "Made for kunalai.in", "credit": "KunalAI.in", "alt": "A silent sample clip of a growing bar", "caption": "Sample Reel, silent"}
+for x in [one, *six, *briefs]:
+    x.pop("image", None)
+feed = {"contract_version": "1.2", "reels": [clip], "generated_at": T, "edition_date": D, "sample": True, "settings": {"title_line": {"value": "Editor, KunalAI.in"}, "disclosure_text": {"value": None}},
         "daily_one": one, "stories": six, "briefs": briefs, "tracker": tracker, "conversations": conv, "corrections": fix}
 (HERE / "feed.json").write_text(json.dumps(feed, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

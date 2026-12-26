@@ -10,7 +10,8 @@ fs.mkdirSync(out, { recursive: true });
 const story = fs.readdirSync('stories').filter(f => fs.readFileSync('stories/' + f, 'utf8').includes('example.com/sample-')).sort();
 const lead = story.find(f => fs.readFileSync('stories/' + f, 'utf8').includes('>The Daily One<') && f.startsWith('example-labs')) || story[0];
 const fig = story.find(f => f.startsWith('sampleland')) || story[1];
-const pages = { home: '/', today: '/today.html', story: '/stories/' + lead, figure: '/stories/' + fig, tracker: '/next-24-months.html', standards: '/standards.html', conversations: '/conversations.html', about: '/about/', missing: '/404.html', foryou: '/for-you.html', tools: '/tools.html' };
+const steps = story.find(f => f.startsWith('ministry-floats')) || story[2];
+const pages = { steps: '/stories/' + steps, home: '/', today: '/today.html', story: '/stories/' + lead, figure: '/stories/' + fig, tracker: '/next-24-months.html', standards: '/standards.html', conversations: '/conversations.html', about: '/about/', missing: '/404.html', foryou: '/for-you.html', tools: '/tools.html' };
 const sizes = { p360: [360, 740], p390: [390, 664], t768: [768, 1024], d1366: [1366, 768] };
 const report = [], fail = [];
 
@@ -27,7 +28,9 @@ for (const [engine, type] of [['chromium', chromium], ['webkit', webkit]]) {
       await page.addInitScript(() => { window.__cls = 0; try { new PerformanceObserver(l => l.getEntries().forEach(e => { if (!e.hadRecentInput) window.__cls += e.value; })).observe({ type: 'layout-shift', buffered: true }); } catch (x) {} });
       await page.goto(base + url, { waitUntil: 'load' });
       await page.evaluate(() => document.fonts.ready);
-      await page.waitForTimeout(250);
+      // Read down the page once, as a reader would, so that late pictures load and any shift they cause is counted.
+      await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise(r => setTimeout(r, 40)); } scrollTo(0, 0); });
+      await page.waitForTimeout(900);
       const m = await page.evaluate(() => {
         const vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 1 && r.height > 1 && s.visibility !== 'hidden' && s.display !== 'none' && !e.closest('[hidden],[aria-hidden=true],dialog:not([open]),.skip'); };
         const small = {}, tap = [];
@@ -39,7 +42,7 @@ for (const [engine, type] of [['chromium', chromium], ['webkit', webkit]]) {
           if (!inline && (r.height < 43.5 || r.width < 40)) tap.push((e.className || e.tagName) + ' "' + (e.innerText || e.ariaLabel || '').trim().slice(0, 28) + '" ' + Math.round(r.width) + 'x' + Math.round(r.height));
         });
         const h = document.querySelector('.x-one h2'), wide = document.documentElement.scrollWidth - innerWidth;
-        const over = wide > 0 ? [...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > innerWidth + 1 && !e.closest('.x-fil,.kd-tabs,.discovery-nav,nav')).slice(0, 5).map(e => e.tagName + '.' + e.className) : [];
+        const over = wide > 0 ? [...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > innerWidth + 1 && !e.closest('.x-fil,.kd-tabs,.discovery-nav,nav,.x-reel')).slice(0, 5).map(e => e.tagName + '.' + e.className) : [];
         const bar = document.querySelector('.bar5'), low = bar && getComputedStyle(bar).display !== 'none' ? bar.getBoundingClientRect().top : innerHeight;
         return { wide, over, small, tap: [...new Set(tap)], cls: +(window.__cls || 0).toFixed(4), lead: h ? { bottom: Math.round(h.getBoundingClientRect().bottom), limit: Math.round(low) } : null, height: document.documentElement.scrollHeight };
       });
@@ -112,6 +115,25 @@ const phone = async (label, url, width) => {
 for (const w of [360, 393]) {
   await phone('Site at ' + w, base + '/', w);
   if (fs.existsSync(out + '/onefile.html')) await phone('One file at ' + w, 'file://' + fs.realpathSync(out + '/onefile.html'), w);
+}
+{ // Pictures, video and movement
+  const p = await (await b.newContext({ viewport: { width: 390, height: 664 } })).newPage(), third = [];
+  p.on('request', r => { if (/youtube|doubleclick|google/.test(new URL(r.url()).hostname)) third.push(r.url()); });
+  await p.goto(base + '/');
+  ok('Every story and brief has a visual', await p.$$eval('.x-one,.x-st,.x-br', x => x.length === 19 && x.every(e => e.querySelector('.v img,.v .v-num,.v .v-ch,.v .v-st,.v .v-ic'))));
+  ok('Nothing asks YouTube for a player before play is pressed', !third.length);
+  await p.$eval('.x-loop', e => e.scrollIntoView({ block: 'center' }));
+  await p.waitForTimeout(900);
+  ok('The clip plays silently on screen', await p.$eval('.x-loop video', v => !v.paused && v.muted));
+  await p.click('.x-pp');
+  ok('The clip can be paused', await p.$eval('.x-loop video', v => v.paused));
+  await p.click('.x-wl .x-play');
+  ok('Play opens the video in the page', (await p.$('.x-wl iframe[src*="youtube-nocookie.com/embed/"]')) !== null && p.url() === base + '/');
+  const calm = await (await b.newContext({ viewport: { width: 390, height: 664 }, reducedMotion: 'reduce' })).newPage();
+  await calm.goto(base + '/');
+  await calm.$eval('.x-loop', e => e.scrollIntoView({ block: 'center' }));
+  await calm.waitForTimeout(600);
+  ok('Reduced motion: the clip stays still', await calm.$eval('.x-loop video', v => v.paused));
 }
 const nojs = await (await b.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 664 } })).newPage();
 await nojs.goto(base + '/');

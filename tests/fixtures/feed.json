@@ -1,5 +1,17 @@
 {
- "contract_version": "1.0",
+ "contract_version": "1.2",
+ "reels": [
+  {
+   "type": "video",
+   "url": "/tests/fixtures/media/clip.mp4",
+   "poster": "/tests/fixtures/media/clip.jpg",
+   "source_url": "",
+   "licence": "Made for kunalai.in",
+   "credit": "KunalAI.in",
+   "alt": "A silent sample clip of a growing bar",
+   "caption": "Sample Reel, silent"
+  }
+ ],
  "generated_at": "2026-01-15T08:00:00+05:30",
  "edition_date": "2026-01-15",
  "sample": true,
@@ -107,8 +119,30 @@
   "minutes": 3,
   "approver": null,
   "kunals_take": null,
-  "image": null,
-  "unknowns": "Sample line on what the sources do not say."
+  "unknowns": "Sample line on what the sources do not say.",
+  "media": [
+   {
+    "type": "image",
+    "url": "/tests/fixtures/media/openai-hq.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:1515_Third_Street.jpg",
+    "licence": "CC BY 4.0",
+    "credit": "Photo: Coolcaesar",
+    "alt": "A glass office building in San Francisco",
+    "caption": "A glass office building in San Francisco. A test photo, not part of this invented story.",
+    "focus": "50% 62%"
+   },
+   {
+    "type": "embed",
+    "url": "https://www.youtube.com/watch?v=4UTn7oWvSJc",
+    "poster": "/tests/fixtures/media/openai-hq.jpg",
+    "source_url": "https://www.youtube.com/watch?v=4UTn7oWvSJc",
+    "licence": "Official embed",
+    "credit": "Sample channel",
+    "title": "A sample official video title of the usual length",
+    "alt": "A sample video",
+    "caption": "A sample line about the video."
+   }
+  ]
  },
  "stories": [
   {
@@ -201,7 +235,6 @@
    "minutes": 3,
    "approver": null,
    "kunals_take": null,
-   "image": null,
    "unknowns": "Sample line on what the sources do not say.",
    "figure": {
     "title": "A sample comparison of two invented numbers",
@@ -218,7 +251,22 @@
      }
     ],
     "note": "Source 1."
-   }
+   },
+   "media": [
+    {
+     "type": "image",
+     "url": "/tests/fixtures/media/rajya-sabha-chamber.jpg",
+     "source_url": "https://commons.wikimedia.org/wiki/File:New_Rajya_Sabha_chamber_in_the_New_Parliament_building.jpg",
+     "licence": "GODL-India",
+     "credit": "Photo: Ministry of Parliamentary Affairs",
+     "alt": "An empty chamber with red seats",
+     "caption": "An empty chamber with red seats. A test photo, not part of this invented story.",
+     "focus": "50% 50%"
+    },
+    {
+     "type": "chart"
+    }
+   ]
   },
   {
    "story_id": "KA-2026-0115-03",
@@ -298,8 +346,23 @@
    "minutes": 3,
    "approver": null,
    "kunals_take": null,
-   "image": null,
-   "unknowns": "Sample line on what the sources do not say."
+   "unknowns": "Sample line on what the sources do not say.",
+   "media": [
+    {
+     "type": "steps"
+    }
+   ],
+   "steps": {
+    "title": "What the draft suggests",
+    "items": [
+     "Tell people AI was used",
+     "Explain the decision",
+     "A person reviews it",
+     "Check it is fair",
+     "Let people challenge it"
+    ],
+    "note": "Source 1."
+   }
   },
   {
    "story_id": "KA-2026-0115-04",
@@ -385,8 +448,49 @@
    "minutes": 3,
    "approver": null,
    "kunals_take": null,
-   "image": null,
-   "unknowns": "Sample line on what the sources do not say."
+   "unknowns": "Sample line on what the sources do not say.",
+   "figure": {
+    "title": "Where the invented money goes",
+    "rows": [
+     {
+      "label": "To the present owner",
+      "value": 3000,
+      "show": "3,000"
+     },
+     {
+      "label": "To the company",
+      "value": 0,
+      "show": "0"
+     }
+    ],
+    "note": "Source 1."
+   },
+   "media": [
+    {
+     "type": "chart"
+    },
+    {
+     "type": "image",
+     "url": "/tests/fixtures/media/bse.jpg",
+     "source_url": "https://commons.wikimedia.org/wiki/File:BSE_building_at_Dalal_Street.JPG",
+     "licence": "CC BY-SA 3.0",
+     "credit": "Photo: BSEINDIA",
+     "alt": "The stock exchange tower in Mumbai",
+     "caption": "The stock exchange tower in Mumbai. A test photo, not part of this invented story.",
+     "focus": "50% 50%"
+    },
+    {
+     "type": "embed",
+     "url": "https://www.youtube.com/watch?v=4UTn7oWvSJc",
+     "poster": "/tests/fixtures/media/bse.jpg",
+     "source_url": "https://www.youtube.com/watch?v=4UTn7oWvSJc",
+     "licence": "Official embed",
+     "credit": "Sample channel",
+     "title": "A sample official video title of the usual length",
+     "alt": "A sample video",
+     "caption": "A sample line about the video."
+    }
+   ]
   },
   {
    "story_id": "KA-2026-0115-05",
@@ -478,8 +582,19 @@
    "minutes": 3,
    "approver": null,
    "kunals_take": null,
-   "image": null,
-   "unknowns": "Sample line on what the sources do not say."
+   "unknowns": "Sample line on what the sources do not say.",
+   "media": [
+    {
+     "type": "image",
+     "url": "/tests/fixtures/media/sbi-mumbai.jpg",
+     "source_url": "https://commons.wikimedia.org/wiki/File:State_Bank_of_India_Corporate_Centre_Mumbai.jpg",
+     "licence": "CC BY-SA 4.0",
+     "credit": "Photo: Ganesh Dhamodkar",
+     "alt": "A bank tower in Mumbai",
+     "caption": "A bank tower in Mumbai. A test photo, not part of this invented story.",
+     "focus": "50% 22%"
+    }
+   ]
   },
   {
    "story_id": "KA-2026-0115-06",
@@ -559,8 +674,30 @@
    "minutes": 3,
    "approver": null,
    "kunals_take": null,
-   "image": null,
-   "unknowns": "Sample line on what the sources do not say."
+   "unknowns": "Sample line on what the sources do not say.",
+   "media": [
+    {
+     "type": "image",
+     "url": "/tests/fixtures/media/blackboard.jpg",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Tableau_noir_avec_maths_%C3%A0_Thi%C3%A8s_-_01.jpg",
+     "licence": "CC BY-SA 4.0",
+     "credit": "Photo: GastelEtzwane",
+     "alt": "A blackboard with equations",
+     "caption": "A blackboard with equations. A test photo, not part of this invented story.",
+     "focus": "50% 50%"
+    },
+    {
+     "type": "embed",
+     "url": "https://www.youtube.com/watch?v=4UTn7oWvSJc",
+     "poster": "/tests/fixtures/media/blackboard.jpg",
+     "source_url": "https://www.youtube.com/watch?v=4UTn7oWvSJc",
+     "licence": "Official embed",
+     "credit": "Sample channel",
+     "title": "A sample official video title of the usual length",
+     "alt": "A sample video",
+     "caption": "A sample line about the video."
+    }
+   ]
   },
   {
    "story_id": "KA-2026-0115-07",
@@ -646,8 +783,19 @@
    "minutes": 3,
    "approver": null,
    "kunals_take": null,
-   "image": null,
-   "unknowns": "Sample line on what the sources do not say."
+   "unknowns": "Sample line on what the sources do not say.",
+   "media": [
+    {
+     "type": "image",
+     "url": "/tests/fixtures/media/infosys-pyramid.jpg",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Glass_Pyramid_at_the_Infosys_Campus.jpg",
+     "licence": "CC BY-SA 2.0",
+     "credit": "Photo: Vinu Thomas",
+     "alt": "A glass pyramid on a campus in Bengaluru",
+     "caption": "A glass pyramid on a campus in Bengaluru. A test photo, not part of this invented story.",
+     "focus": "50% 50%"
+    }
+   ]
   }
  ],
  "briefs": [
@@ -657,7 +805,7 @@
    "label": "Brief",
    "status": "checked",
    "section": "Money",
-   "headline": "Sample brief 1: an invented bank will change its alerts for payments up to Rs 500 from next month",
+   "headline": "Small fraud victims can claim up to Rs 25,000 from sample banks from next month, once in a lifetime",
    "summary": "Two sample sentences sit here, at the length of a real brief. They repeat no real event and no real number, so the page can be tested in public.",
    "what_it_changes": "Shop owners: a sample line of about twenty words that says what to do about it today.",
    "deck": "",
@@ -673,8 +821,7 @@
    "published_at": "2026-01-15T08:00:00+05:30",
    "updated_at": "2026-01-15T08:00:00+05:30",
    "approver": null,
-   "kunals_take": null,
-   "image": null
+   "kunals_take": null
   },
   {
    "story_id": "KA-2026-0115-09",
@@ -682,7 +829,7 @@
    "label": "Brief",
    "status": "checked",
    "section": "Life and family",
-   "headline": "Sample brief 2: an invented bank will change its alerts for payments up to Rs 500 from next month",
+   "headline": "A messaging app alert comes from new sample rules and is not proof of a hack",
    "summary": "Two sample sentences sit here, at the length of a real brief. They repeat no real event and no real number, so the page can be tested in public.",
    "what_it_changes": "Shop owners: a sample line of about twenty words that says what to do about it today.",
    "deck": "",
@@ -705,7 +852,18 @@
    "updated_at": "2026-01-15T08:00:00+05:30",
    "approver": null,
    "kunals_take": null,
-   "image": null
+   "media": [
+    {
+     "type": "image",
+     "url": "/tests/fixtures/media/whatsapp.jpg",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Whatsapp_texting.jpg",
+     "licence": "CC BY-SA 4.0",
+     "credit": "Photo: Helar Lukats",
+     "alt": "Two hands typing on a phone",
+     "caption": "Two hands typing on a phone. A test photo, not part of this invented story.",
+     "focus": "50% 50%"
+    }
+   ]
   },
   {
    "story_id": "KA-2026-0115-10",
@@ -713,7 +871,7 @@
    "label": "Brief",
    "status": "checked",
    "section": "Business",
-   "headline": "Sample brief 3: an invented bank will change its alerts for payments up to Rs 500 from next month",
+   "headline": "Example startups raise $184.7 million this week, down 27%, and shopping takes most of it",
    "summary": "Two sample sentences sit here, at the length of a real brief. They repeat no real event and no real number, so the page can be tested in public.",
    "what_it_changes": "Shop owners: a sample line of about twenty words that says what to do about it today.",
    "deck": "",
@@ -741,8 +899,7 @@
    "published_at": "2026-01-15T08:00:00+05:30",
    "updated_at": "2026-01-15T08:00:00+05:30",
    "approver": null,
-   "kunals_take": null,
-   "image": null
+   "kunals_take": null
   },
   {
    "story_id": "KA-2026-0115-11",
@@ -750,7 +907,7 @@
    "label": "Brief",
    "status": "checked",
    "section": "Money",
-   "headline": "Sample brief 4: an invented bank will change its alerts for payments up to Rs 500 from next month",
+   "headline": "Sample banks can stop alerts for payments up to Rs 500 from next month",
    "summary": "Two sample sentences sit here, at the length of a real brief. They repeat no real event and no real number, so the page can be tested in public.",
    "what_it_changes": "Shop owners: a sample line of about twenty words that says what to do about it today.",
    "deck": "",
@@ -766,8 +923,7 @@
    "published_at": "2026-01-15T08:00:00+05:30",
    "updated_at": "2026-01-15T08:00:00+05:30",
    "approver": null,
-   "kunals_take": null,
-   "image": null
+   "kunals_take": null
   },
   {
    "story_id": "KA-2026-0115-12",
@@ -775,7 +931,7 @@
    "label": "Brief",
    "status": "checked",
    "section": "Life and family",
-   "headline": "Sample brief 5: an invented bank will change its alerts for payments up to Rs 500 from next month",
+   "headline": "A sample body proposes limits on AI companions for ages 13 to 15; comments open for a month",
    "summary": "Two sample sentences sit here, at the length of a real brief. They repeat no real event and no real number, so the page can be tested in public.",
    "what_it_changes": "Shop owners: a sample line of about twenty words that says what to do about it today.",
    "deck": "",
@@ -797,8 +953,7 @@
    "published_at": "2026-01-15T08:00:00+05:30",
    "updated_at": "2026-01-15T08:00:00+05:30",
    "approver": null,
-   "kunals_take": null,
-   "image": null
+   "kunals_take": null
   },
   {
    "story_id": "KA-2026-0115-13",
@@ -806,7 +961,7 @@
    "label": "Brief",
    "status": "checked",
    "section": "Work",
-   "headline": "Sample brief 6: an invented bank will change its alerts for payments up to Rs 500 from next month",
+   "headline": "49% of frontline staff say AI added to their workload, a sample survey finds",
    "summary": "Two sample sentences sit here, at the length of a real brief. They repeat no real event and no real number, so the page can be tested in public.",
    "what_it_changes": "Shop owners: a sample line of about twenty words that says what to do about it today.",
    "deck": "",
@@ -834,8 +989,7 @@
    "published_at": "2026-01-15T08:00:00+05:30",
    "updated_at": "2026-01-15T08:00:00+05:30",
    "approver": null,
-   "kunals_take": null,
-   "image": null
+   "kunals_take": null
   },
   {
    "story_id": "KA-2026-0115-14",
@@ -843,7 +997,7 @@
    "label": "Brief",
    "status": "checked",
    "section": "Work",
-   "headline": "Sample brief 7: an invented bank will change its alerts for payments up to Rs 500 from next month",
+   "headline": "AI is now about 10% of revenue at two example companies, says one invented analyst",
    "summary": "Two sample sentences sit here, at the length of a real brief. They repeat no real event and no real number, so the page can be tested in public.",
    "what_it_changes": "Shop owners: a sample line of about twenty words that says what to do about it today.",
    "deck": "",
@@ -859,8 +1013,7 @@
    "published_at": "2026-01-15T08:00:00+05:30",
    "updated_at": "2026-01-15T08:00:00+05:30",
    "approver": null,
-   "kunals_take": null,
-   "image": null
+   "kunals_take": null
   },
   {
    "story_id": "KA-2026-0115-15",
@@ -868,7 +1021,7 @@
    "label": "Brief",
    "status": "checked",
    "section": "Money",
-   "headline": "Sample brief 8: an invented bank will change its alerts for payments up to Rs 500 from next month",
+   "headline": "Sample payment fraud reaches 19.45 lakh cases in eight months, above last year",
    "summary": "Two sample sentences sit here, at the length of a real brief. They repeat no real event and no real number, so the page can be tested in public.",
    "what_it_changes": "Shop owners: a sample line of about twenty words that says what to do about it today.",
    "deck": "",
@@ -890,8 +1043,7 @@
    "published_at": "2026-01-15T08:00:00+05:30",
    "updated_at": "2026-01-15T08:00:00+05:30",
    "approver": null,
-   "kunals_take": null,
-   "image": null
+   "kunals_take": null
   },
   {
    "story_id": "KA-2026-0115-16",
@@ -899,7 +1051,7 @@
    "label": "Brief",
    "status": "checked",
    "section": "Work",
-   "headline": "Sample brief 9: an invented bank will change its alerts for payments up to Rs 500 from next month",
+   "headline": "Recruiters seek chip and AI talent; one example campus logs 817 offers on day one",
    "summary": "Two sample sentences sit here, at the length of a real brief. They repeat no real event and no real number, so the page can be tested in public.",
    "what_it_changes": "Shop owners: a sample line of about twenty words that says what to do about it today.",
    "deck": "",
@@ -928,7 +1080,18 @@
    "updated_at": "2026-01-15T08:00:00+05:30",
    "approver": null,
    "kunals_take": null,
-   "image": null
+   "media": [
+    {
+     "type": "image",
+     "url": "/tests/fixtures/media/iit-kanpur-library.jpg",
+     "source_url": "https://commons.wikimedia.org/wiki/File:P.K.kelkar_library_iit_kanpur.jpg",
+     "licence": "CC BY-SA 3.0",
+     "credit": "Photo: Lalujbad",
+     "alt": "A library beside a pool",
+     "caption": "A library beside a pool. A test photo, not part of this invented story.",
+     "focus": "50% 50%"
+    }
+   ]
   },
   {
    "story_id": "KA-2026-0115-17",
@@ -936,7 +1099,7 @@
    "label": "Brief",
    "status": "checked",
    "section": "Business",
-   "headline": "Sample brief 10: an invented bank will change its alerts for payments up to Rs 500 from next month",
+   "headline": "AI rollouts are the top risk for sample firms, say 46% of executives",
    "summary": "Two sample sentences sit here, at the length of a real brief. They repeat no real event and no real number, so the page can be tested in public.",
    "what_it_changes": "Shop owners: a sample line of about twenty words that says what to do about it today.",
    "deck": "",
@@ -952,8 +1115,7 @@
    "published_at": "2026-01-15T08:00:00+05:30",
    "updated_at": "2026-01-15T08:00:00+05:30",
    "approver": null,
-   "kunals_take": null,
-   "image": null
+   "kunals_take": null
   },
   {
    "story_id": "KA-2026-0115-18",
@@ -961,7 +1123,7 @@
    "label": "Brief",
    "status": "checked",
    "section": "Business",
-   "headline": "Sample brief 11: an invented bank will change its alerts for payments up to Rs 500 from next month",
+   "headline": "Example Labs to resume using a test model under tighter limits after a sample review",
    "summary": "Two sample sentences sit here, at the length of a real brief. They repeat no real event and no real number, so the page can be tested in public.",
    "what_it_changes": "Shop owners: a sample line of about twenty words that says what to do about it today.",
    "deck": "",
@@ -983,8 +1145,7 @@
    "published_at": "2026-01-15T08:00:00+05:30",
    "updated_at": "2026-01-15T08:00:00+05:30",
    "approver": null,
-   "kunals_take": null,
-   "image": null
+   "kunals_take": null
   },
   {
    "story_id": "KA-2026-0115-19",
@@ -992,7 +1153,7 @@
    "label": "Brief",
    "status": "checked",
    "section": "Work",
-   "headline": "Sample brief 12: an invented bank will change its alerts for payments up to Rs 500 from next month",
+   "headline": "An invented note taker falters on non-English speech, a sample review finds",
    "summary": "Two sample sentences sit here, at the length of a real brief. They repeat no real event and no real number, so the page can be tested in public.",
    "what_it_changes": "Shop owners: a sample line of about twenty words that says what to do about it today.",
    "deck": "",
@@ -1021,7 +1182,19 @@
    "updated_at": "2026-01-15T08:00:00+05:30",
    "approver": null,
    "kunals_take": null,
-   "image": null
+   "media": [
+    {
+     "type": "embed",
+     "url": "https://www.youtube.com/watch?v=4UTn7oWvSJc",
+     "poster": null,
+     "source_url": "https://www.youtube.com/watch?v=4UTn7oWvSJc",
+     "licence": "Official embed",
+     "credit": "Sample channel",
+     "title": "A sample official video title of the usual length",
+     "alt": "A sample video",
+     "caption": "A sample line about the video."
+    }
+   ]
   }
  ],
  "tracker": [

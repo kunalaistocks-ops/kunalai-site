@@ -18,6 +18,7 @@ import re
 from pathlib import Path
 
 import editorial as ed
+import media
 
 ROOT = Path(__file__).resolve().parent.parent
 FEED = ROOT / "data" / "site-feed.json"
@@ -202,10 +203,12 @@ def from_feed(feed):
     talks = keep_good(feed.get("conversations"), lambda c: ([] if _web(c.get("url")) and c.get("claim") else ["incomplete"]) + (["words_not_checked_by_ear"] if live and not c.get("timecode_checked") else []), "Conversation", live)
     fixes = keep_good(feed.get("corrections"), lambda c: [] if ed.parse(c.get("when")) and c.get("what_changed") and c.get("correction_id") else ["incomplete"], "Correction", live)
     slugs = {} if feed.get("sample") else dict(load(SLUGS, {}))
-    done = [finish(it, n, date, slugs) for n, it in enumerate(unique)]
+    done = [media.prepare(finish(it, n, date, slugs)) for n, it in enumerate(unique)]
+    clips = media.prepare({"headline": "Reel", "media": [c for c in feed.get("reels") or [] if approved(c) or not live]})["media"]
     return {"date": date, "generated_at": feed.get("generated_at"), "settings": feed.get("settings") or {}, "sample": bool(feed.get("sample")), "origin": "desk",
             "daily_one": next((x for x in done if x["label"] == "The Daily One"), None), "stories": [x for x in done if x["label"] not in ("The Daily One", "Brief")],
-            "briefs": [x for x in done if x["label"] == "Brief"], "tracker": tracker, "conversations": talks, "corrections": fixes, "slugs": slugs}
+            "briefs": [x for x in done if x["label"] == "Brief"], "tracker": tracker, "conversations": talks, "corrections": fixes, "slugs": slugs,
+            "clip": clips[0] if clips else None}
 
 
 # ---------- The robot's own briefs ----------
