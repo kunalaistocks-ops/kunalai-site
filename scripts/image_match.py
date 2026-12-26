@@ -76,7 +76,7 @@ def search_openverse(query):
     params = urllib.parse.urlencode({
         "q": query,
         "license_type": "commercial,modification",
-        "page_size": "12",
+        "page_size": "20",
     })
     url = "https://api.openverse.org/v1/images/?" + params
     try:
@@ -267,6 +267,36 @@ def search_pexels(query):
     return out
 
 
+def file_hash(path):
+    path = Path(path)
+    if not path.exists():
+        return ""
+    return hashlib.md5(path.read_bytes()).hexdigest()
+
+
+def http_ok(url):
+    """True when a remote URL or local site path returns a usable HTTP 200 image."""
+    if not url:
+        return False
+    if str(url).startswith("/"):
+        path = ROOT / str(url).lstrip("/")
+        return path.exists() and path.stat().st_size > 8000
+    try:
+        req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": UA, "Accept": "*/*"})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            status = getattr(r, "status", 200)
+            ctype = (r.headers.get("Content-Type") or "").lower()
+            if status == 200 and "svg" not in ctype and "html" not in ctype:
+                return True
+    except Exception:
+        pass
+    try:
+        status, ctype, blob = _get(url, timeout=20, binary=True)
+        return status == 200 and len(blob) > 8000 and "svg" not in (ctype or "").lower()
+    except Exception:
+        return False
+
+
 def download_image(url, dest: Path):
     try:
         status, ctype, blob = _get(url, timeout=25, binary=True)
@@ -277,7 +307,7 @@ def download_image(url, dest: Path):
         return False
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_bytes(blob)
-    return True
+    return dest.exists() and dest.stat().st_size > 8000
 
 
 def fallback_for(key, used):
@@ -298,7 +328,7 @@ def fallback_for(key, used):
                 "image_landing": meta.get("foreign_landing_url") or rel,
                 "image_query": name,
             }
-    # last resort: existing discovery stills
+    # last resort: existing discovery stills, still unique within the edition
     for i in range(1, 8):
         rel = f"/assets/discovery/img-0{i}.jpg"
         if rel not in used and (ROOT / rel.lstrip("/")).exists():
@@ -315,27 +345,80 @@ def fallback_for(key, used):
     return None
 
 
+BROADER_QUERIES = [
+    "artificial intelligence technology",
+    "computer server room",
+    "office desk laptop",
+    "city skyline night",
+    "research laboratory",
+    "data center hallway",
+    "university library books",
+    "public transit commuters",
+]
+
+
+def _candidates_for(query):
+    candidates = []
+    seen = set()
+    queries = [query] + [q for q in BROADER_QUERIES if q != query]
+    for q in queries:
+        for finder in (search_openverse, search_wikimedia, search_unsplash, search_pexels):
+            found = finder(q)
+            for cand in found:
+                ident = cand.get("url") or ""
+                if ident and ident not in seen:
+                    seen.add(ident)
+                    candidates.append(cand)
+            if len(candidates) >= 8:
+                return candidates
+            time.sleep(0.2)
+        if len(candidates) >= 6:
+            return candidates
+    return candidates
+
+
 def match_story(story, used, date_stamp):
     query, key = topic_query(story.get("title") or "", story.get("category") or "")
     cache = _load(CACHE, {})
-    candidates = []
-    for finder in (search_openverse, search_wikimedia, search_unsplash, search_pexels):
-        found = finder(query)
-        candidates.extend(found)
-        if len(candidates) >= 4:
-            break
-        time.sleep(0.25)
     slug = story.get("slug") or hashlib.sha1((story.get("title") or "story").encode()).hexdigest()[:12]
     dest = DAILY_DIR / f"{date_stamp}-{slug}.jpg"
     rel = f"/assets/daily/{dest.name}"
+    cached = cache.get(slug) if isinstance(cache.get(slug), dict) else None
+    if cached and cached.get("image_remote") not in used and cached.get("image") not in used:
+        remote = cached.get("image_remote") or ""
+        local = cached.get("image") or ""
+        digest = file_hash(dest)
+        if dest.exists() and dest.stat().st_size > 8000 and http_ok(local) and digest not in used:
+            used.update({cached.get("image_remote"), cached.get("image_landing"), cached.get("image"), rel, digest})
+            return cached
+        if remote and http_ok(remote) and download_image(remote, dest) and http_ok(rel):
+            digest = file_hash(dest)
+            if digest in used:
+                dest.unlink(missing_ok=True)
+            else:
+                used.update({remote, cached.get("image_landing") or remote, rel, digest})
+                cached["image"] = rel
+                cache[slug] = cached
+                _save(CACHE, cache)
+                return cached
+    candidates = _candidates_for(query)
     for cand in candidates:
         ident = cand["url"]
         if ident in used or cand.get("landing") in used:
             continue
-        if dest.exists() or download_image(cand["url"], dest):
+        if not http_ok(ident):
+            continue
+        if dest.exists():
+            dest.unlink()
+        if download_image(cand["url"], dest) and http_ok(rel):
+            digest = file_hash(dest)
+            if digest in used:
+                dest.unlink(missing_ok=True)
+                continue
             used.add(ident)
             used.add(cand.get("landing") or ident)
             used.add(rel)
+            used.add(digest)
             result = {
                 "image": rel,
                 "image_remote": cand["url"],
@@ -350,21 +433,41 @@ def match_story(story, used, date_stamp):
             _save(CACHE, cache)
             return result
     fb = fallback_for(key, used)
-    if fb:
+    if fb and http_ok(fb["image"]):
+        digest = file_hash(ROOT / fb["image"].lstrip("/"))
+        if digest and digest in used:
+            fb = None
+        else:
+            used.add(fb["image"])
+            if digest:
+                used.add(digest)
+    if fb and http_ok(fb["image"]):
         used.add(fb["image"])
         cache[slug] = fb
         _save(CACHE, cache)
         return fb
-    return {
-        "image": "/assets/discovery/img-01.jpg",
-        "image_remote": "/assets/discovery/img-01.jpg",
-        "image_alt": query,
-        "image_credit": "kunalai.in",
-        "image_license": "site archive",
-        "image_source": "fallback",
-        "image_landing": "/assets/discovery/img-01.jpg",
-        "image_query": query,
-    }
+    # Absolute last unique local still.
+    for i in range(1, 8):
+        rel_fb = f"/assets/discovery/img-0{i}.jpg"
+        digest = file_hash(ROOT / rel_fb.lstrip("/"))
+        if rel_fb not in used and digest not in used and http_ok(rel_fb):
+            result = {
+                "image": rel_fb,
+                "image_remote": rel_fb,
+                "image_alt": query,
+                "image_credit": "kunalai.in",
+                "image_license": "site archive",
+                "image_source": "fallback",
+                "image_landing": rel_fb,
+                "image_query": query,
+            }
+            used.add(rel_fb)
+            if digest:
+                used.add(digest)
+            cache[slug] = result
+            _save(CACHE, cache)
+            return result
+    raise RuntimeError(f"no unique HTTP 200 photo for {slug}")
 
 
 def attach_images(stories, today):
@@ -396,4 +499,15 @@ def attach_images(stories, today):
         ],
     }
     _save(bank_path, bank)
+    images = [s.get("image") for s in stories]
+    remotes = [s.get("image_remote") for s in stories]
+    hashes = [file_hash(ROOT / str(s.get("image") or "").lstrip("/")) for s in stories]
+    if len(set(images)) != len(images) or len(set(remotes)) != len(remotes) or len(set(hashes)) != len(hashes):
+        raise RuntimeError("daily edition reused a story photo")
+    for story in stories:
+        if not http_ok(story.get("image")):
+            raise RuntimeError(f"story photo failed HTTP 200 check: {story.get('image')}")
+        remote = story.get("image_remote") or ""
+        if remote.startswith("http") and not http_ok(remote):
+            print(f"warning: remote photo no longer HTTP 200, local copy kept: {remote[:80]}")
     return stories
