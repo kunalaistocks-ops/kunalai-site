@@ -157,6 +157,10 @@ def fallback_story(item, n, today):
         "region": item.get("region", "World"),
         "when": item["when"].isoformat() if hasattr(item.get("when"), "isoformat") else str(item.get("when", "")),
         "image": STORY_IMGS[n % len(STORY_IMGS)],
+        "image_alt": title,
+        "image_credit": "",
+        "image_license": "",
+        "image_source": "",
         "happened": [happened],
         "matters": ["The original report is the source of record. This briefing points you to it and names why a reader in India might care."],
         "affects": ["If this touches your work, money or household, read the source before you act on a forwarded summary."],
@@ -238,7 +242,7 @@ def synthesise(features, briefs, today):
                 story[key] = [clean(v) for v in vals if clean(v)]
         story["slug"] = slugify(story["title"])
         story["url"] = f"/stories/{story['slug']}.html"
-        story["image"] = STORY_IMGS[(i - 1) % len(STORY_IMGS)]
+        story.setdefault("image", STORY_IMGS[(i - 1) % len(STORY_IMGS)])
     b_n = {int(s.get("n", 0)): s for s in data.get("briefs") or [] if isinstance(s, dict)}
     for i, brief in enumerate(brief_out, 1):
         src = b_n.get(i) or {}
@@ -321,7 +325,7 @@ def shell(title, desc, canonical, body, page, date_label, extra_head=""):
         for href, label in [
             ("/today.html", "Today in AI"),
             ("/work.html", "Future of Work"),
-            ("/human-line/", "The Human Line by Kunal Mukherjee"),
+            ("/human-line.html", "The Human Line by Kunal Mukherjee"),
             ("/tools.html", "Free Tools"),
             ("/prompts.html", "Prompts"),
             ("/learn/", "Learn"),
@@ -411,8 +415,10 @@ def save_btn(url, title):
 def card(story, lead=False):
     tags = " ".join(story["tags"])
     load = "eager" if lead else "lazy"
+    prio = ' fetchpriority="high"' if lead else ""
+    alt = E(story.get("image_alt") or story["title"])
     return f"""<article class="nc discovery-card{" ld" if lead else ""}" data-t="{E(tags)}" data-id="{E(story["url"])}" data-o="{story["order"]}">
-<div class="image-wrap"><a class="card-photo" href="{E(story["url"])}" tabindex="-1" aria-hidden="true"><img src="{E(story["image"])}" alt="" width="627" height="418" loading="{load}"></a>{save_btn(story["url"], story["title"])}</div>
+<div class="image-wrap"><a class="card-photo" href="{E(story["url"])}" tabindex="-1" aria-hidden="true"><img src="{E(story["image"])}" alt="{alt}" width="627" height="418" loading="{load}"{prio}></a>{save_btn(story["url"], story["title"])}</div>
 <div class="card-body"><div class="card-meta"><span class="category">{E(story["category"])}</span><span>{story["minutes"]} min</span></div>
 <h2><a href="{E(story["url"])}">{E(story.get("short_title") or story["title"])}</a></h2>
 <p>{E(story["dek"])}</p></div></article>"""
@@ -530,7 +536,7 @@ def render_stories(edition):
 <p class="m">{E(date_label)} · {s["minutes"]} minute read · Source: <a href="{E(s["link"])}" target="_blank" rel="noopener">{E(s["source"])}</a></p>
 <div class="svp">{save_btn(s["url"], s["title"])}</div></div>
 <div class="ag"><div class="pr">
-<p><img src="{E(s["image"])}" alt="" width="627" height="418" style="width:100%;border-radius:10px"></p>
+<figure><img src="{E(s["image"])}" alt="{E(s.get("image_alt") or s["title"])}" width="627" height="418" style="width:100%;border-radius:10px"><figcaption class="m">{E(s.get("image_credit") or "Photo")}{(" · " + E(s["image_license"])) if s.get("image_license") else ""}{(' · <a href="' + E(s["image_landing"]) + '" target="_blank" rel="noopener">Source</a>') if s.get("image_landing") else ""}</figcaption></figure>
 <h2 id="q1">What happened</h2>{paras(s.get("happened") or [])}
 <h2 id="q2">Why it matters</h2>{paras(s.get("matters") or [])}
 <h2 id="q3">How it affects you</h2>{paras(s.get("affects") or [])}
@@ -747,7 +753,13 @@ def write_index(edition, issues):
         ix.append({"u": href, "t": it["title"], "k": "Newsletter", "d": f"Issue {it['no']}", "s": (it["title"] + " " + (it.get("summary") or "")).lower()})
     for u, t, k, d in [
         ("/work.html", "Future of Work", "Page", "What AI is changing in ten professional roles."),
-        ("/human-line/", "The Human Line by Kunal Mukherjee", "Tool", "A framework for deciding what AI should do, what humans should do, and where they work together."),
+        ("/human-line.html", "The Human Line by Kunal Mukherjee", "Tool", "A framework for deciding what AI should do, what humans should do, and where they work together."),
+        ("/job-score.html", "Score your job", "Tool", "Ten questions on how you spend your week."),
+        ("/check.html", "The Human Line Check", "Tool", "Map your team’s human and AI responsibilities."),
+        ("/brain-gym.html", "The 10-Minute Brain Gym", "Tool", "Seven ten-minute exercises."),
+        ("/buffett.html", "The Buffett Check", "Tool", "Test a money decision against seven principles."),
+        ("/work-wrapped.html", "Work Wrapped", "Tool", "Your year at work in six lines."),
+        ("/course.html", "Prompting in 20 steps", "Guide", "From a first question to a template you can reuse."),
         ("/what-the-ai/", "What the AI!? newsletter", "Page", "A weekly newsletter by Kunal Mukherjee."),
         ("/about/", "About Kunal Mukherjee", "Page", "Human + AI strategist and business builder in Mumbai."),
         ("/tools.html", "Free Tools", "Page", "Free tools for work, thinking, money and family."),
@@ -762,6 +774,100 @@ def write_index(edition, issues):
     write("data/ix.json", json.dumps(ix, ensure_ascii=False, indent=1))
 
 
+PAGE_META = {
+    "tools": ("Free Tools | kunalai.in", "Free tools by Kunal Mukherjee for work, thinking, money and family.", "/tools.html", "tools"),
+    "human-line": ("The Human Line by Kunal Mukherjee | kunalai.in", "Score a task and decide what to hand to AI, what to share, and what to keep.", "/human-line.html", "tools"),
+    "job-score": ("Score your job | kunalai.in", "Ten questions on how you spend your week. Two scores, and what to do next.", "/job-score.html", "tools"),
+    "check": ("The Human Line Check | kunalai.in", "Map your team’s human and AI responsibilities.", "/check.html", "tools"),
+    "work-wrapped": ("Work Wrapped | kunalai.in", "Your year at work in six lines.", "/work-wrapped.html", "tools"),
+    "brain-gym": ("The 10-Minute Brain Gym | kunalai.in", "Seven ten-minute exercises in which AI tests your thinking.", "/brain-gym.html", "tools"),
+    "buffett": ("The Buffett Check | kunalai.in", "Test a money decision against seven of Warren Buffett’s principles.", "/buffett.html", "tools"),
+    "course": ("Prompting in 20 steps | kunalai.in", "From a first question to a template you can reuse.", "/course.html", "learn"),
+    "learn": ("Learn | kunalai.in", "Learn AI on work you already have to do. Free, with no sign-up.", "/learn/", "learn"),
+    "learn-work": ("Tasks at work | kunalai.in", "Practical AI workflows for professionals.", "/learn-work.html", "learn"),
+    "learn-life": ("Tasks at home | kunalai.in", "Use AI for everyday tasks and challenges.", "/learn-life.html", "learn"),
+    "prompts": ("Prompts | kunalai.in", "Prompt Packs and free AI prompts by Kunal Mukherjee.", "/prompts.html", "prompts"),
+    "work": ("Future of Work | kunalai.in", "Which tasks are moving to AI, which are staying with people, and what to learn next.", "/work.html", "work"),
+}
+
+
+def _template(name):
+    path = ROOT / "data" / "v54" / f"{name}.html"
+    return path.read_text(encoding="utf-8") if path.exists() else ""
+
+
+def _enable_curious_kid(html):
+    old = (
+        '<div class="tool-row" data-tool data-cat="family" data-search="Raise a Curious Kid with AI Make AI a partner in curiosity and learning. Not in preview" aria-disabled="true">'
+        '<span class="tool-mark" aria-hidden="true">?</span><span class="tool-text"><strong>Raise a Curious Kid with AI</strong>'
+        '<span>Make AI a partner in curiosity and learning.</span></span><span class="tool-type">Not in preview</span><span class="tool-arrow" aria-hidden="true"></span></div>'
+    )
+    new = (
+        '<a class="tool-row" data-tool data-cat="family" data-search="Raise a Curious Kid with AI Make AI a partner in curiosity and learning. Family guide" href="/learn/plan-a-kids-video-journey/">'
+        '<span class="tool-mark" aria-hidden="true">?</span><span class="tool-text"><strong>Raise a Curious Kid with AI</strong>'
+        '<span>Make AI a partner in curiosity and learning.</span></span><span class="tool-type">Family guide</span><span class="tool-arrow" aria-hidden="true">→</span></a>'
+    )
+    return html.replace(old, new)
+
+
+def _refresh_tool_stories(html, edition):
+    stories = edition.get("stories") or []
+    if not stories:
+        return html
+    # Point the four "because of today's story" links at today's edition.
+    picks = []
+    for tag in ("careers", "business", "money", "family"):
+        hit = next((s for s in stories if tag in (s.get("tags") or [])), None)
+        picks.append(hit or stories[min(len(picks), len(stories) - 1)])
+    pattern = re.compile(r'Because of today.s story: <a href="[^"]+"[^>]*>[^<]+</a>')
+    parts = pattern.split(html)
+    found = pattern.findall(html)
+    if not found:
+        return html
+    out = [parts[0]]
+    for i, chunk in enumerate(parts[1:]):
+        story = picks[min(i, len(picks) - 1)]
+        out.append(f'Because of today’s story: <a href="{story["url"]}">{E(story["title"])}</a>')
+        out.append(chunk)
+    return "".join(out)
+
+
+def emit_v54_tools(edition):
+    date_label = edition["date_label"]
+    names = list(PAGE_META) + [f"pack-{i}" for i in range(11)]
+    for name in names:
+        body = _template(name)
+        if not body:
+            continue
+        if name == "tools":
+            body = _enable_curious_kid(body)
+            body = _refresh_tool_stories(body, edition)
+        if name in PAGE_META:
+            title, desc, canon, page = PAGE_META[name]
+        else:
+            title = f"Prompt pack | kunalai.in"
+            desc = "A Prompt Pack by Kunal Mukherjee."
+            canon = f"/{name}.html"
+            page = "prompts"
+        dest = "learn/index.html" if name == "learn" else ("tools.html" if name == "tools" else f"{name}.html")
+        write(dest, shell(title, desc, SITE + canon, body, page, date_label))
+    redirects = {
+        "human-line/index.html": "/human-line.html",
+        "jobs/index.html": "/job-score.html",
+        "check/index.html": "/check.html",
+        "brain-gym/index.html": "/brain-gym.html",
+        "work-wrapped/index.html": "/work-wrapped.html",
+        "learn/think-like-buffett/index.html": "/buffett.html",
+    }
+    for path, target in redirects.items():
+        write(path, f"""<!doctype html>
+<html lang="en-IN"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url={target}">
+<link rel="canonical" href="{SITE}{target}"><title>Redirecting | kunalai.in</title>
+<script>location.replace({json.dumps(target)});</script></head>
+<body><p><a href="{target}">Continue</a></p></body></html>
+""")
+
+
 def build_v54(news, picks, issues, today):
     features, briefs = pick_edition(news)
     if not features:
@@ -770,11 +876,16 @@ def build_v54(news, picks, issues, today):
         if prev.get("stories"):
             print("no fresh news; rebuilding pages from the last edition")
             stories, brief_out = prev["stories"], prev.get("briefs") or []
+            if any(not str(s.get("image", "")).startswith("/assets/daily/") for s in stories):
+                from image_match import attach_images
+                stories = attach_images(stories, today)
         else:
             stories, brief_out = [], []
     else:
         stories, brief_out = synthesise(features, briefs, today)
         stories = attach_analysis(stories, today)
+        from image_match import attach_images
+        stories = attach_images(stories, today)
     latest = None
     if issues:
         it = issues[0]
@@ -792,6 +903,7 @@ def build_v54(news, picks, issues, today):
     render_stories(edition)
     render_for_you(edition)
     render_static(edition, issues)
+    emit_v54_tools(edition)
     write_index(edition, issues)
     print(f"v5.4 edition {today}: {len(stories)} stories, {len(brief_out)} briefs")
     return edition

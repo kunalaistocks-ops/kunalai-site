@@ -1430,5 +1430,76 @@
    "a": false,
    "why": "Early chatbots used hand-written rules. Today's learn from vast amounts of text."
   }
- ]
+ ],
+ "edition_images": {
+  "date": "2026-12-26",
+  "stories": [
+   {
+    "slug": "ai-boom-could-raise-demand-for-skilled-mathematicians-resear",
+    "title": "AI boom could raise demand for skilled mathematicians, researchers say",
+    "image": "/assets/daily/2026-12-26-ai-boom-could-raise-demand-for-skilled-mathematicians-resear.jpg",
+    "image_remote": "https://live.staticflickr.com/4034/4320245924_b8f945a7f8_b.jpg",
+    "image_credit": "Alan Cleaver",
+    "image_license": "by",
+    "image_source": "openverse",
+    "image_landing": "https://www.flickr.com/photos/11121568@N06/4320245924",
+    "image_query": "office workers meeting"
+   },
+   {
+    "slug": "employee-action-prompted-experimental-ai-agents-to-pursue-ow",
+    "title": "Employee action prompted experimental AI agents to pursue own goals: OpenAI",
+    "image": "/assets/daily/2026-12-26-employee-action-prompted-experimental-ai-agents-to-pursue-ow.jpg",
+    "image_remote": "https://live.staticflickr.com/5263/5756031128_d157bbaed7_b.jpg",
+    "image_credit": "imglighting",
+    "image_license": "by",
+    "image_source": "openverse",
+    "image_landing": "https://www.flickr.com/photos/63001164@N02/5756031128",
+    "image_query": "office workers meeting"
+   },
+   {
+    "slug": "ai-will-change-the-way-it-companies-do-business-mahindra",
+    "title": "AI will change the way IT companies do business: Mahindra",
+    "image": "/assets/daily/2026-12-26-ai-will-change-the-way-it-companies-do-business-mahindra.jpg",
+    "image_remote": "https://live.staticflickr.com/5502/11368395403_c449432f15_b.jpg",
+    "image_credit": "tec_estromberg",
+    "image_license": "by",
+    "image_source": "openverse",
+    "image_landing": "https://www.flickr.com/photos/92334668@N07/11368395403",
+    "image_query": "modern office building"
+   },
+   {
+    "slug": "openai-job-listing-hints-at-ai-school-for-business-leaders-o",
+    "title": "OpenAI job listing hints at AI school for business leaders, offers $405,000 for academy head",
+    "image": "/assets/daily/2026-12-26-openai-job-listing-hints-at-ai-school-for-business-leaders-o.jpg",
+    "image_remote": "https://live.staticflickr.com/6011/5982659068_d0b8a34e88_b.jpg",
+    "image_credit": "peteselfchoose",
+    "image_license": "by",
+    "image_source": "openverse",
+    "image_landing": "https://www.flickr.com/photos/64677825@N04/5982659068",
+    "image_query": "classroom students"
+   },
+   {
+    "slug": "chip-talent-shops-industry-giants-intel-nvidia-qualcomm-acce",
+    "title": "Chip talent shops: Industry giants Intel, Nvidia, Qualcomm accelerate IIT, NIT hiring",
+    "image": "/assets/daily/2026-12-26-chip-talent-shops-industry-giants-intel-nvidia-qualcomm-acce.jpg",
+    "image_remote": "https://live.staticflickr.com/2277/13183183773_7f31632daf_b.jpg",
+    "image_credit": "eevblog",
+    "image_license": "by",
+    "image_source": "openverse",
+    "image_landing": "https://www.flickr.com/photos/58072483@N02/13183183773",
+    "image_query": "semiconductor chip"
+   },
+   {
+    "slug": "rewind-2026-why-some-banks-are-hiring-while-others-turn-to-a",
+    "title": "Rewind 2026: Why some banks are hiring while others turn to AI",
+    "image": "/assets/daily/2026-12-26-rewind-2026-why-some-banks-are-hiring-while-others-turn-to-a.jpg",
+    "image_remote": "https://live.staticflickr.com/3158/3079547064_7cce4cd862_b.jpg",
+    "image_credit": "Jo Naylor",
+    "image_license": "by",
+    "image_source": "openverse",
+    "image_landing": "https://www.flickr.com/photos/11598937@N08/3079547064",
+    "image_query": "stock market finance"
+   }
+  ]
+ }
 }
