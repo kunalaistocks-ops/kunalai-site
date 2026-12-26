@@ -337,11 +337,13 @@ def short_cover(vid):
     return f"/{OUT}/shorts/{vid}.webp" if p.exists() else ""
 
 
-def short_tile(r):
+def short_tile(r, n=0):
     p = short_cover(r["id"])
     # Without our own copy, the middle of the large wide cover is twice as sharp as the standard one.
     pic = (f'<img src="{p}" width="540" height="960" alt="" loading="lazy" decoding="async">' if p else
            f'<img src="https://i.ytimg.com/vi/{r["id"]}/hq720.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">')
+    if n > 2:  # tiles past the edge of a phone load as the row slides, so the first load stays light
+        pic = pic.replace('src="', 'data-late="', 1).replace(' loading="lazy"', "") + f"<noscript>{pic}</noscript>"
     return (f'<li><a class="x-sh x-play" href="https://www.youtube.com/shorts/{r["id"]}" target="_blank" rel="noopener" data-yt="{r["id"]}" data-title="{E(r["title"])}">'
             f'<span class="v">{pic}{PLAY}</span><b>{E(r["title"])}</b></a></li>')
 

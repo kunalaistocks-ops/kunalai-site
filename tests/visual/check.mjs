@@ -116,6 +116,14 @@ for (const w of [360, 393]) {
   await phone('Site at ' + w, base + '/', w);
   if (fs.existsSync(out + '/onefile.html')) await phone('One file at ' + w, 'file://' + fs.realpathSync(out + '/onefile.html'), w);
 }
+{ // The shorts row slides, and its late covers arrive
+  const p = await (await b.newContext({ viewport: { width: 390, height: 664 } })).newPage();
+  await p.goto(base + '/');
+  await p.$eval('.x-reel', e => e.scrollIntoView({ block: 'center' }));
+  await p.$eval('.x-reel', async e => { for (let x = 0; x < e.scrollWidth; x += 150) { e.scrollLeft = x; await new Promise(r => setTimeout(r, 60)); } });
+  await p.waitForTimeout(300);
+  ok('Sliding the shorts row loads every cover', !(await p.$('.x-reel img[data-late]')));
+}
 { // Pictures, video and movement
   const p = await (await b.newContext({ viewport: { width: 390, height: 664 } })).newPage(), third = [];
   p.on('request', r => { if (/youtube|doubleclick|google/.test(new URL(r.url()).hostname)) third.push(r.url()); });
@@ -143,6 +151,7 @@ for (const w of [360, 393]) {
   ok('360: the prediction dates share one row', y.length > 1 && new Set(y).size === 1);
   await p.click('[data-open=find]');
   await p.fill('#q', 'sample');
+  ok('Late covers wait for the row to slide', await p.$$eval('.x-reel img[data-late]', x => x.length) >= 3);
   ok('Every search result has a picture', await p.$$eval('.qh', x => x.length > 5 && x.every(e => e.querySelector('.pv .v img,.pv .v svg,.pv .v .v-num,.pv .v .v-ch'))));
   await p.waitForTimeout(700);
   await p.screenshot({ path: 'visual-out/search-p360.jpg', type: 'jpeg', quality: 72 });

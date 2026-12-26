@@ -388,7 +388,7 @@ span.v-ch{padding:0 7cqw;display:grid;gap:5cqw}
 .x-sh{display:block;color:#fff;text-decoration:none;font-size:15px;line-height:1.3}
 .x-sh .v{aspect-ratio:9/16;border-radius:10px;background:#24332C}
 .x-sh b{display:block;font-weight:650;margin-top:9px;letter-spacing:-.01em}
-.x-sh:hover{color:#fff}.x-sh:hover b{text-decoration:underline;text-underline-offset:3px}
+.x-sh img[data-late]{opacity:0}.x-sh:hover{color:#fff}.x-sh:hover b{text-decoration:underline;text-underline-offset:3px}
 .x-band :focus-visible{outline-color:#fff}
 @media(max-width:659px){
  .x-top>#ss>.x-st:nth-child(n+3){order:4;display:grid;grid-template-columns:minmax(0,1fr) 118px;gap:0 14px;border-top:1px solid var(--line);padding:14px 0 2px}

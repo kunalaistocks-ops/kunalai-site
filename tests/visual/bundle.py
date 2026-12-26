@@ -51,6 +51,7 @@ def links(s):
         return f'href="{LIVE}{m.group(1)}" target="_blank" rel="noopener"'
     s = re.sub(r'href="(/[^"]*)"', fix, s)
     # News pictures are kept once each and put in place when a page opens, because one photo appears on several pages.
+    s = re.sub(r'<noscript><img [^>]*></noscript>', "", s).replace('data-late="/media/', 'src="/media/')
     def pic(m):
         t = re.sub(r'\s(?:srcset|sizes)="[^"]*"', "", m.group(0))
         big = re.search(r'srcset="[^"]*?(/media/[^" ]+) \d+w"', m.group(0))

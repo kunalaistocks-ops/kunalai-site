@@ -45,7 +45,9 @@
   const seen = 'IntersectionObserver' in window ? new IntersectionObserver(l => l.forEach(x => {
     if (x.target.classList.contains('v-ch')) { if (x.isIntersecting) { x.target.classList.add('v-go'); seen.unobserve(x.target); } } else if (!calm && !x.target.dataset.held) turn(x.target, x.isIntersecting);
   }), { threshold: .35 }) : null;
-  window.look = () => $$('.v-ch,.x-loop').forEach(x => (seen ? seen.observe(x) : x.classList.add('v-go')));
+  // Covers past the edge of the screen load when the row slides towards them.
+  const late = seen ? new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting) { x.target.src = x.target.dataset.late; x.target.removeAttribute('data-late'); late.unobserve(x.target); } }), { rootMargin: '300px 60px' }) : null;
+  window.look = () => { $$('img[data-late]').forEach(x => (late ? late.observe(x) : (x.src = x.dataset.late))); $$('.v-ch,.x-loop').forEach(x => (seen ? seen.observe(x) : x.classList.add('v-go'))); };
   window.look();
 
   // A link such as /next-24-months.html#SH-002 opens that prediction's evidence.

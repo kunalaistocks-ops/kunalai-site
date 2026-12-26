@@ -180,7 +180,7 @@ def shorts_band():
     if not rows:
         return ""
     return f"""<section class="x-band" aria-labelledby="sh-h"><div class="x-hd"><div><h2 id="sh-h">What the AI!? in 30 seconds</h2><p>One new AI tool a day, shown and explained by Kunal.</p></div><a class="x-txt" href="https://www.youtube.com/@whattheai2027" target="_blank" rel="noopener">All shorts</a></div>
-<ul class="x-reel" tabindex="0" aria-label="Kunal\u2019s newest shorts">{"".join(media.short_tile(r) for r in rows)}</ul></section>"""
+<ul class="x-reel" tabindex="0" aria-label="Kunal\u2019s newest shorts">{"".join(media.short_tile(r, n) for n, r in enumerate(rows))}</ul></section>"""
 
 
 def watch_band(e):

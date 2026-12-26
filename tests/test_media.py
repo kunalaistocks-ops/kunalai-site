@@ -47,7 +47,7 @@ class NoPhoto(unittest.TestCase):
 
 class Search(unittest.TestCase):
     def test_a_result_has_a_photo_or_a_drawing(self):
-        self.assertIn("i", media.small(media.prepare({"headline": "A tower", "media": [dict(GOOD)]})))
+        self.assertIn("i", media.small({"headline": "A tower", "media": [{**GOOD, "files": [(480, 320, "/media/tower-480.webp")]}]}))
         self.assertIn("<b>500</b>", media.small({"headline": "Alerts for payments up to Rs 500"})["a"])
 
 
