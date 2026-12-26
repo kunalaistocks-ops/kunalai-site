@@ -192,14 +192,14 @@ def lead_of(item):
     return next((m for m in item.get("media") or [] if m.get("files") or m["type"] in DRAWN or m["type"] == "embed"), None)
 
 
-def card(item, sizes, eager=False, tone=0):
+def card(item, sizes, eager=False):
     """The picture on a card. It is decoration beside the headline link, so screen readers skip it."""
     m = lead_of(item)
     if m and m["type"] not in DRAWN and (m.get("files") or m["type"] == "embed"):
         pic = img(m, sizes, eager, "") if m.get("files") else cover(yt_id(m["url"]))
         return f'<span class="v v-photo">{"" if m.get("files") else draw_icon(item)}{pic}{PLAY if m["type"] in ("embed", "video") else ""}</span>'
     kind, art = drawn(item, m["type"] if m else None)
-    return f'<span class="v v-draw v-{kind} t{tone % 3}">{art}</span>'
+    return f'<span class="v v-draw v-{kind} t{1 if kind in ("number", "icon") else 0}">{art}</span>'
 
 
 def credit(m):

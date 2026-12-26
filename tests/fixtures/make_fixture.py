@@ -96,6 +96,9 @@ HB = ["Small fraud victims can claim up to Rs 25,000 from sample banks from next
 for b, h in zip(briefs, HB):
     b["headline"] = h
 briefs[1]["media"] = [photo("whatsapp", "Whatsapp_texting.jpg", "Helar Lukats", "CC BY-SA 4.0", "Two hands typing on a phone")]
+briefs[0]["media"] = [photo("rbi-mumbai", "Mumbai,_reserve_bank_of_india_01.jpg", "Sailko", "CC BY 3.0", "A stone office building on a busy street")]
+briefs[3]["media"] = [photo("hdfc-bank-branch", "HDFC_Bank_Enchakkal_branch.jpg", "Athulvis", "CC BY-SA 4.0", "A bank branch with parked scooters")]
+briefs[10]["media"] = [photo("pioneer-building", "Pioneer_Building,_San_Francisco_(2019)_-1.jpg", "HaeB", "CC BY-SA 4.0", "A grey wooden office building on a corner")]
 briefs[8]["media"] = [photo("iit-kanpur-library", "P.K.kelkar_library_iit_kanpur.jpg", "Lalujbad", "CC BY-SA 3.0", "A library beside a pool")]
 briefs[11]["media"] = [video()]
 clip = {"type": "video", "url": "/tests/fixtures/media/clip.mp4", "poster": "/tests/fixtures/media/clip.jpg", "source_url": "", "licence": "Made for kunalai.in", "credit": "KunalAI.in", "alt": "A silent sample clip of a growing bar", "caption": "Sample Reel, silent"}

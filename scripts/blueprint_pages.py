@@ -104,7 +104,7 @@ def daily_card(s, preview=False):
 
 def story_card(s, level="h3", sizes="(min-width:1000px) 370px, (min-width:660px) 46vw, 68vw"):
     return f"""<article class="x-st" data-t="{tags(s)}" data-id="{E(s["url"])}" data-o="{s["order"]}">
-<a class="x-shot" href="{E(s["url"])}" tabindex="-1" aria-hidden="true">{media.card(s, sizes, tone=s["order"])}</a>
+<a class="x-shot" href="{E(s["url"])}" tabindex="-1" aria-hidden="true">{media.card(s, sizes)}</a>
 <div class="x-tx"><p class="x-lab">{chip(s["label"])}<span>{E(s["section"])}</span></p>
 <{level}><a href="{E(s["url"])}">{E(s["headline"])}</a></{level}>
 <p class="x-ch">{E(s.get("what_it_changes") or s.get("deck") or "")}</p></div>
@@ -115,7 +115,7 @@ def story_card(s, level="h3", sizes="(min-width:1000px) 370px, (min-width:660px)
 def brief_card(b):
     clips = "".join(media.video_figure(m) for m in b.get("media") or [] if m["type"] == "embed")
     return f"""<details class="nb x-br" id="{E(b["id"])}" data-t="{tags(b)}" data-id="{E(b["url"])}" data-o="{b["order"]}">
-<summary>{media.card(b, "112px", tone=b["order"])}<span class="x-bh"><span class="x-lab">{chip("Brief")}<span>{E(b["section"])}</span><span>{ed.sources_label(b["source_list"])}</span></span>
+<summary>{media.card(b, "112px")}<span class="x-bh"><span class="x-lab">{chip("Brief")}<span>{E(b["section"])}</span><span>{ed.sources_label(b["source_list"])}</span></span>
 <b>{E(b["headline"])}</b></span>{icon("down")}</summary>
 <div class="x-bb"><p>{E(b["summary"])}</p><p class="x-ch"><b>What it changes.</b> {E(b["what_it_changes"])}</p>{clips}<ul class="x-sl">{src_items(b["source_list"])}</ul>
 {f'<p class="x-m"><b>Corrected.</b></p><ul class="x-fix">{fixes(b)}</ul>' if b.get("fixes") else ""}<p class="x-how">{E(b["how_made"])}</p>{save_btn(b["url"], b["headline"], "Brief", b["section"])}</div></details>"""
@@ -197,6 +197,9 @@ def watch_band(e):
 def home(e, key_developments, preview=False):
     one = e.get("daily_one")
     st, br, tr = e["stories"], e["briefs"], e.get("tracker") or []
+    # The two places beside the lead go to the first two stories with a photo or video. The rest keep the Desk's order.
+    top = [s for s in st if (media.lead_of(s) or {}).get("type") in ("image", "embed", "video", "gif")][:2]
+    st = top + [s for s in st if s not in top]
     front = f"""{daily_card(one, preview) if one else ""}
 <div class="x-fr">{filters("Show news about")}<span class="x-m" id="discovery-count" aria-live="polite">{len(st)} {"story" if len(st) == 1 else "stories"}</span></div><a id="cont" hidden></a>
 <h2 class="x-sr">{"Worth knowing" if stale(e) else "Worth knowing today"}</h2><div id="ss">{"".join(story_card(s) for s in st)}</div><p class="x-none" data-none="ss" hidden>No story in this section today. The briefs may have one.</p>
@@ -288,7 +291,7 @@ def story(s, e, preview=False):
     fix = fixes(s)
     src = "".join(f'<li id="source-{i}"><a href="{U(x["url"])}" target="_blank" rel="noopener">{E(x["publisher"])}</a><span>{E(x.get("title") or "")}. {ed.day(x.get("date")) or "Undated page"}.</span></li>' for i, x in enumerate(s["source_list"], 1))
     pool = ([e["daily_one"]] if e.get("daily_one") else []) + e["stories"]
-    more = "".join(f'<li>{media.card(x, "112px", tone=x["order"])}<div><span class="x-m">{E(x["section"])}</span><a href="{E(x["url"])}">{E(x["headline"])}</a></div></li>' for x in pool if x["slug"] != s["slug"])
+    more = "".join(f'<li>{media.card(x, "112px")}<div><span class="x-m">{E(x["section"])}</span><a href="{E(x["url"])}">{E(x["headline"])}</a></div></li>' for x in pool if x["slug"] != s["slug"])
     line_tool = '<a class="x-go" href="/check.html"><span>Which tasks should your team hand to AI? Try The Human Line Check</span>' + icon("next") + "</a>" if s["section"] in ("Work", "Business") else ""
     return f"""<div class="w"><article class="x-art"><header class="pg">
 <p class="x-lab">{chip(s["label"])}<a href="/today.html">{E(s["section"])}</a></p>

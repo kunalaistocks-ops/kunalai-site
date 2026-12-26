@@ -12,5 +12,8 @@ Used only to test the page layout beside invented news. Each file is resized, an
 | whatsapp.jpg | [WhatsApp texting](https://commons.wikimedia.org/wiki/File:Whatsapp_texting.jpg) | Helar Lukats | CC BY-SA 4.0 |
 | sbi-mumbai.jpg | [State Bank of India Corporate Centre, Mumbai](https://commons.wikimedia.org/wiki/File:State_Bank_of_India_Corporate_Centre_Mumbai.jpg) | Ganesh Dhamodkar | CC BY-SA 4.0 |
 | rajya-sabha-chamber.jpg | [New Rajya Sabha chamber](https://commons.wikimedia.org/wiki/File:New_Rajya_Sabha_chamber_in_the_New_Parliament_building.jpg) | Ministry of Parliamentary Affairs, India | GODL-India |
+| rbi-mumbai.jpg | [Reserve Bank of India, Mumbai](https://commons.wikimedia.org/wiki/File:Mumbai,_reserve_bank_of_india_01.jpg) | Sailko | CC BY 3.0 |
+| hdfc-bank-branch.jpg | [HDFC Bank, Enchakkal branch](https://commons.wikimedia.org/wiki/File:HDFC_Bank_Enchakkal_branch.jpg) | Athulvis | CC BY-SA 4.0 |
+| pioneer-building.jpg | [Pioneer Building, San Francisco](https://commons.wikimedia.org/wiki/File:Pioneer_Building,_San_Francisco_(2019)_-1.jpg) | HaeB | CC BY-SA 4.0 |
 
 `clip.mp4` and `clip.jpg` were made for these tests.

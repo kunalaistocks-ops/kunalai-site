@@ -821,7 +821,19 @@
    "published_at": "2026-01-15T08:00:00+05:30",
    "updated_at": "2026-01-15T08:00:00+05:30",
    "approver": null,
-   "kunals_take": null
+   "kunals_take": null,
+   "media": [
+    {
+     "type": "image",
+     "url": "/tests/fixtures/media/rbi-mumbai.jpg",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Mumbai,_reserve_bank_of_india_01.jpg",
+     "licence": "CC BY 3.0",
+     "credit": "Photo: Sailko",
+     "alt": "A stone office building on a busy street",
+     "caption": "A stone office building on a busy street. A test photo, not part of this invented story.",
+     "focus": "50% 50%"
+    }
+   ]
   },
   {
    "story_id": "KA-2026-0115-09",
@@ -923,7 +935,19 @@
    "published_at": "2026-01-15T08:00:00+05:30",
    "updated_at": "2026-01-15T08:00:00+05:30",
    "approver": null,
-   "kunals_take": null
+   "kunals_take": null,
+   "media": [
+    {
+     "type": "image",
+     "url": "/tests/fixtures/media/hdfc-bank-branch.jpg",
+     "source_url": "https://commons.wikimedia.org/wiki/File:HDFC_Bank_Enchakkal_branch.jpg",
+     "licence": "CC BY-SA 4.0",
+     "credit": "Photo: Athulvis",
+     "alt": "A bank branch with parked scooters",
+     "caption": "A bank branch with parked scooters. A test photo, not part of this invented story.",
+     "focus": "50% 50%"
+    }
+   ]
   },
   {
    "story_id": "KA-2026-0115-12",
@@ -1145,7 +1169,19 @@
    "published_at": "2026-01-15T08:00:00+05:30",
    "updated_at": "2026-01-15T08:00:00+05:30",
    "approver": null,
-   "kunals_take": null
+   "kunals_take": null,
+   "media": [
+    {
+     "type": "image",
+     "url": "/tests/fixtures/media/pioneer-building.jpg",
+     "source_url": "https://commons.wikimedia.org/wiki/File:Pioneer_Building,_San_Francisco_(2019)_-1.jpg",
+     "licence": "CC BY-SA 4.0",
+     "credit": "Photo: HaeB",
+     "alt": "A grey wooden office building on a corner",
+     "caption": "A grey wooden office building on a corner. A test photo, not part of this invented story.",
+     "focus": "50% 50%"
+    }
+   ]
   },
   {
    "story_id": "KA-2026-0115-19",
