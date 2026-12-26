@@ -33,6 +33,8 @@ jobs:
           npm install --no-save --no-audit --no-fund playwright@1 @axe-core/playwright@4 html-validate@9 lighthouse@12
           npx playwright install --with-deps chromium webkit
       - name: Browser checks and screenshots
+        env:
+          PRINT: "1"
         id: visual
         continue-on-error: true
         run: |
@@ -55,6 +57,11 @@ jobs:
             npx lighthouse "http://127.0.0.1:8080$2" --quiet --chrome-flags="--headless=new" --output=json --output-path="visual-out/lh-$1.json"
           done
           node -e 'const fs=require("fs");for(const n of ["home","story","tracker"]){const r=JSON.parse(fs.readFileSync("visual-out/lh-"+n+".json"));const c=r.categories,a=r.audits;console.log(n,Object.entries(c).map(([k,v])=>k+" "+Math.round(v.score*100)).join(", "),"| LCP",a["largest-contentful-paint"].displayValue,"CLS",a["cumulative-layout-shift"].displayValue,"weight",Math.round(a["total-byte-weight"].numericValue/1024)+" KB")}' | tee visual-out/speed.txt
+      - name: Pictures of the sample site, as text for reviewers without artifact access
+        run: |
+          for f in home-p390 home-d1366 home-t768 story-p390 story-d1366 figure-p390 tracker-p390 tracker-d1366 standards-p390 conversations-p390 about-p390 tools-p390 today-d1366 home-p360; do
+            [ -f visual-out/$f.jpg ] && echo "PIC $f" && base64 -w 4000 visual-out/$f.jpg && echo "END $f"
+          done || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

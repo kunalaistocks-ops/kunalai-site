@@ -59,6 +59,7 @@ for (const [engine, type] of [['chromium', chromium], ['webkit', webkit]]) {
       (row.axe || []).filter(v => /serious|critical/.test(v.impact)).forEach(v => fail.push(`${at}: axe ${v.id} x${v.n} ${v.eg[0]}`));
       await page.screenshot({ path: `${out}/${name}-${size}-${engine}-top.png` });
       if (size !== 'p360') await page.screenshot({ path: `${out}/${name}-${size}-${engine}-full.png`, fullPage: true, scale: 'css' });
+      if (engine === 'chromium' && process.env.PRINT) await page.screenshot({ path: `${out}/${name}-${size}.jpg`, type: 'jpeg', quality: 55, fullPage: true, scale: 'css' });
       if (engine === 'chromium' && size === 'p390' && (name === 'home' || name === 'tracker')) {
         await page.evaluate(() => document.querySelectorAll('.x-src,.x-br,.x-more').forEach((d, i) => { if (i % 3 === 0) d.open = true; }));
         await page.screenshot({ path: `${out}/${name}-${size}-${engine}-open.png`, fullPage: true, scale: 'css' });
@@ -94,5 +95,6 @@ ok('News is readable without JavaScript', (await nojs.innerText('#ss')).includes
 await b.close();
 
 fs.writeFileSync(out + '/report.json', JSON.stringify({ fail, report }, null, 1));
+report.filter(r => r.axe).forEach(r => r.axe.forEach(v => console.log('axe note:', r.size, r.name, v.id, v.impact, v.n, v.eg[0])));
 console.log(fail.length ? 'PROBLEMS\n' + fail.join('\n') : 'All checks passed');
 process.exitCode = fail.length ? 1 : 0;

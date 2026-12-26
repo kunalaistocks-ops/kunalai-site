@@ -287,3 +287,16 @@ footer .m{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{.bar5,.mh .sb,.free-tools-cta,.ib,nav,.x-acts,.x-rib{display:none!important}.x-one,.x-tk{background:#fff;color:#000;border:1px solid #000}}
+
+/* Older pages that still used 10px to 13px text or short buttons */
+.mh .wm{display:inline-flex;align-items:center;min-height:44px}
+.fil button{min-height:44px}
+.x-sn a{min-height:44px;display:inline-flex;align-items:center;padding:0}
+.x-sn a+span{margin-top:-7px}
+.tool-discovery .hub-back{font-size:14.5px;display:inline-flex;align-items:center;min-height:44px;margin-bottom:0}
+.tool-discovery .hub-free,.tool-discovery .group-count,.tool-discovery .tool-type,.tool-discovery .tool-section-title p,.tool-discovery .tool-section-title a{font-size:14px}
+.tool-discovery .tool-text span,.tool-discovery .feature-content :is(p,span,b,a),.tool-discovery .directory-heading p{font-size:14px;line-height:1.4}
+.tool-discovery .feature-art :is(span,b,small){font-size:13.5px}
+.tool-discovery .tool-filters button{font-size:14.5px;min-height:44px;padding-left:15px;padding-right:15px}
+.tool-discovery .tool-section-title a,.tool-discovery .tool-extras .bt,.tool-discovery .tool-extras a:not(.tool-row){min-height:44px;display:inline-flex;align-items:center;font-size:15px}
+.tool-discovery .discovery-heading :is(p,a,span){font-size:14px}
