@@ -207,7 +207,18 @@ def card(item, sizes, eager=False, square=False):
 
 def credit(m):
     c = f'<a href="{html.escape(m["source_url"])}" target="_blank" rel="noopener">{E(m["credit"])}</a>' if str(m.get("source_url", "")).startswith("https://") else E(m["credit"])
-    return f"{c}, {E(m['licence'])}" if m["licence"] not in ("Official embed",) else c
+    return f"{c}, {licence(m['licence'])}" if m["licence"] not in ("Official embed",) else c
+
+
+def licence(name):
+    """The licence, linked to its own text where Creative Commons has one. Their terms ask for that link."""
+    d = re.match(r"CC BY(-SA)? ([1-4]\.\d)", name)
+    return f'<a href="https://creativecommons.org/licenses/by{(d.group(1) or "").lower()}/{d.group(2)}/" target="_blank" rel="noopener license">{E(name)}</a>' if d else E(name)
+
+
+def still(e):
+    """The drawing beside a prediction when no clip has been approved: its own deadline year."""
+    return f'<span class="v v-draw v-number v-still" aria-hidden="true"><span class="v-num v-l"><i>Deadline</i><b>{E(e["deadline"][:4])}</b></span></span>'
 
 
 def first_photo(item):

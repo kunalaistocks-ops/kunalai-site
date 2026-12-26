@@ -26,9 +26,16 @@ def build(where, feed, preview):
     return r.stdout + r.stderr
 
 
+# What a real edition leaves behind. The tests bring their own news, so a copy starts without it, today and after launch.
+LEFT_BY_REAL_EDITIONS = ("data/site-feed.json", "data/editions", "data/tracker-ledger.json", "data/slugs.json", "next-24-months.html", "conversations.html", "standards.html")
+
+
 def copy():
     d = Path(tempfile.mkdtemp())
     shutil.copytree(ROOT, d / "s", ignore=shutil.ignore_patterns(".git", "node_modules", "__pycache__"))
+    for name in LEFT_BY_REAL_EDITIONS:
+        p = d / "s" / name
+        shutil.rmtree(p) if p.is_dir() else p.unlink(missing_ok=True)
     return d / "s"
 
 
@@ -263,6 +270,14 @@ class Live(unittest.TestCase):
         build(self.site, g, False)
         self.assertTrue(all(p.exists() for p in old))
         self.assertTrue((self.site / "today/2026-01-15.html").exists())
+
+    def test_prediction_card_has_a_still_when_no_clip_is_approved(self):
+        f = self.real()
+        f["reels"] = []
+        build(self.site, f, False)
+        card = self.page("index.html").split('class="x-svh"')[1].split("</section>")[0]
+        self.assertNotIn("<video", card)
+        self.assertIn("v-still", card)
 
     def test_first_real_day_without_predictions_has_no_dead_link(self):
         f = self.real()

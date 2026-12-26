@@ -148,8 +148,8 @@ def tracker_card(entries, pick=None, heading="Said vs Happened", clip=None, toda
         n = sum(x["deadline"] == soon for x in entries if x["status"] not in ed.CLOSED)
         more += f" {'One closes' if n == 1 else str(n) + ' close'} on {ed.day(soon)}."
     return f"""<section class="x-svh" aria-labelledby="svh-h"><div class="x-hd"><h2 id="svh-h">{E(heading)}</h2>{pill(e["status"])}</div>
-{f'<div class="x-sv2">' if clip else ""}<div><p class="x-claim">{claim_words(o)}</p><p class="x-m">{first_name_line(o)}. Deadline {ed.day(e["deadline"])}.</p></div>
-{f'<figure>{media.loop(clip)}<figcaption class="x-m">{E(clip.get("caption") or "")}</figcaption></figure></div>' if clip else ""}
+<div class="x-sv2"><div><p class="x-claim">{claim_words(o)}</p><p class="x-m">{first_name_line(o)}. Deadline {ed.day(e["deadline"])}.</p></div>
+{f'<figure>{media.loop(clip)}<figcaption class="x-m">{E(clip.get("caption") or "")}</figcaption></figure>' if clip else f'<figure>{media.still(e)}</figure>'}</div>
 {bar(e, today_) if today_ else ""}
 <a class="x-go" href="/next-24-months.html"><span>{more} See the scoreboard</span>{icon("next")}</a></section>"""
 
