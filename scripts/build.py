@@ -514,6 +514,7 @@ def parse_issue(path):
     words = len(text.split())
     return {"title": title, "date": date, "slug": slug, "summary": summary,
             "linkedin": meta.get("linkedin", ""), "html": body_html, "topic": meta.get("topic", ""),
+            "takeaways": meta.get("takeaways", ""),
             "minutes": max(1, round(words / 220))}
 
 
@@ -614,7 +615,14 @@ def load_issues():
     (ROOT / "newsletter").mkdir(exist_ok=True)
     issues = [parse_issue(p) for p in sorted((ROOT / "newsletter").glob("*.md"))
               if not p.name.startswith("_")]
-    issues += load_links()
+    seen = {(i.get("linkedin") or "").rstrip("/") for i in issues if i.get("linkedin")}
+    seen |= {(i.get("title") or "").strip().lower() for i in issues}
+    for link_issue in load_links():
+        url = (link_issue.get("external") or "").rstrip("/")
+        title = (link_issue.get("title") or "").strip().lower()
+        if url in seen or title in seen:
+            continue
+        issues.append(link_issue)
     if CFG.get("newsletter_rss") and feedparser:
         try:
             for en in feedparser.parse(CFG["newsletter_rss"]).entries[:30]:
@@ -793,35 +801,13 @@ def page_common():
 
 
 def write_issue_pages(issues):
+    """Issue HTML is written later by the v5.4 magazine renderer.
+
+    Markdown files dropped in newsletter/ become local issues in load_issues(),
+    then v54_build.render_static() turns each one into the reading template.
+    """
     outdir = ROOT / "newsletter"
     outdir.mkdir(exist_ok=True)
-    local = [i for i in issues if i.get("slug")]
-    for idx, it in enumerate(local):
-        url = f"{SITE}/newsletter/{it['slug']}.html"
-        prev_ = local[idx + 1] if idx + 1 < len(local) else None
-        next_ = local[idx - 1] if idx > 0 else None
-        nav = '<nav class="issue-nav">'
-        if prev_:
-            nav += f'<a href="/newsletter/{prev_["slug"]}.html">Previous: {E(prev_["title"])}</a>'
-        if next_:
-            nav += f'<a href="/newsletter/{next_["slug"]}.html">Next: {E(next_["title"])}</a>'
-        nav += "</nav>"
-        orig = (f'<p class="orig">Also published on <a href="{E(it["linkedin"])}">LinkedIn</a>.</p>'
-                if it.get("linkedin") else "")
-        body = (f'<p class="s14"><a href="/what-the-ai/">WHAT THE AI!?</a> · '
-                f'{it["date"].day} {it["date"].strftime("%B %Y").upper()} · {it["minutes"]} MIN READ</p>'
-                f'<h1 class="art-h">{E(it["title"])}</h1>'
-                f'<p class="art-by">By Kunal Mukherjee</p>'
-                f'<div class="prose">{it["html"]}</div>{orig}{nav}')
-        ld = jsonld([{"@type": "Article", "@id": url + "#article", "headline": it["title"],
-                      "description": it["summary"], "datePublished": it["date"].isoformat(),
-                      "author": {"@id": SITE + "/#kunal"}, "publisher": {"@id": SITE + "/#kunal"},
-                      "isPartOf": {"@id": SITE + "/#site"}, "inLanguage": "en-IN",
-                      "mainEntityOfPage": url, "image": SITE + "/og-image.png"},
-                     breadcrumbs([("What the AI!?", f"{SITE}/what-the-ai/"), (it["title"], url)])])
-        (outdir / f"{it['slug']}.html").write_text(stamp_assets(PAGE, asset_versions()).format(
-            title=E(it["title"]), desc=E(it["summary"]), url=url, body=body, ld=ld, ogtype="article",
-            **page_common()), encoding="utf-8")
     # /newsletter/ is retired. /what-the-ai/ is the single authoritative archive.
     # GitHub Pages cannot send a 301, so this stub is the strongest redirect available:
     # canonical + meta refresh + script, and noindex so only /what-the-ai/ is indexed.

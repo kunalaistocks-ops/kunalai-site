@@ -102,3 +102,15 @@ if(t.dataset.open)open(t.dataset.open);else if('close' in t.dataset)shut();else 
 else if(t.dataset.save){const u=t.dataset.save,y=D.saved.includes(u);D.saved=y?D.saved.filter(x=>x!==u):[u,...D.saved];keep();marks();lists();toast(y?'Removed from saved':'Saved on this device')}else shut()});
 window.front((document.body.dataset.page||location.pathname.split('/').pop()||'index').replace('.html','')||'index');
 })();
+
+(()=>{
+const bar=document.querySelector('.nl-progress i');
+if(!bar||CSS.supports('animation-timeline','scroll()'))return;
+const tick=()=>{
+  const max=document.documentElement.scrollHeight-innerHeight;
+  bar.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';
+};
+addEventListener('scroll',tick,{passive:true});
+addEventListener('resize',tick);
+tick();
+})();

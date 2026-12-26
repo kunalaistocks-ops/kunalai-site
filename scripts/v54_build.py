@@ -706,35 +706,28 @@ def render_static(edition, issues):
 </section></div>"""
     write("tools.html", shell("Free Tools | kunalai.in", "Free tools by Kunal Mukherjee for work, thinking, money and family.", SITE + "/tools.html", tools, "tools", date_label))
 
-    # Newsletter archive in v5.4 layout, keep /what-the-ai/ as canonical
-    latest = issues[0] if issues else None
-    latest_html = ""
-    if latest:
-        href = latest.get("external") or f"/newsletter/{latest['slug']}.html"
-        latest_html = f'<section class="w" style="margin-top:44px"><a class="an lt" href="{E(href)}"><span class="k">Latest issue, {latest["date"].day} {latest["date"].strftime("%B %Y")}</span><b>{E(latest["title"])}</b><span class="deck">{E(latest.get("summary") or "")}</span><span class="rd">Read the latest issue</span></a></section>'
-    archive = []
-    for it in issues:
-        href = it.get("external") or f"/newsletter/{it['slug']}.html"
-        tgt = ' target="_blank" rel="noopener"' if it.get("external") else ""
-        archive.append(f'<a href="{E(href)}"{tgt}><span>{it["no"]}</span><span><b>{E(it["title"])}</b><span class="m">{E(it.get("summary") or "")}</span><span class="m">{it["date"].day} {it["date"].strftime("%B %Y")}</span></span></a>')
-    news = f"""<div class="w pg" id="get"><h1>What the AI!?</h1><p class="deck">A weekly newsletter by Kunal Mukherjee on what AI changes for people, brands and businesses. Five minutes, every Saturday, free.</p>
-<div class="bts" style="margin-top:24px"><a class="bt p" href="https://vadersasaint.substack.com" target="_blank" rel="noopener">Get it by email</a><a class="bt" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7396425243105329152" target="_blank" rel="noopener">Get it on LinkedIn</a></div></div>
-{latest_html}
-<section class="sec w"><div class="hd"><h2>Every issue</h2><p class="m">{len(issues)} so far</p></div><div class="is">{"".join(archive)}</div></section>"""
+    # Newsletter archive and issue pages use the magazine reading template.
+    from newsletter_render import render_hub, render_issue
+    news = render_hub(issues)
     news_page = shell("What the AI!? by Kunal Mukherjee", "What the AI!? by Kunal Mukherjee is a weekly newsletter on practical AI for people, brands and businesses.", SITE + "/what-the-ai/", news, "newsletter", date_label)
     write("what-the-ai/index.html", news_page)
     write("newsletter.html", news_page.replace(SITE + "/what-the-ai/", SITE + "/newsletter.html"))
 
-    # HTML issue pages for local markdown issues; LinkedIn issues get a local landing page
     for it in issues:
         slug = it.get("slug") or slugify(it["title"])
-        href = it.get("external") or f"/newsletter/{slug}.html"
-        body_html = it.get("html") or f'<p>{E(it.get("summary") or "")}</p><p><a class="bt" href="{E(href)}" target="_blank" rel="noopener">Read this issue on LinkedIn</a></p>'
-        issue_body = f"""<div class="w"><div class="pg ah"><p class="k"><a href="/what-the-ai/" style="color:inherit;text-decoration:none">What the AI!?, issue {it["no"]}</a></p>
-<h1>{E(it["title"])}</h1><p class="deck">{E(it.get("summary") or "")}</p>
-<div class="by"><img src="/assets/kunal-mukherjee.jpg" alt="" width="44" height="44"><span><b>Kunal Mukherjee</b>{it["date"].day} {it["date"].strftime("%B %Y")}</span></div></div>
-<div class="pr">{body_html}</div></div>"""
-        write(f"newsletter/{slug}.html", shell(f'{it["title"]} | What the AI!?', it.get("summary") or it["title"], f"{SITE}/newsletter/{slug}.html", issue_body, "newsletter", date_label))
+        it = dict(it)
+        it["slug"] = slug
+        write(
+            f"newsletter/{slug}.html",
+            shell(
+                f'{it["title"]} | What the AI!?',
+                it.get("summary") or it["title"],
+                f"{SITE}/newsletter/{slug}.html",
+                render_issue(it, issues),
+                "newsletter",
+                date_label,
+            ),
+        )
 
     approve = """<div class="w pg"><p class="k">Editor workflow</p><h1 style="margin-top:8px">How you would approve each day</h1>
 <p class="deck">Nothing appears under your name until you approve it. Put approved analysis in data/approved_analysis.json. If that file is missing, the day’s news still publishes without personal analysis.</p></div>
@@ -750,7 +743,8 @@ def write_index(edition, issues):
         ix.append({"u": f"/today.html#{b['id']}", "t": b["title"], "k": "In brief", "d": b["kicker"], "s": (b["title"] + " " + b["summary"]).lower()})
     for it in issues:
         href = f"/newsletter/{it.get('slug') or slugify(it['title'])}.html"
-        ix.append({"u": href, "t": it["title"], "k": "Newsletter", "d": f"Issue {it['no']}", "s": (it["title"] + " " + (it.get("summary") or "")).lower()})
+        dek = it.get("summary") or f"Issue {it['no']}"
+        ix.append({"u": href, "t": it["title"], "k": "Newsletter", "d": dek, "s": (it["title"] + " " + dek + " " + (it.get("takeaways") or "")).lower()})
     for u, t, k, d in [
         ("/work.html", "Future of Work", "Page", "What AI is changing in ten professional roles."),
         ("/human-line.html", "The Human Line by Kunal Mukherjee", "Tool", "A framework for deciding what AI should do, what humans should do, and where they work together."),
