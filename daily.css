@@ -140,7 +140,7 @@ footer .m{font-size:14px}
 .x-art .deck{margin-top:12px}
 .x-meta{display:flex;flex-wrap:wrap;gap:0 16px;font-size:14.5px;line-height:1.7;color:var(--mute);margin-top:14px}
 .x-meta a{color:var(--forest);font-weight:600}
-.x-art .pg .x-how{margin-top:12px;max-width:44em}
+.x-art .x-how{margin-top:12px;max-width:44em}
 .x-disc{margin-top:10px;font-size:15px}
 .x-acts{display:flex;gap:18px;margin-top:6px}
 .x-acts .sv{padding:0;color:var(--ink)}
@@ -324,10 +324,11 @@ footer .wm{font-family:var(--sa);font-weight:800;color:var(--ink);letter-spacing
 .v-num{display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1}
 .v-num b{font-weight:800;letter-spacing:-.05em;font-variant-numeric:tabular-nums;font-size:34cqw}
 .v-num.v-m b{font-size:27cqw}.v-num.v-s b{font-size:21cqw}
-.v-num i{font-style:normal;font-weight:650;font-size:max(13.5px,9cqw);margin-top:.35em}
+.v-num i{font-style:normal;font-weight:650;font-size:max(13.5px,9cqw);margin-top:.3em}.v-num i:first-child{margin:0 0 .25em}
 .v-ch{width:100%}
 span.v-ch{padding:0 7cqw;display:grid;gap:5cqw}
 .v-r{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline;font-size:max(14px,4.6cqw);line-height:1.25;text-align:left}
+.v-t{font-size:max(14px,4.6cqw);font-weight:750;line-height:1.25;letter-spacing:-.01em}
 .v-r b{font-size:max(18px,8cqw);font-weight:800;letter-spacing:-.03em;line-height:1}
 .v-b{grid-column:1/-1;height:max(12px,5cqw);background:rgba(255,255,255,.2);border-radius:3px;overflow:hidden}
 .t1 .v-b{background:rgba(20,83,55,.14)}
@@ -342,15 +343,26 @@ span.v-ch{padding:0 7cqw;display:grid;gap:5cqw}
 .v iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .x-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* The one movement on a chart: its bars grow once, when the reader reaches them */
-.js .v-ch:not(.in) :is(.v-b,.x-bt) i{transform:scaleX(0)}
+.js .v-ch:not(.v-go) :is(.v-b,.x-bt) i{transform:scaleX(0)}
 .v-ch :is(.v-b,.x-bt) i{transform-origin:left;transition:transform .9s cubic-bezier(.16,.84,.3,1)}
-.v-ch .v-r:nth-child(2) i,.v-ch .x-bar:nth-child(2) i{transition-delay:.18s}
+.v-ch .v-r:nth-child(3) i,.v-ch .x-bar:nth-child(2) i{transition-delay:.18s}
+
+/* Small squares: a checklist or bars without words, because the words would not fit */
+@container (max-width:150px){
+ .v-t,.v-ch .v-r>span:first-child,.v-ch .v-r b{display:none}
+ span.v-ch{gap:10px;padding:0 14px}.v-b{height:15px}
+ .v-st{gap:5px;padding:0 16px}.v-st b{display:none}
+ .v-st span{font-size:0;gap:7px;align-items:center}.v-st svg{width:14px;height:14px;stroke-width:3.4}
+ .v-st span::after{content:"";height:4px;flex:1;border-radius:2px;background:currentColor;opacity:.55}.v-st span:nth-child(odd)::after{margin-right:22%}
+}
 
 /* Front of the homepage. The green panel bites into the photograph. */
 .x-top{display:grid;grid-template-columns:minmax(0,1fr)}
 .x-top>#ss{display:contents}
 .x-top>*{order:1}
 .x-top>.x-one{order:0}
+.x-top>#ss>.x-st{order:2}
+.x-top>.x-one{margin-bottom:14px}
 .x-one{color:#fff}
 .x-one .x-shot{margin:0 calc(var(--g)*-1)}
 .x-one .v{border-radius:0;aspect-ratio:3/2}
@@ -374,17 +386,14 @@ span.v-ch{padding:0 7cqw;display:grid;gap:5cqw}
 .x-sh:hover{color:#fff}.x-sh:hover b{text-decoration:underline;text-underline-offset:3px}
 .x-band :focus-visible{outline-color:#fff}
 @media(max-width:659px){
- .x-top>#ss>.x-st:nth-child(n+3){order:3;display:grid;grid-template-columns:minmax(0,1fr) 118px;gap:0 14px;border-top:1px solid var(--line);padding:14px 0 2px}
+ .x-top>#ss>.x-st:nth-child(n+3){order:4;display:grid;grid-template-columns:minmax(0,1fr) 118px;gap:0 14px;border-top:1px solid var(--line);padding:14px 0 2px}
  .x-top>#ss>.x-st:nth-child(n+3) .x-shot{grid-column:2;grid-row:1}
  .x-top>#ss>.x-st:nth-child(n+3) .x-tx{grid-column:1;grid-row:1}
  .x-top>#ss>.x-st:nth-child(n+3) .x-ft{grid-column:1/-1}
  .x-top>#ss>.x-st:nth-child(n+3) .x-ch{display:none}
  .x-top>#ss>.x-st:nth-child(n+3) .v{aspect-ratio:1;margin:0}
- .x-top>#ss>.x-st:nth-child(n+3) .v-ch{gap:8px;padding:0 9px}
- .x-top>#ss>.x-st:nth-child(n+3) .v-r{grid-template-columns:1fr;font-size:13.5px;line-height:1.15;gap:3px}
- .x-top>#ss>.x-st:nth-child(n+3) .v-r b{display:none}
  .x-top>#ss>.x-st:nth-child(n+3) h3{font-size:18px}
- .x-top>.x-band{order:2}
+ .x-top>.x-band{order:3}
 }
 /* Briefs: a picture on every line */
 .x-mid{margin-top:26px;display:grid;gap:30px;grid-template-columns:minmax(0,1fr)}
@@ -419,7 +428,7 @@ span.v-ch{padding:0 7cqw;display:grid;gap:5cqw}
 .x-wl h3{font:750 17px/1.28 var(--sa);letter-spacing:-.018em}
 .x-wl li:first-child h3{font-size:22px}
 .x-wl .x-m{margin-top:3px}
-.x-with{display:block;font-size:14.5px;line-height:1.35;font-weight:600;color:var(--forest);padding:9px 0}
+.x-with{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:14.5px;line-height:1.35;font-weight:600;color:var(--forest);margin:9px 0;text-underline-offset:3px}
 .x-wl li:not(:first-child) .v-play{width:40px;height:40px;margin:-20px 0 0 -20px}
 .x-wl li:not(:first-child) .v-play svg{width:22px;height:22px}
 .x-play{display:block;text-decoration:none}
@@ -438,6 +447,7 @@ a.x-play.v{border-radius:10px}
 .x-in{margin-top:28px}.x-in img{width:100%;height:auto;border-radius:var(--rad)}
 .x-as li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:13px}
 .x-as li .v{aspect-ratio:1}
+.x-mt{padding-top:16px}
 /* Today: the same pictures in rows */
 .x-list .x-st{border-top:1px solid var(--line);padding:18px 0 6px}
 .x-list .x-st:first-child{border-top:0}
@@ -452,13 +462,13 @@ a.x-play.v{border-radius:10px}
  .x-reel li{width:176px}
  .x-br summary{grid-template-columns:92px minmax(0,1fr) 20px}
  .x-art>.x-pic{margin:26px 0 0}.x-art>.x-pic img{aspect-ratio:16/9;border-radius:var(--rad)}.x-art>.x-pic figcaption{padding:0}
- .x-drawn .v{border-radius:var(--rad);padding:44px 0}.x-drawn .v-st{font-size:20px;max-width:560px;padding:0 24px}.x-drawn .v-st b{font-size:25px}.x-drawn .v-num b{font-size:min(20cqw,190px)}.x-drawn .v-num i{font-size:26px}
+ .x-drawn .v{border-radius:var(--rad);padding:44px 0}.x-drawn .v-st{font-size:21px;gap:11px 48px;grid-template-columns:minmax(0,5fr) minmax(0,7fr);padding:0 44px}.x-drawn .v-st b{font-size:clamp(30px,3.4vw,42px);line-height:1.1;letter-spacing:-.035em;grid-row:1/8}.x-drawn .v-num b{font-size:min(20cqw,190px)}.x-drawn .v-num i{font-size:26px}
  .x-sv2{grid-template-columns:minmax(0,1fr) 170px}
 }
 @media(min-width:660px) and (max-width:999px){
  .x-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
  .x-top>.x-one,.x-top>.x-fr,.x-top>.x-band,.x-top>.x-none,.x-top>#cont{grid-column:1/-1}
- .x-top>#ss>.x-st:nth-child(n+3){order:3}.x-top>.x-band{order:2}
+ .x-top>#ss>.x-st:nth-child(n+3){order:4}.x-top>.x-band{order:3}
  .x-st{padding-bottom:16px}
  .x-wl{grid-template-columns:1fr 1fr;gap:0 24px}.x-wl li:first-child{grid-column:1/-1}
 }
@@ -468,6 +478,7 @@ a.x-play.v{border-radius:10px}
  .x-top>#cont,.x-top>.x-none{grid-column:1/-1;grid-row:4}
  .x-top>.x-one{grid-area:2/1/4/9;display:flex;flex-direction:column}
  .x-top>.x-one .x-slab{margin:-110px 56px 0 0;padding:26px 32px 10px}
+ .x-top>.x-one{margin:0 0 14px}.x-top>.x-one .x-shot{flex:1;display:flex;min-height:430px}.x-top>.x-one .v{flex:1;aspect-ratio:auto}
  .x-one h2{font-size:clamp(34px,3.2vw,42px);margin:10px 0 14px}
  .x-one-w,.x-take{font-size:17px}
  .x-top>#ss>.x-st:nth-child(-n+2){grid-column:9/13;padding:0 0 14px}
@@ -489,4 +500,4 @@ a.x-play.v{border-radius:10px}
  .x-low{padding-top:44px}
  .x-rail{border-left:1px solid var(--line);padding-left:30px}
 }
-@media(prefers-reduced-motion:reduce){.js .v-ch:not(.in) :is(.v-b,.x-bt) i{transform:none}}
+@media(prefers-reduced-motion:reduce){.js .v-ch:not(.v-go) :is(.v-b,.x-bt) i{transform:none}}

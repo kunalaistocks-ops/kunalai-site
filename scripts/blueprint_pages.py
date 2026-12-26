@@ -94,7 +94,7 @@ def daily_card(s, preview=False):
         take = '<p class="x-take x-wait"><b>Kunal\u2019s take.</b> Waiting for Kunal. This line stays off the live site until he writes it.</p>'
     changes = f'<p class="x-one-w"><b>What it changes.</b> {E(s["what_it_changes"])}</p>' if s.get("what_it_changes") else ""
     return f"""<article class="x-one" data-id="{E(s["url"])}">
-<a class="x-shot" href="{E(s["url"])}" tabindex="-1" aria-hidden="true">{media.card(s, "(min-width:1240px) 780px, (min-width:1000px) 64vw, 100vw", True)}</a>
+<a class="x-shot" href="{E(s["url"])}" tabindex="-1" aria-hidden="true">{media.card(s, "(min-width:1240px) 780px, (min-width:1000px) 64vw, (min-width:660px) 100vw, 68vw", True)}</a>
 <div class="x-slab"><p class="x-lab"><b>The Daily One</b><span>{E(s["section"])}</span></p>
 <h2><a href="{E(s["url"])}">{E(s["headline"])}</a></h2>
 {changes}{take}
@@ -102,7 +102,7 @@ def daily_card(s, preview=False):
 </article>"""
 
 
-def story_card(s, level="h3", sizes="(min-width:1000px) 370px, (min-width:660px) 46vw, 100vw"):
+def story_card(s, level="h3", sizes="(min-width:1000px) 370px, (min-width:660px) 46vw, 68vw"):
     return f"""<article class="x-st" data-t="{tags(s)}" data-id="{E(s["url"])}" data-o="{s["order"]}">
 <a class="x-shot" href="{E(s["url"])}" tabindex="-1" aria-hidden="true">{media.card(s, sizes, tone=s["order"])}</a>
 <div class="x-tx"><p class="x-lab">{chip(s["label"])}<span>{E(s["section"])}</span></p>
@@ -188,7 +188,7 @@ def watch_band(e):
         return ""
     def one(n, m, it):
         by = f'{E(m["credit"])}, on YouTube'
-        return (f'<li>{media.player(m, "(min-width:1000px) 640px, 100vw" if n == 0 else "(min-width:1000px) 200px, 40vw")}<div><h3>{E(m.get("title") or m["alt"])}</h3><p class="x-m">{by}</p>'
+        return (f'<li>{media.player(m)}<div><h3>{E(m.get("title") or m["alt"])}</h3><p class="x-m">{by}</p>'
                 f'<a class="x-with" href="{E(it["url"])}">{"Brief" if it["label"] == "Brief" else "Story"}: {E(it["headline"])}</a></div></li>')
     return f"""<section class="w x-watch" aria-labelledby="wa-h"><div class="x-hd"><div><h2 id="wa-h">Watch the source</h2><p class="x-m">Official videos that go with today\u2019s news. Nothing plays until you press play.</p></div></div>
 <ul class="x-wl">{"".join(one(n, m, it) for n, (m, it) in enumerate(rows))}</ul></section>"""
@@ -292,12 +292,12 @@ def story(s, e, preview=False):
     line_tool = '<a class="x-go" href="/check.html"><span>Which tasks should your team hand to AI? Try The Human Line Check</span>' + icon("next") + "</a>" if s["section"] in ("Work", "Business") else ""
     return f"""<div class="w"><article class="x-art"><header class="pg">
 <p class="x-lab">{chip(s["label"])}<a href="/today.html">{E(s["section"])}</a></p>
-<h1>{E(s["headline"])}</h1><p class="deck">{E(s.get("deck") or "")}</p>
-<p class="x-meta">{"".join(f"<span>{x}</span>" for x in line if x)}</p>
+<h1>{E(s["headline"])}</h1><p class="deck">{E(s.get("deck") or "")}</p></header>
+{media.big_photo(s) or media.big_drawn(s)}
+<div class="x-mt"><p class="x-meta">{"".join(f"<span>{x}</span>" for x in line if x)}</p>
 <p class="x-how">{E(s["how_made"])} <a href="/standards.html#labels">What this means</a></p>
 {f'<p class="x-disc"><b>Disclosure.</b> {E(s["disclosure"])}</p>' if s.get("disclosure") else ""}
-<div class="x-acts">{save_btn(s["url"], s["headline"], s["label"], s.get("deck", ""))}<button class="sv" type="button" data-share="{E(s["url"])}" data-title="{E(s["headline"])}">{icon("share")}<span>Share</span></button></div></header>
-{media.big_photo(s) or media.big_drawn(s)}
+<div class="x-acts">{save_btn(s["url"], s["headline"], s["label"], s.get("deck", ""))}<button class="sv" type="button" data-share="{E(s["url"])}" data-title="{E(s["headline"])}">{icon("share")}<span>Share</span></button></div></div>
 <div class="ag"><div class="pr x-pr">{"".join(out)}{line_tool}
 <section id="sources" class="x-end"><h2>Sources</h2><ol class="x-sn">{src}</ol></section>
 <section id="corrections" class="x-end"><h2>Corrections</h2>{f'<ul class="x-fix">{fix}</ul>' if fix else "<p>None.</p>"}<p class="x-m">Seen a mistake? <a href="mailto:{EMAIL}?subject=Correction">Tell us</a>. Every fix is listed in the <a href="/standards.html#corrections">corrections log</a>.</p></section>

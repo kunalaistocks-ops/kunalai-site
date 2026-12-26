@@ -22,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = "media"
-WIDTHS = (640, 1280)
+WIDTHS = (480, 800, 1280)  # a thumbnail, a phone, a desktop
 # Whole names only: "CC BY-NC" (no business use) and "CC BY-ND" (no cropping) must never pass as "CC BY".
 LICENCES = re.compile(r"(?:Made for kunalai\.in|Kunal's own|Public domain|CC0(?: 1\.0)?|CC BY(?:-SA)?(?: [1-4]\.\d)?|GODL-India|Unsplash licence|Pexels licence|Press handout|Official embed|Written permission)(?:, .*)?")
 DRAWN = ("chart", "steps", "number")
@@ -68,15 +68,15 @@ def fetch(url):
     return p.read_bytes()
 
 
-def cut(url):
-    """Two sizes of one photo. The name comes from the file itself, so a photo used twice is stored once."""
+def cut(url, widths=WIDTHS):
+    """One photo in the sizes the page needs. The name comes from the file itself, so a photo used twice is stored once."""
     from PIL import Image, ImageOps
     raw = fetch(url)
     im = ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert("RGB")
     name = hashlib.sha256(raw).hexdigest()[:12]
     (ROOT / OUT).mkdir(exist_ok=True)
     made = []
-    for w in WIDTHS:
+    for w in widths:
         w = min(w, im.width)
         if made and made[-1][0] == w:
             continue
@@ -91,17 +91,18 @@ def cut(url):
 def prepare(item):
     """Check the item's media and make the files. A bad item is left out and the log says why. The story still runs."""
     good = []
+    widths = WIDTHS[:2] if item.get("label") == "Brief" else WIDTHS
     for m in item.get("media") or []:
         why = problem(m)
         m = dict(m)
         if not why:
             try:
                 if m["type"] == "image":
-                    m["files"] = cut(m["url"])
-                elif m["type"] in ("embed", "gif", "video") and m.get("poster"):
+                    m["files"] = cut(m["url"], widths)
+                elif m["type"] in ("gif", "video"):
                     m["files"] = cut(m["poster"])
             except Exception as err:  # a missing photo must never stop the news
-                why = "" if m["type"] == "embed" else f"file not usable: {type(err).__name__}"
+                why = f"file not usable: {type(err).__name__}"
         if why:
             print(f"::warning::visual left out ({why}): {item.get('headline')}")
         else:
@@ -131,13 +132,15 @@ def number_in(item):
 
 def draw_number(item):
     v, unit = number_in(item)
+    rs = unit.startswith("Rs")
+    unit = unit[2:].strip() if rs else unit
     size = "l" if len(v) <= 4 else "m" if len(v) <= 6 else "s"
-    return f'<span class="v-num v-{size}"><b>{E(v)}</b>{f"<i>{E(unit)}</i>" if unit else ""}</span>'
+    return f'<span class="v-num v-{size}">{"<i>Rs</i>" if rs else ""}<b>{E(v)}</b>{f"<i>{E(unit)}</i>" if unit else ""}</span>'
 
 
 def draw_chart(f):
     top = max(float(r["value"]) for r in f["rows"]) or 1
-    return '<span class="v-ch">' + "".join(
+    return f'<span class="v-ch"><span class="v-t">{E(f["title"])}</span>' + "".join(
         f'<span class="v-r"><span>{E(r["label"])}</span><b>{E(r["show"])}</b><span class="v-b"><i style="width:{max(1.2, 100 * float(r["value"]) / top):.1f}%"></i></span></span>' for r in f["rows"][:4]) + "</span>"
 
 
@@ -193,7 +196,7 @@ def card(item, sizes, eager=False, tone=0):
     """The picture on a card. It is decoration beside the headline link, so screen readers skip it."""
     m = lead_of(item)
     if m and m["type"] not in DRAWN and (m.get("files") or m["type"] == "embed"):
-        pic = img(m, sizes, eager, "") if m.get("files") else f'<img src="https://i.ytimg.com/vi/{yt_id(m["url"])}/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">'
+        pic = img(m, sizes, eager, "") if m.get("files") else cover(yt_id(m["url"]))
         return f'<span class="v v-photo">{"" if m.get("files") else draw_icon(item)}{pic}{PLAY if m["type"] in ("embed", "video") else ""}</span>'
     kind, art = drawn(item, m["type"] if m else None)
     return f'<span class="v v-draw v-{kind} t{tone % 3}">{art}</span>'
@@ -204,11 +207,19 @@ def credit(m):
     return f"{c}, {E(m['licence'])}" if m["licence"] not in ("Official embed",) else c
 
 
-def big_photo(item):
+def first_photo(item):
+    """The photo at the top of a story: the lead, or the first one when the card opens with the chart."""
     m = lead_of(item)
-    if not m or m["type"] != "image":
+    if m and m["type"] in ("chart", "number"):
+        m = next((x for x in item["media"] if x["type"] == "image"), None)
+    return m if m and m["type"] == "image" else None
+
+
+def big_photo(item):
+    m = first_photo(item)
+    if not m:
         return ""
-    return (f'<figure class="x-pic">{img(m, "(min-width:1240px) 1160px, 100vw", True)}'
+    return (f'<figure class="x-pic">{img(m, "(min-width:1240px) 1160px, (min-width:660px) 100vw, 68vw", True)}'
             f'<figcaption>{E(m.get("caption") or m["alt"])} <span>{credit(m)}</span></figcaption></figure>')
 
 
@@ -223,10 +234,19 @@ def big_drawn(item):
     return f'<figure class="x-pic x-drawn"><span class="v v-draw v-{kind} t0">{art}</span><figcaption>Drawn from the facts in this story. {E((item.get("steps") or {}).get("note") or "") if kind == "steps" else ""}</figcaption></figure>'
 
 
-def player(m, sizes="(min-width:1000px) 640px, 100vw", big=False):
+def cover(vid):
+    """The video's own cover from YouTube, so the picture never promises something the video does not show."""
+    p = f"/{OUT}/yt/{vid}.webp"
+    if (ROOT / p.lstrip("/")).exists():
+        return f'<img src="{p}" width="800" height="450" alt="" loading="lazy" decoding="async">'
+    return (f'<img src="https://i.ytimg.com/vi/{vid}/hq720.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" '
+            f"onerror=\"this.onerror=null;this.src='https://i.ytimg.com/vi/{vid}/hqdefault.jpg'\">")
+
+
+def player(m):
     """A YouTube video that loads nothing from YouTube until the reader presses play."""
     vid = yt_id(m["url"])
-    pic = img(m, sizes, alt="") if m.get("files") else f'<span class="v-draw t2">{draw_icon({})}</span><img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">'
+    pic = draw_icon({}) + cover(vid)
     return (f'<a class="v v-photo x-play" href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener" data-yt="{vid}" data-title="{E(m.get("title") or m["alt"])}" '
             f'aria-label="Play video: {E(m.get("title") or m["alt"])}">{pic}{PLAY}</a>')
 
@@ -238,7 +258,7 @@ def video_figure(m):
 
 def rest(item):
     """Everything after the lead visual, for the middle of a story."""
-    m0, out = lead_of(item), []
+    m0, out = first_photo(item), []
     for m in item.get("media") or []:
         if m["type"] == "embed":
             out.append(video_figure(m))
@@ -250,7 +270,7 @@ def rest(item):
 def loop(m):
     """A short silent clip that plays only while it is on screen. The reader can pause it."""
     f = m["files"][-1]
-    return (f'<div class="x-loop"><video muted loop playsinline preload="none" poster="{f[2]}" width="{f[0]}" height="{f[1]}" data-src="{html.escape(m["url"])}" aria-label="{E(m["alt"])}"></video>'
+    return (f'<div class="x-loop"><video muted loop playsinline preload="none" poster="{f[2]}" width="{f[0]}" height="{f[1]}" data-src="{html.escape(m["url"])}" aria-hidden="true"></video><p class="x-sr">{E(m["alt"])}</p>'
             f'<button type="button" class="x-pp" aria-label="Play the clip"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8 5.5v13l11-6.5z"/><path class="pa" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button></div>')
 
 
@@ -259,7 +279,7 @@ def watch(e):
     out = []
     for it in ([e["daily_one"]] if e.get("daily_one") else []) + e["stories"] + e["briefs"]:
         out += [(m, it) for m in it.get("media") or [] if m["type"] == "embed"]
-    return out[:5]
+    return sorted(out, key=lambda x: not x[0].get("feature"))[:5]  # the Desk can choose the large one
 
 
 def credits(e):

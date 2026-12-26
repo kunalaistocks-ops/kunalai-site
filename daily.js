@@ -43,9 +43,9 @@
   };
   document.addEventListener('click', e => { const b = e.target.closest('.x-pp'); if (b) { const box = b.closest('.x-loop'), on = !box.classList.contains('on'); turn(box, on, !on); } });
   const seen = 'IntersectionObserver' in window ? new IntersectionObserver(l => l.forEach(x => {
-    if (x.target.classList.contains('v-ch')) { if (x.isIntersecting) { x.target.classList.add('in'); seen.unobserve(x.target); } } else if (!calm && !x.target.dataset.held) turn(x.target, x.isIntersecting);
+    if (x.target.classList.contains('v-ch')) { if (x.isIntersecting) { x.target.classList.add('v-go'); seen.unobserve(x.target); } } else if (!calm && !x.target.dataset.held) turn(x.target, x.isIntersecting);
   }), { threshold: .35 }) : null;
-  window.look = () => $$('.v-ch,.x-loop').forEach(x => (seen ? seen.observe(x) : x.classList.add('in')));
+  window.look = () => $$('.v-ch,.x-loop').forEach(x => (seen ? seen.observe(x) : x.classList.add('v-go')));
   window.look();
 
   // A link such as /next-24-months.html#SH-002 opens that prediction's evidence.
