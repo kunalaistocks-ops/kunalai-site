@@ -199,7 +199,7 @@ def home(e, key_developments, preview=False):
     st, br, tr = e["stories"], e["briefs"], e.get("tracker") or []
     # The two places beside the lead go to the first two stories with a photo or video. The rest keep the Desk's order.
     top = [s for s in st if (media.lead_of(s) or {}).get("type") in ("image", "embed", "video", "gif")][:2]
-    st = top + [s for s in st if s not in top]
+    st = [{**s, "order": n} for n, s in enumerate(top + [s for s in st if s not in top], 1)]
     front = f"""{daily_card(one, preview) if one else ""}
 <div class="x-fr">{filters("Show news about")}<span class="x-m" id="discovery-count" aria-live="polite">{len(st)} {"story" if len(st) == 1 else "stories"}</span></div><a id="cont" hidden></a>
 <h2 class="x-sr">{"Worth knowing" if stale(e) else "Worth knowing today"}</h2><div id="ss">{"".join(story_card(s) for s in st)}</div><p class="x-none" data-none="ss" hidden>No story in this section today. The briefs may have one.</p>

@@ -50,6 +50,11 @@ class Preview(unittest.TestCase):
     def tearDownClass(cls):
         shutil.rmtree(cls.site.parent)
 
+    def test_photos_take_the_places_beside_the_lead(self):
+        cards = self.read("index.html").split('class="x-st"')[1:]
+        self.assertTrue(all("<img" in c.split("</a>")[0] for c in cards[:2]))
+        self.assertEqual([c.split('data-o="')[1][0] for c in cards], list("123456"))
+
     def test_home_order_and_volume(self):
         h = self.read("index.html")
         marks = ["A changing world. A better informed you.", 'class="x-one"', 'class="x-fil"', "Worth knowing today", 'id="br-h"', 'id="svh-h"', "WHAT THE AI!?", 'id="key-developments"', 'id="to-h"', "<footer"]

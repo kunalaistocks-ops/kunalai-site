@@ -121,6 +121,10 @@ How it decides what to show:
 3. Briefs written by rules alone are off. The switch is `briefs_may_publish_on_rules_alone` in `site.config.json`.
 4. A correction in the feed appears on the item it fixes, on any day, and in the log on the Standards page.
 
+5. Every story and brief shows something. `scripts/media.py` takes the first of these that exists: the visual chosen in the Desk (photo, silent clip, official YouTube video, chart, steps or number), the story's own chart or steps, the number in its headline, a plain drawing.
+6. A photo or video without a licence on the list, a credit, a source address and alt text is left out, and the log says why. Photos are cut to 480, 800 and 1280 pixels in `/media/`.
+7. YouTube's player loads only after a press on play. Clips are silent, play only on screen, can be paused, and stay still for readers who ask for less motion.
+
 Test it: `python3 -m unittest discover -s tests`. Build a preview: copy `tests/fixtures/feed.json` to `data/site-feed.json`, then run `KUNALAI_PREVIEW=1 python3 scripts/build.py`. Do this in a copy of the folder. `python3 tests/visual/bundle.py preview.html` packs it into one file.
 
-Before going live, in `.github/workflows/daily.yml`: add `trafilatura` to the install line, and add `data/site-feed.json`, `daily.css`, `daily.js` to the paths that start a build.
+Before going live, in `.github/workflows/daily.yml`: add `trafilatura` and `pillow` to the install line, add `media/` and `data/shorts.json` to what the robot commits, and add `data/site-feed.json`, `daily.css`, `daily.js` to the paths that start a build.
