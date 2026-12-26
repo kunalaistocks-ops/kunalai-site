@@ -51,12 +51,12 @@
  },
  "rewind-2026-why-some-banks-are-hiring-while-others-turn-to-a": {
   "image": "/assets/daily/2026-12-26-rewind-2026-why-some-banks-are-hiring-while-others-turn-to-a.jpg",
-  "image_remote": "https://live.staticflickr.com/3158/3079547064_7cce4cd862_b.jpg",
-  "image_alt": "bacon mints - wtf",
-  "image_credit": "Jo Naylor",
-  "image_license": "by",
-  "image_source": "openverse",
-  "image_landing": "https://www.flickr.com/photos/11598937@N08/3079547064",
+  "image_remote": "https://commons.wikimedia.org/wiki/Special:FilePath/Stock%20Market%20Changes.png?width=1400",
+  "image_alt": "Stock Market Changes.png",
+  "image_credit": "James Smith",
+  "image_license": "CC0",
+  "image_source": "wikimedia",
+  "image_landing": "https://commons.wikimedia.org/wiki/File:Stock_Market_Changes.png",
   "image_query": "stock market finance"
  },
  "ai-threats-reshape-cyber-insurance-as-banks-seek-wider-cover": {
@@ -88,5 +88,65 @@
   "image_source": "openverse",
   "image_landing": "https://www.flickr.com/photos/9338603@N04/2196769139",
   "image_query": "mumbai city street"
+ },
+ "from-traya-to-yu-foods-indian-startups-raised-about-184-7-mn": {
+  "image": "/assets/daily/2026-12-26-from-traya-to-yu-foods-indian-startups-raised-about-184-7-mn.jpg",
+  "image_remote": "https://upload.wikimedia.org/wikipedia/commons/2/25/Artificial_intelligence_technology_symposium_in_B.S_Abdur_Rahman_Crescent_University.jpg",
+  "image_alt": "Artificial intelligence technology symposium in B.S Abdur Rahman Crescent University",
+  "image_credit": "Mohamedudhuman05",
+  "image_license": "by-sa",
+  "image_source": "openverse",
+  "image_landing": "https://commons.wikimedia.org/w/index.php?curid=63735710",
+  "image_query": "mumbai city street"
+ },
+ "how-ai-agents-will-reshape-the-workplace-in-2027-jobs-teams": {
+  "image": "/assets/daily/2026-12-26-how-ai-agents-will-reshape-the-workplace-in-2027-jobs-teams.jpg",
+  "image_remote": "https://live.staticflickr.com/2891/11123538363_07bb05134a_b.jpg",
+  "image_alt": "Group of happy business people clapping their hands",
+  "image_credit": "tec_estromberg",
+  "image_license": "by",
+  "image_source": "openverse",
+  "image_landing": "https://www.flickr.com/photos/92334668@N07/11123538363",
+  "image_query": "office workers meeting"
+ },
+ "no-official-data-on-ai-job-losses-govt-cites-1-35-lakh-it-hi": {
+  "image": "/assets/daily/2026-12-26-no-official-data-on-ai-job-losses-govt-cites-1-35-lakh-it-hi.jpg",
+  "image_remote": "https://live.staticflickr.com/6193/6061839213_22956995e1_b.jpg",
+  "image_alt": "Black Country Living Museum - The Workers' Institute - desk",
+  "image_credit": "ell brown",
+  "image_license": "by",
+  "image_source": "openverse",
+  "image_landing": "https://www.flickr.com/photos/39415781@N06/6061839213",
+  "image_query": "office workers meeting"
+ },
+ "year-ender-2026-intense-competition-cybersecurity-agentic-ai": {
+  "image": "/assets/daily/2026-12-26-year-ender-2026-intense-competition-cybersecurity-agentic-ai.jpg",
+  "image_remote": "https://live.staticflickr.com/1523/23960091646_39ca22e489_b.jpg",
+  "image_alt": "Modern office building",
+  "image_credit": "prague.czech.photo",
+  "image_license": "by",
+  "image_source": "openverse",
+  "image_landing": "https://www.flickr.com/photos/99424477@N04/23960091646",
+  "image_query": "modern office building"
+ },
+ "ai-may-be-taking-jobs-but-new-delhi-isn-t-counting-the-casua": {
+  "image": "/assets/daily/2026-12-26-ai-may-be-taking-jobs-but-new-delhi-isn-t-counting-the-casua.jpg",
+  "image_remote": "https://live.staticflickr.com/8104/8491802261_3f469bea0a_b.jpg",
+  "image_alt": "night out at Marine Drive!",
+  "image_credit": "2 million+ views. Humbled and thanks!",
+  "image_license": "by",
+  "image_source": "openverse",
+  "image_landing": "https://www.flickr.com/photos/61732052@N02/8491802261",
+  "image_query": "mumbai city street"
+ },
+ "math-students-are-flooding-some-elite-grad-schools-even-as-a": {
+  "image": "/assets/daily/2026-12-26-math-students-are-flooding-some-elite-grad-schools-even-as-a.jpg",
+  "image_remote": "https://commons.wikimedia.org/wiki/Special:FilePath/Professor%20and%20students%20in%20a%20university%20classroom%20in%20Tennessee.jpg?width=1400",
+  "image_alt": "Professor and students in a university classroom in Tennessee.jpg",
+  "image_credit": "Harrison Keely",
+  "image_license": "CC BY 4.0",
+  "image_source": "wikimedia",
+  "image_landing": "https://commons.wikimedia.org/wiki/File:Professor_and_students_in_a_university_classroom_in_Tennessee.jpg",
+  "image_query": "classroom students"
  }
 }

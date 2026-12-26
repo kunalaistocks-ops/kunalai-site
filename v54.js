@@ -16,6 +16,10 @@ const rolePick=(start,fill)=>{const s=document.getElementById('role');ROLES.forE
 // kunalai.in professional edition, v3.0, 25 December 2026. Plain script, no library. Nothing typed here leaves the page.
 function start(){const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 if($('#role'))rolePick(0,()=>{const r=ROLES[+$('#role').value];$('#verdict').textContent='Assessment: '+r[1].toLowerCase()+'. AI exposure '+r[2]+' of 5.'});
+(function(){const root=$('.key-developments');if(!root)return;const tabs=$$('[role=tab]',root),panels=$$('[role=tabpanel]',root);if(!tabs.length)return;
+const select=(tab,focus)=>{tabs.forEach(t=>{const on=t===tab;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1});panels.forEach(p=>{p.hidden=p.getAttribute('aria-labelledby')!==tab.id});if(focus)tab.focus();tab.scrollIntoView({block:'nearest',inline:'nearest'})};
+tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>select(tab,false));tab.addEventListener('keydown',e=>{let n=null;if(e.key==='ArrowRight'||e.key==='ArrowDown')n=tabs[(i+1)%tabs.length];if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=tabs[(i-1+tabs.length)%tabs.length];if(e.key==='Home')n=tabs[0];if(e.key==='End')n=tabs[tabs.length-1];if(n){e.preventDefault();select(n,true)}})});
+})();
 
 const ts=$('#tool-search');if(ts){
 const rows=$$('[data-tool]'),groups=$$('[data-tool-group]'),filters=$$('[data-tool-filter]');let cat='all';

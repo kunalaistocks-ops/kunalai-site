@@ -469,3 +469,25 @@ nav{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}nav .ns
 /* Production: real pages, no preview chrome */
 .note{display:none}
 .story-visual-fallback{display:grid;place-items:center;background:#214638;color:#fff;min-height:100%;font:700 18px/1.2 var(--sa);padding:16px;text-align:center}
+
+/* Key Developments: same v5.4 pills, borders and type as Discover */
+.key-developments{padding-top:39px}
+.key-developments .kd-tabs{margin-bottom:8px}
+.key-developments .kd-tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.key-developments .kd-panel[hidden]{display:none}
+.kd-list{display:grid;gap:0}
+.kd-item{border-top:1px solid var(--line);padding:16px 0}
+.kd-item:first-child{border-top:0;padding-top:8px}
+.kd-item .k{font-size:12px;letter-spacing:.02em}
+.kd-item h3{font:700 clamp(18px,1.7vw,22px)/1.25 var(--sa);letter-spacing:-.03em;margin:6px 0 8px}
+.kd-item h3 a{color:var(--ink);text-decoration:none}
+.kd-item h3 a:hover{color:var(--forest);text-decoration:underline;text-underline-offset:3px}
+.kd-item p{font-size:14.5px;line-height:1.45;color:var(--mute)}
+.kd-item .m{margin-top:8px;font-size:13px}
+.kd-item .m a{color:var(--forest);font-weight:600;text-decoration:none}
+@media(max-width:659px){
+.key-developments{padding-top:29px}
+.kd-item{padding:14px 0}
+.kd-item h3{font-size:17px}
+.kd-item p{font-size:13px}
+}
