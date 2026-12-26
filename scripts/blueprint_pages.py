@@ -169,9 +169,9 @@ def home(e, key_developments, preview=False):
     return f"""<div class="discovery-page x-home">
 <div class="w x-prom"><h1>A changing world. A better informed you.</h1><p>{ed.day(e["date"], True)}</p></div>
 <div class="w x-front"><div class="x-main">{left[0] if one else ""}{filters("Show news about")}<a id="cont" hidden></a>{"".join(left[1:] if one else left)}</div>{rail}
-<section class="x-news" aria-labelledby="nl-h"><div><h2 id="nl-h">WHAT THE AI!?</h2><p>One human perspective on an AI world. Saturdays.</p></div><div><a class="x-btn" href="/what-the-ai/#get">Subscribe free</a><a class="x-txt" href="{E(latest)}">Read the latest issue</a></div></section></div>
+<div class="x-low"><section class="x-news" aria-labelledby="nl-h"><div><h2 id="nl-h">WHAT THE AI!?</h2><p>One human perspective on an AI world. Saturdays.</p></div><div><a class="x-btn" href="/what-the-ai/#get">Subscribe free</a><a class="x-txt" href="{E(latest)}">Read the latest issue</a></div></section>
 {key_developments}
-<section class="w x-tools" aria-labelledby="to-h"><div class="x-hd"><h2 id="to-h">Free tools</h2><a class="x-txt" href="/tools.html">See all</a></div><div class="x-tl">{tools}</div></section>
+<section class="x-tools" aria-labelledby="to-h"><div class="x-hd"><h2 id="to-h">Free tools</h2><a class="x-txt" href="/tools.html">See all</a></div><div class="x-tl">{tools}</div></section></div></div>
 </div>"""
 
 

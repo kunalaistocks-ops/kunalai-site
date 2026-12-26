@@ -92,6 +92,33 @@ ok('A link to one prediction opens its evidence', await page.$eval('#SH-902 .x-m
 const nojs = await (await b.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 664 } })).newPage();
 await nojs.goto(base + '/');
 ok('News is readable without JavaScript', (await nojs.innerText('#ss')).includes('Placeholder Data'));
+
+// The one-file version, opened from disk as it would be on a phone.
+if (fs.existsSync(out + '/onefile.html')) {
+  const c1 = await b.newContext({ viewport: { width: 390, height: 664 }, isMobile: true, hasTouch: true }), p1 = await c1.newPage(), bad = [];
+  p1.on('pageerror', e => bad.push(String(e)));
+  await p1.goto('file://' + fs.realpathSync(out + '/onefile.html'));
+  ok('One file: opens on the homepage', (await p1.innerText('.x-one h2')).includes('Example Labs'));
+  await p1.click('.x-one .sv');
+  await p1.click('.x-one h2 a');
+  ok('One file: opens the story', (await p1.innerText('h1')).includes('Example Labs') && (await p1.$('#sources')) !== null);
+  ok('One file: story fits the phone', await p1.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await p1.click('.x-meta a');
+  await p1.waitForTimeout(150);
+  ok('One file: source link scrolls', await p1.evaluate(() => scrollY > 500));
+  await p1.goBack();
+  ok('One file: back returns home', (await p1.$('.x-one')) !== null);
+  await p1.click('.x-svh .x-go');
+  ok('One file: opens the predictions', (await p1.innerText('h1')) === 'Said vs Happened');
+  await p1.click('.bar5 a[href*=saved]');
+  ok('One file: saved story is listed', (await p1.innerText('#sl')).includes('Example Labs'));
+  await p1.click('#sl a');
+  ok('One file: saved link opens the story', (await p1.innerText('h1')).includes('Example Labs'));
+  await p1.click('.mh [data-open=find]'); await p1.fill('#q', 'Placeholder'); await p1.click('#qr a.qh');
+  ok('One file: search opens a result', (await p1.innerText('h1')).includes('Placeholder Data'));
+  ok('One file: no script errors ' + bad.join(' | '), !bad.length);
+  await p1.screenshot({ path: out + '/onefile-p390.jpg', type: 'jpeg', quality: 55 });
+}
 await b.close();
 
 fs.writeFileSync(out + '/report.json', JSON.stringify({ fail, report }, null, 1));

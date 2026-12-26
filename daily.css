@@ -60,8 +60,8 @@ footer .m{font-size:14px}
 
 /* Home */
 .x-prom{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:9px;padding-bottom:9px}
-.x-prom h1{font:500 14px/1.35 var(--sa);letter-spacing:-.01em;color:var(--mute);text-wrap:pretty}
-.x-prom p{font-size:14px;color:var(--mute);white-space:nowrap}
+.x-prom h1{font:500 13.5px/1.35 var(--sa);letter-spacing:-.01em;color:var(--mute);text-wrap:pretty}
+.x-prom p{font-size:13.5px;color:var(--mute);white-space:nowrap}
 .x-one{background:var(--forest);color:#fff;border-radius:var(--rad);padding:18px 18px 6px}
 .x-one .x-lab{color:#CBE5D6;font-size:14.5px}
 .x-one .x-lab b{color:#fff;font-weight:700}
@@ -270,7 +270,7 @@ footer .m{font-size:14px}
  .x-one{padding:34px 36px 14px}
  .x-one h2{font-size:clamp(40px,3.9vw,52px);line-height:1.06;letter-spacing:-.038em;margin:12px 0 18px}
  .x-one-w,.x-take{font-size:18px}
- .x-front>.x-rail{grid-column:2;grid-row:1/3}.x-front>.x-news{grid-column:1;grid-row:2;margin-top:28px}
+ .x-front>.x-rail{grid-column:2;grid-row:1/3}.x-front>.x-low{grid-column:1;grid-row:2}.x-front{grid-template-rows:auto 1fr}.x-low .x-news{margin-top:28px}
  .x-rail{margin-top:0;border-left:1px solid var(--line);padding-left:30px}
  .x-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 34px}
  .x-grid .x-st:nth-child(2){border-top:0}
@@ -280,7 +280,7 @@ footer .m{font-size:14px}
  .x-st .x-ft{margin-top:auto}
  .x-st h3{font-size:20px}
  .x-svh{padding:24px 28px 10px}.x-claim{font-size:25px}
- .x-tl{grid-template-columns:repeat(4,1fr);gap:0 28px}.x-tl a{border-top:2px solid var(--ink)}.x-tl a:first-child{border-top:2px solid var(--ink)}
+ .x-tl{grid-template-columns:1fr 1fr;gap:0 34px}.x-tl a:nth-child(2){border-top:0}
  .x-svl,.x-std{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:0 48px;align-items:start}
  .x-std{grid-template-columns:220px minmax(0,44em)}
  .x-std .x-toc{flex-direction:column;gap:0;position:sticky;top:76px}
@@ -304,11 +304,13 @@ footer .m{font-size:14px}
 .tool-discovery .discovery-heading :is(p,a,span){font-size:14px}
 
 /* Spacing between words: tight letter spacing had closed the gaps */
-.x-prom h1,.x-m,.x-lab{word-spacing:.05em}
+.x-prom h1{word-spacing:.02em}.x-m,.x-lab{word-spacing:.05em}
+.x-low .key-developments{padding-left:0;padding-right:0;max-width:none}
 .x-st h2,.x-st h3,.x-br summary b,.x-hd h2,.x-as li a,.x-en h3,.x-pr h2,.x-tl b{word-spacing:.06em}
 #bs .x-br+.x-br{border-top:1px solid var(--line)}
 footer .ln{gap:0 26px}
 @media(max-width:659px){.mh .free-tools-cta span{display:none}.mh .free-tools-cta,.mh .sb{padding-left:10px;padding-right:10px;font-size:13.5px}.mh .ib{margin-left:auto}
  footer .ln{display:grid;grid-template-columns:1fr 1fr}}
 @media(min-width:660px) and (max-width:850px){.mh .wm{margin-right:auto}}
-@media(max-width:379px){.mh .free-tools-cta,.mh .sb{padding-left:8px;padding-right:8px}}
+@media(max-width:379px){.mh .free-tools-cta,.mh .sb{padding-left:8px;padding-right:8px}.mh .w{gap:5px}}
+@media(min-width:360px) and (max-width:379px){.mh .sb{display:inline-flex}}

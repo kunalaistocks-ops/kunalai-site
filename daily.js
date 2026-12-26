@@ -6,6 +6,7 @@
   document.addEventListener('click', async e => {
     const share = e.target.closest('[data-share]');
     if (share) {
+      if (window.ONEFILE) return say('Sharing works once the site is live');
       const url = new URL(share.dataset.share, location.href).href;
       if (navigator.share) { try { await navigator.share({ title: share.dataset.title, url }); } catch (x) { /* closed by the reader */ } return; }
       try { await navigator.clipboard.writeText(url); say('Link copied'); } catch (x) { say('Copy the address from your browser'); }
