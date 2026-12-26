@@ -1,277 +1,104 @@
-/* kunalai.in Discovery v5.4 production script. Search, save and filters stay on this device. */
-(function () {
-  const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const IX = window.IX || [];
-  let D = { role: null, int: "all", saved: [], read: [], last: null };
-  try { D = Object.assign(D, JSON.parse(localStorage.getItem("kunalai") || "{}")); } catch (e) {}
-  const keep = () => { try { localStorage.setItem("kunalai", JSON.stringify(D)); } catch (e) {} };
-  const by = (u) => IX.find((i) => i.u === u);
-  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
-  let tt;
-  const toast = (t) => {
-    const e = $("#toast");
-    if (!e) return;
-    e.textContent = t;
-    e.classList.add("on");
-    clearTimeout(tt);
-    tt = setTimeout(() => e.classList.remove("on"), 2200);
-  };
+/* kunalai.in Discovery v5.4 production script. Search, save and tools stay on this device. */
+window.IX=window.IX||[];window.QZ={"fields": [["Business and management", [["Admin, office or executive assistant", 5, "Running inboxes, calendars and documents with AI, and owning the judgement calls."], ["Marketing, brand or communications", 4, "Running AI-assisted campaign workflows and testing ideas at ten times the speed"], ["Sales or business development", 3, "AI-led account research so every meeting starts better prepared"], ["HR, people or recruitment", 3, "Designing AI-era roles and reskilling paths for your whole company"], ["Finance, accounting or audit", 4, "Using AI over your spreadsheets, and knowing how to check its numbers"], ["Operations or supply chain", 3, "Mapping processes and spotting which steps AI agents can take over"], ["Customer service or support", 5, "Training, supervising and improving AI support agents"], ["Consulting or strategy", 4, "Using AI for research and first drafts, so your time goes on insight and client trust."], ["Founder, business owner or senior leader", 3, "Redesigning your organisation around AI-native workflows"]]], ["Technology and data", [["Software engineering", 5, "Directing coding agents and reviewing their work with a senior eye"], ["Data, analytics or BI", 4, "Asking better questions of data, and checking AI-built analysis before anyone acts on it."], ["IT support or infrastructure", 4, "Automating routine tickets and fixes, while owning security and reliability."], ["Product management", 3, "Prototyping ideas with AI in hours, then spending the time saved with customers."], ["UX or product design", 3, "Exploring more options faster with AI, while owning the research and the final call."]]], ["Creative and media", [["Writing, content or journalism", 4, "Directing AI tools while building a point of view nobody can copy"], ["Design, film, photography or visual art", 4, "Directing AI tools while building a point of view nobody can copy"], ["Media, advertising or entertainment", 3, "Testing more ideas and formats with AI, while protecting the IP, talent and taste that set you apart."]]], ["Professional and financial services", [["Law, compliance or risk", 4, "AI-assisted research with rigorous, line-by-line verification"], ["Banking, insurance or investment", 4, "Using AI for research, reporting and client prep, with rigorous checks on every number."]]], ["Health and care", [["Doctor or clinician", 2, "Using AI for notes, summaries and second opinions, while keeping clinical judgement and the patient relationship."], ["Nursing, therapy or allied health", 1, "Letting AI handle paperwork and scheduling, so more of your time goes to patients."], ["Pharma, biotech or life sciences", 3, "Speeding up literature review, documentation and analysis with AI, with strict validation."], ["Social work, counselling or care", 1, "Cutting admin and reporting with AI, so you can spend more time with the people you support."]]], ["Education and research", [["School teaching", 2, "Using AI to plan lessons, adapt material and give faster feedback, while you focus on your students."], ["Higher education or research", 3, "Speeding up reading, analysis and drafting with AI, while guarding the rigour of your work."], ["Training, coaching or L&D", 3, "Building AI-powered practice and personalised learning paths for the people you train."]]], ["Public and social sector", [["Government or public administration", 3, "Drafting, summarising and serving citizens faster with AI, within clear rules on data and fairness."], ["NGO, development or social impact", 2, "Stretching small teams with AI: grant writing, reporting and translation into local languages."]]], ["Hands-on, technical and frontline", [["Engineering: civil, mechanical or electrical", 2, "Using AI for calculations, documentation and design options, while owning safety and sign-off."], ["Manufacturing or production", 2, "Understanding how AI-driven quality checks and predictive maintenance work on your line."], ["Skilled trade or technician", 1, "Using AI on your phone for manuals, diagnostics and quotes. Your hands-on skill stays in demand."], ["Retail or store operations", 2, "Using AI for stock, staffing and customer insight, while you own the in-store experience."], ["Hospitality, travel or events", 2, "Using AI for bookings, guest messages and planning, so you can focus on the experience on the day."], ["Logistics, delivery or transport", 2, "Understanding AI route planning and tracking, and handling the exceptions it can't."], ["Construction or real estate", 2, "Using AI for listings, documents and estimates, while you own the site, the deal and the relationship."], ["Agriculture or agribusiness", 1, "Using AI tools for weather, crop and price advice in your own language."]]], ["Not in a job right now", [["Student", null, "Using AI as a daily tutor and collaborator, while building deep skills in a field you love."], ["Between jobs or on a career break", null, "Using AI to learn a new skill and sharpen your applications, one small project at a time."], ["Something else", null, ""]]]], "q": [{"kind": "exp", "text": "How much of your week goes on writing and drafting? Emails, reports, notes, posts, documents.", "opts": ["Very little", "About a quarter", "About half", "Most of it"]}, {"kind": "exp", "text": "How much of your week goes on data, numbers, records and reporting?", "opts": ["Very little", "About a quarter", "About half", "Most of it"]}, {"kind": "exp", "text": "How much of your work follows a repeatable process or template?", "opts": ["Very little", "About a quarter", "About half", "Most of it"]}, {"kind": "expr", "text": "How much of your day is face to face or hands-on? Customers, patients, students, your team, sites, equipment.", "opts": ["Very little", "About a quarter", "About half", "Most of it"]}, {"kind": "expr", "text": "How often do you make the final call on decisions with real consequences?", "opts": ["Rarely", "Sometimes", "Often", "Most days"]}, {"kind": "ready", "w": 0.35, "text": "How often do you use AI tools at work?", "opts": ["Never", "Tried it once or twice", "Every week", "Every day"]}, {"kind": "ready", "w": 0.25, "text": "When AI gives you an answer, what do you usually do?", "opts": ["I don't use AI yet", "Use it as it is", "Edit it lightly", "Check the facts and rework it"]}, {"kind": "ready", "w": 0.3, "text": "Have you built any repeatable AI habits? Saved prompts, templates, automations.", "opts": ["Not yet", "Thinking about it", "One or two", "Several"]}, {"kind": "ready", "w": 0.1, "text": "How do you feel about AI and your career?", "opts": ["Worried", "Unsure", "Curious", "Excited"]}], "types": {"operator": {"name": "Quiet Operator", "line": "Your work is in AI's path, and you're already using it well. You're the person your team will copy.", "moves": ["Turn your best prompts into templates your whole team can reuse.", "Pick one weekly process and automate it end to end.", "Teach two colleagues what works for you this month. Your edge grows when theirs does."], "track": "leader", "plan": ["Week 1: list your five most-used prompts and turn them into templates.", "Week 2: automate one weekly process end to end.", "Week 3: run a 30-minute session teaching two colleagues what works.", "Week 4: measure the time you've saved and share the numbers with your manager."]}, "next": {"name": "Next in Line", "line": "A big share of your week is the kind of work AI is getting good at. The good news: the fix is a habit, not a degree.", "moves": ["Use AI on three real tasks every day for the next 30 days.", "Learn to brief AI like you'd brief a good agency: context, goal and an example.", "Move more of your time toward what AI can't do: judgement, relationships and decisions."], "track": "pro", "plan": ["Week 1: use AI on three real tasks every working day.", "Week 2: brief AI properly every time: context, goal and an example.", "Week 3: save your three best prompts as reusable templates.", "Week 4: hand one recurring task to AI for good, and spend the time saved on work that needs you."]}, "multiplier": {"name": "Multiplier", "line": "Your core work is hard to automate, and you know how to use AI. That combination scales you.", "moves": ["Hand AI the admin around your core work: notes, follow-ups, first drafts.", "Use AI as a sparring partner before big decisions. Ask it to argue the other side.", "Help your team catch up. A team of multipliers outruns everyone."], "track": "leader", "plan": ["Week 1: list the admin around your core work and hand two pieces of it to AI.", "Week 2: before each big decision, ask AI to argue the other side.", "Week 3: build one reusable prompt for the document you write most often.", "Week 4: show one teammate how you use AI, and learn one trick from them."]}, "bystander": {"name": "Comfortable Bystander", "line": "AI isn't knocking on your door yet, and you haven't opened it. Safe for now, but the gap widens quietly.", "moves": ["Try one AI tool this week on something you already do.", "Read one practical AI newsletter every week. What the AI!? is a good place to start.", "Ask who in your team uses AI best, and spend 20 minutes learning from them."], "track": "pro", "plan": ["Week 1: try one AI tool on something you already do, at least twice.", "Week 2: read one practical AI newsletter issue and try one idea from it.", "Week 3: ask the best AI user you know for 20 minutes of their time.", "Week 4: pick one weekly task and do it with AI every week from now on."]}}, "tasks": [{"t": "Summarising an internal meeting", "rec": 2, "zone": "Hand off", "line": "Hand off", "why": "Low risk, easy to check, nobody outside is affected."}, {"t": "Resizing and reformatting campaign assets", "rec": 2, "zone": "Hand off", "line": "Hand off", "why": "Rule-based and checked in minutes."}, {"t": "First-pass competitor research", "rec": 2, "zone": "Hand off", "line": "Hand off", "why": "Public information, and a person reads it before it is used."}, {"t": "Drafting social caption variants", "rec": 1, "zone": "Team up", "line": "Team up; a person approves before publishing", "why": "AI drafts well, but a public statement always needs a named person."}, {"t": "Writing the campaign brief", "rec": 1, "zone": "Team up", "line": "Team up", "why": "Strategic judgement: AI drafts, a person decides."}, {"t": "A campaign concept for a launch", "rec": 1, "zone": "Team up", "line": "Team up", "why": "Taste and brand judgement, so a person challenges and edits."}, {"t": "Notes from a board or leadership meeting", "rec": 1, "zone": "Team up", "line": "Team up", "why": "Confidential, so AI helps and a person checks."}, {"t": "Shortlisting agencies", "rec": 1, "zone": "Team up", "line": "Team up; the final pick is human", "why": "Spend is involved, so the final choice needs a named person."}, {"t": "Replying to an upset key client", "rec": 0, "zone": "Hold", "line": "Hold", "why": "Relationship at stake, hard to undo. AI may inform, a person writes."}, {"t": "Writing performance reviews", "rec": 0, "zone": "Hold", "line": "Hold", "why": "People decisions, confidential and personal. A person decides."}], "label": ["People only", "AI drafts, a person decides", "AI on its own"], "bands": [{"min": 8, "name": "Line drawn", "text": "Your team already splits work well between AI and people.", "fix": "Write your split down on one page, so new hires and new tools follow it. Add the rule that spend, hiring, pricing, legal and public statements always need a named approver."}, {"min": 5, "name": "Line drifting", "text": "Some tasks sit on the wrong side of the line.", "fix": "Move the two biggest mismatches below this week, and agree who owns the call on each."}, {"min": 0, "name": "No line yet", "text": "AI is being used by habit, not by design.", "fix": "Run the full Human Line on 20 of your team's real tasks: score each on the five factors, place it in a zone and write it down. The method is on The Human Line page."}]};// From the live page kunalai.in/jobs/, read 25 December 2026. Wording is Kunal's own.
+const ROLES=[
+["Marketing","Reinvented",4,"First drafts, ad variations, research summaries, social calendars and performance reports","Brand judgement, taste, consumer insight, and the relationships with partners and creators","Running AI-assisted campaign workflows and testing ideas at ten times the speed"],
+["Finance","Reinvented",4,"Reconciliations, variance commentary, first-pass models and routine reporting","Judgement, controls, the trust of the board, and capital allocation decisions","Using AI over your spreadsheets, and knowing how to check its numbers"],
+["Sales","Amplified",3,"Prospect research, follow-up emails, call notes and CRM hygiene","Trust, negotiation, reading the room and closing","AI-led account research so every meeting starts better prepared"],
+["Operations","Reinvented",3,"SOP writing, scheduling, reporting and ticket triage","Handling exceptions, vendor relationships and on-ground execution","Mapping processes and spotting which steps AI agents can take over"],
+["HR","Reinvented",3,"Job descriptions, first-round screening, policy questions and onboarding content","Culture, conflict, coaching and fair judgement calls about people","Designing AI-era roles and reskilling paths for your whole company"],
+["Customer support","Squeezed",5,"Routine queries and first responses, in every language, around the clock","Escalations, empathy and the complicated cases that build loyalty","Training, supervising and improving AI support agents"],
+["Software","Squeezed at entry level",5,"Boilerplate code, tests, documentation and first-pass reviews","System design, product sense and owning the outcome","Directing coding agents and reviewing their work with a senior eye"],
+["Content and creative","Split",4,"Stock visuals, first drafts, edits, transcription and dubbing","An original voice, taste, IP and live experiences","Directing AI tools while building a point of view nobody can copy"],
+["Legal and compliance","Reinvented",4,"Document review, research and first drafts of contracts","Advice, accountability and representing clients","AI-assisted research with rigorous, line-by-line verification"],
+["Founders and leaders","Amplified",3,"Research, analysis, decks and first drafts of almost everything","Vision, capital, hiring and the final call","Redesigning your organisation around AI-native workflows"]];
+const rolePick=(start,fill)=>{const s=document.getElementById('role');ROLES.forEach((r,i)=>s.add(new Option(r[0],i)));s.value=start;const go=()=>{const r=ROLES[+s.value];['verdict','absorb','stays','skill'].forEach((id,j)=>{const e=document.getElementById(id);e.textContent=r[[1,3,4,5][j]]+(j?'.':'')});if(fill)fill()};s.addEventListener('change',go);go()};
 
-  const ROLES = [
-    ["Marketing", "Reinvented", 4, "First drafts, ad variations, research summaries, social calendars and performance reports", "Brand judgement, taste, consumer insight, and the relationships with partners and creators", "Running AI-assisted campaign workflows and testing ideas at ten times the speed"],
-    ["Finance", "Reinvented", 4, "Reconciliations, variance commentary, first-pass models and routine reporting", "Judgement, controls, the trust of the board, and capital allocation decisions", "Using AI over your spreadsheets, and knowing how to check its numbers"],
-    ["Sales", "Amplified", 3, "Prospect research, follow-up emails, call notes and CRM hygiene", "Trust, negotiation, reading the room and closing", "AI-led account research so every meeting starts better prepared"],
-    ["Operations", "Reinvented", 3, "SOP writing, scheduling, reporting and ticket triage", "Handling exceptions, vendor relationships and on-ground execution", "Mapping processes and spotting which steps AI agents can take over"],
-    ["HR", "Reinvented", 3, "Job descriptions, first-round screening, policy questions and onboarding content", "Culture, conflict, coaching and fair judgement calls about people", "Designing AI-era roles and reskilling paths for your whole company"],
-    ["Customer support", "Squeezed", 5, "Routine queries and first responses, in every language, around the clock", "Escalations, empathy and the complicated cases that build loyalty", "Training, supervising and improving AI support agents"],
-    ["Software", "Squeezed at entry level", 5, "Boilerplate code, tests, documentation and first-pass reviews", "System design, product sense and owning the outcome", "Directing coding agents and reviewing their work with a senior eye"],
-    ["Content and creative", "Split", 4, "Stock visuals, first drafts, edits, transcription and dubbing", "An original voice, taste, IP and live experiences", "Directing AI tools while building a point of view nobody can copy"],
-    ["Legal and compliance", "Reinvented", 4, "Document review, research and first drafts of contracts", "Advice, accountability and representing clients", "AI-assisted research with rigorous, line-by-line verification"],
-    ["Founders and leaders", "Amplified", 3, "Research, analysis, decks and first drafts of almost everything", "Vision, capital, hiring and the final call", "Redesigning your organisation around AI-native workflows"]
-  ];
+// kunalai.in professional edition, v3.0, 25 December 2026. Plain script, no library. Nothing typed here leaves the page.
+function start(){const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+if($('#role'))rolePick(0,()=>{const r=ROLES[+$('#role').value];$('#verdict').textContent='Assessment: '+r[1].toLowerCase()+'. AI exposure '+r[2]+' of 5.'});
 
-  const rolePick = () => {
-    const s = $("#role");
-    if (!s || s.options.length) return;
-    ROLES.forEach((r, i) => s.add(new Option(r[0], i)));
-    if (D.role !== null && s.options[D.role]) s.value = D.role;
-    const go = () => {
-      const r = ROLES[+s.value];
-      ["verdict", "absorb", "stays", "skill"].forEach((id, j) => {
-        const e = $("#" + id);
-        if (e) e.textContent = r[[1, 3, 4, 5][j]] + (j ? "." : "");
-      });
-      if ($("#verdict") && $("#absorb")) $("#verdict").textContent = "Assessment: " + r[1].toLowerCase() + ". AI exposure " + r[2] + " of 5.";
-    };
-    s.addEventListener("change", () => { D.role = +s.value; keep(); go(); });
-    go();
-  };
+const ts=$('#tool-search');if(ts){
+const rows=$$('[data-tool]'),groups=$$('[data-tool-group]'),filters=$$('[data-tool-filter]');let cat='all';
+const clean=x=>x.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const update=()=>{const q=clean(ts.value),words=q.split(' ').filter(Boolean);let count=0;rows.forEach(r=>{const group=r.closest('[data-tool-group]'),hay=clean(r.dataset.search+' '+group.querySelector('h3').textContent),hit=(cat==='all'||r.dataset.cat===cat)&&words.every(w=>hay.includes(w));r.hidden=!hit;if(hit)count++});groups.forEach(g=>{const n=[...g.querySelectorAll('[data-tool]')].filter(r=>!r.hidden).length;g.hidden=!n;g.querySelector('.group-count').textContent=n+(n===1?' resource':' resources')});filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.toolFilter===cat)));$('#tool-featured').hidden=!!q||cat!=='all';$('#tool-extras').hidden=!!q||cat!=='all';$('#tool-no-results').hidden=count>0;$('#tool-clear').hidden=!ts.value;$('#tool-count').textContent=count+(count===1?' resource':' resources');$('#tool-results-title').textContent=q?'Search results':cat==='all'?'Explore all resources':filters.find(b=>b.dataset.toolFilter===cat).textContent.trim();};
+filters.forEach(b=>b.addEventListener('click',()=>{cat=b.dataset.toolFilter;update()}));ts.addEventListener('input',update);$('#tool-clear').addEventListener('click',()=>{ts.value='';update();ts.focus()});$('#tool-reset').addEventListener('click',()=>{cat='all';ts.value='';update();ts.focus()});update();}
 
-  const marks = () => {
-    $$("[data-save]").forEach((b) => {
-      const y = D.saved.includes(b.dataset.save);
-      b.setAttribute("aria-pressed", y);
-      const s = $("span", b);
-      if (s && !b.closest("#sl")) s.textContent = y ? "Saved" : "Save";
-    });
-    $$("[data-n]").forEach((n) => { n.hidden = !D.saved.length; n.textContent = D.saved.length; });
-    $$(".nc[data-id],.nb,.discovery-card[data-id]").forEach((a) => a.classList.toggle("rd", D.read.includes(a.dataset.id)));
-  };
+const c=$('nav .ns [aria-current],nav.ns [aria-current]')||$('.ns [aria-current]');if(c)c.parentNode.scrollLeft=c.offsetLeft-c.parentNode.offsetLeft-24;
+const f=$$('[data-f]');f.forEach(b=>b.addEventListener('click',()=>{f.forEach(x=>x.setAttribute('aria-pressed',x===b));let n=0;$$('[data-t]').forEach(s=>{const y=b.dataset.f==='all'||s.dataset.t.split(' ').includes(b.dataset.f);s.hidden=!y;n+=y});$('#count').textContent=n+(n===1?' story':' stories')}));
+$$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const t=$(b.dataset.copy),k=b.textContent;try{await navigator.clipboard.writeText(t.textContent+(b.dataset.by||''));b.textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents(t);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected. Now copy it'}setTimeout(()=>b.textContent=k,2200)}));
+const h=$('#hl');if(h){const Z=['Hand it off','Team up with AI','Hold it yourself'],S=['AI does the task. A person spot-checks it.','AI drafts. A person challenges, edits and approves.','AI may inform the work. A person decides.'];
+const go=()=>{const v=$$('input:checked',h).map(x=>+x.value),t=v.reduce((a,b)=>a+b,0),d=v.length===5,z=t<4?0:t<7?1:2,n=$('#task').value.trim();$$('.mt i').forEach((e,i)=>e.classList.toggle('on',d&&i===z));$('#tot').textContent=d?'Score: '+t+' out of 10':v.length+' of 5 answered';$('#zone').textContent=d?Z[z]:'Your result';$('#say').textContent=d?(n?n+'. ':'')+S[z]:'Answer the five questions to see where the task belongs.'};
+h.addEventListener('input',go);h.addEventListener('submit',e=>e.preventDefault());$('[data-ex]').addEventListener('click',e=>{const[n,...s]=e.currentTarget.dataset.ex.split('|');$('#task').value=n;s.forEach((v,i)=>{h.elements['f'+i][+v].checked=true});go()});go()}
 
-  const readIt = (u) => { D.read = [u, ...D.read.filter((x) => x !== u)].slice(0, 60); keep(); };
+// Prompt builder: fields marked data-k fill every template marked data-tpl in the same block
+const fill=b=>{const v={};$$('[data-k]',b).forEach(f=>{let x=f.value.trim();if(f.hasAttribute('data-l'))x=x.toLowerCase();v[f.dataset.k]=x||f.dataset.d||''});$$('[data-tpl]',b).forEach(p=>p.textContent=p.dataset.tpl.replace(/\{(\w+)\}/g,(m,k)=>k in v?v[k]:'['+k+']'))};
+$$('[data-pb]').forEach(b=>{fill(b);b.addEventListener('input',()=>fill(b))});
+$$('[data-set]').forEach(b=>b.addEventListener('click',()=>{const i=$(b.dataset.set);i.value=b.textContent.replace(/\u2019/g,"'");i.dispatchEvent(new Event('input',{bubbles:true}));$$('[data-set]').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+const cur=$$('[data-cur]');if(cur.length){const go=c=>{cur.forEach(x=>x.setAttribute('aria-pressed',x.dataset.cur===c));$$('option[data-in]').forEach(o=>{o.textContent=o.dataset[c==='in'?'in':'gl'];o.value=o.textContent});$$('[data-pb]').forEach(fill)};cur.forEach(b=>b.addEventListener('click',()=>go(b.dataset.cur)));go(/Kolkata|Calcutta/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||'')?'in':'gl')}
+const ps=$('#ps');if(ps)ps.addEventListener('input',()=>{const w=ps.value.toLowerCase().split(/\s+/).filter(Boolean);let n=0;$$('#pr0 a').forEach(a=>{const y=w.length&&w.every(t=>a.dataset.s.includes(t));a.hidden=!y;n+=!!y});$('#pn').textContent=w.length?(n?n+(n===1?' prompt':' prompts'):'No prompt matches. Try a shorter word, or browse the packs below.'):''});
+const dn=$$('[data-done]');dn.forEach(b=>b.addEventListener('click',()=>{const y=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',y);b.textContent=y?'Done':'Mark as done';$('#bgc').textContent=dn.filter(x=>x.getAttribute('aria-pressed')==='true').length+' of 7 done'}));
+const el=(t,x,p)=>{const e=document.createElement(t);if(x)e.textContent=x;p&&p.append(e);return e};
+const js=$('#js');if(js){const go=()=>{const a=[...Array(9)].map((_,i)=>{const c=$('[name=q'+(i+2)+']:checked',js);return c?+c.value:null}),r=$('#jr'),n=a.filter(x=>x!==null).length+(r.value!=='x'),bx=$('#jb'),m=$('#jm');bx.textContent=m.textContent='';
+if(n<10){$('#jn').textContent=n+' of 10 answered';$('#jt').textContent='Your result';$('#jl').textContent='Answer the ten questions to see your two scores.';return}
+let t=0,rd=0;QZ.q.forEach((q,i)=>{if(q.kind==='exp')t+=a[i];if(q.kind==='expr')t+=3-a[i];if(q.kind==='ready')rd+=q.w*a[i]/3});const o=r.selectedOptions[0],l=+o.value,cl=x=>Math.round(Math.max(3,Math.min(97,x*100))),ex=cl(l?.3*((l-1)/4)+.7*t/15:t/15),re=cl(rd),T=QZ.types[ex>=50?(re>=50?'operator':'next'):(re>=50?'multiplier':'bystander')];
+$('#jn').textContent='Your AI type';$('#jt').textContent=T.name;$('#jl').textContent=T.line;[['AI exposure',ex],['AI readiness',re]].forEach(([k,v])=>{const d=el('div','',bx);d.className='mb';const p=el('p',k,d);el('b',v+' out of 100',p);const i=el('i','',d);el('s','',i).style.width=v+'%'});
+el('p','What to do next',m).className='mh4';const ol=el('ol','',m);[...T.moves,...(o.dataset.n?['Your next skill: '+o.dataset.n[0].toLowerCase()+o.dataset.n.slice(1)]:[])].forEach(x=>el('li',x,ol))};js.addEventListener('input',go);js.addEventListener('submit',e=>e.preventDefault());go()}
+const ck=$('#ck');if(ck){const Tk=QZ.tasks,go=()=>{const a=Tk.map((_,i)=>{const c=$('[name=q'+(i+1)+']:checked',ck);return c?+c.value:null}),n=a.filter(x=>x!==null).length,m=$('#cm');m.textContent='';$('#cr').hidden=n<10;
+if(n<10){$('#cn').textContent=n+' of 10 answered';$('#ct').textContent='Your team’s result';$('#cl').textContent='One point for each task where your team works the way The Human Line suggests.';return}
+let sc=0,ov=0;const miss=[];a.forEach((v,i)=>{const r=Tk[i].rec;if(v===r)sc++;else{if(v>r)ov++;miss.push({i,g:Math.abs(v-r),o:v>r})}});const B=QZ.bands.find(b=>sc>=b.min);$('#cn').textContent=sc+' out of 10';$('#ct').textContent=B.name;$('#cl').textContent=B.text;
+el('p',ov+(ov===1?' task':' tasks')+' where AI has too much of the work, '+(10-sc-ov)+' where it has too little.',m).style.marginTop='12px';el('p','What to fix first',m).className='mh4';
+const ol=el('ol','',m),fx=k=>{const t=Tk[k.i],q='“'+t.t+'”';return k.o?(t.rec===0?q+': take AI out of the decision. AI can inform; a named person decides.':q+': keep AI as the drafter, and name a person who makes the final call.'):(t.rec===2?q+': give AI the first pass, and spot-check it.':q+': let AI draft it, and keep the judgement with a person.')};
+miss.sort((x,y)=>y.g-x.g||y.o-x.o||x.i-y.i);[B.fix,...miss.slice(0,2).map(fx)].forEach(x=>el('li',x,ol));
+const tb=$('#cb');tb.textContent='';Tk.forEach((t,i)=>{const r=el('tr','',tb);el('th',t.t,r).scope='row';el('td',QZ.label[a[i]],r);el('td',(a[i]===t.rec?'Agrees. ':QZ.label[t.rec]+'. ')+t.why,r)})};ck.addEventListener('input',go);ck.addEventListener('submit',e=>e.preventDefault());go()}
+const cv=$('#wcv');if(cv){const L=['Top hit','Number of the year','Most-played skill','Featured artist','The B-side','2027 headline'],g=cv.getContext&&cv.getContext('2d'),ln=()=>$('#wl').value.split(/\r?\n/).filter(s=>s.trim()).slice(0,6).map((s,i)=>{const c=s.indexOf(':'),h=c>0&&c<28;return[h?s.slice(0,c).trim():L[i],(h?s.slice(c+1):s).trim()]});
+const wrap=(t,w)=>{const o=[];let l='';for(const x of t.split(/\s+/)){const n=l?l+' '+x:x;if(l&&g.measureText(n).width>w){o.push(l);l=x}else l=n}l&&o.push(l);return o};
+const draw=()=>{const v=ln();let bad=false;$('#wd').disabled=!$('#wc').checked||!v.some(x=>x[1]);if(!g)return;const S='"Source Serif 4",Georgia,serif',F='"Libre Franklin",Arial,sans-serif';g.fillStyle='#0F172A';g.fillRect(0,0,800,1000);g.fillStyle='#fff';g.font='600 60px '+S;g.fillText('My year at work',56,118);g.fillStyle='#F97316';g.fillRect(56,150,96,6);v.forEach(([k,t],i)=>{const y=218+i*122;g.fillStyle='#C3CCDA';g.font='600 21px '+F;g.fillText(k,56,y);g.fillStyle='#fff';let z=36,r;do{g.font='600 '+z+'px '+S;r=wrap(t,688);z-=2}while(r.length>2&&z>=24);if(r.length>2){bad=true;r=r.slice(0,2)}r.forEach((l,j)=>g.fillText(l,56,y+42+j*(z+4)))});g.fillStyle='#C3CCDA';g.font='400 21px '+F;g.fillText('Work Wrapped, by kunalai.in',56,958);$('#ws').textContent=bad?'One line is too long for the card. Shorten it.':''};
+$('#wl').addEventListener('input',()=>{$('#wc').checked=false;draw()});$('#wc').addEventListener('change',draw);draw();document.fonts&&document.fonts.ready&&document.fonts.ready.then(draw);
+$('#wd').addEventListener('click',()=>cv.toBlob(b=>{const a=el('a');a.href=URL.createObjectURL(b);a.download='My-Work-Wrapped-2026.png';a.click();$('#ws').textContent='The card is in your downloads.'}))}
+const ap=$$('[data-ap]');if(ap.length){const D=$$('.ap'),n=()=>{const k=D.filter(d=>d.dataset.v).length;$('#apn').textContent=k<3?k+' of 3 decided':'All three decided. In the finished version, the approved analysis would go on the site now. This sample sends nothing.';const y=D.filter(d=>d.dataset.v==='yes'),o=$('#apx');$('#apo').hidden=!y.length;o.textContent='';y.forEach(d=>{const s=el('section','',o);s.className='an';el('p',$('summary b',d).textContent,s).className='h';$('textarea',d).value.trim().split(/\n\s*\n/).forEach(t=>el('p',t,s).className='v');el('p','Kunal Mukherjee, editor',s).className='m sg'})};
+ap.forEach(b=>b.addEventListener('click',()=>{const d=b.closest('.ap'),y=b.dataset.ap==='yes';if(y&&!$('textarea',d).value.trim())return;d.dataset.v=b.dataset.ap;$('[data-state]',d).textContent=y?'Approved, signed by you':'Runs without analysis';d.open=false;const x=D.find(z=>!z.dataset.v);if(x)x.open=true;n();(x||$('#apn')).scrollIntoView({block:'nearest'})}));D.forEach(d=>$('textarea',d).addEventListener('input',()=>{if(d.dataset.v){delete d.dataset.v;$('[data-state]',d).textContent='Changed, waiting for you';n()}}))}
+const op=()=>{let t=null;try{t=location.hash.length>1&&document.getElementById(location.hash.slice(1))}catch(e){}if(t&&t.tagName==='DETAILS'){t.open=true;t.scrollIntoView()}};op();
+}
+start();
 
-  const row = (i, sv) => {
-    const r = el("div", "si2"), a = el("a");
-    a.href = i.u;
-    if (/^http/.test(i.u)) { a.target = "_blank"; a.rel = "noopener"; }
-    a.append(el("span", "k", i.k), el("b", "", i.t), el("span", "m", i.d));
-    r.append(a);
-    if (sv) {
-      const b = el("button", "sv");
-      b.dataset.save = i.u;
-      b.setAttribute("aria-label", "Remove from saved: " + i.t);
-      b.append(el("span", "", "Remove"));
-      r.append(b);
-    }
-    return r;
-  };
-
-  const lists = () => {
-    const l = $("#sl");
-    if (!l) return;
-    l.textContent = "";
-    D.saved.map(by).filter(Boolean).forEach((i) => l.append(row(i, 1)));
-    const se = $("#se");
-    if (se) se.hidden = !!l.children.length;
-    const h = $("#hl2"), v = D.read.map(by).filter(Boolean).slice(0, 8);
-    if (h) {
-      h.textContent = "";
-      v.forEach((i) => h.append(row(i)));
-    }
-    const hr = $("#hr");
-    if (hr) hr.hidden = !v.length;
-  };
-
-  const sortBy = () => {
-    const k = D.int;
-    const hit = (a) => k === "all" || (a.dataset.t || "").split(" ").includes(k);
-    $$("[data-int]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.int === k));
-    ["#ss", "#bs"].forEach((q) => {
-      const w = $(q);
-      if (!w) return;
-      const a = [...w.children].sort((x, y) => ((x.dataset.o == 99) - (y.dataset.o == 99)) || (hit(y) - hit(x)) || ((+x.dataset.o || 0) - (+y.dataset.o || 0)));
-      a.forEach((x) => w.append(x));
-      if (w.closest(".discovery-page")) {
-        const hits = a.filter(hit);
-        a.forEach((x) => { x.hidden = !hit(x); });
-        if (q === "#ss") {
-          a.forEach((x) => x.classList.toggle("ld", x === hits[0]));
-          const cap = $("#discovery-count");
-          if (cap) cap.textContent = hits.length + (hits.length === 1 ? " story" : " stories");
-        }
-        if (q === "#bs") {
-          const cap = $("#discovery-brief-count");
-          if (cap) cap.textContent = hits.length + (hits.length === 1 ? " brief" : " briefs");
-        }
-      }
-    });
-    const y = $("#ys");
-    if (y) {
-      [...y.children].forEach((x) => { x.hidden = !hit(x); });
-      const yh = $("#yh");
-      if (yh) yh.textContent = k === "all" ? "How today affects you" : "How today affects your " + ({ careers: "career", business: "business", money: "money", family: "family" }[k] || "work");
-    }
-    $$("[data-do]").forEach((x) => { x.hidden = x.dataset.do !== (k === "all" ? "careers" : k); });
-  };
-
-  const TRY = ["Hiring", "India", "Work", "ChatGPT", "Fraud", "Family"];
-  const find = (q) => {
-    const o = $("#qr");
-    if (!o) return;
-    const w = q.toLowerCase().replace(/'/g, "’").split(/\s+/).filter(Boolean);
-    o.textContent = "";
-    if (!w.length) {
-      o.append(el("p", "m", "Try one of these"));
-      const g = el("div", "sug");
-      TRY.forEach((t) => { const b = el("button", "", t); b.dataset.q = t; g.append(b); });
-      o.append(g);
-      return;
-    }
-    const R = IX.map((i) => {
-      const t = (i.t || "").toLowerCase(), d = (i.d || "").toLowerCase(), s = (i.s || "").toLowerCase();
-      let sc = 0;
-      for (const x of w) {
-        const h = t.includes(x) ? 5 : d.includes(x) ? 3 : s.includes(x) ? 1 : 0;
-        if (!h) return null;
-        sc += h;
-      }
-      return { i, s: sc + (i.k === "Story" ? 0.5 : 0) };
-    }).filter(Boolean).sort((a, b) => b.s - a.s);
-    o.append(el("p", "m", R.length ? R.length + (R.length === 1 ? " result" : " results") + (R.length > 20 ? ", first 20 shown" : "") : "Nothing matches “" + q + "”. Try a shorter or simpler word."));
-    R.slice(0, 20).forEach(({ i }) => {
-      const a = el("a", "qh");
-      a.href = i.u;
-      if (/^http/.test(i.u)) { a.target = "_blank"; a.rel = "noopener"; }
-      a.append(el("span", "k", i.k), el("b", "", i.t), el("span", "m", i.d));
-      o.append(a);
-    });
-  };
-
-  const open = (id, q) => {
-    const d = $("#" + id);
-    if (!d) return;
-    if (!d.open) d.showModal ? d.showModal() : d.setAttribute("open", "");
-    if (id === "find") {
-      const i = $("#q");
-      if (q != null) i.value = q;
-      find(i.value);
-      i.focus();
-    }
-  };
-  const shut = () => $$("dialog").forEach((d) => { if (d.open) d.close ? d.close() : d.removeAttribute("open"); });
-
-  $$("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
-    const t = $(b.dataset.copy);
-    if (!t) return;
-    const k = b.textContent;
-    try {
-      await navigator.clipboard.writeText(t.textContent + (b.dataset.by || ""));
-      b.textContent = "Copied";
-    } catch (e) {
-      const r = document.createRange();
-      r.selectNodeContents(t);
-      const s = getSelection();
-      s.removeAllRanges();
-      s.addRange(r);
-      b.textContent = "Selected. Now copy it";
-    }
-    setTimeout(() => { b.textContent = k; }, 2200);
-  }));
-
-  const ts = $("#tool-search");
-  if (ts) {
-    const rows = $$("[data-tool]"), groups = $$("[data-tool-group]"), filters = $$("[data-tool-filter]");
-    let cat = "all";
-    const clean = (x) => x.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-    const update = () => {
-      const q = clean(ts.value), words = q.split(" ").filter(Boolean);
-      let count = 0;
-      rows.forEach((r) => {
-        const group = r.closest("[data-tool-group]");
-        const hay = clean((r.dataset.search || "") + " " + (group ? group.querySelector("h3").textContent : ""));
-        const hit = (cat === "all" || r.dataset.cat === cat) && words.every((w) => hay.includes(w));
-        r.hidden = !hit;
-        if (hit) count++;
-      });
-      groups.forEach((g) => {
-        const n = [...g.querySelectorAll("[data-tool]")].filter((r) => !r.hidden).length;
-        g.hidden = !n;
-        const gc = g.querySelector(".group-count");
-        if (gc) gc.textContent = n + (n === 1 ? " resource" : " resources");
-      });
-      filters.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.toolFilter === cat)));
-      const featured = $("#tool-featured"), extras = $("#tool-extras"), none = $("#tool-no-results"), clear = $("#tool-clear"), countEl = $("#tool-count"), title = $("#tool-results-title");
-      if (featured) featured.hidden = !!q || cat !== "all";
-      if (extras) extras.hidden = !!q || cat !== "all";
-      if (none) none.hidden = count > 0;
-      if (clear) clear.hidden = !ts.value;
-      if (countEl) countEl.textContent = count + (count === 1 ? " resource" : " resources");
-      if (title) title.textContent = q ? "Search results" : cat === "all" ? "Explore all resources" : (filters.find((b) => b.dataset.toolFilter === cat) || {}).textContent.trim();
-    };
-    filters.forEach((b) => b.addEventListener("click", () => { cat = b.dataset.toolFilter; update(); }));
-    ts.addEventListener("input", update);
-    const clear = $("#tool-clear");
-    if (clear) clear.addEventListener("click", () => { ts.value = ""; update(); ts.focus(); });
-    const reset = $("#tool-reset");
-    if (reset) reset.addEventListener("click", () => { cat = "all"; ts.value = ""; update(); ts.focus(); });
-    update();
-  }
-
-  const q = $("#q");
-  if (q) q.addEventListener("input", (e) => find(e.target.value));
-
-  document.addEventListener("click", (e) => {
-    const t = e.target.closest("[data-open],[data-close],[data-q],[data-save],[data-int],dialog a");
-    if (e.target.tagName === "DIALOG") return shut();
-    if (!t) return;
-    if (t.dataset.open) open(t.dataset.open);
-    else if ("close" in t.dataset) shut();
-    else if (t.dataset.q) open("find", t.dataset.q);
-    else if (t.dataset.int) { D.int = t.dataset.int; keep(); sortBy(); }
-    else if (t.dataset.save) {
-      const u = t.dataset.save, y = D.saved.includes(u);
-      D.saved = y ? D.saved.filter((x) => x !== u) : [u, ...D.saved];
-      keep(); marks(); lists(); toast(y ? "Removed from saved" : "Saved on this device");
-    } else shut();
-  });
-
-  $$(".nb").forEach((b) => b.addEventListener("toggle", () => {
-    if (b.open && b.dataset.id && !D.read.includes(b.dataset.id)) { readIt(b.dataset.id); marks(); }
-  }));
-  const mb = $("#mb");
-  if (mb) mb.addEventListener("click", () => { const bs = $("#bs"); if (bs) bs.classList.add("all"); mb.hidden = true; });
-  $$("[data-nextdo]").forEach((b) => b.addEventListener("click", () => {
-    const a = $$(".dob [data-do]");
-    const i = a.findIndex((x) => !x.hidden);
-    const t = a[(i + 1) % a.length].dataset.do;
-    $$("[data-do]").forEach((x) => { x.hidden = x.dataset.do !== t; });
-  }));
-  const cl = $("#clr");
-  if (cl) cl.addEventListener("click", () => { D.read = []; D.last = null; keep(); lists(); marks(); });
-
-  const page = document.body.dataset.page || "";
-  if (/^story-/.test(page) && document.body.dataset.save) readIt(document.body.dataset.save);
-
-  rolePick();
-  marks();
-  lists();
-  sortBy();
-
-  const c = $("#cont");
-  if (c && D.last && by(D.last.u) && D.last.p > 0.08 && D.last.p < 0.85) {
-    c.hidden = false;
-    c.href = D.last.u;
-    c.append("Pick up where you left off", el("b", "", by(D.last.u).t));
-  }
+// kunalai.in v3.0: search, save, reading memory, interests. Everything is kept on this device; nothing is sent anywhere.
+(()=>{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+let D={role:null,int:'all',saved:[],read:[],last:null};try{D=Object.assign(D,JSON.parse(localStorage.getItem('kunalai')||'{}'))}catch(e){}
+const keep=()=>{try{localStorage.setItem('kunalai',JSON.stringify(D))}catch(e){}};
+const by=u=>IX.find(i=>i.u===u),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let tt;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)};
+const marks=()=>{$$('[data-save]').forEach(b=>{const y=D.saved.includes(b.dataset.save);b.setAttribute('aria-pressed',y);const s=$('span',b);if(s&&!b.closest('#sl'))s.textContent=y?'Saved':'Save'});$$('[data-n]').forEach(n=>{n.hidden=!D.saved.length;n.textContent=D.saved.length});
+$$('.nc[data-id],.nb').forEach(a=>a.classList.toggle('rd',D.read.includes(a.dataset.id)));const c=$('#cat');if(c){const t=+c.dataset.total,n=IX.filter(i=>(i.k==='Story'||i.k==='In brief')&&D.read.includes(i.u)).length;c.textContent=n?(n>=t?'All '+t+' read':n+' of '+t+' read'):t+' stories'}};
+const readIt=u=>{D.read=[u,...D.read.filter(x=>x!==u)].slice(0,60);keep()};
+const row=(i,sv)=>{const r=el('div','si2'),a=el('a');a.href=i.u;if(/^http/.test(i.u)){a.target='_blank';a.rel='noopener'}a.append(el('span','k',i.k),el('b','',i.t),el('span','m',i.d));r.append(a);if(sv){const b=el('button','sv');b.dataset.save=i.u;b.setAttribute('aria-label','Remove from saved: '+i.t);b.append(el('span','','Remove'));r.append(b)}return r};
+const lists=()=>{const l=$('#sl');if(!l)return;l.textContent='';D.saved.map(by).filter(Boolean).forEach(i=>l.append(row(i,1)));$('#se').hidden=!!l.children.length;const h=$('#hl2'),v=D.read.map(by).filter(Boolean).slice(0,8);h.textContent='';v.forEach(i=>h.append(row(i)));$('#hr').hidden=!v.length};
+// interests: matching stories move to the front, nothing is removed from the briefing
+const sortBy=()=>{const k=D.int,hit=a=>k==='all'||a.dataset.t.split(' ').includes(k);$$('[data-int]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.int===k));
+['#ss','#bs'].forEach(q=>{const w=$(q);if(!w)return;const a=[...w.children].sort((x,y)=>((x.dataset.o==99)-(y.dataset.o==99))||(hit(y)-hit(x))||(x.dataset.o-y.dataset.o));a.forEach(x=>w.append(x));if(q==='#ss'&&!w.classList.contains('al'))a.forEach((x,i)=>x.classList.toggle('ld',!i));if(w.closest('.front')&&$('.al'))a.forEach(x=>x.hidden=!hit(x));if(w.closest('.discovery-page')){const hits=a.filter(hit);a.forEach(x=>x.hidden=!hit(x));if(q==='#ss'){a.forEach(x=>x.classList.toggle('ld',x===hits[0]));const cap=$('#discovery-count');if(cap)cap.textContent=hits.length+(hits.length===1?' story':' stories')}if(q==='#bs'){const cap=$('#discovery-brief-count');if(cap)cap.textContent=hits.length+(hits.length===1?' brief':' briefs')}}});
+const y=$('#ys');if(y){const a=[...y.children];a.forEach(x=>x.hidden=!hit(x));$('#yh').textContent=k==='all'?'How today affects you':'How today affects your '+({careers:'career',business:'business',money:'money',family:'family'})[k]}
+$$('[data-do]').forEach(x=>x.hidden=x.dataset.do!==(k==='all'?'careers':k))};
+let hook=null;
+window.front=n=>{ // runs for every page shown
+marks();lists();sortBy();
+const r=$('#role');if(r){if(D.role!==null&&r.options[D.role]){r.value=D.role;r.dispatchEvent(new Event('change'))}r.addEventListener('change',()=>{D.role=+r.value;keep()})}
+const c=$('#cont');if(c&&D.last&&by(D.last.u)&&D.last.p>.08&&D.last.p<.85){c.hidden=false;c.href=D.last.u;c.append('Pick up where you left off',el('b','',by(D.last.u).t))}
+$$('.nb').forEach(b=>b.addEventListener('toggle',()=>{if(b.open&&!D.read.includes(b.dataset.id)){readIt(b.dataset.id);marks()}}));
+const m=$('#mb');if(m)m.addEventListener('click',()=>{$('#bs').classList.add('all');m.hidden=true});
+const exa=$('#expand-analysis');if(exa)exa.addEventListener('click',()=>{const ss=$('#ss'),open=ss.classList.toggle('expanded');exa.setAttribute('aria-expanded',String(open));exa.textContent=open?'Show fewer stories':'More in-depth stories';if(!open)exa.scrollIntoView({block:'nearest'})});
+$$('[data-nextdo]').forEach(b=>b.addEventListener('click',()=>{const a=$$('.dob [data-do]'),i=a.findIndex(x=>!x.hidden),t=a[(i+1)%a.length].dataset.do;$$('[data-do]').forEach(x=>x.hidden=x.dataset.do!==t)}));
+const cl=$('#clr');if(cl)cl.addEventListener('click',()=>{D.read=[];D.last=null;keep();lists();marks()});
+if(hook)removeEventListener('scroll',hook);hook=null;const u=n+'.html';
+if(/^story-/.test(n)){readIt(u);const back=D.last&&D.last.u===u?D.last.p:0,H=()=>document.documentElement.scrollHeight-innerHeight;if(back>.08&&back<.85&&!location.hash.includes('q'))setTimeout(()=>scrollTo(0,back*H()),60);let t;hook=()=>{clearTimeout(t);t=setTimeout(()=>{D.last={u,p:H()>0?scrollY/H():0};keep()},150)};addEventListener('scroll',hook,{passive:true})}};
+// search
+const TRY=['Hiring','Phone prices','Children','ChatGPT','Fraud','Interview'];
+const find=q=>{const o=$('#qr'),w=q.toLowerCase().replace(/'/g,'’').split(/\s+/).filter(Boolean);o.textContent='';if(!w.length){o.append(el('p','m','Try one of these'));const g=el('div','sug');TRY.forEach(t=>{const b=el('button','',t);b.dataset.q=t;g.append(b)});o.append(g);return}
+const R=IX.map(i=>{const t=i.t.toLowerCase(),d=i.d.toLowerCase();let s=0;for(const x of w){const h=t.includes(x)?5:d.includes(x)?3:i.s.includes(x)?1:0;if(!h)return null;s+=h}return{i,s:s+(i.k==='Story'?.5:0)}}).filter(Boolean).sort((a,b)=>b.s-a.s);
+o.append(el('p','m',R.length?R.length+(R.length===1?' result':' results')+(R.length>20?', first 20 shown':''):'Nothing matches “'+q+'”. Try a shorter or simpler word.'));R.slice(0,20).forEach(({i})=>{const a=el('a','qh');a.href=i.u;if(/^http/.test(i.u)){a.target='_blank';a.rel='noopener'}a.append(el('span','k',i.k),el('b','',i.t),el('span','m',i.d));o.append(a)})};
+const open=(id,q)=>{const d=$('#'+id);if(!d.open)d.showModal?d.showModal():d.setAttribute('open','');if(id==='find'){const i=$('#q');if(q!=null)i.value=q;find(i.value);i.focus()}};
+const shut=()=>$$('dialog').forEach(d=>{if(d.open)d.close?d.close():d.removeAttribute('open')});
+const qbox=$('#q');if(qbox)qbox.addEventListener('input',e=>find(e.target.value));
+document.addEventListener('click',e=>{const t=e.target.closest('[data-open],[data-close],[data-q],[data-save],[data-int],dialog a');if(e.target.tagName==='DIALOG')return shut();if(!t)return;
+if(t.dataset.open)open(t.dataset.open);else if('close' in t.dataset)shut();else if(t.dataset.q)open('find',t.dataset.q);else if(t.dataset.int){D.int=t.dataset.int;keep();sortBy()}
+else if(t.dataset.save){const u=t.dataset.save,y=D.saved.includes(u);D.saved=y?D.saved.filter(x=>x!==u):[u,...D.saved];keep();marks();lists();toast(y?'Removed from saved':'Saved on this device')}else shut()});
+window.front((document.body.dataset.page||location.pathname.split('/').pop()||'index').replace('.html','')||'index');
 })();

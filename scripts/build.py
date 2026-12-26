@@ -110,27 +110,73 @@ def fetch_news():
                 continue
             seen.add(key)
             items.append({"title": title, "link": link, "source": source,
-                          "when": when, "region": feed.get("region", "World")})
+                          "when": when, "region": feed.get("region", "World"),
+                          "set": feed.get("set", "world")})
           except Exception as e:  # noqa
             print(f"skipped one item from {feed['name']}: {e}", file=sys.stderr)
     items.sort(key=lambda x: x["when"], reverse=True)
+    return rank_news(items)
+
+
+SIGNAL_WORDS = {
+    "work": ("job", "jobs", "hiring", "career", "worker", "employee", "layoff", "skill", "office", "manager", "workplace"),
+    "business": ("business", "company", "startup", "market", "brand", "enterprise", "ceo", "industry", "ipo"),
+    "life": ("phone", "school", "family", "child", "privacy", "health", "price", "bank", "hospital", "student"),
+    "ai": ("ai", "artificial intelligence", "chatgpt", "openai", "model", "llm", "robot", "chip", "nvidia"),
+}
+
+
+def _tokens(title):
+    return {t for t in re.findall(r"[a-z0-9]+", (title or "").lower()) if len(t) > 2}
+
+
+def _similar(a, b):
+    ta, tb = _tokens(a), _tokens(b)
+    if not ta or not tb:
+        return 0
+    return len(ta & tb) / len(ta | tb)
+
+
+def score_item(item):
+    blob = f"{item.get('title', '')} {item.get('source', '')}".lower()
+    score = 0
+    if any(w in blob for w in SIGNAL_WORDS["ai"]):
+        score += 4
+    if any(w in blob for w in SIGNAL_WORDS["work"]):
+        score += 3
+    if any(w in blob for w in SIGNAL_WORDS["business"]):
+        score += 3
+    if any(w in blob for w in SIGNAL_WORDS["life"]):
+        score += 3
+    if item.get("region") == "India" or "india" in blob:
+        score += 3
+    if item.get("set") == "competition":
+        score += 2
+    age_h = max(0, (NOW - item["when"]).total_seconds() / 3600)
+    score += max(0, 6 - age_h / 8)
+    return score
+
+
+def rank_news(items):
+    limit, per_max = CFG.get("news_count", 24), CFG.get("news_max_per_source", 3)
+    ranked = sorted(items, key=lambda x: (score_item(x), x["when"]), reverse=True)
     picked, per = [], {}
-    limit, per_max = CFG.get("news_count", 8), CFG.get("news_max_per_source", 2)
-    # Make sure India gets at least four slots in the larger daily edition
-    india_min = min(4, limit)
+    india_min = min(6, limit)
     for want_india in (True, False):
-        for it in items:
+        for it in ranked:
             if len(picked) >= limit:
                 break
             if it in picked:
                 continue
-            if want_india and (it["region"] != "India" or sum(p["region"] == "India" for p in picked) >= india_min):
+            if any(_similar(it["title"], p["title"]) >= 0.55 for p in picked):
+                continue
+            if want_india and (it.get("region") != "India" or sum(p.get("region") == "India" for p in picked) >= india_min):
                 continue
             if per.get(it["source"], 0) >= per_max:
                 continue
             per[it["source"]] = per.get(it["source"], 0) + 1
             picked.append(it)
-    picked.sort(key=lambda x: x["when"], reverse=True)
+    picked.sort(key=lambda x: (score_item(x), x["when"]), reverse=True)
     return picked
 
 
@@ -1046,7 +1092,7 @@ def main():
         print("homepage has no daily markers; Discover is written by the v5.4 edition builder")
     if tpage:
         today_path.write_text(stamp_assets(tpage, versions), encoding="utf-8")
-    for extra in ["privacy.html", "404.html", "about/index.html", "human-line/index.html", "what-the-ai/index.html", "check/index.html", "jobs/index.html",
+    for extra in ["privacy.html", "404.html", "about/index.html", "what-the-ai/index.html",
                   "explore/index.html", "explore/perspectives/index.html", "explore/what-to-study/index.html",
                   "explore/people/index.html", "explore/reads/index.html"]:
         f = ROOT / extra
@@ -1059,6 +1105,8 @@ def main():
     write_llms_full(issues)
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from v54_build import build_v54
+    if news:
+        resolve_links(news)
     build_v54(news, picks, issues, TODAY)
     write_sitemap(issues)
     print(f"built {TODAY}: {len(news)} headlines, {len(issues)} newsletter issues, daily picks from {picks['source']}")

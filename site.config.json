@@ -6,54 +6,38 @@
   "x_handle": "mukherjee_kunal",
   "x_embed_timeline": false,
   "newsletter_rss": "",
-  "news_count": 20,
+  "news_count": 24,
   "news_max_per_source": 3,
   "news_feeds": [
-    {
-      "name": "Google News: AI in India",
-      "url": "https://news.google.com/rss/search?q=artificial+intelligence+India+when:2d&hl=en-IN&gl=IN&ceid=IN:en",
-      "region": "India"
-    },
-    {
-      "name": "Google News: AI business",
-      "url": "https://news.google.com/rss/search?q=AI+business+OR+enterprise+when:2d&hl=en-IN&gl=IN&ceid=IN:en",
-      "region": "World"
-    },
-    {
-      "name": "TechCrunch",
-      "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
-      "region": "World"
-    },
-    {
-      "name": "The Verge",
-      "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
-      "region": "World"
-    },
-    {
-      "name": "MIT Technology Review",
-      "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
-      "region": "World"
-    },
-    {
-      "name": "One Useful Thing",
-      "url": "https://www.oneusefulthing.org/feed",
-      "region": "World"
-    },
-    {
-      "name": "Google News: AI jobs and work",
-      "url": "https://news.google.com/rss/search?q=AI+jobs+OR+hiring+OR+workplace+when:2d&hl=en-IN&gl=IN&ceid=IN:en",
-      "region": "World"
-    },
-    {
-      "name": "Google News: AI daily life",
-      "url": "https://news.google.com/rss/search?q=AI+family+OR+school+OR+phone+OR+privacy+when:2d&hl=en-IN&gl=IN&ceid=IN:en",
-      "region": "World"
-    },
-    {
-      "name": "Google News: India AI business",
-      "url": "https://news.google.com/rss/search?q=AI+India+business+OR+startup+when:2d&hl=en-IN&gl=IN&ceid=IN:en",
-      "region": "India"
-    }
+    {"name": "The Rundown AI", "url": "https://www.therundown.ai/feed", "region": "World", "set": "competition"},
+    {"name": "Ben's Bites", "url": "https://www.bensbites.com/feed", "region": "World", "set": "competition"},
+    {"name": "TLDR AI", "url": "https://tldr.tech/api/rss/ai", "region": "World", "set": "competition"},
+    {"name": "The Batch", "url": "https://dlai.substack.com/feed", "region": "World", "set": "competition"},
+    {"name": "Simon Willison", "url": "https://simonwillison.net/atom/everything/", "region": "World", "set": "competition"},
+    {"name": "Stratechery", "url": "https://stratechery.com/feed/", "region": "World", "set": "competition"},
+    {"name": "One Useful Thing", "url": "https://www.oneusefulthing.org/feed", "region": "World", "set": "competition"},
+    {"name": "Import AI", "url": "https://importai.substack.com/feed", "region": "World", "set": "competition"},
+    {"name": "TechCrunch AI", "url": "https://techcrunch.com/category/artificial-intelligence/feed/", "region": "World", "set": "competition"},
+    {"name": "The Verge AI", "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", "region": "World", "set": "competition"},
+    {"name": "MIT Technology Review", "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed", "region": "World", "set": "competition"},
+    {"name": "Wired AI", "url": "https://www.wired.com/feed/tag/ai/latest/rss", "region": "World", "set": "competition"},
+    {"name": "Ars Technica", "url": "https://feeds.arstechnica.com/arstechnica/technology-lab", "region": "World", "set": "competition"},
+    {"name": "VentureBeat AI", "url": "https://venturebeat.com/category/ai/feed/", "region": "World", "set": "competition"},
+    {"name": "Financial Times AI", "url": "https://www.ft.com/artificial-intelligence?format=rss", "region": "World", "set": "competition"},
+    {"name": "Reuters Tech", "url": "https://news.google.com/rss/search?q=site:reuters.com+artificial+intelligence+when:2d&hl=en-US&gl=US&ceid=US:en", "region": "World", "set": "competition"},
+    {"name": "Economic Times Tech", "url": "https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms", "region": "India", "set": "india"},
+    {"name": "Business Standard Tech", "url": "https://www.business-standard.com/rss/technology-108.rss", "region": "India", "set": "india"},
+    {"name": "LiveMint Tech", "url": "https://www.livemint.com/rss/technology", "region": "India", "set": "india"},
+    {"name": "Inc42", "url": "https://inc42.com/feed/", "region": "India", "set": "india"},
+    {"name": "Entrackr", "url": "https://entrackr.com/rss", "region": "India", "set": "india"},
+    {"name": "YourStory", "url": "https://yourstory.com/feed", "region": "India", "set": "india"},
+    {"name": "MediaNama", "url": "https://www.medianama.com/feed/", "region": "India", "set": "india"},
+    {"name": "Rest of World", "url": "https://restofworld.org/feed/latest/", "region": "World", "set": "india"},
+    {"name": "Google News: AI in India", "url": "https://news.google.com/rss/search?q=artificial+intelligence+India+when:2d&hl=en-IN&gl=IN&ceid=IN:en", "region": "India", "set": "india"},
+    {"name": "Google News: AI business", "url": "https://news.google.com/rss/search?q=AI+business+OR+enterprise+when:2d&hl=en-IN&gl=IN&ceid=IN:en", "region": "World", "set": "world"},
+    {"name": "Google News: AI jobs and work", "url": "https://news.google.com/rss/search?q=AI+jobs+OR+hiring+OR+workplace+when:2d&hl=en-IN&gl=IN&ceid=IN:en", "region": "World", "set": "world"},
+    {"name": "Google News: AI daily life", "url": "https://news.google.com/rss/search?q=AI+family+OR+school+OR+phone+OR+privacy+when:2d&hl=en-IN&gl=IN&ceid=IN:en", "region": "World", "set": "world"},
+    {"name": "Google News: India AI business", "url": "https://news.google.com/rss/search?q=AI+India+business+OR+startup+when:2d&hl=en-IN&gl=IN&ceid=IN:en", "region": "India", "set": "india"}
   ],
   "ai_daily": true,
   "ai_models": [
