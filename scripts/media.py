@@ -148,7 +148,7 @@ TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 
 
 
 def draw_steps(st):
-    return f'<span class="v-st"><b>{E(st["title"])}</b>' + "".join(f"<span>{TICK}{E(x)}</span>" for x in st["items"][:6]) + "</span>"
+    return f'<span class="v-st"><b>{E(st["title"])}</b>' + "".join(f"<span>{TICK}<em>{E(x)}</em></span>" for x in st["items"][:6]) + "</span>"
 
 
 ICONS = {

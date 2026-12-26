@@ -189,7 +189,7 @@ def watch_band(e):
     def one(n, m, it):
         by = f'{E(m["credit"])}, on YouTube'
         return (f'<li>{media.player(m)}<div><h3>{E(m.get("title") or m["alt"])}</h3><p class="x-m">{by}</p>'
-                f'<a class="x-with" href="{E(it["url"])}">{"Brief" if it["label"] == "Brief" else "Story"}: {E(it["headline"])}</a></div></li>')
+                f'<a class="x-with" href="{E(it["url"])}"><span>{"Brief" if it["label"] == "Brief" else "Story"}: {E(it["headline"])}</span></a></div></li>')
     return f"""<section class="w x-watch" aria-labelledby="wa-h"><div class="x-hd"><div><h2 id="wa-h">Watch the source</h2><p class="x-m">Official videos that go with today\u2019s news. Nothing plays until you press play.</p></div></div>
 <ul class="x-wl">{"".join(one(n, m, it) for n, (m, it) in enumerate(rows))}</ul></section>"""
 
