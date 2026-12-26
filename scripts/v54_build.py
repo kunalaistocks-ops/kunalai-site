@@ -392,12 +392,12 @@ def shell(title, desc, canonical, body, page, date_label, extra_head=""):
 <p class="m">Every news story links to its source. Edited in Mumbai by Kunal Mukherjee.</p>
 <p class="m">What the AI!? by Kunal Mukherjee. The Human Line by Kunal Mukherjee. Draw the line.</p>
 </div></footer>
-<div class="bar5">
+<div class="bar5" role="navigation" aria-label="Mobile">
 <a href="/" data-bar="index"{bar_today}><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3.5 5h17v14.5h-17zM3.5 9.5h17M12 13h5M12 16h5M7 13h2v3H7z"/></svg><span>Today</span></a>
 <a href="/for-you.html" data-bar="for-you"{bar_you}><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c.8-4 4-6 8-6s7.2 2 8 6"/></svg><span>For you</span></a>
 <a href="/tools.html" data-bar="tools"{bar_tools}><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg><span>Free tools</span></a>
 <a href="/saved.html" data-bar="saved"{bar_saved}><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4.6-6 4.6z"/></svg><span>Saved</span><em data-n hidden></em></a>
-<button data-open="menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+<button data-open="menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
 </div>
 <dialog id="find" aria-label="Search"><div class="dh"><label for="q" class="vh">Search stories, tools, prompts and guides</label><input id="q" type="search" placeholder="Search stories, tools and prompts" autocomplete="off" enterkeyhint="search"><button class="ib" data-close aria-label="Close search"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div id="qr" aria-live="polite"></div></dialog>
 <dialog id="menu" aria-label="Menu"><div class="dh"><b>Menu</b><button class="ib" data-close aria-label="Close menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div class="ml2">{menu}</div></dialog>
