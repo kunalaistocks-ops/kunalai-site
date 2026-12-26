@@ -15,6 +15,7 @@ from pathlib import Path
 
 import blueprint_pages as bp
 import editorial as ed
+import media
 import edition as edn
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -574,17 +575,17 @@ def write_index(edition, issues):
     """The search index: this edition, the last 60 days of stories, predictions, then the standing pages."""
     ix, seen = [], set()
 
-    def add(url, title, kind, line, more=""):
+    def add(url, title, kind, line, more="", pic=None):
         if url not in seen:
             seen.add(url)
-            ix.append({"u": url, "t": title, "k": kind, "d": line, "s": " ".join([title, line, more]).lower()})
+            ix.append({"u": url, "t": title, "k": kind, "d": line, "s": " ".join([title, line, more]).lower(), **(pic or {})})
 
     for n, e in enumerate([edition] + edn.past(60)):
         for s in ([e["daily_one"]] if e.get("daily_one") else []) + (e.get("stories") or []):
             pubs = " ".join(x["publisher"] for x in s["source_list"])
-            add(s["url"], s["headline"], s["label"] if n == 0 else "Earlier story", s.get("deck") or "", f"{s.get('what_it_changes') or ''} {pubs}")
+            add(s["url"], s["headline"], s["label"] if n == 0 else "Earlier story", s.get("deck") or "", f"{s.get('what_it_changes') or ''} {pubs}", media.small(s))
         for b in e.get("briefs") or []:
-            add(b["url"], b["headline"], "In brief" if n == 0 else "Earlier brief", b["section"], b["summary"])
+            add(b["url"], b["headline"], "In brief" if n == 0 else "Earlier brief", b["section"], b["summary"], media.small(b))
     for t in edition.get("tracker") or []:
         o = t["original"]
         add(f"/next-24-months.html#{t['tracker_id']}", f"{o['speaker']}: {o.get('short') or o['exact_words']}", "Said vs Happened", f"{t['status']}. Judged by {ed.day(t['deadline'])}")

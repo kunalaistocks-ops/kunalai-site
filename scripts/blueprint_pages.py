@@ -115,7 +115,7 @@ def story_card(s, level="h3", sizes="(min-width:1000px) 370px, (min-width:660px)
 def brief_card(b):
     clips = "".join(media.video_figure(m) for m in b.get("media") or [] if m["type"] == "embed")
     return f"""<details class="nb x-br" id="{E(b["id"])}" data-t="{tags(b)}" data-id="{E(b["url"])}" data-o="{b["order"]}">
-<summary>{media.card(b, "112px")}<span class="x-bh"><span class="x-lab">{chip("Brief")}<span>{E(b["section"])}</span><span>{ed.sources_label(b["source_list"])}</span></span>
+<summary>{media.card(b, "112px", square=True)}<span class="x-bh"><span class="x-lab">{chip("Brief")}<span>{E(b["section"])}</span><span>{ed.sources_label(b["source_list"])}</span></span>
 <b>{E(b["headline"])}</b></span>{icon("down")}</summary>
 <div class="x-bb"><p>{E(b["summary"])}</p><p class="x-ch"><b>What it changes.</b> {E(b["what_it_changes"])}</p>{clips}<ul class="x-sl">{src_items(b["source_list"])}</ul>
 {f'<p class="x-m"><b>Corrected.</b></p><ul class="x-fix">{fixes(b)}</ul>' if b.get("fixes") else ""}<p class="x-how">{E(b["how_made"])}</p>{save_btn(b["url"], b["headline"], "Brief", b["section"])}</div></details>"""
@@ -148,8 +148,9 @@ def tracker_card(entries, pick=None, heading="Said vs Happened", clip=None, toda
         n = sum(x["deadline"] == soon for x in entries if x["status"] not in ed.CLOSED)
         more += f" {'One closes' if n == 1 else str(n) + ' close'} on {ed.day(soon)}."
     return f"""<section class="x-svh" aria-labelledby="svh-h"><div class="x-hd"><h2 id="svh-h">{E(heading)}</h2>{pill(e["status"])}</div>
-{f'<div class="x-sv2">' if clip else ""}<div><p class="x-claim">{claim_words(o)}</p><p class="x-m">{first_name_line(o)}. Deadline {ed.day(e["deadline"])}.</p>{bar(e, today_) if today_ else ""}</div>
+{f'<div class="x-sv2">' if clip else ""}<div><p class="x-claim">{claim_words(o)}</p><p class="x-m">{first_name_line(o)}. Deadline {ed.day(e["deadline"])}.</p></div>
 {f'<figure>{media.loop(clip)}<figcaption class="x-m">{E(clip.get("caption") or "")}</figcaption></figure></div>' if clip else ""}
+{bar(e, today_) if today_ else ""}
 <a class="x-go" href="/next-24-months.html"><span>{more} See the scoreboard</span>{icon("next")}</a></section>"""
 
 
@@ -291,7 +292,7 @@ def story(s, e, preview=False):
     fix = fixes(s)
     src = "".join(f'<li id="source-{i}"><a href="{U(x["url"])}" target="_blank" rel="noopener">{E(x["publisher"])}</a><span>{E(x.get("title") or "")}. {ed.day(x.get("date")) or "Undated page"}.</span></li>' for i, x in enumerate(s["source_list"], 1))
     pool = ([e["daily_one"]] if e.get("daily_one") else []) + e["stories"]
-    more = "".join(f'<li>{media.card(x, "112px")}<div><span class="x-m">{E(x["section"])}</span><a href="{E(x["url"])}">{E(x["headline"])}</a></div></li>' for x in pool if x["slug"] != s["slug"])
+    more = "".join(f'<li>{media.card(x, "112px", square=True)}<div><span class="x-m">{E(x["section"])}</span><a href="{E(x["url"])}">{E(x["headline"])}</a></div></li>' for x in pool if x["slug"] != s["slug"])
     line_tool = '<a class="x-go" href="/check.html"><span>Which tasks should your team hand to AI? Try The Human Line Check</span>' + icon("next") + "</a>" if s["section"] in ("Work", "Business") else ""
     return f"""<div class="w"><article class="x-art"><header class="pg">
 <p class="x-lab">{chip(s["label"])}<a href="/today.html">{E(s["section"])}</a></p>

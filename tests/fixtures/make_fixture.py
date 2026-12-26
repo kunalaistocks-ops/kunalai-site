@@ -92,7 +92,7 @@ six[5]["media"] = [photo("infosys-pyramid", "Aerial_view_of_the_Glass_Pyramid_at
 HB = ["Small fraud victims can claim up to Rs 25,000 from sample banks from next month, once in a lifetime", "A messaging app alert comes from new sample rules and is not proof of a hack", "Example startups raise $184.7 million this week, down 27%, and shopping takes most of it",
       "Sample banks can stop alerts for payments up to Rs 500 from next month", "A sample body proposes limits on AI companions for ages 13 to 15; comments open for a month", "49% of frontline staff say AI added to their workload, a sample survey finds",
       "AI is now about 10% of revenue at two example companies, says one invented analyst", "Sample payment fraud reaches 19.45 lakh cases in eight months, above last year", "Recruiters seek chip and AI talent; one example campus logs 817 offers on day one",
-      "AI rollouts are the top risk for sample firms, say 46% of executives", "Example Labs to resume using a test model under tighter limits after a sample review", "An invented note taker falters on non-English speech, a sample review finds"]
+      "AI rollouts are the top risk for sample firms, say 46% of executives", "Example Labs to resume using a test model under tighter limits after a sample review", "A Rs 19,990 invented note taker falters on non-English speech, a sample review finds"]
 for b, h in zip(briefs, HB):
     b["headline"] = h
 briefs[1]["media"] = [photo("whatsapp", "Whatsapp_texting.jpg", "Helar Lukats", "CC BY-SA 4.0", "Two hands typing on a phone")]

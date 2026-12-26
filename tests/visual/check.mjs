@@ -135,6 +135,18 @@ for (const w of [360, 393]) {
   await calm.waitForTimeout(600);
   ok('Reduced motion: the clip stays still', await calm.$eval('.x-loop video', v => v.paused));
 }
+{ // Search shows pictures, the header has one button on phones, and the prediction dates share one row
+  const p = await (await b.newContext({ viewport: { width: 360, height: 664 } })).newPage();
+  await p.goto(base + '/');
+  ok('360: only Subscribe is in the header', !(await p.isVisible('.mh .free-tools-cta')) && await p.isVisible('.mh .sb'));
+  const y = await p.$$eval('.x-svh .x-time dl>div', x => x.map(e => Math.round(e.getBoundingClientRect().top)));
+  ok('360: the prediction dates share one row', y.length > 1 && new Set(y).size === 1);
+  await p.click('[data-open=find]');
+  await p.fill('#q', 'sample');
+  ok('Every search result has a picture', await p.$$eval('.qh', x => x.length > 5 && x.every(e => e.querySelector('.pv .v img,.pv .v svg,.pv .v .v-num,.pv .v .v-ch'))));
+  await p.waitForTimeout(700);
+  await p.screenshot({ path: 'visual-out/search-p360.jpg', type: 'jpeg', quality: 72 });
+}
 const nojs = await (await b.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 664 } })).newPage();
 await nojs.goto(base + '/');
 ok('News is readable without JavaScript', (await nojs.innerText('#ss')).includes('Placeholder Data'));

@@ -127,7 +127,7 @@ doc = f"""<!DOCTYPE html>
 <style>{css}
 {day}</style>{head_js}</head>
 <body data-page="index">{links(shell_top)}{main_tag}</main>{links(shell_end)}{tpl}
-<script>window.IX={json.dumps(ix, ensure_ascii=False).replace("</", "<" + chr(92) + "/")};window.ONEFILE=1;const MEDIA={json.dumps(list(MEDIA.values()))};</script>
+<script>window.IX={json.dumps([{**{k: v for k, v in x.items() if k != "i"}, **({"m": keep(x["i"])} if x.get("i") else {})} for x in ix], ensure_ascii=False).replace("</", "<" + chr(92) + "/")};window.ONEFILE=1;const MEDIA={json.dumps(list(MEDIA.values()))};</script>
 <script>{v54}</script><script>{js("daily.js")}</script><script>{router}</script></body></html>"""
 OUT.write_text(doc, encoding="utf-8")
 print(OUT.name, round(len(doc.encode()) / 1024), "KB", len(pages), "pages")

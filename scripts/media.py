@@ -192,9 +192,11 @@ def lead_of(item):
     return next((m for m in item.get("media") or [] if m.get("files") or m["type"] in DRAWN or m["type"] == "embed"), None)
 
 
-def card(item, sizes, eager=False):
+def card(item, sizes, eager=False, square=False):
     """The picture on a card. It is decoration beside the headline link, so screen readers skip it."""
     m = lead_of(item)
+    if square and m and m["type"] == "embed" and number_in(item):
+        m = None  # a square cuts through the words on a video's cover, so a small tile shows the number
     if m and m["type"] not in DRAWN and (m.get("files") or m["type"] == "embed"):
         pic = img(m, sizes, eager, "") if m.get("files") else cover(yt_id(m["url"]))
         return f'<span class="v v-photo">{"" if m.get("files") else draw_icon(item)}{pic}{PLAY if m["type"] in ("embed", "video") else ""}</span>'
@@ -321,8 +323,33 @@ def shorts(limit=8):
     return [r for r in rows if re.fullmatch(r"[\w-]{11}", str(r.get("id")))][:limit]
 
 
+def short_cover(vid):
+    """The upright cover at full size, cut to 540 pixels. YouTube's everyday covers are 200 pixels wide for an upright video, too soft for a phone."""
+    p = ROOT / OUT / "shorts" / f"{vid}.webp"
+    if not p.exists() and not os.environ.get("KUNALAI_PREVIEW"):
+        try:
+            from PIL import Image
+            im = Image.open(io.BytesIO(fetch(f"https://i.ytimg.com/vi/{vid}/oar2.jpg"))).convert("RGB")
+            p.parent.mkdir(parents=True, exist_ok=True)
+            im.resize((540, round(im.height * 540 / im.width)), Image.LANCZOS).save(p, "WEBP", quality=74, method=6)
+        except Exception as err:
+            print(f"::warning::short cover not made for {vid}: {type(err).__name__}")
+    return f"/{OUT}/shorts/{vid}.webp" if p.exists() else ""
+
+
 def short_tile(r):
-    p = f"/{OUT}/shorts/{r['id']}.webp"
-    src = p if (ROOT / p.lstrip("/")).exists() else f"https://i.ytimg.com/vi/{r['id']}/hqdefault.jpg"
+    p = short_cover(r["id"])
+    # Without our own copy, the middle of the large wide cover is twice as sharp as the standard one.
+    pic = (f'<img src="{p}" width="540" height="960" alt="" loading="lazy" decoding="async">' if p else
+           f'<img src="https://i.ytimg.com/vi/{r["id"]}/hq720.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">')
     return (f'<li><a class="x-sh x-play" href="https://www.youtube.com/shorts/{r["id"]}" target="_blank" rel="noopener" data-yt="{r["id"]}" data-title="{E(r["title"])}">'
-            f'<span class="v"><img src="{src}" width="270" height="480" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">{PLAY}</span><b>{E(r["title"])}</b></a></li>')
+            f'<span class="v">{pic}{PLAY}</span><b>{E(r["title"])}</b></a></li>')
+
+
+def small(item):
+    """What a search result shows beside its words: a photo's address, or a small drawing."""
+    m = lead_of(item)
+    if m and m["type"] == "image" and m.get("files"):
+        return {"i": m["files"][0][2], "f": m.get("focus") or ""}
+    kind, art = drawn(item, m["type"] if m and m["type"] in DRAWN else None)
+    return {"a": f'<span class="v v-draw v-{kind} t{1 if kind in ("number", "icon") else 0}">{art}</span>'}

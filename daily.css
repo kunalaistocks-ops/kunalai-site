@@ -339,7 +339,7 @@ span.v-ch{padding:0 7cqw;display:grid;gap:5cqw}
 .v-st span{display:flex;gap:.55em;align-items:flex-start}
 .v-st svg{flex:none;width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .v-play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--forest);color:#fff;border:2px solid #fff;display:grid;place-items:center;box-shadow:0 1px 10px rgba(0,0,0,.3);transition:transform .16s cubic-bezier(.2,.8,.2,1)}
-.v-play svg{width:30px;height:30px;fill:currentColor;margin-left:2px}
+.v-play svg{width:30px;height:30px;fill:currentColor;stroke:none;margin-left:2px}
 .v-photo::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(23,26,24,.12);pointer-events:none}
 .v-play,.x-br summary .v-play,.x-wl li:not(:first-child) .v-play{left:8px;top:auto;bottom:8px;margin:0;width:32px;height:32px}.v-play svg,.x-br summary .v-play svg,.x-wl li:not(:first-child) .v-play svg{width:18px;height:18px}
 .x-sh .v-play{width:38px;height:38px}.x-sh .v-play svg{width:21px;height:21px}
@@ -415,12 +415,11 @@ span.v-ch{padding:0 7cqw;display:grid;gap:5cqw}
 .x-sv2{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:16px}
 .x-sv2 .x-claim{font-size:18.5px}
 .x-sv2 figcaption{margin-top:6px}
-.x-svh .x-time dl{flex-wrap:wrap}.x-sv2 .x-time div:nth-child(2){display:none}
-@media(max-width:659px){.x-sv2 .x-time div{text-align:left}}
+.x-svh .x-time{margin:16px 0 8px}
 .x-loop{position:relative;border-radius:10px;overflow:hidden;background:#fff;aspect-ratio:9/13}
 .x-loop video{display:block;width:100%;height:100%;object-fit:cover}
-.x-pp{position:absolute;right:0;bottom:0;width:48px;height:48px;border:0;background:none;padding:8px;cursor:pointer}
-.x-pp svg{width:32px;height:32px;padding:5px;border-radius:50%;background:var(--ink);fill:#fff;display:block}
+.x-pp{-webkit-appearance:none;appearance:none;color:#fff;position:absolute;right:0;bottom:0;width:48px;height:48px;border:0;background:none;padding:8px;cursor:pointer}
+.x-pp svg{width:32px;height:32px;padding:5px;border-radius:50%;background:var(--ink);fill:#fff;stroke:none;display:block}
 .x-pp .pa,.x-loop.on .x-pp .pl{display:none}.x-loop.on .x-pp .pa{display:block}
 .x-news{margin-top:22px}
 /* Official videos */
@@ -509,3 +508,15 @@ a.x-play.v{border-radius:10px}
 .x-br summary .x-lab{gap:4px 9px}
 @media(min-width:1000px){.x-prom p{display:none}.x-fr{align-items:center}.x-fr .x-fil{padding-left:0;margin-left:-3px;padding-left:3px}.x-fr>.x-m{margin-top:-12px}.x-side{align-self:start;position:sticky;top:84px}.x-drawn .v{padding:38px 0}}
 @media(max-width:659px){.x-sv2{grid-template-columns:minmax(0,1fr) 116px;gap:14px}}
+
+/* Second phone check, 26 December 2026 */
+.mh .free-tools-cta{border-radius:99px;border-color:var(--ink);background:#fff;color:var(--ink)}
+.mh .free-tools-cta:hover,.mh .free-tools-cta[aria-current]{background:var(--forest);border-color:var(--forest);color:#fff}
+@media(max-width:759px){.mh .free-tools-cta{display:none}.mh .sb{display:inline-flex;padding-left:16px;padding-right:16px}}
+.qh{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;padding:13px 0}
+.si2 a{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;flex:1;min-width:0}
+.pv .v{aspect-ratio:1}.pv .v b{margin:0;font-family:var(--sa);line-height:1;color:inherit}
+.pv .v-num{padding:0 5px}.pv .v-num b{font-size:31cqw}.pv .v-m b{font-size:24cqw}.pv .v-s b{font-size:21cqw}
+.pv .v-draw svg:not(.v-ic){stroke-width:3.4}
+.qt{display:block;min-width:0}.qt b{font:700 17.5px/1.28 var(--sa)!important;letter-spacing:-.015em}
+#q::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;width:34px;height:34px;margin-left:6px;cursor:pointer;background:var(--ink);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath fill-rule='evenodd' d='M17 6a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm-4.600 5.200 4.600 4.600 4.600-4.600 1.200 1.200-4.600 4.600 4.600 4.600-1.200 1.200-4.600-4.600-4.600 4.600-1.200-1.200 4.600-4.600-4.600-4.600z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath fill-rule='evenodd' d='M17 6a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm-4.600 5.200 4.600 4.600 4.600-4.600 1.200 1.200-4.600 4.600 4.600 4.600-1.200 1.200-4.600-4.600-4.600 4.600-1.200-1.200 4.600-4.600-4.600-4.600z'/%3E%3C/svg%3E") center/contain no-repeat}

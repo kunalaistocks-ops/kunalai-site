@@ -50,6 +50,11 @@ class Preview(unittest.TestCase):
     def tearDownClass(cls):
         shutil.rmtree(cls.site.parent)
 
+    def test_small_video_tiles_show_the_number_not_cut_words(self):
+        tile = self.read("index.html").split("A Rs\u00a019,990")[0].rsplit("<details", 1)[1]
+        self.assertIn("19,990", tile)
+        self.assertNotIn("ytimg", tile)
+
     def test_photos_take_the_places_beside_the_lead(self):
         cards = self.read("index.html").split('class="x-st"')[1:]
         self.assertTrue(all("<img" in c.split("</a>")[0] for c in cards[:2]))

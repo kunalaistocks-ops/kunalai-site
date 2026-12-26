@@ -62,7 +62,7 @@ jobs:
           node -e 'const fs=require("fs");for(const n of ["home","story","tracker"]){const r=JSON.parse(fs.readFileSync("visual-out/lh-"+n+".json"));const c=r.categories,a=r.audits;console.log(n,Object.entries(c).map(([k,v])=>k+" "+Math.round(v.score*100)).join(", "),"| LCP",a["largest-contentful-paint"].displayValue,"CLS",a["cumulative-layout-shift"].displayValue,"weight",Math.round(a["total-byte-weight"].numericValue/1024)+" KB")}' | tee visual-out/speed.txt
       - name: Pictures of the sample site, as text for reviewers without artifact access
         run: |
-          for f in home-p390 home-d1366 home-t768 story-p390 story-d1366 steps-d1366 today-d1366 today-p390 onefile-p390; do
+          for f in home-p390 home-d1366 home-t768 story-p390 story-d1366 steps-d1366 today-d1366 today-p390 onefile-p390 search-p360 home-p360; do
             [ -f visual-out/$f.jpg ] && echo "PIC $f" && base64 -w 4000 visual-out/$f.jpg && echo "END $f"
           done || true
       - uses: actions/upload-artifact@v4
