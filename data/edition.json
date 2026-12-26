@@ -3,93 +3,164 @@
  "date_label": "Saturday, 26 December 2026",
  "stories": [
   {
-   "slug": "new-ai-rules-may-put-indian-model-adapters-on-the-hook",
-   "url": "/stories/new-ai-rules-may-put-indian-model-adapters-on-the-hook.html",
-   "title": "New AI rules may put Indian model adapters on the hook",
-   "short_title": "New AI rules may put Indian model adapters on the hook",
-   "dek": "Magzter · India",
-   "category": "Business",
+   "slug": "mahindra-ai-will-transform-how-it-companies-operate",
+   "url": "/stories/mahindra-ai-will-transform-how-it-companies-operate.html",
+   "title": "Mahindra: AI will transform how IT companies operate",
+   "short_title": "AI reshapes IT business models",
+   "dek": "Mahindra sees artificial intelligence fundamentally changing business practices across the IT sector.",
+   "category": "business",
    "tags": [
     "business"
    ],
    "minutes": 2,
-   "source": "Magzter",
-   "link": "https://www.magzter.com/stories/newspaper/Financial-Express-Mumbai/NEW-AI-RULES-MAY-PUT-INDIAN-MODEL-ADAPTERS-ON-THE-HOOK",
+   "source": "The Times of India",
+   "link": "https://timesofindia.indiatimes.com/business/india-business/ai-will-change-the-way-it-companies-do-business-mahindra/articleshow/137052050.cms",
    "region": "India",
-   "when": "2026-12-26T07:13:16+05:30",
+   "when": "2026-12-26T08:03:00+05:30",
    "image": "/assets/discovery/img-01.jpg",
    "happened": [
-    "Magzter published this report: New AI rules may put Indian model adapters on the hook. This page restates the headline only. Open the original story for the full account."
+    "Mahindra has stated that AI will change the way IT companies do business. The company sees AI as a transformative force for the sector."
    ],
    "matters": [
-    "The original report is the source of record. This briefing points you to it and names why a reader in India might care."
+    "IT companies need to prepare for shifts in how they deliver services and operate. Understanding AI's impact helps businesses stay competitive."
    ],
    "affects": [
-    "If this touches your work, money or household, read the source before you act on a forwarded summary."
+    "IT workers, IT company leaders, and businesses that depend on IT services will all feel the effects of this shift."
    ],
    "todo": [
-    "Open the original report and note the date, the publisher and the claim.",
-    "Write one sentence on what would change for you if the report is right.",
-    "Share the source link, not a screenshot without context."
+    "If you work in IT, start learning how AI tools are being used in your field.",
+    "IT company leaders should evaluate which business processes AI could improve.",
+    "Clients of IT services should ask their providers about AI integration plans."
    ],
-   "give_ai": "Summarise only what this source page says, and list any claim you cannot verify from the page.",
-   "keep": "Decide whether the claim is solid enough to act on.",
-   "why": "Magzter · India",
+   "give_ai": "AI is becoming central to how IT firms will work, not just a tool they sell.",
+   "keep": "Mahindra's view signals that AI changes are already underway in India's IT sector.",
+   "why": "Understanding these shifts helps IT professionals and companies prepare for career and business changes ahead.",
    "order": 0
   },
   {
-   "slug": "eqt-backed-ai-firm-straive-files-323m-india-ipo",
-   "url": "/stories/eqt-backed-ai-firm-straive-files-323m-india-ipo.html",
-   "title": "EQT-backed AI firm Straive files $323m India IPO",
-   "short_title": "EQT-backed AI firm Straive files $323m India IPO",
-   "dek": "Tech in Asia · India",
-   "category": "Business",
+   "slug": "17-year-old-from-jharkhand-runs-startup-earning-rs-70-000-mo",
+   "url": "/stories/17-year-old-from-jharkhand-runs-startup-earning-rs-70-000-mo.html",
+   "title": "17-year-old from Jharkhand runs startup earning Rs 70,000 monthly",
+   "short_title": "Teen entrepreneur codes and cooks",
+   "dek": "A Jharkhand teenager juggles cooking, coding and running a tech startup that generates monthly revenue.",
+   "category": "careers",
    "tags": [
-    "business"
+    "careers"
    ],
    "minutes": 2,
-   "source": "Tech in Asia",
-   "link": "https://www.techinasia.com/news/eqtbacked-ai-firm-straive-files-323m-india-ipo",
+   "source": "The Times of India",
+   "link": "https://timesofindia.indiatimes.com/toi-blogs/nation-notes/indias-borders-need-intelligence-not-just-surveillance/articleshow/137051927.cms",
    "region": "India",
-   "when": "2026-12-26T05:23:00+05:30",
+   "when": "2026-12-26T07:58:00+05:30",
    "image": "/assets/discovery/img-02.jpg",
    "happened": [
-    "Tech in Asia published this report: EQT-backed AI firm Straive files $323m India IPO. This page restates the headline only. Open the original story for the full account."
+    "A 17-year-old from Jharkhand is running a tech startup while also cooking and coding. The startup earns Rs 70,000 per month."
    ],
    "matters": [
-    "The original report is the source of record. This briefing points you to it and names why a reader in India might care."
+    "Young people in India are starting businesses earlier and combining multiple skills. This shows how digital tools enable early entrepreneurship."
    ],
    "affects": [
-    "If this touches your work, money or household, read the source before you act on a forwarded summary."
+    "Young people considering entrepreneurship, students interested in tech careers, and those wondering if age matters for starting a business."
    ],
    "todo": [
-    "Open the original report and note the date, the publisher and the claim.",
-    "Write one sentence on what would change for you if the report is right.",
-    "Share the source link, not a screenshot without context."
+    "If you are under 18 and interested in tech, explore coding through free online platforms.",
+    "Learn how to identify problems in your community that a startup could solve.",
+    "Research how other young entrepreneurs have balanced education with running a business."
    ],
-   "give_ai": "Summarise only what this source page says, and list any claim you cannot verify from the page.",
-   "keep": "Decide whether the claim is solid enough to act on.",
-   "why": "Tech in Asia · India",
+   "give_ai": "A teenager is already using tech skills to create income, showing AI and coding open early opportunities.",
+   "keep": "Age is not a barrier to starting a business in India's tech ecosystem.",
+   "why": "This story shows that young Indians can build meaningful businesses with coding skills and entrepreneurial drive.",
    "order": 1
   },
   {
-   "slug": "ai-to-change-it-services-business-models-create-bigger-oppor",
-   "url": "/stories/ai-to-change-it-services-business-models-create-bigger-oppor.html",
-   "title": "AI to change IT services’ business models, create bigger opportunities for India | The Business Guardian - newspaper",
-   "short_title": "AI to change IT services’ business models, create bigger opportunities for India | The Business Guardian - newspaper",
-   "dek": "Magzter · India",
-   "category": "Business",
+   "slug": "ai-toys-raise-privacy-and-safety-concerns-for-children",
+   "url": "/stories/ai-toys-raise-privacy-and-safety-concerns-for-children.html",
+   "title": "AI toys raise privacy and safety concerns for children",
+   "short_title": "AI toys pose privacy risks",
+   "dek": "New AI-powered toys are raising questions about how they collect and use children's data and personal information.",
+   "category": "family",
+   "tags": [
+    "family"
+   ],
+   "minutes": 2,
+   "source": "India Today",
+   "link": "https://www.indiatoday.in/amp/education-today/featurephilia/story/jharkhand-class-11-boy-builds-tech-startup-with-ai-while-managing-household-with-ias-dream-3068184-2026-12-26",
+   "region": "India",
+   "when": "2026-12-26T07:30:00+05:30",
+   "image": "/assets/discovery/img-03.jpg",
+   "happened": [
+    "AI toys are being marketed to children, but privacy and safety concerns have been raised about these products."
+   ],
+   "matters": [
+    "Parents need to understand what data AI toys collect from children. Privacy protection for young users is an emerging concern as AI becomes more common in household products."
+   ],
+   "affects": [
+    "Parents buying toys for children, children using AI-powered toys, and families concerned about data privacy in their homes."
+   ],
+   "todo": [
+    "Before buying an AI toy, check the manufacturer's privacy policy and what data it collects.",
+    "Ask the seller or manufacturer how your child's data will be stored and protected.",
+    "Research reviews and safety reports on AI toys before making a purchase decision."
+   ],
+   "give_ai": "AI toys offer new play experiences but require careful attention to privacy and safety safeguards.",
+   "keep": "Parents should be cautious about AI toys and understand their data practices before buying.",
+   "why": "Children's safety and privacy should be a top concern when new technologies enter homes and schools.",
+   "order": 2
+  },
+  {
+   "slug": "ai-surveillance-network-raises-privacy-concerns-for-us-synag",
+   "url": "/stories/ai-surveillance-network-raises-privacy-concerns-for-us-synag.html",
+   "title": "AI surveillance network raises privacy concerns for US synagogues",
+   "short_title": "Synagogues grapple with AI surveillance",
+   "dek": "Hundreds of US synagogues have adopted AI surveillance, sparking privacy and civil liberties questions.",
+   "category": "business",
    "tags": [
     "business"
    ],
    "minutes": 2,
-   "source": "Magzter",
-   "link": "https://www.magzter.com/stories/newspaper/The-Business-Guardian/AI-TO-CHANGE-IT-SERVICES-BUSINESS-MODELS-CREATE-BIGGER-OPPORTUNITIES-FOR-INDIA",
-   "region": "India",
-   "when": "2026-12-26T03:51:24+05:30",
-   "image": "/assets/discovery/img-03.jpg",
+   "source": "12newsnow.com",
+   "link": "https://www.12newsnow.com/video/news/nation-world/ai-toys-raise-privacy-and-safety-concerns-for-children/502-815ad69a-f53c-4533-81e5-45314dc78d4e",
+   "region": "World",
+   "when": "2026-12-26T08:07:56+05:30",
+   "image": "/assets/discovery/img-04.jpg",
    "happened": [
-    "Magzter published this report: AI to change IT services’ business models, create bigger opportunities for India | The Business Guardian - newspaper. This page restates the headline only. Open the original story for the full account."
+    "An AI surveillance network is being used by hundreds of US synagogues. This has raised privacy questions about how the technology works and what it monitors."
+   ],
+   "matters": [
+    "Religious organizations are adopting surveillance technology to improve security. At the same time, there are concerns about whether surveillance respects individual privacy and rights."
+   ],
+   "affects": [
+    "Synagogue members, faith-based organizations considering security measures, and anyone concerned about privacy in community spaces."
+   ],
+   "todo": [
+    "If you are part of a religious organization, ask leadership about any surveillance systems and their privacy policies.",
+    "Understand what data is collected, stored, and who has access to it.",
+    "Encourage your organization to hold public discussions about balancing security with privacy rights."
+   ],
+   "give_ai": "AI surveillance adds security but requires transparency and clear privacy rules, especially in faith communities.",
+   "keep": "Security and privacy both matter when organizations adopt new technologies.",
+   "why": "Understanding surveillance in community spaces helps people make informed choices about where they gather and what data they share.",
+   "order": 3
+  },
+  {
+   "slug": "ai-surveillance-network-raises-privacy-questions-for-hundred",
+   "url": "/stories/ai-surveillance-network-raises-privacy-questions-for-hundred.html",
+   "title": "AI surveillance network raises privacy questions for hundreds of US synagogues",
+   "short_title": "AI surveillance network raises privacy questions for hundreds of US synagogues",
+   "dek": "The Jerusalem Post · World",
+   "category": "Work & careers",
+   "tags": [
+    "careers",
+    "family"
+   ],
+   "minutes": 2,
+   "source": "The Jerusalem Post",
+   "link": "https://www.jpost.com/diaspora/article-919382",
+   "region": "World",
+   "when": "2026-12-26T06:14:35+05:30",
+   "image": "/assets/discovery/img-05.jpg",
+   "happened": [
+    "The Jerusalem Post published this report: AI surveillance network raises privacy questions for hundreds of US synagogues. This page restates the headline only. Open the original story for the full account."
    ],
    "matters": [
     "The original report is the source of record. This briefing points you to it and names why a reader in India might care."
@@ -104,8 +175,8 @@
    ],
    "give_ai": "Summarise only what this source page says, and list any claim you cannot verify from the page.",
    "keep": "Decide whether the claim is solid enough to act on.",
-   "why": "Magzter · India",
-   "order": 2
+   "why": "The Jerusalem Post · World",
+   "order": 4
   },
   {
    "slug": "ai-push-muted-hiring-and-gcc-growth-define-it-landscape-in-2",
@@ -122,7 +193,7 @@
    "link": "https://www.thehindu.com/news/cities/bangalore/ai-push-muted-hiring-and-gcc-growth-define-it-landscape-in-2026/article71852695.ece",
    "region": "World",
    "when": "2026-12-26T06:01:00+05:30",
-   "image": "/assets/discovery/img-04.jpg",
+   "image": "/assets/discovery/img-06.jpg",
    "happened": [
     "The Hindu published this report: AI push, muted hiring and GCC growth define IT landscape in 2026. This page restates the headline only. Open the original story for the full account."
    ],
@@ -140,249 +211,182 @@
    "give_ai": "Summarise only what this source page says, and list any claim you cannot verify from the page.",
    "keep": "Decide whether the claim is solid enough to act on.",
    "why": "The Hindu · World",
-   "order": 3
-  },
-  {
-   "slug": "chip-talent-shops-industry-giants-intel-nvidia-qualcomm-acce",
-   "url": "/stories/chip-talent-shops-industry-giants-intel-nvidia-qualcomm-acce.html",
-   "title": "Chip talent shops: Industry giants Intel, Nvidia, Qualcomm accelerate IIT, NIT hiring",
-   "short_title": "Chip talent shops: Industry giants Intel, Nvidia, Qualcomm accelerate IIT, NIT hiring",
-   "dek": "The Economic Times · World",
-   "category": "Work & careers",
-   "tags": [
-    "careers",
-    "business"
-   ],
-   "minutes": 2,
-   "source": "The Economic Times",
-   "link": "https://m.economictimes.com/jobs/fresher/chip-talent-shops-industry-giants-intel-nvidia-qualcomm-accelerate-iit-nit-hiring/articleshow/137048462.cms",
-   "region": "World",
-   "when": "2026-12-26T05:30:00+05:30",
-   "image": "/assets/discovery/img-05.jpg",
-   "happened": [
-    "The Economic Times published this report: Chip talent shops: Industry giants Intel, Nvidia, Qualcomm accelerate IIT, NIT hiring. This page restates the headline only. Open the original story for the full account."
-   ],
-   "matters": [
-    "The original report is the source of record. This briefing points you to it and names why a reader in India might care."
-   ],
-   "affects": [
-    "If this touches your work, money or household, read the source before you act on a forwarded summary."
-   ],
-   "todo": [
-    "Open the original report and note the date, the publisher and the claim.",
-    "Write one sentence on what would change for you if the report is right.",
-    "Share the source link, not a screenshot without context."
-   ],
-   "give_ai": "Summarise only what this source page says, and list any claim you cannot verify from the page.",
-   "keep": "Decide whether the claim is solid enough to act on.",
-   "why": "The Economic Times · World",
-   "order": 4
-  },
-  {
-   "slug": "2026-was-the-year-ai-pace-quitting-became-a-thing",
-   "url": "/stories/2026-was-the-year-ai-pace-quitting-became-a-thing.html",
-   "title": "2026 was the year AI pace-quitting became a thing",
-   "short_title": "2026 was the year AI pace-quitting became a thing",
-   "dek": "TechCrunch · World",
-   "category": "Business",
-   "tags": [
-    "business"
-   ],
-   "minutes": 2,
-   "source": "TechCrunch",
-   "link": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
-   "region": "World",
-   "when": "2026-12-26T04:55:29+05:30",
-   "image": "/assets/discovery/img-06.jpg",
-   "happened": [
-    "TechCrunch published this report: 2026 was the year AI pace-quitting became a thing. This page restates the headline only. Open the original story for the full account."
-   ],
-   "matters": [
-    "The original report is the source of record. This briefing points you to it and names why a reader in India might care."
-   ],
-   "affects": [
-    "If this touches your work, money or household, read the source before you act on a forwarded summary."
-   ],
-   "todo": [
-    "Open the original report and note the date, the publisher and the claim.",
-    "Write one sentence on what would change for you if the report is right.",
-    "Share the source link, not a screenshot without context."
-   ],
-   "give_ai": "Summarise only what this source page says, and list any claim you cannot verify from the page.",
-   "keep": "Decide whether the claim is solid enough to act on.",
-   "why": "TechCrunch · World",
    "order": 5
   }
  ],
  "briefs": [
   {
-   "id": "study-finds-tech-companies-hiring-40-per",
-   "title": "Study finds tech companies hiring 40 per cent fewer junior engineers after GitHub Copilot adoption",
-   "kicker": "Work & careers, World",
+   "id": "intel-nvidia-qualcomm-ramp-up-iit-and-ni",
+   "title": "Intel, Nvidia, Qualcomm ramp up IIT and NIT hiring",
+   "kicker": "Chip talent shops",
    "tags": [
-    "careers"
+    "careers",
+    "business"
    ],
-   "summary": "TechGig reports: Study finds tech companies hiring 40 per cent fewer junior engineers after GitHub Copilot adoption.",
-   "changes": "Read the original report before you treat a headline as settled.",
-   "source": "TechGig",
-   "link": "https://techgig.com/amp/news/jobs-layoffs/study-finds-tech-companies-hiring-40-per-cent-fewer-junior-engineers-after-github-copilot-adoption/137050931",
+   "summary": "Major chip companies are accelerating their hiring efforts at India's top engineering colleges.",
+   "changes": "Industry demand for chip engineering talent is driving increased recruitment at premier institutions.",
+   "source": "The Economic Times",
+   "link": "https://m.economictimes.com/jobs/hr-policies-trends/chip-talent-shops-industry-giants-intel-nvidia-qualcomm-accelerate-iit-nit-hiring/articleshow/137048462.cms",
    "when": "26 December",
    "order": 0
   },
   {
-   "id": "king-charles-says-ai-shouldn-t-eclipse-h",
-   "title": "King Charles says AI shouldn't eclipse humanity in Christmas address",
-   "kicker": "Business, World",
+   "id": "2026-saw-wave-of-ai-related-resignations",
+   "title": "2026 saw wave of AI-related resignations",
+   "kicker": "Pace-quitting trend",
    "tags": [
-    "business"
+    "careers"
    ],
-   "summary": "Business Insider reports: King Charles says AI shouldn't eclipse humanity in Christmas address.",
-   "changes": "Read the original report before you treat a headline as settled.",
-   "source": "Business Insider",
-   "link": "https://www.businessinsider.com/king-charles-ai-christmas-speech-2026-12",
+   "summary": "Workers in AI roles are leaving their positions at a noticeable rate this year.",
+   "changes": "AI job market experiencing higher-than-normal turnover as workers move between opportunities.",
+   "source": "TechCrunch",
+   "link": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
    "when": "26 December",
    "order": 1
   },
   {
-   "id": "sam-altman-proposes-federal-ai-agency-to",
-   "title": "Sam Altman Proposes Federal AI Agency to Set Capability Limits",
-   "kicker": "Business, World",
+   "id": "tech-firms-hiring-40-percent-fewer-junio",
+   "title": "Tech firms hiring 40 percent fewer junior engineers",
+   "kicker": "GitHub Copilot impact",
    "tags": [
+    "careers",
     "business"
    ],
-   "summary": "CDO Magazine reports: Sam Altman Proposes Federal AI Agency to Set Capability Limits.",
-   "changes": "Read the original report before you treat a headline as settled.",
-   "source": "CDO Magazine",
-   "link": "https://www.cdomagazine.tech/aiml/sam-altman-proposes-federal-ai-agency-to-set-capability-limits",
+   "summary": "Junior engineering positions have declined sharply after AI coding tools became widespread.",
+   "changes": "AI automation is reducing entry-level engineering roles, affecting new graduates seeking first jobs.",
+   "source": "TechGig",
+   "link": "https://techgig.com/news/jobs-layoffs/study-finds-tech-companies-hiring-40-per-cent-fewer-junior-engineers-after-github-copilot-adoption/137050931",
    "when": "26 December",
    "order": 2
   },
   {
-   "id": "ai-will-empower-those-who-learn-to-use-i",
-   "title": "AI Will Empower Those Who Learn To Use It: Rekha Nair On The Workforce Outlook For 2027",
-   "kicker": "Work & careers, World",
+   "id": "sony-s-privacy-policy-allows-ps5-data-fo",
+   "title": "Sony's privacy policy allows PS5 data for AI training",
+   "kicker": "Gaming data concerns",
    "tags": [
-    "careers"
+    "business",
+    "money"
    ],
-   "summary": "BW People reports: AI Will Empower Those Who Learn To Use It: Rekha Nair On The Workforce Outlook For 2027.",
-   "changes": "Read the original report before you treat a headline as settled.",
-   "source": "BW People",
-   "link": "https://www.bwpeople.in/article/ai-will-empower-those-who-learn-to-use-it-rekha-nair-on-the-workforce-outlook-for-2027-640035",
-   "when": "25 December",
+   "summary": "Sony's terms permit using PlayStation 5 user data to train AI systems without a separate opt-out option.",
+   "changes": "Players have limited control over how their gaming data is used for AI development.",
+   "source": "Nacionale",
+   "link": "https://www.nacionale.com/en/articles/does-sony-use-ps5-playstation-data-to-train-ai-privacy-policy-opt-out",
+   "when": "26 December",
    "order": 3
   },
   {
-   "id": "rewind-2026-why-some-banks-are-hiring-wh",
-   "title": "Rewind 2026: Why some banks are hiring while others turn to AI",
-   "kicker": "Work & careers, World",
+   "id": "king-charles-urges-caution-on-ai-oversha",
+   "title": "King Charles urges caution on AI overshadowing humanity",
+   "kicker": "Royal perspective",
    "tags": [
-    "careers",
-    "money"
+    "business"
    ],
-   "summary": "ETHRWorld reports: Rewind 2026: Why some banks are hiring while others turn to AI.",
-   "changes": "Read the original report before you treat a headline as settled.",
-   "source": "ETHRWorld",
-   "link": "https://hr.economictimes.indiatimes.com/news/trends/rewind-2026-why-some-banks-are-hiring-while-others-turn-to-ai/137037638",
-   "when": "25 December",
+   "summary": "King Charles addressed AI concerns in his Christmas address, warning against letting technology eclipse human values.",
+   "changes": "High-profile voices are joining the conversation about balancing AI progress with human priorities.",
+   "source": "Business Insider",
+   "link": "https://www.businessinsider.com/king-charles-ai-christmas-speech-2026-12",
+   "when": "26 December",
    "order": 4
   },
   {
-   "id": "pope-leo-says-the-ai-era-requires-an-awa",
-   "title": "Pope Leo says the AI era requires an 'awakening of our consciences' during Christmas speech",
-   "kicker": "Business, World",
+   "id": "sam-altman-proposes-federal-ai-agency-fo",
+   "title": "Sam Altman proposes federal AI agency for capability limits",
+   "kicker": "Regulation push",
    "tags": [
     "business"
    ],
-   "summary": "Business Insider reports: Pope Leo says the AI era requires an 'awakening of our consciences' during Christmas speech.",
-   "changes": "Read the original report before you treat a headline as settled.",
-   "source": "Business Insider",
-   "link": "https://www.businessinsider.com/pope-leo-xiv-christmas-message-ai-humanity-2026-12",
-   "when": "25 December",
+   "summary": "OpenAI chief Sam Altman has proposed creating a federal agency to set limits on AI capabilities.",
+   "changes": "AI industry leaders are proposing regulatory frameworks to manage capability development.",
+   "source": "CDO Magazine",
+   "link": "https://www.cdomagazine.tech/aiml/sam-altman-proposes-federal-ai-agency-to-set-capability-limits",
+   "when": "26 December",
    "order": 5
   },
   {
-   "id": "ai-agents-set-to-rewrite-rules-of-digita",
-   "title": "AI agents set to rewrite rules of digital commerce",
-   "kicker": "Business, World",
+   "id": "india-ai-rules-may-hold-model-adapters-l",
+   "title": "India AI rules may hold model adapters liable",
+   "kicker": "Regulation watch",
    "tags": [
     "business"
    ],
-   "summary": "The Financial Express reports: AI agents set to rewrite rules of digital commerce.",
-   "changes": "Read the original report before you treat a headline as settled.",
-   "source": "The Financial Express",
-   "link": "https://www.financialexpress.com/business/news/ai-agents-set-to-rewrite-rules-of-digital-commerce/4419495/",
-   "when": "25 December",
+   "summary": "New AI regulations in India may assign legal responsibility to companies that adapt or modify AI models.",
+   "changes": "Indian AI policy is evolving to clarify accountability for adapted and customized AI systems.",
+   "source": "Magzter",
+   "link": "https://www.magzter.com/stories/newspaper/Financial-Express-Mumbai/NEW-AI-RULES-MAY-PUT-INDIAN-MODEL-ADAPTERS-ON-THE-HOOK",
+   "when": "26 December",
    "order": 6
   },
   {
-   "id": "ai-will-expand-opportunities-for-indian-",
-   "title": "AI Will Expand Opportunities For Indian IT Despite Disruption: Anand Mahindra",
-   "kicker": "Business, India",
+   "id": "meity-releases-ai-regulation-consultatio",
+   "title": "MeitY releases AI regulation consultation paper",
+   "kicker": "Policy framework",
    "tags": [
     "business"
    ],
-   "summary": "BW Businessworld reports: AI Will Expand Opportunities For Indian IT Despite Disruption: Anand Mahindra.",
-   "changes": "Read the original report before you treat a headline as settled.",
-   "source": "BW Businessworld",
-   "link": "https://www.businessworld.in/article/ai-will-expand-opportunities-for-indian-it-despite-disruption-anand-mahindra-639986",
+   "summary": "India's Ministry of Electronics and Information Technology has issued a consultation paper on AI regulation.",
+   "changes": "India is moving toward formal regulatory guidelines for artificial intelligence.",
+   "source": "Decode Civils",
+   "link": "https://currentaffairs.decodecivils.com/current-affairs/2026-12-26/meity-releases-consultation-paper-on-regulating-artificial-intelligence-in-india-vkEHqCxZCBbbUefsDursyAWX/",
    "when": "26 December",
    "order": 7
   },
   {
-   "id": "india-ai-impact-summit-2026-showcases-yo",
-   "title": "India AI Impact Summit 2026 Showcases Youth-Led AI Innovation for Public Good",
-   "kicker": "Business, India",
+   "id": "ai-regulation-paper-addresses-agent-paym",
+   "title": "AI regulation paper addresses agent payments and liability",
+   "kicker": "India's AI rules",
    "tags": [
-    "business"
+    "business",
+    "money"
    ],
-   "summary": "Press Information Bureau reports: India AI Impact Summit 2026 Showcases Youth-Led AI Innovation for Public Good.",
-   "changes": "Read the original report before you treat a headline as settled.",
-   "source": "Press Information Bureau",
-   "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2229392&reg=23&lang=1",
+   "summary": "India's emerging AI regulation includes considerations for agent payments and legal liability frameworks.",
+   "changes": "Indian AI policy is becoming more detailed on payment structures and responsibility assignment.",
+   "source": "Startup Fortune",
+   "link": "https://startupfortune.com/tag/india-ai-regulation-consultation-paper-agent-payments-liability/",
    "when": "26 December",
    "order": 8
   },
   {
-   "id": "criminal-mastermind-or-maths-whizz-how-a",
-   "title": "Criminal mastermind or maths whizz? How AI confounded us all in 2026",
-   "kicker": "Business, India",
+   "id": "india-s-education-splits-between-single-",
+   "title": "India's education splits between single-teacher schools and AI classrooms",
+   "kicker": "Learning gap",
    "tags": [
-    "business"
+    "family"
    ],
-   "summary": "Business Standard reports: Criminal mastermind or maths whizz? How AI confounded us all in 2026.",
-   "changes": "Read the original report before you treat a headline as settled.",
-   "source": "Business Standard",
-   "link": "https://www.business-standard.com/technology/tech-news/criminal-mastermind-or-maths-whizz-how-ai-confounded-us-all-in-2026-126122600011_1.html",
+   "summary": "India's schools range from those with one teacher to AI-enabled classrooms, showing stark educational contrasts.",
+   "changes": "India's education infrastructure reveals widening gaps between resource-rich and resource-poor institutions.",
+   "source": "ET Education",
+   "link": "https://education.economictimes.indiatimes.com/news/school-education/one-lakh-single-teacher-schools-ai-enabled-classrooms-indias-contrasting-education-realities-in-2026/137040136",
    "when": "26 December",
    "order": 9
   },
   {
-   "id": "economic-survey-2026-27-to-have-dedicate",
-   "title": "Economic Survey 2026-27 to have dedicated chapter on AI safety and regulation: CEA",
-   "kicker": "Business, India",
+   "id": "india-ai-impact-summit-showcases-youth-l",
+   "title": "India AI Impact Summit showcases youth-led AI innovation",
+   "kicker": "Youth in AI",
    "tags": [
+    "careers",
     "business"
    ],
-   "summary": "bfsi.economictimes.indiatimes.com reports: Economic Survey 2026-27 to have dedicated chapter on AI safety and regulation: CEA.",
-   "changes": "Read the original report before you treat a headline as settled.",
-   "source": "bfsi.economictimes.indiatimes.com",
-   "link": "https://bfsi.economictimes.indiatimes.com/articles/economic-survey-2026-27-to-have-dedicated-chapter-on-ai-safety-and-regulation-cea/137035751",
+   "summary": "India's AI Impact Summit highlighted AI innovations led by young people focused on public benefit.",
+   "changes": "Indian youth are directing AI development toward solving social and public challenges.",
+   "source": "Press Information Bureau",
+   "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2229392&reg=45&lang=1",
    "when": "26 December",
    "order": 10
   },
   {
-   "id": "10-investors-account-for-39-of-ai-genera",
-   "title": "10 Investors Account For 39% Of AI-Generated Mentions In India; 55 Get No Mentions: Report",
-   "kicker": "Money & technology, India",
+   "id": "eqt-backed-straive-files-323-million-dol",
+   "title": "EQT-backed Straive files 323 million dollar India IPO",
+   "kicker": "AI startup milestone",
    "tags": [
-    "money",
-    "business"
+    "business",
+    "money"
    ],
-   "summary": "BW Disrupt reports: 10 Investors Account For 39% Of AI-Generated Mentions In India; 55 Get No Mentions: Report.",
-   "changes": "Read the original report before you treat a headline as settled.",
-   "source": "BW Disrupt",
-   "link": "https://www.bwdisrupt.com/article/10-investors-account-for-39-of-ai-generated-mentions-in-india-55-get-no-mentions-report-640024",
-   "when": "25 December",
+   "summary": "Straive, an AI firm backed by EQT, has filed for an IPO in India with a 323 million dollar valuation.",
+   "changes": "AI startups in India are reaching scale and entering public markets.",
+   "source": "Tech in Asia",
+   "link": "https://www.techinasia.com/news/eqtbacked-ai-firm-straive-files-323m-india-ipo",
+   "when": "26 December",
    "order": 11
   }
  ],
