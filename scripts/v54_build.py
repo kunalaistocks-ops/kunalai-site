@@ -77,7 +77,7 @@ def anthropic(system, user, max_tokens=3500):
     return None
 
 
-RIBBON = '<p class="x-rib"><b>Preview, not live.</b> Drafts waiting for Kunal.</p>'
+RIBBON = '<aside class="x-rib" aria-label="Preview notice"><b>Preview, not live.</b> Drafts waiting for Kunal.</aside>'
 
 
 def shell(title, desc, canonical, body, page, date_label, extra_head=""):

@@ -8,14 +8,20 @@ from __future__ import annotations
 import datetime as dt
 import html
 import json
+import re
 
 import editorial as ed
 from edition import as_text, block
 
-E = html.escape
+
+
+def E(text):
+    """Escape for HTML, and keep an amount such as Rs 500 on one line."""
+    return re.sub(r"\bRs (?=\d)", "Rs\u00a0", html.escape(str(text)))
+
+
 SITE = "https://kunalai.in"
 EMAIL = "kunalai.in@gmail.com"
-DOT = ' <span aria-hidden="true">·</span> '
 
 ICON = {
     "save": '<path d="M6 3.5h12v17l-6-4.6-6 4.6z"/>',
@@ -162,8 +168,8 @@ def home(e, key_developments, preview=False):
     tools = "".join(f'<a href="{h}"><b>{E(t)}</b><span>{E(d)}</span></a>' for h, t, d in TOOLS)
     return f"""<div class="discovery-page x-home">
 <div class="w x-prom"><h1>A changing world. A better informed you.</h1><p>{ed.day(e["date"], True)}</p></div>
-<div class="w x-front"><div class="x-main">{left[0] if one else ""}{filters("Show news about")}<a id="cont" hidden></a>{"".join(left[1:] if one else left)}</div>{rail}</div>
-<section class="w x-news" aria-labelledby="nl-h"><div><h2 id="nl-h">WHAT THE AI!?</h2><p>One human perspective on an AI world. Saturdays.</p></div><div><a class="x-btn" href="/what-the-ai/#get">Subscribe free</a><a class="x-txt" href="{E(latest)}">Read the latest issue</a></div></section>
+<div class="w x-front"><div class="x-main">{left[0] if one else ""}{filters("Show news about")}<a id="cont" hidden></a>{"".join(left[1:] if one else left)}</div>{rail}
+<section class="x-news" aria-labelledby="nl-h"><div><h2 id="nl-h">WHAT THE AI!?</h2><p>One human perspective on an AI world. Saturdays.</p></div><div><a class="x-btn" href="/what-the-ai/#get">Subscribe free</a><a class="x-txt" href="{E(latest)}">Read the latest issue</a></div></section></div>
 {key_developments}
 <section class="w x-tools" aria-labelledby="to-h"><div class="x-hd"><h2 id="to-h">Free tools</h2><a class="x-txt" href="/tools.html">See all</a></div><div class="x-tl">{tools}</div></section>
 </div>"""
@@ -201,7 +207,7 @@ def figure(f):
     if not f or not f.get("rows"):
         return ""
     top = max(float(r["value"]) for r in f["rows"]) or 1
-    rows = "".join(f'<div class="x-bar"><dt>{E(r["label"])}</dt><dd><i style="width:{max(0.6, 100 * float(r["value"]) / top):.1f}%"></i><b>{E(r["show"])}</b></dd></div>' for r in f["rows"])
+    rows = "".join(f'<div class="x-bar"><dt>{E(r["label"])}</dt><dd><span class="x-bt"><i style="width:{100 * float(r["value"]) / top:.1f}%"></i></span><b>{E(r["show"])}</b></dd></div>' for r in f["rows"])
     return f'<figure class="x-fig"><figcaption>{E(f["title"])}</figcaption><dl>{rows}</dl><p class="x-ref">{E(f.get("note") or "")}</p></figure>'
 
 
@@ -250,7 +256,7 @@ def story(s, e, preview=False):
     return f"""<div class="w"><article class="x-art"><header class="pg">
 <p class="x-lab">{chip(s["label"])}<a href="/today.html">{E(s["section"])}</a></p>
 <h1>{E(s["headline"])}</h1><p class="deck">{E(s.get("deck") or "")}</p>
-<p class="x-meta">{DOT.join(x for x in line if x)}</p>
+<p class="x-meta">{"".join(f"<span>{x}</span>" for x in line if x)}</p>
 <p class="x-how">{E(s["how_made"])} <a href="/standards.html#labels">What this means</a></p>
 {f'<p class="x-disc"><b>Disclosure.</b> {E(s["disclosure"])}</p>' if s.get("disclosure") else ""}
 <div class="x-acts">{save_btn(s["url"], s["headline"], s["label"], s.get("deck", ""))}<button class="sv" type="button" data-share="{E(s["url"])}" data-title="{E(s["headline"])}">{icon("share")}<span>Share</span></button></div></header>
@@ -307,7 +313,7 @@ def entry(e, evidence, today_):
 <p class="x-by"><b>{E(o["speaker"])}</b>, {E(o["role"][0].lower() + o["role"][1:] if not o["role"].split()[0].isupper() else o["role"])}. {E(o["where"])}, {ed.day(o["date_said"])}. {"" if o.get("words_are") == "quotation" else "The wording is " + E(o["source_name"].split(", ")[0]) + "\u2019s, not a direct quotation. "}{E(o.get("context") or "")} <a href="{E(o["source_url"])}" target="_blank" rel="noopener">Read it at {E(o["source_name"])}</a></p>
 {bar(e, today_)}
 <p class="x-now">{E(e.get("status_reason") or "")}</p>
-<details class="x-more"><summary><span>How it is judged, and the evidence so far</span>{icon("down")}</summary><div>
+<details class="x-more"><summary><span>How it is judged, with evidence</span>{icon("down")}</summary><div>
 <h4>How it is judged</h4><p>{E(o["how_judged"])}</p><p class="x-m">{E(o.get("window_text") or "")}</p>
 <h4>Evidence log</h4>{f'<ul class="x-ev">{ev}</ul>' if ev else "<p>No dated evidence added yet.</p>"}
 <h4>Changes</h4>{f"<ul>{hist}</ul>" if hist else "<p>None. The original is frozen: changes are added here, never written over it.</p>"}
@@ -356,7 +362,7 @@ def standards(e, corrections, preview=False):
         disc = '<p class="x-wait x-box">Kunal writes this: a short public statement of his work and his own products. Nothing has been drafted for him.</p>'
     else:
         disc = "<p>A statement of Kunal\u2019s work and his own products is being written and will appear here.</p>"
-    log = "".join(f'<li><time datetime="{E(c["when"])}">{ed.day(c["when"])}, {ed.clock(c["when"])}</time><p>{f"""<a href="{E(c["url"])}">{E(c["headline"])}</a>. """ if c.get("url") else ""}{E(c["what_changed"])} {E(c["why"])}</p></li>' for c in corrections)
+    log = "".join(f'<li><time datetime="{E(c["when"])}">{ed.day(c["when"])}, {ed.clock(c["when"])}</time><p>{f"""<a href="{E(c["url"])}">{E(c["headline"].rstrip("."))}</a>. """ if c.get("url") else ""}{E(c["what_changed"])} {E(c["why"])}</p></li>' for c in corrections)
     return f"""<div class="w pg x-pg"><h1>Standards</h1><p class="deck">What we publish, how it is made, and how we fix mistakes.</p></div>
 <div class="w x-std"><nav class="x-toc" aria-label="On this page"><a href="#labels">What we publish</a><a href="#ai">How we use AI</a><a href="#src">Sources</a><a href="#corrections">Corrections</a><a href="#disclosures">Disclosures</a><a href="#contact">Tips and contact</a></nav>
 <div class="pr x-pr">
