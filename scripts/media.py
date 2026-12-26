@@ -25,6 +25,7 @@ OUT = "media"
 WIDTHS = (480, 800, 1280)  # a thumbnail, a phone, a desktop
 # Whole names only: "CC BY-NC" (no business use) and "CC BY-ND" (no cropping) must never pass as "CC BY".
 LICENCES = re.compile(r"(?:Made for kunalai\.in|Kunal's own|Public domain|CC0(?: 1\.0)?|CC BY(?:-SA)?(?: [1-4]\.\d)?|GODL-India|Unsplash licence|Pexels licence|Press handout|Official embed|Written permission)(?:, .*)?")
+BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
 DRAWN = ("chart", "steps", "number")
 YT = re.compile(r"(?:youtube(?:-nocookie)?\.com/(?:watch\?v=|embed/|shorts/)|youtu\.be/)([\w-]{11})(?![\w-])")
 CHANNEL = "UCZlE8NNVTihDtUdIuWftEhg"  # What the AI!? with Kunal Mukherjee
@@ -343,7 +344,7 @@ def short_tile(r, n=0):
     pic = (f'<img src="{p}" width="540" height="960" alt="" loading="lazy" decoding="async">' if p else
            f'<img src="https://i.ytimg.com/vi/{r["id"]}/hq720.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">')
     if n > 2:  # tiles past the edge of a phone load as the row slides, so the first load stays light
-        pic = pic.replace('src="', 'data-late="', 1).replace(' loading="lazy"', "") + f"<noscript>{pic}</noscript>"
+        pic = pic.replace('src="', f'src="{BLANK}" data-late="', 1).replace(' loading="lazy"', "") + f"<noscript>{pic}</noscript>"
     return (f'<li><a class="x-sh x-play" href="https://www.youtube.com/shorts/{r["id"]}" target="_blank" rel="noopener" data-yt="{r["id"]}" data-title="{E(r["title"])}">'
             f'<span class="v">{pic}{PLAY}</span><b>{E(r["title"])}</b></a></li>')
 
