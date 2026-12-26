@@ -1,47 +1,47 @@
 {
  "whats": {
-  "India to share AI banking surveillance expertise with UK to combat financial crimes: Report": "India helping the UK with AI based financial crime tools shows AI is becoming a shared tool for regulators, not just companies.",
-  "Google Bets Big on Chips With Search Revenue Under Pressure": "Google investing heavily in chips while search income is squeezed shows how costly AI ambitions can strain even big firms.",
-  "Your AI Tools Have Keys to Your Business: How to Keep AI Agents in Check": "As AI tools get more access to company systems, managers need clear checks on what those tools can actually do.",
-  "In defense of OpenAI’s anti-capitalist poet AI agents": "Debate over unusual AI personalities shows companies are still figuring out how AI agents should behave in public.",
-  "Meta's Muse Video 2 Fuels 'Circular Dead Internet' of AI Ads": "AI generated video ads multiplying online is a reminder to check if content you see was made by a real person or a machine."
+  "EQT-backed AI firm Straive files $323m India IPO": "A large AI firm filing for a $323 million India IPO signals growing investor confidence in AI driven businesses here.",
+  "2026 was the year AI pace-quitting became a thing": "Workers quitting over AI's pace shows managers must manage change and burnout, not just adopt new tools.",
+  "AI to change IT services’ business models, create bigger opportunities for India | The Business Guardian - newspaper": "AI reshaping IT services' business models means managers should expect new revenue models and roles ahead.",
+  "AI Will Expand Opportunities For Indian IT Despite Disruption: Anand Mahindra": "A top business leader saying AI will expand opportunities for Indian IT is a signal to plan for growth, not just job cuts.",
+  "King Charles says AI shouldn't eclipse humanity in Christmas address": "A public reminder that AI should not overshadow human judgement is useful context for any leader rolling out AI tools."
  },
  "term": {
-  "term": "Anomaly Detection",
-  "def": "A way for AI to spot transactions or patterns that look unusual, without being told exactly what to search for. Banks use it to catch fraud and money laundering."
+  "term": "AI regulation",
+  "def": "Rules governments set on how powerful AI systems can be built, tested and used. Managers should track these since they can change what tools are allowed at work."
  },
  "prompt": {
-  "for": "Operations",
-  "prompt": "List every AI tool my team uses, what business data or systems each one can access, and whether that access is more than it actually needs for [task or process]."
+  "for": "Leadership",
+  "prompt": "List three ways new AI rules on [capability limits or data use] could affect our [product/service] in the next year, and what we should prepare for now."
  },
  "quiz": [
   {
-   "q": "Firstpost reports that India will share its AI banking surveillance expertise with the UK to help fight financial crimes.",
+   "q": "Tech in Asia reports that EQT-backed AI firm Straive has filed for a $323 million IPO in India.",
    "a": true,
-   "why": "This directly restates the Firstpost headline about India and UK cooperating on AI based financial crime detection."
+   "why": "This directly restates the headline from Tech in Asia."
   },
   {
-   "q": "The Economic Times reports that Indian companies are finding human judgement valuable even as AI use grows inside businesses.",
+   "q": "CDO Magazine reports that Sam Altman has proposed a federal agency to set limits on what AI systems can do.",
    "a": true,
-   "why": "This restates the Economic Times headline on India Inc valuing human judgement as AI adoption increases."
+   "why": "This directly restates the headline from CDO Magazine."
   },
   {
-   "q": "AI tools connected to business systems can act on their own and never need any human oversight once set up.",
+   "q": "AI systems truly understand meaning the same way a human mind does.",
    "a": false,
-   "why": "AI tools follow instructions and permissions given by people, and still need regular checks to make sure they behave as expected."
+   "why": "AI finds patterns in data and produces likely answers, it does not understand ideas the way people do."
   },
   {
-   "q": "An AI system can make a fully informed judgement call in every situation without any human review.",
-   "a": false,
-   "why": "AI works from patterns in data and can miss context, so important or risky decisions still benefit from a human check."
-  },
-  {
-   "q": "Anomaly detection tools are built to flag patterns that look different from normal behaviour, such as an odd transaction.",
+   "q": "An AI tool can sound confident while still giving a completely wrong answer.",
    "a": true,
-   "why": "This is the basic, well established idea behind anomaly detection in fraud and risk monitoring."
+   "why": "AI tools often state wrong information with full confidence, so answers still need checking."
+  },
+  {
+   "q": "Any AI tool that talks like a person is aware of itself and its surroundings.",
+   "a": false,
+   "why": "Human-like replies come from pattern matching in text, not from the tool being aware or conscious."
   }
  ],
  "source": "ai",
- "date": "2026-12-25",
+ "date": "2026-12-26",
  "model": "claude-sonnet-5"
 }
