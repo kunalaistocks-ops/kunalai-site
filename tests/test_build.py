@@ -116,6 +116,12 @@ class Preview(unittest.TestCase):
                 if frag and f.suffix == ".html":
                     self.assertIn(f'id="{frag}"', f.read_text(encoding="utf-8"), f"{p} links to {u}")
 
+    def test_saved_uses_the_real_label(self):
+        ix = json.loads(re.search(r"\[.*\]", self.read("ix.js"), re.S).group(0))
+        kinds = {x["t"]: x["k"] for x in ix}
+        self.assertEqual(kinds[FEED["daily_one"]["headline"]], "The Daily One")
+        self.assertEqual(kinds[FEED["stories"][0]["headline"]], "Story")
+
     def test_home_is_light(self):
         h = self.read("index.html")
         files = {u.split("?")[0].lstrip("/") for u in re.findall(r'(?:href|src)="(/[^"]+\.(?:css|js|png|jpg|webp|woff2)[^"]*)"', h)}
@@ -195,7 +201,7 @@ class Live(unittest.TestCase):
 
     def test_older_edition_is_not_called_today(self):
         build(self.site, self.real(), False)
-        self.has("Latest edition, 15 Jan 2026", "index.html")
+        self.has("Latest edition, 15 Jan", "index.html")
         self.assertFalse("Worth knowing today" in self.page("index.html"))
         self.has("Past its date, waiting for a ruling", "next-24-months.html")
 

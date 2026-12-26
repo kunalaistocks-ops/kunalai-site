@@ -259,7 +259,7 @@ footer .m{font-size:14px}
 .x-labs>div{border-top:1px solid var(--line);padding:13px 0;display:grid;gap:7px}
 .x-labs dd p+p{margin-top:3px}
 
-@media(max-width:379px){.x-prom{display:block}.x-prom p{display:none}.bar5 a,.bar5 button{letter-spacing:-.035em}.mh .ib{min-width:40px}}
+@media(max-width:379px){.x-prom p span{display:none}.bar5 a,.bar5 button{letter-spacing:-.035em}.mh .ib{min-width:40px}}
 @media(max-width:659px){.x-one .x-m+.x-src{margin-left:0}.mh .free-tools-cta,.mh .sb{padding-left:12px;padding-right:12px}}
 @media(min-width:660px) and (max-width:999px){.x-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}.x-grid .x-st:nth-child(2){border-top:0}.x-tl{grid-template-columns:1fr 1fr;gap:0 28px}.x-tl a:nth-child(2){border-top:0}}
 @media(min-width:660px){.x-one{padding:24px 26px 10px}.x-one h2{font-size:36px}.x-news{grid-template-columns:1fr auto;align-items:center;padding:28px 32px}.x-dk{grid-template-columns:3fr 2fr}.x-tally{grid-template-columns:repeat(3,minmax(0,1fr))}.x-labs>div{grid-template-columns:170px 1fr}.x-fa{grid-template-columns:1fr 1fr}.x-en{padding:22px 24px 8px}.x-bar{display:grid;grid-template-columns:200px 1fr;gap:12px;align-items:center}.x-bar dd{margin-top:0}}
@@ -319,3 +319,9 @@ footer .ln{gap:0 26px}
 .mh .wm{letter-spacing:-.05em}
 footer .wm{font-family:var(--sa);font-weight:800;color:var(--ink);letter-spacing:-.05em}
 .x-cards{margin-top:18px}
+/* Saved and search rows: the summary is its own block, set close */
+.si2 .k,.si2 .m,.qh .m{display:block}
+.si2 .m,.qh .m{line-height:1.4;margin-top:4px}
+/* A phone keeps the last tapped tab in its hover colour. Only the open page may look open. */
+.bar5 a:not([aria-current]):hover,.bar5 a:not([aria-current]):focus{color:var(--mute);box-shadow:none}
+@media(hover:hover){.bar5 a:not([aria-current]):hover{color:var(--forest)}}

@@ -52,6 +52,9 @@ def main_of(name):
     return m.group(1), t
 
 
+# The small script in the head switches on the styles that need JavaScript, such as "Show all briefs".
+head_js = "".join(re.findall(r"<script>[^<]*</script>", home[:home.index("</head>")]))
+assert "classList.add" in head_js, "the page head changed: update bundle.py"
 head_open = home.index("<body")
 shell_top = home[home.index(">", head_open) + 1:re.search(r"<main[^>]*>", home).start()]
 main_tag = re.search(r"<main[^>]*>", home).group(0)
@@ -77,7 +80,7 @@ router = """
     if (name !== now) {
       M.replaceChildren(T[name].content.cloneNode(true)); now = name; document.title = T[name].dataset.t;
       window.PATH = URLS[name];
-      document.querySelectorAll('header a, nav a, .bar5 a, #menu a').forEach(a => { a.dataset.go === name ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+      document.querySelectorAll('header a, nav a, .bar5 a, #menu a').forEach(a => { a.dataset.go === (a.closest('.bar5') && /^(story-|today)/.test(name) ? 'home' : name) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
       window.start(); window.front(/^story-/.test(name) ? 'story' : name);
       if (top) scrollTo(0, 0);
     } else if (top && !at) scrollTo(0, 0);
@@ -103,7 +106,7 @@ doc = f"""<!DOCTYPE html>
 <meta name="claude:search" content="A working preview of a news website about AI: a daily lead story, six stories, briefs, a scoreboard of dated predictions, standards and conversations. The reader taps between pages, filters by interest, saves stories and searches. White, black type and one green. News homepage, website mock-up.">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="color-scheme" content="light">
 <style>{css}
-{day}</style></head>
+{day}</style>{head_js}</head>
 <body data-page="index">{links(shell_top)}{main_tag}</main>{links(shell_end)}{tpl}
 <script>window.IX={json.dumps(ix, ensure_ascii=False).replace("</", "<" + chr(92) + "/")};window.ONEFILE=1;</script>
 <script>{v54}</script><script>{js("daily.js")}</script><script>{router}</script></body></html>"""

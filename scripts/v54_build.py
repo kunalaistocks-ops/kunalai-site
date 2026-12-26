@@ -580,7 +580,7 @@ def write_index(edition, issues):
     for n, e in enumerate([edition] + edn.past(60)):
         for s in ([e["daily_one"]] if e.get("daily_one") else []) + (e.get("stories") or []):
             pubs = " ".join(x["publisher"] for x in s["source_list"])
-            add(s["url"], s["headline"], "Story" if n == 0 else "Earlier story", s.get("deck") or "", f"{s.get('what_it_changes') or ''} {pubs}")
+            add(s["url"], s["headline"], s["label"] if n == 0 else "Earlier story", s.get("deck") or "", f"{s.get('what_it_changes') or ''} {pubs}")
         for b in e.get("briefs") or []:
             add(b["url"], b["headline"], "In brief" if n == 0 else "Earlier brief", b["section"], b["summary"])
     for t in edition.get("tracker") or []:

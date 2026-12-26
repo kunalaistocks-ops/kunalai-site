@@ -89,6 +89,30 @@ await page.click('[data-sv=shut]');
 ok('Closed filter shows closed predictions only', (await page.$$eval('.x-en:not([hidden])', x => x.length > 0 && x.every(e => e.dataset.state === 'shut'))));
 await page.goto(base + '/next-24-months.html#SH-902');
 ok('A link to one prediction opens its evidence', await page.$eval('#SH-902 .x-more', d => d.open));
+// Faults first seen on a real Galaxy S24 and iPhone 15, 26 December 2026. Run on the site and on the one-file version.
+const phone = async (label, url, width) => {
+  const p = await (await b.newContext({ viewport: { width, height: 664 }, isMobile: true, hasTouch: true })).newPage();
+  await p.goto(url);
+  const shown = () => p.$$eval('#bs .x-br', x => x.filter(e => e.offsetHeight).length);
+  ok(label + ': six briefs show at first', (await shown()) === 6);
+  ok(label + ': the button is there', await p.isVisible('#mb'));
+  await p.tap('#mb');
+  ok(label + ': the button shows all twelve', (await shown()) === 12 && !(await p.isVisible('#mb')));
+  ok(label + ': the date is on the promise line', (await p.isVisible('.x-prom p')) && /15 Jan/.test(await p.innerText('.x-prom p')) && await p.$eval('.x-prom', e => e.scrollWidth <= e.clientWidth && e.offsetHeight < 48));
+  await p.evaluate(() => scrollTo(0, 0));
+  await p.tap('.x-one .sv');
+  await p.tap('.bar5 a[data-bar=saved]');
+  await p.waitForSelector('#sl .si2');
+  ok(label + ': Saved says The Daily One', (await p.innerText('#sl .k')) === 'The Daily One');
+  ok(label + ': Saved lines are close', await p.$eval('#sl .m', e => { const s = getComputedStyle(e); return s.display === 'block' && parseFloat(s.lineHeight) / parseFloat(s.fontSize) < 1.45; }));
+  await p.goBack();
+  await p.waitForSelector('.x-one');
+  ok(label + ': one tab looks open after Back', await p.$$eval('.bar5 a', x => { const c = e => getComputedStyle(e), on = c(x[0]).color; return x.filter(e => e.hasAttribute('aria-current')).length === 1 && x.filter(e => c(e).color === on || c(e).boxShadow !== 'none').length === 1; }));
+};
+for (const w of [360, 393]) {
+  await phone('Site at ' + w, base + '/', w);
+  if (fs.existsSync(out + '/onefile.html')) await phone('One file at ' + w, 'file://' + fs.realpathSync(out + '/onefile.html'), w);
+}
 const nojs = await (await b.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 664 } })).newPage();
 await nojs.goto(base + '/');
 ok('News is readable without JavaScript', (await nojs.innerText('#ss')).includes('Placeholder Data'));
