@@ -104,7 +104,7 @@ Shared design tokens, the unified header and footer, and the card and layout ref
 
 ## Blueprint v2.0 pages (version 1.0, 26 December 2026)
 
-Status: on the branch `build/blueprint-v2` only. Not live.
+Goes live through one update zip. The tests, the invented sample news and the zip maker stay on the branch `build/blueprint-v2`.
 
 | Part | File |
 |---|---|
