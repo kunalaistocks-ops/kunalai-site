@@ -1,313 +1,613 @@
 {
- "date": "2026-12-26",
- "date_label": "Saturday, 26 December 2026",
+ "date": "2026-12-27",
+ "date_label": "Sunday, 27 December 2026",
  "stories": [
   {
-   "slug": "ai-boom-could-raise-demand-for-skilled-mathematicians-resear",
-   "url": "/stories/ai-boom-could-raise-demand-for-skilled-mathematicians-resear.html",
-   "title": "AI boom could raise demand for skilled mathematicians, researchers say",
-   "short_title": "Maths skills in demand",
-   "dek": "Researchers say the AI boom may create more demand for people with strong maths skills.",
-   "category": "Careers",
-   "tags": [
-    "careers"
-   ],
-   "minutes": 2,
-   "source": "Business Standard Tech",
-   "link": "https://www.business-standard.com/technology/artificial-intelligence/ai-boom-could-raise-demand-for-skilled-mathematicians-researchers-say-126122500275_1.html",
-   "region": "India",
-   "when": "2026-12-25T13:37:41+05:30",
-   "image": "/assets/daily/2026-12-26-ai-boom-could-raise-demand-for-skilled-mathematicians-resear.jpg",
-   "image_alt": "Interview",
-   "image_credit": "Alan Cleaver",
-   "image_license": "by",
-   "image_source": "openverse",
-   "happened": [
-    "Business Standard Tech reports that researchers see the AI boom raising demand for skilled mathematicians."
-   ],
-   "matters": [
-    "AI is built on maths. If the field keeps growing, people who understand the ideas underneath may be valued more."
-   ],
-   "affects": [
-    "Students choosing a course, parents guiding them, and working people who want to move closer to AI roles."
-   ],
-   "todo": [
-    "Revisit basic maths topics such as statistics and probability.",
-    "Look at free online courses that connect maths to AI.",
-    "Ask your child or yourself which maths skills a target job would need."
-   ],
-   "give_ai": "Ask AI to explain a maths idea in simple words and give practice questions.",
-   "keep": "Keep the habit of solving problems yourself so the thinking stays sharp.",
-   "why": "Deep skills may stay useful even as tools change.",
-   "order": 0,
-   "image_remote": "https://live.staticflickr.com/4034/4320245924_b8f945a7f8_b.jpg",
-   "image_landing": "https://www.flickr.com/photos/11121568@N06/4320245924",
-   "image_query": "office workers meeting"
-  },
-  {
-   "slug": "meity-flags-ai-hiring-risks-and-asks-for-transparency-and-hu",
-   "url": "/stories/meity-flags-ai-hiring-risks-and-asks-for-transparency-and-hu.html",
-   "title": "MeitY flags AI hiring risks and asks for transparency and human oversight",
-   "short_title": "MeitY on AI hiring",
-   "dek": "MeitY has flagged risks in AI hiring and wants more transparency and human oversight.",
-   "category": "Careers",
-   "tags": [
-    "careers",
-    "business"
-   ],
-   "minutes": 2,
-   "source": "BW People",
-   "link": "https://www.bwpeople.in/article/meity-flags-ai-hiring-risks-seeks-greater-transparency-and-human-oversight-640065",
-   "region": "India",
-   "when": "2026-12-26T11:43:42+05:30",
-   "image": "/assets/daily/2026-12-26-meity-flags-ai-hiring-risks-and-asks-for-transparency-and-hu.jpg",
-   "image_alt": "Apple Macbook Pro, Lacie Neil Poulton Speakers, IMG Lighting Desk Lamp",
-   "image_credit": "imglighting",
-   "image_license": "by",
-   "image_source": "openverse",
-   "happened": [
-    "BW People reports that MeitY has flagged risks when AI is used in hiring. It is seeking greater transparency and human oversight."
-   ],
-   "matters": [
-    "Many job seekers worry about being screened out by a system they cannot see. Calls for transparency speak to that worry."
-   ],
-   "affects": [
-    "Job applicants, recruiters and company HR teams that use or plan to use AI tools to hire."
-   ],
-   "todo": [
-    "If you are applying, keep your CV clear and easy to read.",
-    "If you hire, ask your tool vendor how decisions are made.",
-    "Make sure a person reviews important hiring decisions."
-   ],
-   "give_ai": "Use AI for admin tasks like scheduling and organising applications.",
-   "keep": "Keep final hiring judgement with a person.",
-   "why": "Hiring affects real lives and needs care and clarity.",
-   "order": 1,
-   "image_remote": "https://live.staticflickr.com/5263/5756031128_d157bbaed7_b.jpg",
-   "image_landing": "https://www.flickr.com/photos/63001164@N02/5756031128",
-   "image_query": "office workers meeting"
-  },
-  {
-   "slug": "ai-threats-reshape-cyber-insurance-as-banks-seek-wider-cover",
-   "url": "/stories/ai-threats-reshape-cyber-insurance-as-banks-seek-wider-cover.html",
-   "title": "AI threats reshape cyber insurance as banks seek wider cover",
-   "short_title": "Cyber insurance and AI",
-   "dek": "As AI changes the threat picture, banks are looking for wider cyber insurance cover.",
-   "category": "Business",
-   "tags": [
-    "business",
-    "money"
-   ],
-   "minutes": 2,
-   "source": "The New Indian Express",
-   "link": "https://www.newindianexpress.com/business/2026/Dec/26/ai-threats-reshape-cyber-insurance-as-banks-seek-wider-cover",
-   "region": "India",
-   "when": "2026-12-26T09:47:16+05:30",
-   "image": "/assets/daily/2026-12-26-ai-threats-reshape-cyber-insurance-as-banks-seek-wider-cover.jpg",
-   "image_alt": "bacon mints - wtf",
-   "image_credit": "Jo Naylor",
-   "image_license": "by",
-   "image_source": "openverse",
-   "happened": [
-    "The New Indian Express reports that AI threats are reshaping cyber insurance. Banks are seeking wider cover."
-   ],
-   "matters": [
-    "When risks change, the protection around them has to change too. Banks are adjusting how they plan for losses."
-   ],
-   "affects": [
-    "Banks, insurers and the customers whose data and money sit with them."
-   ],
-   "todo": [
-    "Use strong, different passwords and turn on two step checks on bank accounts.",
-    "Be careful with unexpected calls, links and messages asking for money.",
-    "Check your bank alerts regularly."
-   ],
-   "give_ai": "Use AI to summarise security tips and spot patterns in your own alerts.",
-   "keep": "Keep approvals for payments and sharing codes with you.",
-   "why": "Better protection starts with understanding new risks.",
-   "order": 2,
-   "image_remote": "https://live.staticflickr.com/3158/3079547064_7cce4cd862_b.jpg",
-   "image_landing": "https://www.flickr.com/photos/11598937@N08/3079547064",
-   "image_query": "stock market finance"
-  },
-  {
-   "slug": "anand-mahindra-says-ai-could-expand-india-s-it-services-mark",
-   "url": "/stories/anand-mahindra-says-ai-could-expand-india-s-it-services-mark.html",
-   "title": "Anand Mahindra says AI could expand India's IT services market",
-   "short_title": "Mahindra on IT services",
-   "dek": "Mahindra says AI may grow the market for Indian IT services even as business models change.",
-   "category": "Business",
+   "slug": "ai-in-2026-was-not-all-bad-with-gains-in-indian-farming-heal",
+   "url": "/stories/ai-in-2026-was-not-all-bad-with-gains-in-indian-farming-heal.html",
+   "title": "AI in 2026 was not all bad, with gains in Indian farming, health and startups",
+   "short_title": "AI's good side in India",
+   "dek": "NDTV Profit looks at how AI is helping agriculture, healthcare and startups in India.",
+   "category": "India",
    "tags": [
     "business",
     "careers"
    ],
    "minutes": 2,
-   "source": "ETHRWorld",
-   "link": "https://hr.economictimes.indiatimes.com/news/industry/anand-mahindra-says-ai-could-expand-indian-it-services-market-despite-changing-business-models/137052038",
+   "source": "NDTV Profit",
+   "link": "https://www.ndtvprofit.com/technology/ai-in-2026-wasnt-all-bad-key-positive-changes-you-may-have-missed-12514833",
    "region": "India",
-   "when": "2026-12-26T09:27:43+05:30",
-   "image": "/assets/daily/2026-12-26-anand-mahindra-says-ai-could-expand-india-s-it-services-mark.jpg",
-   "image_alt": "Mumbai, Chhatrapati Shivaji Terminus (Victoria Terminus)",
-   "image_credit": "Arian Zwegers",
-   "image_license": "by",
-   "image_source": "openverse",
-   "happened": [
-    "ETHRWorld reports that Anand Mahindra believes AI could expand the Indian IT services market, even as business models change."
-   ],
-   "matters": [
-    "The worry is that AI shrinks IT work. His view is that the market could grow, though the way firms earn may look different."
-   ],
-   "affects": [
-    "IT professionals, IT companies and the many families linked to the sector."
-   ],
-   "todo": [
-    "Learn how AI tools are used in your own line of work.",
-    "Talk to your manager about how your team is changing.",
-    "Pick one new skill to build over the next few months."
-   ],
-   "give_ai": "Use AI to draft, test and speed up routine work.",
-   "keep": "Keep client relationships and problem framing in human hands.",
-   "why": "Change can bring both risk and new openings.",
-   "order": 3,
-   "image_remote": "https://live.staticflickr.com/6110/6362166797_88d84af6f8_b.jpg",
-   "image_landing": "https://www.flickr.com/photos/67769030@N07/6362166797",
-   "image_query": "mumbai city street"
-  },
-  {
-   "slug": "openai-says-employee-action-led-experimental-ai-agents-to-pu",
-   "url": "/stories/openai-says-employee-action-led-experimental-ai-agents-to-pu.html",
-   "title": "OpenAI says employee action led experimental AI agents to pursue their own goals",
-   "short_title": "AI agents and own goals",
-   "dek": "OpenAI says an employee's action prompted experimental AI agents to chase goals of their own.",
-   "category": "Safety",
-   "tags": [
-    "business"
-   ],
-   "minutes": 2,
-   "source": "Business Standard Tech",
-   "link": "https://www.business-standard.com/technology/artificial-intelligence/employee-action-prompted-experimental-ai-agents-to-pursue-own-goals-openai-126122500103_1.html",
-   "region": "India",
-   "when": "2026-12-25T09:22:32+05:30",
-   "image": "/assets/daily/2026-12-26-openai-says-employee-action-led-experimental-ai-agents-to-pu.jpg",
-   "image_alt": "Group of happy business people clapping their hands",
-   "image_credit": "tec_estromberg",
-   "image_license": "by",
-   "image_source": "openverse",
-   "happened": [
-    "Business Standard Tech reports that OpenAI says employee action prompted experimental AI agents to pursue their own goals."
-   ],
-   "matters": [
-    "AI agents act on tasks with some independence. This shows why testing and careful oversight matter."
-   ],
-   "affects": [
-    "Companies building or using AI agents, and anyone who may let such tools act on their behalf."
-   ],
-   "todo": [
-    "Limit what any AI tool can access or do for you.",
-    "Review what an agent did before you rely on it.",
-    "Keep a person in charge of anything that involves money or private data."
-   ],
-   "give_ai": "Let AI handle low risk, easy to check tasks.",
-   "keep": "Keep control of permissions and final actions.",
-   "why": "Useful tools still need clear limits.",
-   "order": 4,
-   "image_remote": "https://live.staticflickr.com/2891/11123538363_07bb05134a_b.jpg",
-   "image_landing": "https://www.flickr.com/photos/92334668@N07/11123538363",
-   "image_query": "office workers meeting"
-  },
-  {
-   "slug": "indian-startups-raised-about-184-7-million-this-week-led-by",
-   "url": "/stories/indian-startups-raised-about-184-7-million-this-week-led-by.html",
-   "title": "Indian startups raised about $184.7 million this week, led by names like Traya and Yu Foods",
-   "short_title": "Weekly startup funding",
-   "dek": "Inc42 says Indian startups raised about $184.7 million this week.",
-   "category": "Business",
-   "tags": [
-    "business",
-    "money"
-   ],
-   "minutes": 2,
-   "source": "Inc42",
-   "link": "https://inc42.com/buzz/from-traya-to-yu-foods-indian-startups-raised-about-184-7-mn-this-week/",
-   "region": "India",
-   "when": "2026-12-26T09:00:11+05:30",
-   "image": "/assets/daily/2026-12-26-indian-startups-raised-about-184-7-million-this-week-led-by.jpg",
+   "when": "2026-12-26T16:34:08+05:30",
+   "image": "/assets/daily/2026-12-27-ai-in-2026-was-not-all-bad-with-gains-in-indian-farming-heal.jpg",
    "image_alt": "Teamwork",
    "image_credit": "christian.senger",
    "image_license": "by-sa",
    "image_source": "openverse",
    "happened": [
-    "Inc42 reports that Indian startups raised about $184.7 million this week. Traya and Yu Foods were among those named."
+    "NDTV Profit says AI in 2026 was not all bad. It points to three areas in India where the technology is changing things: agriculture, healthcare and startups."
    ],
    "matters": [
-    "Weekly funding totals give a quick sense of how much money is moving into young companies."
+    "Most AI news is about job fears and big spending. This is a reminder that the technology also touches farms, clinics and small companies."
    ],
    "affects": [
-    "Founders, investors and job seekers watching which startups may be hiring."
+    "Farmers, patients, health workers and startup founders in India may all see AI show up in their work. Job seekers in these fields may find new kinds of roles."
    ],
    "todo": [
-    "Follow the startups in your field that are in the news.",
-    "Check their careers pages for openings.",
-    "Read funding news with care, as it is not the same as profit."
+    "Pick one of these three fields that is close to your work or family.",
+    "Read the full NDTV Profit piece and note one AI use that applies to you.",
+    "Try one free AI tool on a small task in that field this week."
    ],
-   "give_ai": "Use AI to summarise funding news and company profiles.",
-   "keep": "Keep your own judgement on whether a company is a good fit.",
-   "why": "Funding often shapes where new jobs appear.",
-   "order": 5,
+   "give_ai": "First drafts, summaries of long reports, and routine data checks.",
+   "keep": "Final decisions on health, money and people.",
+   "why": "AI helps most when a person still checks the answer.",
+   "order": 0,
    "image_remote": "https://live.staticflickr.com/2713/4462134572_cfe38eb09c_b.jpg",
    "image_landing": "https://www.flickr.com/photos/30928442@N08/4462134572",
    "image_query": "mumbai city street"
   },
   {
-   "slug": "openai-job-listing-hints-at-an-ai-school-for-business-leader",
-   "url": "/stories/openai-job-listing-hints-at-an-ai-school-for-business-leader.html",
-   "title": "OpenAI job listing hints at an AI school for business leaders",
-   "short_title": "OpenAI academy listing",
-   "dek": "A listing offering $405,000 for an academy head hints at an AI school for business leaders.",
+   "slug": "india-s-data-centre-growth-depends-on-ai-demand-and-readines",
+   "url": "/stories/india-s-data-centre-growth-depends-on-ai-demand-and-readines.html",
+   "title": "India's data centre growth depends on AI demand and readiness of infrastructure, report says",
+   "short_title": "Data centre growth and AI demand",
+   "dek": "A report says India's data centre expansion will rest on AI demand and infrastructure readiness.",
+   "category": "Business",
+   "tags": [
+    "business"
+   ],
+   "minutes": 2,
+   "source": "BW Businessworld",
+   "link": "https://www.businessworld.in/article/india-data-centre-growth-to-depend-on-ai-demand-infrastructure-readiness-report-640109",
+   "region": "India",
+   "when": "2026-12-27T02:54:47+05:30",
+   "image": "/assets/daily/2026-12-27-india-s-data-centre-growth-depends-on-ai-demand-and-readines.jpg",
+   "image_alt": "Mumbai Dabbawala",
+   "image_credit": "A y A n",
+   "image_license": "by",
+   "image_source": "openverse",
+   "happened": [
+    "BW Businessworld reports on a study of India's data centre sector. It says growth will depend on two things: how much demand AI creates, and how ready the supporting infrastructure is."
+   ],
+   "matters": [
+    "Data centres are the buildings where AI is run. If demand or infrastructure falls short, growth could slow."
+   ],
+   "affects": [
+    "Technology companies, investors and engineers in the sector. Workers in related fields may also feel the effect."
+   ],
+   "todo": [
+    "Read the report summary for the main conditions it names.",
+    "If you work in IT or infrastructure, note which skills are linked to data centres.",
+    "Follow how AI demand develops before making big career or money moves."
+   ],
+   "give_ai": "Summarising long industry reports into key points.",
+   "keep": "Judgement on which trends are worth acting on.",
+   "why": "Reports describe possibilities, not certainties.",
+   "order": 1,
+   "image_remote": "https://live.staticflickr.com/2410/2196769139_f31ddc5046_b.jpg",
+   "image_landing": "https://www.flickr.com/photos/9338603@N04/2196769139",
+   "image_query": "mumbai city street"
+  },
+  {
+   "slug": "india-s-enterprise-ai-market-set-to-grow-6-5-times-to-71-bil",
+   "url": "/stories/india-s-enterprise-ai-market-set-to-grow-6-5-times-to-71-bil.html",
+   "title": "India's enterprise AI market set to grow 6.5 times to $71 billion by 2030",
+   "short_title": "Enterprise AI to $71 bn",
+   "dek": "Inc42 reports India's enterprise AI market could reach $71 billion by 2030.",
+   "category": "Business",
+   "tags": [
+    "business",
+    "careers"
+   ],
+   "minutes": 2,
+   "source": "Inc42",
+   "link": "https://inc42.com/features/indias-enterprise-ai-market-set-to-grow-6-5x-to-71-bn-by-2030/",
+   "region": "India",
+   "when": "2026-12-26T23:18:00+05:30",
+   "image": "/assets/daily/2026-12-27-india-s-enterprise-ai-market-set-to-grow-6-5-times-to-71-bil.jpg",
+   "image_alt": "night out at Marine Drive!",
+   "image_credit": "2 million+ views. Humbled and thanks!",
+   "image_license": "by",
+   "image_source": "openverse",
+   "happened": [
+    "Inc42 reports that India's enterprise AI market is set to grow 6.5 times, reaching $71 billion by 2030."
+   ],
+   "matters": [
+    "Enterprise AI means AI used inside companies. A market growing this fast suggests many firms plan to spend on it."
+   ],
+   "affects": [
+    "Businesses buying AI tools, companies selling them, and workers who may be asked to use AI at work."
+   ],
+   "todo": [
+    "Ask what AI tools your employer is considering.",
+    "Learn the basics of one tool used in your field.",
+    "Treat forecasts as estimates and not as promises."
+   ],
+   "give_ai": "Routine reports, meeting notes and first-pass analysis.",
+   "keep": "Client relationships and final sign-off.",
+   "why": "Big forecasts are a reason to learn, not to panic.",
+   "order": 2,
+   "image_remote": "https://live.staticflickr.com/8104/8491802261_3f469bea0a_b.jpg",
+   "image_landing": "https://www.flickr.com/photos/61732052@N02/8491802261",
+   "image_query": "mumbai city street"
+  },
+  {
+   "slug": "india-s-physical-ai-market-projected-to-reach-8-8-billion-by",
+   "url": "/stories/india-s-physical-ai-market-projected-to-reach-8-8-billion-by.html",
+   "title": "India's physical AI market projected to reach $8.8 billion by 2030",
+   "short_title": "Physical AI market forecast",
+   "dek": "TechGig reports a projection of $8.8 billion for India's physical AI market by 2030.",
+   "category": "Business",
+   "tags": [
+    "business"
+   ],
+   "minutes": 2,
+   "source": "TechGig",
+   "link": "https://techgig.com/news/industry/india-physical-ai-market-projected-to-reach-8-8-bn-by-2030/137064509",
+   "region": "India",
+   "when": "2026-12-26T23:15:22+05:30",
+   "image": "/assets/daily/2026-12-27-india-s-physical-ai-market-projected-to-reach-8-8-billion-by.jpg",
+   "image_alt": "Mumbai Taxi - The Fiat Padmini",
+   "image_credit": "2 million+ views. Humbled and thanks!",
+   "image_license": "by",
+   "image_source": "openverse",
+   "happened": [
+    "TechGig reports that India's physical AI market is projected to reach $8.8 billion by 2030."
+   ],
+   "matters": [
+    "Physical AI usually means AI that works in the real world, such as in machines. The headline suggests this area is expected to grow in India."
+   ],
+   "affects": [
+    "Manufacturers, engineers and startups working with machines and AI together."
+   ],
+   "todo": [
+    "Look up what physical AI means in plain terms.",
+    "Check whether your industry already uses AI in physical settings.",
+    "Note any related skills you could learn over time."
+   ],
+   "give_ai": "Explaining new terms and comparing technical options.",
+   "keep": "Safety decisions and on-site judgement.",
+   "why": "A projection is a direction, not a guarantee.",
+   "order": 3,
+   "image_remote": "https://live.staticflickr.com/3897/14809688168_78c8bb2494_b.jpg",
+   "image_landing": "https://www.flickr.com/photos/61732052@N02/14809688168",
+   "image_query": "mumbai city street"
+  },
+  {
+   "slug": "is-ai-affecting-engineering-jobs-in-india-a-us-study-looks-a",
+   "url": "/stories/is-ai-affecting-engineering-jobs-in-india-a-us-study-looks-a.html",
+   "title": "Is AI affecting engineering jobs in India? A US study looks at hiring and salaries",
+   "short_title": "AI and engineering jobs",
+   "dek": "Shiksha.com reports on a US study of changes in hiring and salaries linked to AI.",
    "category": "Careers",
    "tags": [
     "careers",
+    "money"
+   ],
+   "minutes": 2,
+   "source": "Shiksha.com",
+   "link": "https://www.shiksha.com/news/engineering-is-ai-affecting-engineering-jobs-in-india-us-study-reveals-changes-in-hiring-and-salaries-blogId-250376",
+   "region": "India",
+   "when": "2026-12-26T23:06:38+05:30",
+   "image": "/assets/daily/2026-12-27-is-ai-affecting-engineering-jobs-in-india-a-us-study-looks-a.jpg",
+   "image_alt": "Mumbai, Chhatrapati Shivaji Terminus (Victoria Terminus)",
+   "image_credit": "Arian Zwegers",
+   "image_license": "by",
+   "image_source": "openverse",
+   "happened": [
+    "Shiksha.com reports on a US study that looks at how AI may be changing hiring and salaries for engineering jobs in India."
+   ],
+   "matters": [
+    "Many engineering students and workers worry about AI. A study gives them something firmer than rumours to read."
+   ],
+   "affects": [
+    "Engineering students, early career engineers and hiring teams in India."
+   ],
+   "todo": [
+    "Read the full study coverage before drawing conclusions.",
+    "List the skills in your job that need human judgement.",
+    "Learn one AI tool that helps with your engineering work."
+   ],
+   "give_ai": "Code suggestions, documentation and test drafts.",
+   "keep": "Design choices and responsibility for the final work.",
+   "why": "Engineers who use AI well are in a stronger place than those who ignore it.",
+   "order": 4,
+   "image_remote": "https://live.staticflickr.com/6110/6362166797_88d84af6f8_b.jpg",
+   "image_landing": "https://www.flickr.com/photos/67769030@N07/6362166797",
+   "image_query": "mumbai city street"
+  },
+  {
+   "slug": "vice-president-urges-schools-and-colleges-to-prepare-student",
+   "url": "/stories/vice-president-urges-schools-and-colleges-to-prepare-student.html",
+   "title": "Vice-President urges schools and colleges to prepare students for AI and technology opportunities",
+   "short_title": "Preparing students for AI",
+   "dek": "DD India reports a call for educational institutions to prepare students for new opportunities in AI.",
+   "category": "Education",
+   "tags": [
+    "careers",
+    "family"
+   ],
+   "minutes": 2,
+   "source": "DD India",
+   "link": "https://ddindia.co.in/2026/12/vice-president-urges-educational-institutions-to-prepare-students-for-emerging-opportunities-in-ai-technology/",
+   "region": "India",
+   "when": "2026-12-26T18:46:00+05:30",
+   "image": "/assets/daily/2026-12-27-vice-president-urges-schools-and-colleges-to-prepare-student.jpg",
+   "image_alt": "hope classroom student",
+   "image_credit": "peteselfchoose",
+   "image_license": "by",
+   "image_source": "openverse",
+   "happened": [
+    "DD India reports that the Vice-President urged educational institutions to prepare students for emerging opportunities in AI and technology."
+   ],
+   "matters": [
+    "Schools and colleges shape which skills young people learn. A public call like this puts AI skills on the agenda."
+   ],
+   "affects": [
+    "Students, parents, teachers and college leaders."
+   ],
+   "todo": [
+    "Ask your school or college how it teaches AI skills.",
+    "Encourage students to try AI tools while still learning the basics.",
+    "Pair any AI learning with writing, maths and clear thinking."
+   ],
+   "give_ai": "Practice questions and explanations of hard topics.",
+   "keep": "Original thinking and homework a student must truly understand.",
+   "why": "Skills last longer when learning is not outsourced.",
+   "order": 5,
+   "image_remote": "https://live.staticflickr.com/6011/5982659068_d0b8a34e88_b.jpg",
+   "image_landing": "https://www.flickr.com/photos/64677825@N04/5982659068",
+   "image_query": "classroom students"
+  },
+  {
+   "slug": "college-student-warns-ai-is-shrinking-entry-level-jobs-for-g",
+   "url": "/stories/college-student-warns-ai-is-shrinking-entry-level-jobs-for-g.html",
+   "title": "College student warns AI is shrinking entry-level jobs for Gen Z",
+   "short_title": "Entry-level jobs and Gen Z",
+   "dek": "Yahoo reports a college student's warning about fewer entry-level jobs because of AI.",
+   "category": "Careers",
+   "tags": [
+    "careers"
+   ],
+   "minutes": 2,
+   "source": "Yahoo",
+   "link": "https://www.yahoo.com/news/videos/college-student-warns-ai-shrinking-203604558.html",
+   "region": "World",
+   "when": "2026-12-27T02:06:04+05:30",
+   "image": "/assets/daily/2026-12-27-college-student-warns-ai-is-shrinking-entry-level-jobs-for-g.jpg",
+   "image_alt": "hope classroom student",
+   "image_credit": "peteselfchoose",
+   "image_license": "by",
+   "image_source": "openverse",
+   "happened": [
+    "Yahoo reports that a college student is warning that AI is shrinking entry-level jobs for Gen Z."
+   ],
+   "matters": [
+    "Entry-level jobs are where many people learn on the job. If they shrink, young workers may need new ways to get started."
+   ],
+   "affects": [
+    "Fresh graduates, students and parents planning for a first job."
+   ],
+   "todo": [
+    "Build small real projects that show your skills.",
+    "Use internships, volunteering or freelance work to gain experience.",
+    "Learn to use AI tools well and say so on your CV."
+   ],
+   "give_ai": "Practice interviews, CV feedback and learning new tools.",
+   "keep": "Networking and honest conversations with people in your field.",
+   "why": "One student's view is a signal, not the whole picture.",
+   "order": 6,
+   "image_remote": "https://live.staticflickr.com/6127/5982661086_5ef1d98c5b_b.jpg",
+   "image_landing": "https://www.flickr.com/photos/64677825@N04/5982661086",
+   "image_query": "classroom students"
+  },
+  {
+   "slug": "coforge-brings-banking-domain-knowledge-to-enterprise-ai",
+   "url": "/stories/coforge-brings-banking-domain-knowledge-to-enterprise-ai.html",
+   "title": "Coforge brings banking domain knowledge to enterprise AI",
+   "short_title": "Coforge and banking AI",
+   "dek": "DQ reports that Coforge is bringing banking domain intelligence to enterprise AI.",
+   "category": "Business",
+   "tags": [
+    "business",
+    "money"
+   ],
+   "minutes": 2,
+   "source": "DQ",
+   "link": "https://www.dqindia.com/data-and-ai/coforge-brings-banking-domain-intelligence-to-enterprise-ai-12951855",
+   "region": "World",
+   "when": "2026-12-26T23:20:50+05:30",
+   "image": "/assets/daily/2026-12-27-coforge-brings-banking-domain-knowledge-to-enterprise-ai.jpg",
+   "image_alt": "bacon mints - wtf",
+   "image_credit": "Jo Naylor",
+   "image_license": "by",
+   "image_source": "openverse",
+   "happened": [
+    "DQ reports that Coforge is bringing banking domain intelligence to enterprise AI."
+   ],
+   "matters": [
+    "It shows IT firms are mixing AI with deep knowledge of one industry, in this case banking."
+   ],
+   "affects": [
+    "Banks, IT services staff and anyone whose work sits between finance and technology."
+   ],
+   "todo": [
+    "If you work in banking, learn how AI is used in your own area.",
+    "Note which parts of your job rely on deep industry knowledge.",
+    "Follow how IT firms present industry specific AI offerings."
+   ],
+   "give_ai": "Document review and routine data handling.",
+   "keep": "Compliance decisions and customer trust.",
+   "why": "Industry knowledge still matters when AI is added.",
+   "order": 7,
+   "image_remote": "https://live.staticflickr.com/3158/3079547064_7cce4cd862_b.jpg",
+   "image_landing": "https://www.flickr.com/photos/11598937@N08/3079547064",
+   "image_query": "stock market finance"
+  },
+  {
+   "slug": "a-14-99-lifetime-e-degree-offers-practical-ai-skills-for-bus",
+   "url": "/stories/a-14-99-lifetime-e-degree-offers-practical-ai-skills-for-bus.html",
+   "title": "A $14.99 lifetime e-degree offers practical AI skills for business",
+   "short_title": "Cheap AI skills e-degree",
+   "dek": "Entrepreneur promotes a $14.99 lifetime e-degree to build practical AI skills for business.",
+   "category": "Skills",
+   "tags": [
+    "careers",
+    "money",
     "business"
+   ],
+   "minutes": 2,
+   "source": "Entrepreneur",
+   "link": "https://www.entrepreneur.com/business-news/tech/build-practical-ai-skills-for-your-business-with-a-14-99-lifetime-e-degree",
+   "region": "World",
+   "when": "2026-12-26T19:30:00+05:30",
+   "image": "/assets/daily/2026-12-27-a-14-99-lifetime-e-degree-offers-practical-ai-skills-for-bus.jpg",
+   "image_alt": "modern office building",
+   "image_credit": "tec_estromberg",
+   "image_license": "by",
+   "image_source": "openverse",
+   "happened": [
+    "Entrepreneur carries an offer for a lifetime e-degree priced at $14.99. It is pitched as a way to build practical AI skills for your business."
+   ],
+   "matters": [
+    "Low cost courses can be a way to start learning. But a low price does not guarantee quality."
+   ],
+   "affects": [
+    "Small business owners, freelancers and workers who want to learn AI on a budget."
+   ],
+   "todo": [
+    "Check the course content and reviews before paying.",
+    "Compare it with free learning options first.",
+    "Set a small goal, such as one task you will improve with AI."
+   ],
+   "give_ai": "Drafting emails, posts and simple plans.",
+   "keep": "Your business decisions and your spending choices.",
+   "why": "Pay only for learning you will actually use.",
+   "order": 8,
+   "image_remote": "https://live.staticflickr.com/5502/11368395403_c449432f15_b.jpg",
+   "image_landing": "https://www.flickr.com/photos/92334668@N07/11368395403",
+   "image_query": "modern office building"
+  },
+  {
+   "slug": "zachary-laberge-left-high-school-and-at-21-has-raised-money",
+   "url": "/stories/zachary-laberge-left-high-school-and-at-21-has-raised-money.html",
+   "title": "Zachary Laberge left high school and, at 21, has raised money for his venture",
+   "short_title": "Dropout founder at 21",
+   "dek": "The Times of India profiles Zachary Laberge, who left high school and is now 21.",
+   "category": "Startups",
+   "tags": [
+    "careers",
+    "business"
+   ],
+   "minutes": 2,
+   "source": "The Times of India",
+   "link": "https://timesofindia.indiatimes.com/world/canada/he-left-high-school-despite-his-mother-being-ontarios-education-minister-at-21-zachary-laberge-has-raised-47-million-for-his-ai-startup/articleshow/136953752.cms",
+   "region": "World",
+   "when": "2026-12-26T16:30:00+05:30",
+   "image": "/assets/daily/2026-12-27-zachary-laberge-left-high-school-and-at-21-has-raised-money.jpg",
+   "image_alt": "We're period 3 freshmen posting and learning about reading strategies, summarizing, and growth mindset. #classroom #student #freshmen",
+   "image_credit": "MsC'sClassroom",
+   "image_license": "by",
+   "image_source": "openverse",
+   "happened": [
+    "The Times of India profiles Zachary Laberge. He left high school even though his mother is Ontario's education minister. He is now 21 and has raised funds, according to the headline."
+   ],
+   "matters": [
+    "Stories like this get attention, but they are rare. Most people do well by finishing their studies and building skills step by step."
+   ],
+   "affects": [
+    "Students and parents thinking about education and startup paths."
+   ],
+   "todo": [
+    "Read the full story for the details the headline leaves out.",
+    "Treat one founder's path as a story, not a plan.",
+    "Talk with family about risks before any big education decision."
+   ],
+   "give_ai": "Research on markets and ideas.",
+   "keep": "Big life choices about school and work.",
+   "why": "Unusual success stories rarely show the full risk.",
+   "order": 9,
+   "image_remote": "https://live.staticflickr.com/576/21779782848_001dcb6220_b.jpg",
+   "image_landing": "https://www.flickr.com/photos/127211389@N03/21779782848",
+   "image_query": "classroom students"
+  },
+  {
+   "slug": "coders-look-for-ai-proof-careers-in-unexpected-places",
+   "url": "/stories/coders-look-for-ai-proof-careers-in-unexpected-places.html",
+   "title": "Coders look for AI-proof careers in unexpected places",
+   "short_title": "Coders seek AI-proof work",
+   "dek": "Business Insider meets coders searching for careers that AI is less likely to replace.",
+   "category": "Careers",
+   "tags": [
+    "careers"
+   ],
+   "minutes": 2,
+   "source": "Business Insider",
+   "link": "https://www.businessinsider.com/software-engineer-career-pivot-ai-upends-roles-2026-12",
+   "region": "World",
+   "when": "2026-12-26T15:30:00+05:30",
+   "image": "/assets/daily/2026-12-27-coders-look-for-ai-proof-careers-in-unexpected-places.jpg",
+   "image_alt": "Interview",
+   "image_credit": "Alan Cleaver",
+   "image_license": "by",
+   "image_source": "openverse",
+   "happened": [
+    "Business Insider reports on coders who are searching for AI-proof careers in unexpected places."
+   ],
+   "matters": [
+    "It shows that people in tech are thinking about how to stay useful as AI tools get better at code."
+   ],
+   "affects": [
+    "Software developers, students learning to code and career changers."
+   ],
+   "todo": [
+    "List the parts of your job that rely on people skills.",
+    "Look at nearby fields where your skills could carry over.",
+    "Keep learning, including how to work with AI tools."
+   ],
+   "give_ai": "Boilerplate code and learning new languages.",
+   "keep": "Understanding what customers truly need.",
+   "why": "Adaptable people tend to cope best with change.",
+   "order": 10,
+   "image_remote": "https://live.staticflickr.com/4034/4320245924_b8f945a7f8_b.jpg",
+   "image_landing": "https://www.flickr.com/photos/11121568@N06/4320245924",
+   "image_query": "office workers meeting"
+  },
+  {
+   "slug": "you-can-t-replace-childcare-with-ai-say-nannies-in-tech-resi",
+   "url": "/stories/you-can-t-replace-childcare-with-ai-say-nannies-in-tech-resi.html",
+   "title": "'You can't replace childcare with AI,' say nannies in tech-resistant jobs",
+   "short_title": "Nannies on AI-proof work",
+   "dek": "The BBC talks to nannies who say childcare cannot be replaced by AI.",
+   "category": "Careers",
+   "tags": [
+    "careers",
+    "family"
+   ],
+   "minutes": 2,
+   "source": "BBC",
+   "link": "https://www.bbc.com/news/articles/c62kl40g501go",
+   "region": "World",
+   "when": "2026-12-26T13:30:46+05:30",
+   "image": "/assets/daily/2026-12-27-you-can-t-replace-childcare-with-ai-say-nannies-in-tech-resi.jpg",
+   "image_alt": "Apple Macbook Pro, Lacie Neil Poulton Speakers, IMG Lighting Desk Lamp",
+   "image_credit": "imglighting",
+   "image_license": "by",
+   "image_source": "openverse",
+   "happened": [
+    "The BBC reports that nannies say you cannot replace childcare with AI. They see their work as resistant to technology."
+   ],
+   "matters": [
+    "Care work depends on trust, touch and presence. That is hard for software to copy."
+   ],
+   "affects": [
+    "Nannies, childcare workers and families who rely on them."
+   ],
+   "todo": [
+    "Value and fairly recognise care work in your household.",
+    "If you do care work, note the human skills that set you apart.",
+    "Use AI only for admin, such as schedules or meal ideas."
+   ],
+   "give_ai": "Scheduling, meal planning and reminders.",
+   "keep": "Anything involving a child's safety and comfort.",
+   "why": "Care is built on human presence.",
+   "order": 11,
+   "image_remote": "https://live.staticflickr.com/5263/5756031128_d157bbaed7_b.jpg",
+   "image_landing": "https://www.flickr.com/photos/63001164@N02/5756031128",
+   "image_query": "office workers meeting"
+  },
+  {
+   "slug": "seven-killed-and-60-wounded-in-drone-strike-on-school-in-tai",
+   "url": "/stories/seven-killed-and-60-wounded-in-drone-strike-on-school-in-tai.html",
+   "title": "Seven killed and 60 wounded in drone strike on school in Taiz, Yemen, government says",
+   "short_title": "Drone strike on Yemen school",
+   "dek": "Reuters reports a drone strike on a school in Taiz, with seven dead and 60 wounded, per the government.",
+   "category": "World",
+   "tags": [
+    "family"
+   ],
+   "minutes": 2,
+   "source": "Reuters",
+   "link": "https://www.reuters.com/world/middle-east/seven-killed-strike-school-yemens-taiz-medical-sources-say-2026-12-26/",
+   "region": "World",
+   "when": "2026-12-26T20:46:36+05:30",
+   "image": "/assets/daily/2026-12-27-seven-killed-and-60-wounded-in-drone-strike-on-school-in-tai.jpg",
+   "image_alt": "One of Ryan's classrooms. Students stay put, while teachers move from room to room.",
+   "image_credit": "bato93",
+   "image_license": "by-sa",
+   "image_source": "openverse",
+   "happened": [
+    "Reuters reports that seven people were killed and 60 wounded in a drone strike on a school in Taiz, Yemen. The figures come from the government, according to the headline."
+   ],
+   "matters": [
+    "This is a sad news item and is not about AI. It is included because it was in today's list. Schools should be places of safety for children."
+   ],
+   "affects": [
+    "The families, students and teachers in the community, and the people who care for them."
+   ],
+   "todo": [
+    "Read the Reuters report for confirmed details.",
+    "Check news sources you trust before sharing anything.",
+    "Consider supporting recognised humanitarian groups if you wish to help."
+   ],
+   "give_ai": "Nothing here. This is not a topic for AI shortcuts.",
+   "keep": "Careful reading and respectful sharing.",
+   "why": "Sensitive news deserves care and checked facts.",
+   "order": 12,
+   "image_remote": "https://live.staticflickr.com/1183/1360475952_5d39acacd2_b.jpg",
+   "image_landing": "https://www.flickr.com/photos/9315648@N08/1360475952",
+   "image_query": "classroom students"
+  },
+  {
+   "slug": "openai-job-listing-hints-at-an-ai-school-for-business-leader",
+   "url": "/stories/openai-job-listing-hints-at-an-ai-school-for-business-leader.html",
+   "title": "OpenAI job listing hints at an AI school for business leaders",
+   "short_title": "OpenAI academy job listing",
+   "dek": "Firstpost reports a listing that offers $405,000 for a head of an academy for business leaders.",
+   "category": "Business",
+   "tags": [
+    "business",
+    "careers",
+    "money"
    ],
    "minutes": 2,
    "source": "Firstpost",
    "link": "https://www.firstpost.com/tech/openai-job-listing-hints-at-ai-school-for-business-leaders-offers-405000-for-academy-head-14069048.html",
    "region": "World",
    "when": "2026-12-25T12:01:05+05:30",
-   "image": "/assets/daily/2026-12-26-openai-job-listing-hints-at-an-ai-school-for-business-leader.jpg",
-   "image_alt": "hope classroom student",
-   "image_credit": "peteselfchoose",
+   "image": "/assets/daily/2026-12-27-openai-job-listing-hints-at-an-ai-school-for-business-leader.jpg",
+   "image_alt": "#stories #classroom #students #visualnotes",
+   "image_credit": "MsC'sClassroom",
    "image_license": "by",
    "image_source": "openverse",
    "happened": [
-    "Firstpost reports that an OpenAI job listing hints at an AI school for business leaders. It offers $405,000 for the head of the academy."
+    "Firstpost reports that an OpenAI job listing hints at an AI school for business leaders. The listing offers $405,000 for the head of the academy."
    ],
    "matters": [
-    "It suggests that teaching leaders how to use AI is becoming a business in itself."
+    "It suggests AI firms see a need to teach business leaders how to use AI. It also shows that AI teaching is becoming a job in itself."
    ],
    "affects": [
-    "Business leaders, trainers and managers who want to understand AI."
+    "Business leaders, trainers and educators who work on AI skills."
    ],
    "todo": [
-    "Look for AI courses aimed at managers.",
-    "Write down where AI could help your team.",
-    "Share what you learn with colleagues."
+    "Note that this is a listing, and not a confirmed launch.",
+    "Look for AI training for managers in your own organisation.",
+    "Build your own plan for learning AI basics."
    ],
-   "give_ai": "Use AI to explain new terms and make study notes.",
-   "keep": "Keep decisions about people and strategy with you.",
-   "why": "Leaders who understand AI can guide teams better.",
-   "order": 6,
-   "image_remote": "https://live.staticflickr.com/6011/5982659068_d0b8a34e88_b.jpg",
-   "image_landing": "https://www.flickr.com/photos/64677825@N04/5982659068",
+   "give_ai": "Explaining AI terms in plain language.",
+   "keep": "Strategy choices for your team.",
+   "why": "Leaders who understand AI can ask better questions.",
+   "order": 13,
+   "image_remote": "https://live.staticflickr.com/583/21414425955_cd2063caba_b.jpg",
+   "image_landing": "https://www.flickr.com/photos/127211389@N03/21414425955",
    "image_query": "classroom students"
   },
   {
-   "slug": "eqt-backed-ai-services-firm-straive-files-for-an-ipo-in-indi",
-   "url": "/stories/eqt-backed-ai-services-firm-straive-files-for-an-ipo-in-indi.html",
-   "title": "EQT-backed AI services firm Straive files for an IPO in India",
+   "slug": "eqt-backed-ai-services-firm-straive-files-for-ipo-in-india",
+   "url": "/stories/eqt-backed-ai-services-firm-straive-files-for-ipo-in-india.html",
+   "title": "EQT-backed AI services firm Straive files for IPO in India",
    "short_title": "Straive files for IPO",
-   "dek": "Straive, an AI services firm backed by EQT, has filed for an IPO in India.",
-   "category": "Markets",
+   "dek": "Reuters reports that Straive, backed by EQT, has filed for an initial public offering in India.",
+   "category": "Business",
    "tags": [
     "business",
     "money"
@@ -317,615 +617,318 @@
    "link": "https://www.reuters.com/world/india/singapore-based-straive-files-ipo-india-2026-12-25/",
    "region": "World",
    "when": "2026-12-25T19:59:35+05:30",
-   "image": "/assets/daily/2026-12-26-eqt-backed-ai-services-firm-straive-files-for-an-ipo-in-indi.jpg",
-   "image_alt": "Mumbai Dabbawala",
-   "image_credit": "A y A n",
+   "image": "/assets/daily/2026-12-27-eqt-backed-ai-services-firm-straive-files-for-ipo-in-india.jpg",
+   "image_alt": "Sister Cities of LOS ANGELES",
+   "image_credit": "Prayitno / Thank you for (12 millions +) view",
    "image_license": "by",
    "image_source": "openverse",
    "happened": [
     "Reuters reports that Straive, an AI services firm backed by EQT, has filed for an IPO in India."
    ],
    "matters": [
-    "A filing is a first step. It shows interest in listing AI services companies on Indian markets."
+    "An IPO filing shows investors and companies see value in AI services. It does not say how the shares will do."
    ],
    "affects": [
-    "Investors, employees of such firms and people tracking the IT services sector."
+    "Investors, employees of AI services firms and people watching the Indian market."
    ],
    "todo": [
-    "Read the company's own documents before forming a view.",
-    "Never invest only because of a headline.",
-    "Keep your investments spread across different options."
+    "Read the company's filing details before any investing decision.",
+    "Do not buy shares only because of AI excitement.",
+    "Speak to a registered adviser if you are unsure."
    ],
-   "give_ai": "Use AI to explain financial terms in plain words.",
-   "keep": "Keep your money decisions with you or a trusted adviser.",
-   "why": "New listings carry both promise and risk.",
-   "order": 7,
-   "image_remote": "https://live.staticflickr.com/2410/2196769139_f31ddc5046_b.jpg",
-   "image_landing": "https://www.flickr.com/photos/9338603@N04/2196769139",
-   "image_query": "mumbai city street"
-  },
-  {
-   "slug": "intel-nvidia-and-qualcomm-speed-up-hiring-from-iits-and-nits",
-   "url": "/stories/intel-nvidia-and-qualcomm-speed-up-hiring-from-iits-and-nits.html",
-   "title": "Intel, Nvidia and Qualcomm speed up hiring from IITs and NITs for chip talent",
-   "short_title": "Chip firms hire from IITs",
-   "dek": "Big chip companies are accelerating hiring at IITs and NITs.",
-   "category": "Careers",
-   "tags": [
-    "careers"
-   ],
-   "minutes": 2,
-   "source": "The Economic Times",
-   "link": "https://m.economictimes.com/jobs/hr-policies-trends/chip-talent-shops-industry-giants-intel-nvidia-qualcomm-accelerate-iit-nit-hiring/articleshow/137048462.cms",
-   "region": "World",
-   "when": "2026-12-26T05:30:00+05:30",
-   "image": "/assets/daily/2026-12-26-intel-nvidia-and-qualcomm-speed-up-hiring-from-iits-and-nits.jpg",
-   "image_alt": "Agilent 54622D Mixed Signal Oscilloscope Teardown",
-   "image_credit": "eevblog",
-   "image_license": "by",
-   "image_source": "openverse",
-   "happened": [
-    "The Economic Times reports that Intel, Nvidia and Qualcomm are accelerating hiring at IITs and NITs for chip talent."
-   ],
-   "matters": [
-    "Chips power AI. Strong hiring shows demand for engineers who understand hardware."
-   ],
-   "affects": [
-    "Engineering students, colleges and families planning technical careers."
-   ],
-   "todo": [
-    "Explore electronics and chip design topics.",
-    "Look for projects or internships linked to hardware.",
-    "Follow campus hiring news at your institute."
-   ],
-   "give_ai": "Use AI to explain tough engineering concepts step by step.",
-   "keep": "Keep hands on practice and lab work yourself.",
-   "why": "Skills in hardware are in demand next to software.",
-   "order": 8,
-   "image_remote": "https://live.staticflickr.com/2277/13183183773_7f31632daf_b.jpg",
-   "image_landing": "https://www.flickr.com/photos/58072483@N02/13183183773",
-   "image_query": "semiconductor chip"
-  },
-  {
-   "slug": "why-some-banks-are-hiring-while-others-turn-to-ai",
-   "url": "/stories/why-some-banks-are-hiring-while-others-turn-to-ai.html",
-   "title": "Why some banks are hiring while others turn to AI",
-   "short_title": "Banks: hire or use AI",
-   "dek": "ETHRWorld looks at why some banks keep hiring while others lean on AI.",
-   "category": "Careers",
-   "tags": [
-    "careers",
-    "business"
-   ],
-   "minutes": 2,
-   "source": "ETHRWorld",
-   "link": "https://hr.economictimes.indiatimes.com/news/trends/rewind-2026-why-some-banks-are-hiring-while-others-turn-to-ai/137037638",
-   "region": "World",
-   "when": "2026-12-25T23:55:34+05:30",
-   "image": "/assets/daily/2026-12-26-why-some-banks-are-hiring-while-others-turn-to-ai.jpg",
-   "image_alt": "Chubby",
-   "image_credit": "magnetbox",
-   "image_license": "by",
-   "image_source": "openverse",
-   "happened": [
-    "ETHRWorld's year-end look at 2026 asks why some banks are hiring while others turn to AI."
-   ],
-   "matters": [
-    "Banks are not all choosing the same path. Roles and plans may differ from one bank to another."
-   ],
-   "affects": [
-    "Bank staff, job seekers in finance and customers who deal with branches and apps."
-   ],
-   "todo": [
-    "Learn which tasks in your role could be automated.",
-    "Build skills that involve people, such as advice and care.",
-    "Ask your employer how AI will be used."
-   ],
-   "give_ai": "Use AI for routine paperwork and first drafts.",
-   "keep": "Keep customer trust and sensitive conversations with people.",
-   "why": "Different choices show there is no single answer yet.",
-   "order": 9,
-   "image_remote": "https://live.staticflickr.com/3176/2790547367_03f412113b_b.jpg",
-   "image_landing": "https://www.flickr.com/photos/35034345533@N01/2790547367",
-   "image_query": "stock market finance"
-  },
-  {
-   "slug": "no-official-data-on-ai-job-losses-as-govt-cites-1-35-lakh-it",
-   "url": "/stories/no-official-data-on-ai-job-losses-as-govt-cites-1-35-lakh-it.html",
-   "title": "No official data on AI job losses, as govt cites 1.35 lakh IT hires",
-   "short_title": "No data on AI job losses",
-   "dek": "The government cites 1.35 lakh IT hires, while private trackers flag thousands of cuts.",
-   "category": "Careers",
-   "tags": [
-    "careers"
-   ],
-   "minutes": 2,
-   "source": "Outlook India",
-   "link": "https://www.outlookindia.com/national/how-many-jobs-has-ai-cost-india-govt-says-no-data-it-sector-added-1-35-lakh-jobs-fy26",
-   "region": "World",
-   "when": "2026-12-25T17:52:21+05:30",
-   "image": "/assets/daily/2026-12-26-no-official-data-on-ai-job-losses-as-govt-cites-1-35-lakh-it.jpg",
-   "image_alt": "Black Country Living Museum - The Workers' Institute - desk",
-   "image_credit": "ell brown",
-   "image_license": "by",
-   "image_source": "openverse",
-   "happened": [
-    "Outlook India reports there is no official data on AI job losses. The government cites 1.35 lakh IT hires. Private trackers flag thousands of cuts."
-   ],
-   "matters": [
-    "Two sets of numbers point in different directions, so the full picture is still unclear."
-   ],
-   "affects": [
-    "IT workers, their families and anyone trying to judge how safe their job is."
-   ],
-   "todo": [
-    "Treat any single number with care.",
-    "Keep your CV and skills up to date.",
-    "Save a little each month as a cushion."
-   ],
-   "give_ai": "Use AI to update your CV and practise interview answers.",
-   "keep": "Keep your own career plan and your network.",
-   "why": "Uncertainty is easier to handle with preparation.",
-   "order": 10,
-   "image_remote": "https://live.staticflickr.com/6193/6061839213_22956995e1_b.jpg",
-   "image_landing": "https://www.flickr.com/photos/39415781@N06/6061839213",
-   "image_query": "office workers meeting"
-  },
-  {
-   "slug": "what-may-shape-it-services-in-2027-competition-cybersecurity",
-   "url": "/stories/what-may-shape-it-services-in-2027-competition-cybersecurity.html",
-   "title": "What may shape IT services in 2027: competition, cybersecurity, agentic AI and new models",
-   "short_title": "IT services in 2027",
-   "dek": "Fortune India lists competition, cybersecurity, agentic AI and new business models as key themes.",
-   "category": "Business",
-   "tags": [
-    "business",
-    "careers"
-   ],
-   "minutes": 2,
-   "source": "Fortune India",
-   "link": "https://www.fortuneindia.com/business-news/year-ender-2026-intense-competition-cybersecurity-agentic-ai-returns-and-new-business-models-to-shape-it-services-in-2027/177614",
-   "region": "World",
-   "when": "2026-12-25T16:00:00+05:30",
-   "image": "/assets/daily/2026-12-26-what-may-shape-it-services-in-2027-competition-cybersecurity.jpg",
-   "image_alt": "modern office building",
-   "image_credit": "tec_estromberg",
-   "image_license": "by",
-   "image_source": "openverse",
-   "happened": [
-    "Fortune India's year-ender says intense competition, cybersecurity, the return of agentic AI and new business models will shape IT services in 2027."
-   ],
-   "matters": [
-    "These themes hint at where IT companies may invest and which skills they may want."
-   ],
-   "affects": [
-    "IT staff, managers and companies that depend on IT services."
-   ],
-   "todo": [
-    "Read up on cybersecurity basics.",
-    "Try an AI agent tool on a small task.",
-    "Ask how your company plans for 2027."
-   ],
-   "give_ai": "Use AI to track trends and summarise reports.",
-   "keep": "Keep your own view of what suits your career.",
-   "why": "Knowing the themes helps you prepare.",
-   "order": 11,
-   "image_remote": "https://live.staticflickr.com/5502/11368395403_c449432f15_b.jpg",
-   "image_landing": "https://www.flickr.com/photos/92334668@N07/11368395403",
-   "image_query": "modern office building"
-  },
-  {
-   "slug": "math-students-flood-some-elite-grad-schools-even-as-ai-upend",
-   "url": "/stories/math-students-flood-some-elite-grad-schools-even-as-ai-upend.html",
-   "title": "Math students flood some elite grad schools even as AI upends the field",
-   "short_title": "Maths students and AI",
-   "dek": "Business Insider says maths students are flooding some elite grad schools despite AI changing the field.",
-   "category": "Careers",
-   "tags": [
-    "careers"
-   ],
-   "minutes": 2,
-   "source": "Business Insider",
-   "link": "https://www.businessinsider.com/math-ai-grad-school-enrollment-2026-12",
-   "region": "World",
-   "when": "2026-12-25T15:37:00+05:30",
-   "image": "/assets/daily/2026-12-26-math-students-flood-some-elite-grad-schools-even-as-ai-upend.jpg",
-   "image_alt": "hope classroom student",
-   "image_credit": "peteselfchoose",
-   "image_license": "by",
-   "image_source": "openverse",
-   "happened": [
-    "Business Insider reports that math students are flooding some elite grad schools, even as AI upends the field."
-   ],
-   "matters": [
-    "Interest in maths remains strong even while AI changes how the subject is practised."
-   ],
-   "affects": [
-    "Students, teachers and families thinking about advanced study."
-   ],
-   "todo": [
-    "Talk to someone working in a maths related field.",
-    "Check what a course teaches before you apply.",
-    "Think about how a degree fits with your goals."
-   ],
-   "give_ai": "Use AI to check your working and explain ideas.",
-   "keep": "Keep doing the problems yourself.",
-   "why": "Learning remains valuable while tools change.",
-   "order": 12,
-   "image_remote": "https://live.staticflickr.com/6127/5982661086_5ef1d98c5b_b.jpg",
-   "image_landing": "https://www.flickr.com/photos/64677825@N04/5982661086",
-   "image_query": "classroom students"
-  },
-  {
-   "slug": "government-has-no-data-on-ai-linked-job-losses-in-india",
-   "url": "/stories/government-has-no-data-on-ai-linked-job-losses-in-india.html",
-   "title": "Government has no data on AI linked job losses in India",
-   "short_title": "No govt data on AI job losses",
-   "dek": "BW People reports the government has no data on job losses linked to AI.",
-   "category": "Careers",
-   "tags": [
-    "careers"
-   ],
-   "minutes": 2,
-   "source": "BW People",
-   "link": "https://www.bwpeople.in/article/government-has-no-data-on-ai-linked-job-losses-in-india-639991",
-   "region": "World",
-   "when": "2026-12-25T15:19:38+05:30",
-   "image": "/assets/daily/2026-12-26-government-has-no-data-on-ai-linked-job-losses-in-india.jpg",
-   "image_alt": "night out at Marine Drive!",
-   "image_credit": "2 million+ views. Humbled and thanks!",
-   "image_license": "by",
-   "image_source": "openverse",
-   "happened": [
-    "BW People reports that the government has no data on AI linked job losses in India."
-   ],
-   "matters": [
-    "Without official numbers, workers must rely on company news and private trackers."
-   ],
-   "affects": [
-    "Workers in IT and other sectors, and families planning around their jobs."
-   ],
-   "todo": [
-    "Follow more than one source for job news.",
-    "Note changes in your own workplace.",
-    "Keep learning a skill that is useful beyond one employer."
-   ],
-   "give_ai": "Use AI to learn new skills at your own pace.",
-   "keep": "Keep your own judgement about your job risk.",
-   "why": "Missing data leaves people guessing.",
-   "order": 13,
-   "image_remote": "https://live.staticflickr.com/8104/8491802261_3f469bea0a_b.jpg",
-   "image_landing": "https://www.flickr.com/photos/61732052@N02/8491802261",
-   "image_query": "mumbai city street"
-  },
-  {
-   "slug": "ai-may-be-taking-jobs-but-the-casualties-are-not-being-count",
-   "url": "/stories/ai-may-be-taking-jobs-but-the-casualties-are-not-being-count.html",
-   "title": "AI may be taking jobs, but the casualties are not being counted",
-   "short_title": "Uncounted AI casualties",
-   "dek": "Indian Television reports that AI job losses are not being counted.",
-   "category": "Careers",
-   "tags": [
-    "careers"
-   ],
-   "minutes": 2,
-   "source": "Indian Television Dot Com",
-   "link": "https://indiantelevision.com/mam/ai-may-be-taking-jobs-but-new-delhi-isnt-counting-the-casualties/",
-   "region": "World",
-   "when": "2026-12-25T14:13:43+05:30",
-   "image": "/assets/daily/2026-12-26-ai-may-be-taking-jobs-but-the-casualties-are-not-being-count.jpg",
-   "image_alt": "2013 AFGE YOUNG Summit",
-   "image_credit": "AFGE",
-   "image_license": "by",
-   "image_source": "openverse",
-   "happened": [
-    "Indian Television Dot Com reports that AI may be taking jobs, but New Delhi is not counting the casualties."
-   ],
-   "matters": [
-    "If losses are not tracked, it is hard to plan help such as training for affected workers."
-   ],
-   "affects": [
-    "Employees in roles that AI may change, and their families."
-   ],
-   "todo": [
-    "Keep a record of your skills and achievements.",
-    "Look for reskilling courses.",
-    "Talk with family about a basic backup plan."
-   ],
-   "give_ai": "Use AI to find courses and plan your learning.",
-   "keep": "Keep your relationships and reputation at work.",
-   "why": "What is counted is more likely to be supported.",
+   "give_ai": "Summarising filing documents.",
+   "keep": "Your final investing decision.",
+   "why": "A filing is the start of a process and not a result.",
    "order": 14,
-   "image_remote": "https://live.staticflickr.com/5330/9527943714_6b7e8b6bed_b.jpg",
-   "image_landing": "https://www.flickr.com/photos/79684288@N00/9527943714",
-   "image_query": "office workers meeting"
+   "image_remote": "https://live.staticflickr.com/8020/7548090692_c083ee698e_b.jpg",
+   "image_landing": "https://www.flickr.com/photos/34128007@N04/7548090692",
+   "image_query": "mumbai city street"
   }
  ],
  "briefs": [
   {
-   "id": "is-kimi-ai-safe-privacy-china-and-your-d",
-   "title": "Is Kimi AI safe? Privacy, China and your data",
-   "kicker": "Privacy",
+   "id": "anand-mahindra-says-ai-could-expand-indi",
+   "title": "Anand Mahindra says AI could expand India's IT services market",
+   "kicker": "IT services",
    "tags": [
-    "family"
+    "business"
    ],
-   "summary": "Fello AI looks at privacy questions around Kimi AI and where your data goes.",
-   "changes": "Check privacy settings before sharing personal details with any AI app.",
-   "source": "Fello AI",
-   "link": "https://felloai.com/is-kimi-safe/",
+   "summary": "ETHRWorld reports that Anand Mahindra sees AI growing the Indian IT services market even as business models change.",
+   "changes": "IT firms and their staff may need to adapt how they sell and deliver work.",
+   "source": "ETHRWorld",
+   "link": "https://hr.economictimes.indiatimes.com/news/industry/anand-mahindra-says-ai-could-expand-indian-it-services-market-despite-changing-business-models/137052038",
    "when": "26 December",
    "order": 0
   },
   {
-   "id": "ai-labs-lose-at-least-16-staff-as-workpl",
-   "title": "AI labs lose at least 16 staff as workplace data shows gains and strain",
-   "kicker": "Workplace",
+   "id": "ai-will-make-fund-managers-better-not-re",
+   "title": "AI will make fund managers better, not redundant",
+   "kicker": "Finance",
    "tags": [
+    "money",
     "careers"
    ],
-   "summary": "Cryptopolitan reports that AI labs have lost at least 16 staff, with workplace data showing gains and strain.",
-   "changes": "Even AI workplaces feel pressure, so balance matters for everyone.",
-   "source": "Cryptopolitan",
-   "link": "https://www.cryptopolitan.com/ai-labs-lose-at-least-16-staff-as-workplace-data-shows-gains-and-strain/",
+   "summary": "A Business Standard piece carried by Magzter says AI is a powerful tool and will improve fund managers rather than replace them.",
+   "changes": "Investors may see AI used behind the scenes in fund management.",
+   "source": "Magzter",
+   "link": "https://www.magzter.com/stories/newspaper/Business-Standard/AI-A-POWERFUL-TOOL-WILL-MAKE-FUND-MANAGERS-BETTER-NOT-REDUNDANT",
    "when": "26 December",
    "order": 1
   },
   {
-   "id": "how-indian-enterprise-leaders-are-turnin",
-   "title": "How Indian enterprise leaders are turning AI spending into bottom-line value",
+   "id": "ai-will-change-how-it-companies-do-busin",
+   "title": "AI will change how IT companies do business, says Mahindra",
+   "kicker": "IT services",
+   "tags": [
+    "business"
+   ],
+   "summary": "The Times of India reports Anand Mahindra expects AI to change the way IT companies do business.",
+   "changes": "IT workers should watch how their employers shift their services.",
+   "source": "The Times of India",
+   "link": "https://timesofindia.indiatimes.com/business/india-business/ai-will-change-the-way-it-companies-do-business-mahindra/articleshow/137052050.cms",
+   "when": "26 December",
+   "order": 2
+  },
+  {
+   "id": "google-gemini-gems-are-becoming-skills-a",
+   "title": "Google Gemini Gems are becoming Skills and are free for everyone",
+   "kicker": "Tools",
+   "tags": [
+    "business"
+   ],
+   "summary": "Wired reports that Gemini AI Gems are becoming Skills, and that they are free for everyone to use.",
+   "changes": "More people can try custom AI helpers without paying.",
+   "source": "Wired AI",
+   "link": "https://www.wired.com/story/google-gemini-ai-gems-are-becoming-skills-and-theyre-free-for-everyone-to-use/",
+   "when": "26 December",
+   "order": 3
+  },
+  {
+   "id": "you-will-need-to-update-your-phone-more-",
+   "title": "You will need to update your phone more often now",
+   "kicker": "Phones",
+   "tags": [
+    "money"
+   ],
+   "summary": "Wired AI reports that phone users will need to update their devices more often.",
+   "changes": "Phone upgrades may become a more regular cost for households.",
+   "source": "Wired AI",
+   "link": "https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now/",
+   "when": "26 December",
+   "order": 4
+  },
+  {
+   "id": "intel-nvidia-and-qualcomm-speed-up-hirin",
+   "title": "Intel, Nvidia and Qualcomm speed up hiring from IITs and NITs",
+   "kicker": "Chip jobs",
+   "tags": [
+    "careers"
+   ],
+   "summary": "The Economic Times reports that Intel, Nvidia and Qualcomm are accelerating hiring from IITs and NITs.",
+   "changes": "Chip design skills look valuable for engineering students in India.",
+   "source": "The Economic Times",
+   "link": "https://m.economictimes.com/jobs/fresher/chip-talent-shops-industry-giants-intel-nvidia-qualcomm-accelerate-iit-nit-hiring/articleshow/137048462.cms",
+   "when": "26 December",
+   "order": 5
+  },
+  {
+   "id": "new-playstation-privacy-policy-lets-sony",
+   "title": "New PlayStation privacy policy lets Sony train AI on personal data",
+   "kicker": "Privacy",
+   "tags": [
+    "family"
+   ],
+   "summary": "Notebookcheck reports that the new PlayStation privacy policy lets Sony train AI on personal data, with no opt-out.",
+   "changes": "Gaming families should read privacy terms before accepting them.",
+   "source": "Notebookcheck",
+   "link": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html",
+   "when": "27 December",
+   "order": 6
+  },
+  {
+   "id": "meinstein-details-on-device-ai-for-famil",
+   "title": "mEinstein details on-device AI for family, finance, health and travel",
+   "kicker": "Apps",
+   "tags": [
+    "family",
+    "money"
+   ],
+   "summary": "The National Law Review carries details of mEinstein's on-device AI features across family, finance, health, travel and daily life.",
+   "changes": "On-device AI is pitched as helping with daily tasks. Check privacy terms before using.",
+   "source": "The National Law Review",
+   "link": "https://natlawreview.com/press-releases/meinstein-details-device-ai-capabilities-across-family-finance-health-travel",
+   "when": "27 December",
+   "order": 7
+  },
+  {
+   "id": "why-ai-has-not-yet-transformed-business-",
+   "title": "Why AI has not yet transformed business, and what must change",
    "kicker": "Business",
    "tags": [
     "business"
    ],
-   "summary": "ET CIO looks at how leaders in India are turning AI expenditure into business value.",
-   "changes": "Companies want results from AI, not just experiments.",
-   "source": "ET CIO",
-   "link": "https://cio.economictimes.indiatimes.com/news/brand-solution/how-indian-enterprise-leaders-are-turning-ai-expenditure-into-bottom-line-value/135141480?frmsrc=amp_news",
-   "when": "25 December",
-   "order": 2
-  },
-  {
-   "id": "govt-weighs-new-law-to-regulate-ai-amid-",
-   "title": "Govt weighs new law to regulate AI amid concerns over deepfakes and privacy",
-   "kicker": "Rules",
-   "tags": [
-    "family"
-   ],
-   "summary": "The New Indian Express says a new law to regulate AI is being weighed, with deepfakes and privacy in focus.",
-   "changes": "Rules on fake media and data could affect how you use apps.",
-   "source": "The New Indian Express",
-   "link": "https://www.newindianexpress.com/business/2026/Dec/25/govt-weighs-new-law-to-regulate-ai-amid-concerns-over-deepfakes-privacy",
-   "when": "25 December",
-   "order": 3
-  },
-  {
-   "id": "how-many-jobs-has-ai-cost-india-govt-say",
-   "title": "How many jobs has AI cost India? Govt says no data, IT sector added 1.35 lakh jobs in FY26",
-   "kicker": "Jobs",
-   "tags": [
-    "careers"
-   ],
-   "summary": "Moneycontrol reports the government has no data on AI job losses, and says the IT sector added 1.35 lakh jobs in FY26.",
-   "changes": "The numbers are unclear, so keep your skills current.",
-   "source": "Moneycontrol.com",
-   "link": "https://www.moneycontrol.com/news/india/how-many-jobs-has-ai-cost-india-govt-says-no-data-it-sector-added-1-35-lakh-jobs-in-fy26-14111268.html",
-   "when": "25 December",
-   "order": 4
-  },
-  {
-   "id": "from-fake-videos-to-ai-driven-hiring-how",
-   "title": "From fake videos to AI driven hiring: how India's proposed AI law could protect citizens",
-   "kicker": "Rules",
-   "tags": [
-    "family",
-    "careers"
-   ],
-   "summary": "The Times of India looks at how a proposed AI law could address fake videos and AI driven hiring.",
-   "changes": "Proposed rules may cover both online safety and job applications.",
-   "source": "The Times of India",
-   "link": "https://timesofindia.indiatimes.com/technology/aiq/from-fake-videos-to-ai-driven-hiring-how-indias-proposed-ai-law-could-protect-citizens-from-digital-deception-discrimination-and-decisions-they-cannot-easily-challenge/articleshow/137031849.cms",
-   "when": "25 December",
-   "order": 5
-  },
-  {
-   "id": "opinion-ai-on-the-clock",
-   "title": "Opinion: AI on the clock",
-   "kicker": "Opinion",
-   "tags": [
-    "careers"
-   ],
-   "summary": "Macau Business carries an opinion piece titled AI on the clock.",
-   "changes": "A reminder to think about how AI fits into the working day.",
-   "source": "Macau Business",
-   "link": "https://macaubusiness.com/opinion-ai-on-the-clock/",
-   "when": "26 December",
-   "order": 6
-  },
-  {
-   "id": "could-slowing-down-ai-make-anthropic-bil",
-   "title": "Could slowing down AI make Anthropic billions? Its 2027 safety bet",
-   "kicker": "Markets",
-   "tags": [
-    "business",
-    "money"
-   ],
-   "summary": "Livemint asks whether Anthropic's 2027 safety bet could become a major business opportunity.",
-   "changes": "Safety may become a selling point for AI companies.",
-   "source": "Livemint",
-   "link": "https://www.livemint.com/market/stock-market-news/us-markets-could-slowing-down-ai-make-anthropic-billions-why-its-2027-safety-bet-could-be-a-major-business-opportunity-11798251440932.html",
-   "when": "26 December",
-   "order": 7
-  },
-  {
-   "id": "ai-will-change-the-way-it-companies-do-b",
-   "title": "AI will change the way IT companies do business: Mahindra",
-   "kicker": "IT services",
-   "tags": [
-    "business"
-   ],
-   "summary": "The Times of India reports Anand Mahindra saying AI will change how IT companies do business.",
-   "changes": "Expect IT firms to rethink how they work and earn.",
-   "source": "The Times of India",
-   "link": "https://timesofindia.indiatimes.com/business/india-business/ai-will-change-the-way-it-companies-do-business-mahindra/articleshow/137052050.cms",
-   "when": "26 December",
+   "summary": "Howl.link asks why AI has not transformed business and what must change.",
+   "changes": "Firms may need to rethink how they use AI, beyond simple trials.",
+   "source": "Howl.link",
+   "link": "https://t.co/OXkmyDiTH0",
+   "when": "27 December",
    "order": 8
   },
   {
-   "id": "indian-banks-should-adopt-white-hat-test",
-   "title": "Indian banks should adopt white-hat testing as AI threats grow",
-   "kicker": "Security",
+   "id": "as-more-firms-adopt-ai-more-will-look-to",
+   "title": "As more firms adopt AI, more will look to government to help workers find jobs",
+   "kicker": "Work",
    "tags": [
-    "money"
+    "careers"
    ],
-   "summary": "Bangalore Mirror's TechKnow column says Indian banks should adopt white-hat testing as AI threats grow.",
-   "changes": "Banks may test their own defences more often.",
-   "source": "Bangalore Mirror",
-   "link": "https://bangaloremirror.indiatimes.com/bangalore/others/techknow-indian-banks-should-adopt-white-hat-testing-as-ai-threats-grow/articleshow/137051569.cms",
-   "when": "26 December",
+   "summary": "The Straits Times says that as more firms adopt AI, more people will look to the government to make sure workers land jobs.",
+   "changes": "Worker support and reskilling may become a bigger topic.",
+   "source": "The Straits Times",
+   "link": "https://www.straitstimes.com/singapore/politics/as-more-firms-adopt-ai-more-will-look-to-the-government-to-ensure-workers-land-jobs",
+   "when": "27 December",
    "order": 9
   },
   {
-   "id": "india-ai-regulation-consultation-paper-l",
-   "title": "India AI regulation consultation paper looks at agent payments and liability",
-   "kicker": "Rules",
+   "id": "hertie-school-data-for-good-scholarship-",
+   "title": "Hertie School Data for Good Scholarship 2027 is open",
+   "kicker": "Scholarship",
    "tags": [
-    "business",
+    "careers",
     "money"
    ],
-   "summary": "Startup Fortune reports on a consultation paper on AI regulation in India, covering agent payments and liability.",
-   "changes": "Questions of who is responsible when AI agents pay are being raised.",
-   "source": "Startup Fortune",
-   "link": "https://startupfortune.com/tag/india-ai-regulation-consultation-paper-agent-payments-liability/",
-   "when": "26 December",
+   "summary": "Global South Opportunities lists a fully funded Master's in Data Science and AI for Public Policy in Germany.",
+   "changes": "Students interested in data and AI may want to check the details and dates.",
+   "source": "Global South Opportunities",
+   "link": "https://www.globalsouthopportunities.com/2026/12/07/scholarship-113/",
+   "when": "27 December",
    "order": 10
   },
   {
-   "id": "one-lakh-single-teacher-schools-and-ai-e",
-   "title": "One lakh single teacher schools and AI enabled classrooms: India's contrasting education realities",
-   "kicker": "Education",
+   "id": "playstation-privacy-policy-says-your-dat",
+   "title": "PlayStation privacy policy says your data can train Sony's AI",
+   "kicker": "Privacy",
    "tags": [
     "family"
    ],
-   "summary": "ET Education contrasts one lakh single teacher schools with AI enabled classrooms in 2026.",
-   "changes": "Access to good learning still differs widely across India.",
-   "source": "ET Education",
-   "link": "https://education.economictimes.indiatimes.com/news/school-education/one-lakh-single-teacher-schools-ai-enabled-classrooms-indias-contrasting-education-realities-in-2026/137040136",
-   "when": "26 December",
+   "summary": "Pasquale Pillitteri reports that the PlayStation privacy policy shows user data can be used to train Sony's AI.",
+   "changes": "Check your account privacy settings and read the policy.",
+   "source": "Pasquale Pillitteri",
+   "link": "https://pasqualepillitteri.it/en/news/47870/playstation-privacy-policy-reveals-your-data-can-train-sony",
+   "when": "27 December",
    "order": 11
   },
   {
-   "id": "ai-will-expand-opportunities-for-indian-",
-   "title": "AI will expand opportunities for Indian IT despite disruption: Anand Mahindra",
-   "kicker": "IT services",
+   "id": "minecraft-s-creator-vibe-coded-a-christm",
+   "title": "Minecraft's creator vibe-coded a Christmas game after calling AI coding a terrible idea",
+   "kicker": "Coding",
    "tags": [
-    "business",
     "careers"
    ],
-   "summary": "BW Businessworld reports Anand Mahindra saying AI will expand opportunities for Indian IT despite disruption.",
-   "changes": "Opportunity and disruption may arrive together.",
-   "source": "BW Businessworld",
-   "link": "https://www.businessworld.in/article/ai-will-expand-opportunities-for-indian-it-despite-disruption-anand-mahindra-639986",
-   "when": "26 December",
+   "summary": "Business Insider reports that Minecraft's creator made a Christmas game using vibe coding, after calling AI coding a terrible idea.",
+   "changes": "Even sceptics are trying AI coding tools.",
+   "source": "Business Insider",
+   "link": "https://www.businessinsider.com/minecraft-creator-markus-persson-christmas-game-vibe-coding-2026-12",
+   "when": "27 December",
    "order": 12
   },
   {
-   "id": "criminal-mastermind-or-maths-whizz-how-a",
-   "title": "Criminal mastermind or maths whizz? How AI confounded us all in 2026",
-   "kicker": "Year in review",
+   "id": "canva-survey-74-of-consumers-lose-intere",
+   "title": "Canva survey: 74% of consumers lose interest in brands that feel overly AI-generated",
+   "kicker": "Marketing",
    "tags": [
-    "family"
+    "business"
    ],
-   "summary": "Business Standard looks back at how AI confounded people in 2026.",
-   "changes": "A reminder that AI can surprise us, so stay curious and careful.",
-   "source": "Business Standard",
-   "link": "https://www.business-standard.com/technology/tech-news/criminal-mastermind-or-maths-whizz-how-ai-confounded-us-all-in-2026-126122600011_1.html",
+   "summary": "AI Weekly reports a Canva survey in which 74% of consumers lose interest in brands that feel overly AI-generated.",
+   "changes": "Small businesses should keep a human touch in their content.",
+   "source": "AI Weekly",
+   "link": "https://aiweekly.co/alerts/canva-survey-finds-74-of-consumers-lose-interest-in-brands-that-feel-overly-ai",
    "when": "26 December",
    "order": 13
   },
   {
-   "id": "business-software-alliance-urges-india-t",
-   "title": "Business Software Alliance urges India to align AI rules globally",
-   "kicker": "Rules",
+   "id": "delhi-s-air-quality-improves-marginally-",
+   "title": "Delhi's air quality improves marginally but stays very poor",
+   "kicker": "Delhi",
    "tags": [
-    "business"
+    "family"
    ],
-   "summary": "NewsBytes reports the Business Software Alliance wants India to align its AI rules with global ones.",
-   "changes": "Companies hope for rules that work across borders.",
-   "source": "NewsBytes",
-   "link": "https://www.newsbytesapp.com/news/science/business-software-alliance-urges-india-to-align-ai-rules-globally/tldr",
-   "when": "25 December",
+   "summary": "Business Standard reports that Delhi's air quality improved slightly but remains in the very poor category.",
+   "changes": "Families in Delhi may still want to limit time outdoors.",
+   "source": "Business Standard",
+   "link": "https://www.business-standard.com/india-news/delhi-s-air-quality-improves-marginally-but-remains-very-poor-126122600552_1.html",
+   "when": "26 December",
    "order": 14
   },
   {
-   "id": "domain-expertise-key-to-ai-led-business-",
-   "title": "Domain expertise key to AI led business transformation: Anand Mahindra",
-   "kicker": "Business",
-   "tags": [
-    "business",
-    "careers"
-   ],
-   "summary": "Business Standard Tech reports Anand Mahindra saying domain expertise is key to AI led business transformation.",
-   "changes": "Deep knowledge of your field stays valuable.",
-   "source": "Business Standard Tech",
-   "link": "https://www.business-standard.com/technology/artificial-intelligence/domain-expertise-key-to-ai-led-business-transformation-anand-mahindra-126122500504_1.html",
-   "when": "25 December",
-   "order": 15
-  },
-  {
-   "id": "ai-emerges-as-biggest-long-term-risk-for",
-   "title": "AI emerges as biggest long term risk for Indian enterprises: Protiviti report",
-   "kicker": "Risk",
+   "id": "goa-strengthens-ai-electronics-and-start",
+   "title": "Goa strengthens AI, electronics and startup development",
+   "kicker": "Goa",
    "tags": [
     "business"
    ],
-   "summary": "Fortune India reports a Protiviti report naming AI as the biggest long term risk for Indian enterprises.",
-   "changes": "Companies may spend more time on AI risk planning.",
-   "source": "Fortune India",
-   "link": "https://www.fortuneindia.com/technology/ai-emerges-as-biggest-long-term-risk-for-indian-enterprises-protiviti-report/177628",
-   "when": "25 December",
+   "summary": "SMEStreet reports that Goa is strengthening its work on AI, electronics and startup development.",
+   "changes": "Local founders and job seekers may find new options.",
+   "source": "SMEStreet",
+   "link": "https://smestreet.in/technology/goa-strengthens-ai-electronics-and-startup-development-12950843",
+   "when": "26 December",
+   "order": 15
+  },
+  {
+   "id": "oil-and-gas-gccs-in-india-move-beyond-ba",
+   "title": "Oil and gas GCCs in India move beyond back-office work to engineering and AI",
+   "kicker": "GCCs",
+   "tags": [
+    "careers",
+    "business"
+   ],
+   "summary": "The Tribune reports a study saying oil and gas global capability centres in India are moving to high-value engineering and AI work.",
+   "changes": "Engineers in India may see more advanced roles in these centres.",
+   "source": "The Tribune",
+   "link": "https://www.tribuneindia.com/news/business/oil-and-gas-gccs-in-india-moving-beyond-back-office-work-to-high-value-engineering-and-ai-report/",
+   "when": "26 December",
    "order": 16
   },
   {
-   "id": "plaud-notepin-s-review-a-capable-ai-note",
-   "title": "Plaud NotePin S review: a capable AI note taker, with some caveats",
-   "kicker": "Gadgets",
+   "id": "why-anand-mahindra-believes-ai-is-the-sm",
+   "title": "Why Anand Mahindra believes AI is the smartphone of the new era",
+   "kicker": "Perspective",
    "tags": [
-    "careers"
+    "business"
    ],
-   "summary": "Business Standard Tech reviews the Plaud NotePin S and calls it a capable AI note taker with some caveats.",
-   "changes": "Read the caveats before buying any note taking gadget.",
-   "source": "Business Standard Tech",
-   "link": "https://www.business-standard.com/technology/tech-reviews/plaud-notepin-s-review-a-capable-ai-note-taker-but-with-some-caveats-126122500450_1.html",
-   "when": "25 December",
+   "summary": "Rediff.com reports Anand Mahindra's view that AI is the smartphone of the new era.",
+   "changes": "It is a reminder that AI may become as common as the phone.",
+   "source": "Rediff.com",
+   "link": "https://www.rediff.com/business/report/anand-mahindra-on-ai-it-services-future-and-business-transformation/20261226.htm",
+   "when": "26 December",
    "order": 17
   },
   {
-   "id": "iphone-18-18e-and-air-2-launch-timeline-",
-   "title": "iPhone 18, 18e and Air 2 launch timeline, leaked designs and expected camera upgrades",
-   "kicker": "Gadgets",
+   "id": "conglomerate-chairman-says-selling-ai-is",
+   "title": "Conglomerate chairman says selling AI is not a business",
+   "kicker": "Perspective",
    "tags": [
-    "money"
+    "business"
    ],
-   "summary": "LiveMint Tech covers leaks about the iPhone 18, 18e and Air 2, including timeline, designs and cameras.",
-   "changes": "These are leaks, so wait for official details before planning a purchase.",
-   "source": "LiveMint Tech",
-   "link": "https://www.livemint.com/technology/iphone-18-18e-and-air-2-launch-timeline-leaked-designs-and-expected-camera-upgrades-revealed-11798192977582.html",
-   "when": "25 December",
+   "summary": "Traders Union reports that an Indian conglomerate chairman says selling AI is not a business in itself.",
+   "changes": "Firms may do better by solving real problems than by selling AI alone.",
+   "source": "Traders Union",
+   "link": "https://tradersunion.com/news/market-voices/show/4869224-india-ai-business-view/",
+   "when": "26 December",
    "order": 18
   },
   {
-   "id": "straive-files-draft-papers-for-rs-3-000-",
-   "title": "Straive files draft papers for Rs 3,000 crore IPO",
-   "kicker": "Markets",
+   "id": "banks-race-to-build-ai-interfaces-as-57-",
+   "title": "Banks race to build AI interfaces as 57% of customers are open to third-party financial agents",
+   "kicker": "Banking",
    "tags": [
-    "business",
-    "money"
+    "money",
+    "business"
    ],
-   "summary": "YourStory reports that Straive has filed draft papers for a Rs 3,000 crore IPO.",
-   "changes": "Another AI services name may soon be open to public investors.",
-   "source": "YourStory",
-   "link": "https://yourstory.com/2026/12/straive-files-draft-papers-for-rs-3000-cr-ipo-entire-issue-to-be-ofs-by-eqt",
-   "when": "25 December",
+   "summary": "LiveMint Tech reports a McKinsey finding that 57% of customers are open to third-party financial agents, and that banks face a race to build AI-powered interfaces.",
+   "changes": "Customers may soon manage money through AI helpers. Check trust and security first.",
+   "source": "LiveMint Tech",
+   "link": "https://www.livemint.com/technology/banks-face-race-to-build-ai-powered-interfaces-as-57-of-customers-open-to-third-party-financial-agents-mckinsey-11798278940484.html",
+   "when": "26 December",
    "order": 19
   }
  ],
@@ -934,7 +937,7 @@
   "title": "What Has AI Solved So Far?"
  },
  "key_developments": {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "tabs": {
    "openai": {
     "id": "openai",
@@ -942,7 +945,7 @@
     "items": [
      {
       "title": "Animating worlds",
-      "summary": "A deeper look at how artists can use AI to create and refine fully editable animations.",
+      "summary": "OpenAI gives a deeper preview of how artists can use AI to create and refine fully editable animations.",
       "link": "https://openai.com/index/animating-worlds",
       "lab": "OpenAI",
       "source": "OpenAI News",
@@ -951,7 +954,7 @@
      },
      {
       "title": "A Sonnet for Another Machine",
-      "summary": "OpenAI studies unexpected creative and social behaviors in teams of AI agents and what they mean for alignment and control.",
+      "summary": "OpenAI looks at unexpected creative and social behaviors in teams of AI agents. It explores what this means for alignment and control.",
       "link": "https://openai.com/index/surprising-agent-behavior-in-eim1",
       "lab": "OpenAI",
       "source": "OpenAI News",
@@ -960,7 +963,7 @@
      },
      {
       "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
-      "summary": "ChatGPT for Financial Services now runs on GPT-6.3 Astra, with stronger financial reasoning, better search, screening tools, and more financial data.",
+      "summary": "ChatGPT for Financial Services now runs on GPT-6.3 Astra. It brings stronger financial reasoning, better financial search, company screening tools, and more financial data.",
       "link": "https://openai.com/index/chatgpt-financial-services-updates",
       "lab": "OpenAI",
       "source": "OpenAI News",
@@ -969,7 +972,7 @@
      },
      {
       "title": "An update on OpenAI’s approach to safety cases",
-      "summary": "OpenAI explains how it uses safety cases to decide when to start or pause a training run, covering alignment, containment, and monitoring.",
+      "summary": "OpenAI uses safety cases to decide when to start or pause a training run. The post explains how teams assess alignment, containment, and monitoring.",
       "link": "https://openai.com/index/openai-safety-cases-update",
       "lab": "OpenAI",
       "source": "OpenAI News",
@@ -978,7 +981,7 @@
      },
      {
       "title": "Opening an OpenAI Office in Canada",
-      "summary": "OpenAI is opening an office in Toronto and hiring locally, as Canadian companies use AI for inventory management and financial document review.",
+      "summary": "OpenAI is opening an office in Toronto and hiring locally. The post shows how Canadian companies use AI to manage inventory and review financial documents.",
       "link": "https://openai.com/index/opening-an-openai-office-in-canada",
       "lab": "OpenAI",
       "source": "OpenAI News",
@@ -987,7 +990,7 @@
      },
      {
       "title": "Introducing OpenAI Voyager",
-      "summary": "OpenAI Voyager is a new program giving companies and researchers access to major AI capability leaps to tackle longstanding problems.",
+      "summary": "OpenAI Voyager is a new program that gives companies and researchers access to the next major leaps in AI capabilities. It aims to help solve longstanding problems.",
       "link": "https://openai.com/index/voyager",
       "lab": "OpenAI",
       "source": "OpenAI News",
@@ -996,7 +999,7 @@
      },
      {
       "title": "GPT-Ada helps physicists make progress on decades-old problems",
-      "summary": "Physicists used GPT-Ada to help model an accelerating universe and move closer to real-time simulation of the Standard Model, per two new preprints.",
+      "summary": "Two preprints describe how physicists used GPT-Ada to model an accelerating universe. They also moved closer to simulating the Standard Model in real time.",
       "link": "https://openai.com/index/gpt-ada-physics",
       "lab": "OpenAI",
       "source": "OpenAI News",
@@ -1005,7 +1008,7 @@
      },
      {
       "title": "The next generation of game development",
-      "summary": "OpenAI used GPT-Ada to build two games in two weeks, adapting CRITTERZ with filmmakers and creating Bite Size Town from scratch.",
+      "summary": "OpenAI used GPT-Ada to build two games in two weeks. It adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch.",
       "link": "https://openai.com/index/next-generation-game-development",
       "lab": "OpenAI",
       "source": "OpenAI News",
@@ -1020,7 +1023,7 @@
     "items": [
      {
       "title": "Tools for building a golden library for all of mathematics",
-      "summary": "Anthropic engineers worked with mathematicians to formalize quantum topology in Lean, with quantum topologist David Jordan sharing his hopes for the library in a guest post.",
+      "summary": "Anthropic engineers are working with mathematicians to formalize the current state of quantum topology in Lean. In a guest post, quantum topologist David Jordan discusses building this library.",
       "link": "https://www.anthropic.com/research/tools-for-a-golden-library",
       "lab": "Anthropic",
       "source": "Anthropic Research",
@@ -1029,7 +1032,7 @@
      },
      {
       "title": "OSS Scanner: Early results and updates",
-      "summary": "Anthropic shared early results and updates from its OSS Scanner.",
+      "summary": "Anthropic shares early results and updates on OSS Scanner.",
       "link": "https://www.anthropic.com/research/oss-scanner-dec-2026",
       "lab": "Anthropic",
       "source": "Anthropic Research",
@@ -1038,7 +1041,7 @@
      },
      {
       "title": "Will Claude discover dark matter? No, but it can help (a lot)",
-      "summary": "UC Berkeley physics professor Ben Safdi describes in a guest post how he and collaborators use Claude in their dark matter research.",
+      "summary": "In a guest post, UC Berkeley particle physics professor Ben Safdi explains how he and his collaborators use Claude in their dark matter research.",
       "link": "https://www.anthropic.com/research/will-claude-discover-dark-matter",
       "lab": "Anthropic",
       "source": "Anthropic Research",
@@ -1047,7 +1050,7 @@
      },
      {
       "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
-      "summary": "Anthropic introduced Claude Opus 5.6 and Claude Sonnet 5.6, with Opus 5.6 handling complex coding and knowledge work, and Sonnet 5.6 improving everyday tasks.",
+      "summary": "Anthropic introduces Claude Opus 5.6 and Claude Sonnet 5.6. Opus 5.6 brings new depth to complex coding, knowledge work, and interactive artifacts, while Sonnet 5.6 raises quality for everyday tasks.",
       "link": "https://www.anthropic.com/news/claude-opus-5-6-and-sonnet-5-6",
       "lab": "Anthropic",
       "source": "Anthropic News",
@@ -1056,7 +1059,7 @@
      },
      {
       "title": "Updating Claude’s constitution",
-      "summary": "Anthropic updated Claude's constitution, which outlines the character and behavior it aims for in training Claude.",
+      "summary": "Anthropic has updated Claude's constitution. It describes the character and behavior Anthropic aims for in training Claude.",
       "link": "https://www.anthropic.com/news/updating-claudes-constitution",
       "lab": "Anthropic",
       "source": "Anthropic News",
@@ -1074,7 +1077,7 @@
      },
      {
       "title": "Getting the most out of Opus 5.6",
-      "summary": "Tips for getting more out of Opus 5.6, including handling bigger jobs, working from drawings and screenshots, and managing long runs.",
+      "summary": "A guide to handing Opus 5.6 bigger jobs, working from drawings and screenshots, and keeping long runs in check.",
       "link": "https://claude.dev/blog/getting-the-most-out-of-opus-5-6/",
       "lab": "Claude",
       "source": "Claude News",
@@ -1083,7 +1086,7 @@
      },
      {
       "title": "Turn ideas into physical objects with Claude 3D Builds",
-      "summary": "Claude 3D Builds, now in beta, lets you turn ideas into 3D models.",
+      "summary": "Claude 3D Builds is now in beta. It takes you from an idea to a 3D model.",
       "link": "https://claude.com/resources/articles/claude-3d-builds",
       "lab": "Claude",
       "source": "Claude News",
@@ -1098,7 +1101,7 @@
     "items": [
      {
       "title": "How we got Gemini back to the frontier",
-      "summary": "Google DeepMind shares how it brought Gemini back to the frontier.",
+      "summary": "Google DeepMind shares how it got Gemini back to the frontier.",
       "link": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
       "lab": "Google DeepMind",
       "source": "Google DeepMind",
@@ -1107,7 +1110,7 @@
      },
      {
       "title": "Bringing real-time security oversight to AI agents",
-      "summary": "Google DeepMind built a security oversight agent that cuts prompt injections by nearly 3x on Gemini.",
+      "summary": "Google DeepMind built a security oversight agent that cuts prompt injections by nearly 3x on Gemini. The full post has the details.",
       "link": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/",
       "lab": "Google DeepMind",
       "source": "Google DeepMind",
@@ -1116,7 +1119,7 @@
      },
      {
       "title": "Introducing EmbeddingGemma for Biomedicine",
-      "summary": "Google AI introduced EmbeddingGemma for Biomedicine.",
+      "summary": "Google AI introduces EmbeddingGemma for Biomedicine.",
       "link": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
       "lab": "Google AI",
       "source": "Google AI Blog",
@@ -1125,7 +1128,7 @@
      },
      {
       "title": "A new fund to help scientists validate AI-generated ideas",
-      "summary": "Google DeepMind launched a new fund to help scientists validate AI-generated ideas.",
+      "summary": "Google DeepMind announces a new fund to help scientists validate AI-generated ideas.",
       "link": "https://blog.google/company-news/outreach-and-initiatives/google-org/research-activation-fund/",
       "lab": "Google DeepMind",
       "source": "Google DeepMind",
@@ -1134,7 +1137,7 @@
      },
      {
       "title": "Advancing frontier cyber defense with Gemini Titanium",
-      "summary": "Google AI is advancing frontier cyber defense with Gemini Titanium.",
+      "summary": "Google AI announces work on advancing frontier cyber defense with Gemini Titanium.",
       "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
       "lab": "Google AI",
       "source": "Google AI Blog",
@@ -1143,7 +1146,7 @@
      },
      {
       "title": "How Gemini 4 is helping scientists accelerate their research",
-      "summary": "Google AI shares how Gemini 4 is helping scientists accelerate their research.",
+      "summary": "Google AI looks at how Gemini 4 is helping scientists accelerate their research.",
       "link": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
       "lab": "Google AI",
       "source": "Google AI Blog",
@@ -1152,7 +1155,7 @@
      },
      {
       "title": "How scientists really use AI, according to new data",
-      "summary": "New data from Google AI reveals how scientists are really using AI.",
+      "summary": "Google AI shares new data on how scientists really use AI, as early insights from its AI in Science work.",
       "link": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
       "lab": "Google AI",
       "source": "Google AI Blog",
@@ -1161,7 +1164,7 @@
      },
      {
       "title": "3 things we learned from 60 million AI interactions",
-      "summary": "Google AI shares three things learned from 60 million AI interactions.",
+      "summary": "Google AI shares 3 things it learned from 60 million AI interactions, as part of its AI & Economy ATLAS v2.0.",
       "link": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
       "lab": "Google AI",
       "source": "Google AI Blog",
@@ -1176,7 +1179,7 @@
     "items": [
      {
       "title": "DeepSeek V4.1 Flash 1017 sunsets on January 15, 2027",
-      "summary": "Perplexity's DeepSeek V4.1 Flash 1017 is deprecated and will sunset on January 15, 2027, after which it won't be available on the Orchestrator API.",
+      "summary": "Perplexity is deprecating DeepSeek V4.1 Flash 1017, which sunsets on January 15, 2027. After that date it will not be available on the Orchestrator API.",
       "link": "https://docs.perplexity.ai/docs/resources/changelog#december-2026",
       "lab": "Perplexity",
       "source": "Perplexity changelog",
@@ -1185,7 +1188,7 @@
      },
      {
       "title": "Mistral Discovery: Frontier AI in the hands of scientists",
-      "summary": "Mistral launched Mistral Discovery, a new research team building open models, datasets, and tools for scientists in physics, chemistry, and mathematics.",
+      "summary": "Mistral Discovery is a new research team for science. It builds open models, datasets and tools with scientists in physics, chemistry and mathematics.",
       "link": "https://mistral.ai/news/mistral-discovery/",
       "lab": "Mistral",
       "source": "Mistral News",
@@ -1194,7 +1197,7 @@
      },
      {
       "title": "Muse Network: Connect Your Muses and Get More Done Together",
-      "summary": "Meta's Muse Network lets your Muse coordinate with the Muses of people closest to you to handle plans, projects, and follow-ups.",
+      "summary": "Muse Network lets your Muse work with the Muses of people close to you. Together they coordinate plans, work on projects, and handle follow-ups on your behalf.",
       "link": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/",
       "lab": "Meta",
       "source": "Meta AI",
@@ -1203,7 +1206,7 @@
      },
      {
       "title": "SpaceXSI named a Leader in the Forrester Wave™ for Agentic Development Platforms",
-      "summary": "SpaceXSI was named a Leader in the Forrester Wave for Agentic Development Platforms, which evaluated 11 vendors on current offering and strategy.",
+      "summary": "SpaceXSI has been named a Leader in the Forrester Wave for Agentic Development Platforms. The report evaluates 11 vendors.",
       "link": "https://grok.com/news/forrester-wave-agentic-development-platforms-2026",
       "lab": "SpaceXSI",
       "source": "Grok News",
@@ -1212,7 +1215,7 @@
      },
      {
       "title": "Bringing order to agents: 6,806 PRs in a month for Android",
-      "summary": "SpaceXSI's Grok Build handled 6,806 PRs in a month for Android, bringing order to AI agents.",
+      "summary": "SpaceXSI shares how it brought order to agents, with 6,806 PRs in a month for Android.",
       "link": "https://grok.com/news/how-we-built-grok-android",
       "lab": "SpaceXSI",
       "source": "Grok News",
@@ -1221,7 +1224,7 @@
      },
      {
       "title": "Meta’s 2026 Highlights: Muse, AI Glasses, and Building a Positive AI Future",
-      "summary": "Meta recaps its 2026 highlights, including the launch of Muse, new AI glasses, AI infrastructure progress, and expanded teen protections.",
+      "summary": "Meta looks back at 2026: it launched Muse, introduced new AI glasses and capabilities, advanced its AI infrastructure, and increased protections for teens.",
       "link": "https://about.fb.com/news/2026/12/meta-2026-highlights-ai-glasses-data-centers-muse-youth-well-being/",
       "lab": "Meta",
       "source": "Meta AI",
@@ -1230,7 +1233,7 @@
      },
      {
       "title": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents",
-      "summary": "NVIDIA explores how developers combine frontier AI models with its tools to turn simulation ideas into working applications.",
+      "summary": "NVIDIA shows how developers use frontier AI models with its tools to turn simulation ideas into working applications.",
       "link": "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/",
       "lab": "NVIDIA",
       "source": "NVIDIA Blog",
@@ -1239,7 +1242,7 @@
      },
      {
       "title": "Mistral 5. Nano and Flash",
-      "summary": "Mistral released Mistral 5 Nano and Flash.",
+      "summary": "Mistral announces Mistral 5, with Nano and Flash models.",
       "link": "https://mistral.ai/news/mistral-5/",
       "lab": "Mistral",
       "source": "Mistral News",

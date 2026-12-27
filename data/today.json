@@ -1,47 +1,47 @@
 {
  "whats": {
-  "EQT-backed AI firm Straive files $323m India IPO": "A large AI firm filing for a $323 million India IPO signals growing investor confidence in AI driven businesses here.",
-  "2026 was the year AI pace-quitting became a thing": "Workers quitting over AI's pace shows managers must manage change and burnout, not just adopt new tools.",
-  "AI to change IT services’ business models, create bigger opportunities for India | The Business Guardian - newspaper": "AI reshaping IT services' business models means managers should expect new revenue models and roles ahead.",
-  "AI Will Expand Opportunities For Indian IT Despite Disruption: Anand Mahindra": "A top business leader saying AI will expand opportunities for Indian IT is a signal to plan for growth, not just job cuts.",
-  "King Charles says AI shouldn't eclipse humanity in Christmas address": "A public reminder that AI should not overshadow human judgement is useful context for any leader rolling out AI tools."
+  "AI In 2026 Wasn't All Bad: How Artificial Intelligence Is Transforming Agriculture, Healthcare And Startups In India": "A reminder that AI is already helping real sectors like farming and health, not just hype, in India.",
+  "India Data Centre Growth To Depend On AI Demand, Infrastructure Readiness: Report": "Managers in tech and infrastructure should watch AI demand closely, since it will shape data centre investment plans.",
+  "College student warns AI is shrinking entry-level jobs for Gen Z": "Hiring managers should note growing concern that AI is reducing entry-level job openings for young graduates.",
+  "Coforge brings banking domain intelligence to enterprise AI": "Banking and IT leaders should expect more AI tools built specifically for finance, not generic ones.",
+  "India’s Enterprise AI Market Set To Grow 6.5X To $71 Bn By 2030": "Business leaders should plan now, since India's enterprise AI market is expected to grow sharply by 2030."
  },
  "term": {
-  "term": "AI regulation",
-  "def": "Rules governments set on how powerful AI systems can be built, tested and used. Managers should track these since they can change what tools are allowed at work."
+  "term": "Cyber insurance",
+  "def": "A policy that pays out if a cyberattack or data breach hits your business. Insurers are now rewriting these policies because AI-powered attacks are harder to predict and cover."
  },
  "prompt": {
-  "for": "Leadership",
-  "prompt": "List three ways new AI rules on [capability limits or data use] could affect our [product/service] in the next year, and what we should prepare for now."
+  "for": "Finance",
+  "prompt": "List the top 5 AI-related risks our business faces today, such as fraud or data leaks, and suggest what our cyber insurance policy should cover for [company name]."
  },
  "quiz": [
   {
-   "q": "Tech in Asia reports that EQT-backed AI firm Straive has filed for a $323 million IPO in India.",
+   "q": "NDTV Profit reports that AI helped agriculture, healthcare and startups in India in 2026.",
    "a": true,
-   "why": "This directly restates the headline from Tech in Asia."
+   "why": "This restates the NDTV Profit headline on AI's positive impact across these sectors in India."
   },
   {
-   "q": "CDO Magazine reports that Sam Altman has proposed a federal agency to set limits on what AI systems can do.",
+   "q": "LiveMint reports that 57% of customers are open to using third-party financial agents, per McKinsey.",
    "a": true,
-   "why": "This directly restates the headline from CDO Magazine."
+   "why": "This restates the LiveMint headline citing a McKinsey finding on customer openness to third-party financial agents."
   },
   {
-   "q": "AI systems truly understand meaning the same way a human mind does.",
+   "q": "AI tools understand what they are saying the way a human does.",
    "a": false,
-   "why": "AI finds patterns in data and produces likely answers, it does not understand ideas the way people do."
+   "why": "AI predicts likely words based on patterns in data. It does not understand meaning the way people do."
   },
   {
-   "q": "An AI tool can sound confident while still giving a completely wrong answer.",
+   "q": "AI can make mistakes even when it sounds confident.",
    "a": true,
-   "why": "AI tools often state wrong information with full confidence, so answers still need checking."
+   "why": "AI tools can state wrong information in a fluent, convincing tone. Always check important facts."
   },
   {
-   "q": "Any AI tool that talks like a person is aware of itself and its surroundings.",
+   "q": "Once a business starts using AI, it never needs human review again.",
    "a": false,
-   "why": "Human-like replies come from pattern matching in text, not from the tool being aware or conscious."
+   "why": "AI still needs human oversight for accuracy, judgment and fairness, especially in high-stakes decisions."
   }
  ],
  "source": "ai",
- "date": "2026-12-26",
+ "date": "2026-12-27",
  "model": "claude-sonnet-5"
 }
