@@ -21,10 +21,13 @@ headlines stay on the page.
 """
 import datetime as dt
 import html
+import importlib
+import importlib.util
 import json
 import os
 import re
 import socket
+import subprocess
 import sys
 import urllib.request
 from pathlib import Path
@@ -35,6 +38,21 @@ IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 NOW = dt.datetime.now(IST)
 TODAY = NOW.date()
 socket.setdefaulttimeout(20)
+
+
+def fetch_picture_library():
+    """On GitHub the robot's install line does not name the picture library, so the build asks for it once.
+    It never stops the build: without it photos are left out and everything else is published."""
+    if os.environ.get("GITHUB_ACTIONS") != "true" or importlib.util.find_spec("PIL"):
+        return
+    for _ in range(2):
+        if subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "--disable-pip-version-check", "pillow"]).returncode == 0:
+            importlib.invalidate_caches()
+            return
+    print("::warning::the picture library did not install; photos are left out of this build")
+
+
+fetch_picture_library()
 
 try:
     import feedparser
