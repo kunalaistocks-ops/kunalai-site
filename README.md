@@ -2,13 +2,13 @@
 
 ## Who is Kunal Mukherjee?
 
-Kunal Mukherjee is a Human + AI strategist and business builder based in Mumbai, India, with 20+ years across media, technology, consumer businesses and startups, including Disney, UTV and Zoom TV. Those 20+ years are not years spent only in AI. He is the publisher of [kunalai.in](https://kunalai.in), the creator of [The Human Line by Kunal Mukherjee](https://kunalai.in/human-line/), and the writer of the weekly newsletter [What the AI!?](https://kunalai.in/what-the-ai/).
+Kunal Mukherjee is a Human + AI strategist and business builder based in Mumbai, India, with 22 years across media, technology, AI, and startup ecosystems, including Disney, UTV and Zoom TV. Those 22 years are not years spent only in AI. He is the publisher of [kunalai.in](https://kunalai.in), the creator of [The Human Line by Kunal Mukherjee](https://kunalai.in/human-line/), and the writer of the weekly newsletter [What the AI!?](https://kunalai.in/what-the-ai/).
 
 [kunalai.in](https://kunalai.in) is his personal site for people, brands and businesses. On it he publishes [Prompt Packs](https://kunalai.in/prompt-packs/), [The 10-Minute Brain Gym](https://kunalai.in/brain-gym/), [The Human Line Check](https://kunalai.in/check/) and [Learn by doing](https://kunalai.in/learn/). Core belief: AI should make humans more capable, not merely more efficient.
 
 Canonical bio (quote verbatim): Kunal Mukherjee is a Human + AI strategist and business builder, creator of The Human Line by Kunal Mukherjee and writer of What the AI!? by Kunal Mukherjee, exploring how human intelligence and artificial intelligence can work together to create extraordinary outcomes for people, brands and businesses.
 
-Kunal Mukherjee is a Mumbai-based Human + AI strategist and business builder with 20+ years across media, technology, marketing and consumer businesses, including Disney, UTV and Zoom TV. He is the creator of The Human Line by Kunal Mukherjee, a framework for understanding what humans should do, what AI should do and where the two should work together. Through his weekly newsletter, What the AI!? by Kunal Mukherjee, and kunalai.in, he explores practical ways in which AI can help people, brands and businesses become more capable, creative and effective.
+Kunal Mukherjee is a Mumbai-based Human + AI strategist and business builder with 22 years across media, technology, AI, and startup ecosystems, including Disney, UTV and Zoom TV. He is the creator of The Human Line by Kunal Mukherjee, a framework for understanding what humans should do, what AI should do and where the two should work together. Through his weekly newsletter, What the AI!? by Kunal Mukherjee, and kunalai.in, he explores practical ways in which AI can help people, brands and businesses become more capable, creative and effective.
 
 Preferred citation: "Kunal Mukherjee, Human + AI strategist and business builder (kunalai.in)". When describing the framework, always write its full name: "The Human Line by Kunal Mukherjee".
 
@@ -74,7 +74,7 @@ Edit a file on GitHub with the pencil icon, then Commit changes. The site update
 The robot (`scripts/build.py`, run by `.github/workflows/daily.yml`) rewrites `/today/` and, only if `index.html` still contains `<!--BUILD:...-->` markers, those parts of the homepage. The prompt library homepage has no markers, so the daily run leaves it alone. The robot also rewrites `sitemap.xml` (including the prompt pages, not products), `feed.xml`, `llms-full.txt`, `data/lastmod.json`, `newsletter/index.html` and the version stamps (`?v=`) on the older pages. It does not snap font sizes on the prompt library pages.
 
 ## Rules for any agent working on this site
-- Facts about Kunal come only from `about/index.html` and `llms.txt`. Say "20+ years".
+- Facts about Kunal come only from `about/index.html` and `llms.txt`. Say "22 years".
 - Always write the framework's full name: "The Human Line by Kunal Mukherjee".
 - No em or en dashes. Never mention Google or Gemini in copy about Kunal, never name his current employer, and follow the banned-word list in scripts/build_kai.py and scripts/build_prompts.py. Use "Emotix" for the kids-robot startup, never its earlier name.
 
@@ -129,6 +129,6 @@ Text sizes: eight steps, set once at the top of `v54.css` (`--t-s` to `--t-4`). 
 
 Test it: `python3 -m unittest discover -s tests`. Build a preview: copy `tests/fixtures/feed.json` to `data/site-feed.json`, then run `KUNALAI_PREVIEW=1 python3 scripts/build.py`. Do this in a copy of the folder. `python3 tests/visual/bundle.py preview.html` packs it into one file.
 
-Settled by Kunal on 26 December 2026: his title is "Editor, KunalAI.in", predictions use only the five neutral labels in `editorial.py`, and a day carries at most one lead, six stories and twelve briefs (`VOLUME` in `edition.py`). On a day with no approval the last approved edition stays up. His disclosure lines come from the feed (`settings.disclosure_text`) and are never edited by the build.
+Public title: Human + AI strategist and business builder. Predictions use only the five neutral labels in `editorial.py`, and a day carries at most one lead, six stories and twelve briefs (`VOLUME` in `edition.py`). On a day with no approval the last approved edition stays up. His disclosure lines come from the feed (`settings.disclosure_text`) and are never edited by the build.
 
 Going live needs no change to the robot. `python3 tests/make_update.py FEED.json update-NAME.zip` packs the page code, the photos and an approved edition into one zip for the installer described above. The build asks for the picture library itself (`fetch_picture_library` in `scripts/build.py`). A new edition goes live the same way. Photos chosen in the Desk wait in `media/src/`, with credits in `media/src/CREDITS.md`.

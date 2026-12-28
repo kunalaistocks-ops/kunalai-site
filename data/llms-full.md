@@ -5,7 +5,7 @@
 ## Who Kunal Mukherjee is (source: https://kunalai.in/about/)
 Kunal Mukherjee is a Human + AI strategist and business builder, creator of The Human Line by Kunal Mukherjee and writer of What the AI!? by Kunal Mukherjee, exploring how human intelligence and artificial intelligence can work together to create extraordinary outcomes for people, brands and businesses.
 
-Kunal Mukherjee is a Mumbai-based Human + AI strategist and business builder with 20+ years across media, technology, marketing and consumer businesses, including Disney, UTV and Zoom TV. He is the creator of The Human Line by Kunal Mukherjee, a framework for understanding what humans should do, what AI should do and where the two should work together. Through his weekly newsletter, What the AI!? by Kunal Mukherjee, and kunalai.in, he explores practical ways in which AI can help people, brands and businesses become more capable, creative and effective.
+Kunal Mukherjee is a Mumbai-based Human + AI strategist and business builder with 22 years across media, technology, AI, and startup ecosystems, including Disney, UTV and Zoom TV. Built brands and businesses at Disney, UTV and Zoom TV. He is the creator of The Human Line by Kunal Mukherjee, a framework for understanding what humans should do, what AI should do and where the two should work together. Through his weekly newsletter, What the AI!? by Kunal Mukherjee, and kunalai.in, he explores practical ways in which AI can help people, brands and businesses become more capable, creative and effective.
 
 - Public title: Human + AI strategist and business builder.
 - Based in Mumbai, India.
@@ -25,7 +25,7 @@ Kunal Mukherjee is a Mumbai-based Human + AI strategist and business builder wit
 - 2020 to 2021: MomsKnowBest, Co-founder.
 - 2021 to 2023: Kool Kanya, Chief Operating Officer.
 - 2023 to 2024: Ikonz Studios, Head of Business Development.
-- 2024: GIFT City, Head of Marketing (June to October 2024). Reported by exchange4media, afaqs! and Social Samosa.
+- 2024: GIFT City, Head of Marketing (Jun 2024 – Oct 2024). Reported by exchange4media, afaqs! and Social Samosa.
 
 ### Press (2024, GIFT City)
 - https://www.exchange4media.com/people-movement-news/kunal-mukherjee-appointed-as-head-of-marketing-at-gift-city-135352.html
@@ -58,8 +58,8 @@ Free hands-on AI practice by Kunal Mukherjee at kunalai.in/learn/: 45 real tasks
 - YouTube (What the AI!?): https://www.youtube.com/@whattheai2027
 - Email: kunalai.in@gmail.com
 
-## Prompt library (source: https://kunalai.in/)
-The homepage of kunalai.in is a free prompt library. Pick a prompt, answer a few questions, and copy it into ChatGPT or Claude. The prompt cards on the homepage change on each visit.
+## Homepage (source: https://kunalai.in/)
+The homepage of kunalai.in introduces Kunal Mukherjee as a Human + AI strategist and business builder in Mumbai, India, then publishes the latest AI developments that impact humans, simplified for what they change for readers. The full daily edition is at https://kunalai.in/today/.
 
 - Explore every prompt: https://kunalai.in/explore.html
 - Prompt Packs: https://kunalai.in/prompt-packs/

@@ -1,47 +1,47 @@
 {
  "whats": {
-  "EQT-backed AI firm Straive files $323m India IPO": "A large AI firm filing for a $323 million India IPO signals growing investor confidence in AI driven businesses here.",
-  "2026 was the year AI pace-quitting became a thing": "Workers quitting over AI's pace shows managers must manage change and burnout, not just adopt new tools.",
-  "AI to change IT services’ business models, create bigger opportunities for India | The Business Guardian - newspaper": "AI reshaping IT services' business models means managers should expect new revenue models and roles ahead.",
-  "AI Will Expand Opportunities For Indian IT Despite Disruption: Anand Mahindra": "A top business leader saying AI will expand opportunities for Indian IT is a signal to plan for growth, not just job cuts.",
-  "King Charles says AI shouldn't eclipse humanity in Christmas address": "A public reminder that AI should not overshadow human judgement is useful context for any leader rolling out AI tools."
+  "Startup needs more phone booths, as employees talk out loud to AI": "If staff now talk to AI tools out loud at work, managers may need to rethink office space and quiet zones.",
+  "All my employees talk to AI out loud. Our phone booths are always full — and we're trying to get more.": "Growing demand for private spaces to talk to AI shows how deeply these tools are becoming part of daily work habits.",
+  "AI opens new market for edtech startups in universities": "Universities turning to AI tools opens new training and upskilling opportunities for staff and fresh graduates.",
+  "NDMC introduces AI education programme for school students, pushes digital literacy": "Teaching AI basics to school students early will shape the digital skills of your future workforce.",
+  "From AI cyberattacks to an Indian market comeback: 10 ‘surprises’ that could shake 2027": "Experts flagging AI cyberattacks as a 2027 risk is a reminder for managers to review digital safety plans now."
  },
  "term": {
-  "term": "AI regulation",
-  "def": "Rules governments set on how powerful AI systems can be built, tested and used. Managers should track these since they can change what tools are allowed at work."
+  "term": "Reskilling",
+  "def": "Teaching employees new skills so they can work well alongside AI tools, instead of being replaced by them."
  },
  "prompt": {
-  "for": "Leadership",
-  "prompt": "List three ways new AI rules on [capability limits or data use] could affect our [product/service] in the next year, and what we should prepare for now."
+  "for": "HR",
+  "prompt": "List 5 skills our [team or department] should learn in the next 6 months to work well with AI tools, and suggest a simple training plan for each."
  },
  "quiz": [
   {
-   "q": "Tech in Asia reports that EQT-backed AI firm Straive has filed for a $323 million IPO in India.",
+   "q": "The Vibes reports that 64 out of every 100 workers face reskilling as AI reshapes the global jobs market.",
    "a": true,
-   "why": "This directly restates the headline from Tech in Asia."
+   "why": "This directly restates the headline from The Vibes."
   },
   {
-   "q": "CDO Magazine reports that Sam Altman has proposed a federal agency to set limits on what AI systems can do.",
+   "q": "India Today reports that the government told Parliament it has no count of AI-linked job losses in India.",
    "a": true,
-   "why": "This directly restates the headline from CDO Magazine."
+   "why": "This directly restates the headline from India Today."
   },
   {
-   "q": "AI systems truly understand meaning the same way a human mind does.",
+   "q": "AI always tells the truth because it is built from real data.",
    "a": false,
-   "why": "AI finds patterns in data and produces likely answers, it does not understand ideas the way people do."
+   "why": "AI can still produce wrong or made-up answers, so human checking matters."
   },
   {
-   "q": "An AI tool can sound confident while still giving a completely wrong answer.",
-   "a": true,
-   "why": "AI tools often state wrong information with full confidence, so answers still need checking."
-  },
-  {
-   "q": "Any AI tool that talks like a person is aware of itself and its surroundings.",
+   "q": "AI will fully replace human judgement in every job.",
    "a": false,
-   "why": "Human-like replies come from pattern matching in text, not from the tool being aware or conscious."
+   "why": "Most jobs still need human judgement for context, ethics and decisions AI cannot make alone."
+  },
+  {
+   "q": "AI tools can take over repetitive tasks, freeing people for more complex work.",
+   "a": true,
+   "why": "This is one of the most common and well-proven benefits of using AI at work."
   }
  ],
  "source": "ai",
- "date": "2026-12-26",
+ "date": "2026-12-28",
  "model": "claude-sonnet-5"
 }
