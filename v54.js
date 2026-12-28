@@ -99,8 +99,9 @@ const cl=$('#clr');if(cl)cl.addEventListener('click',()=>{D.read=[];D.last=null;
 if(hook)removeEventListener('scroll',hook);hook=null;const u=n==='story'?location.pathname:n+'.html';
 if(n==='story'||/^story-/.test(n)){readIt(u);const back=D.last&&D.last.u===u?D.last.p:0,H=()=>document.documentElement.scrollHeight-innerHeight;if(back>.08&&back<.85&&!location.hash.includes('q'))setTimeout(()=>scrollTo(0,back*H()),60);let t;hook=()=>{clearTimeout(t);t=setTimeout(()=>{D.last={u,p:H()>0?scrollY/H():0};keep()},150)};addEventListener('scroll',hook,{passive:true})}};
 // search
-const TRY=['Hiring','Phone prices','Children','ChatGPT','Fraud','Interview'];
-const find=q=>{const o=$('#qr'),w=q.toLowerCase().replace(/'/g,'’').split(/\s+/).filter(Boolean);o.textContent='';if(!w.length){o.append(el('p','m','Try one of these'));const g=el('div','sug');TRY.forEach(t=>{const b=el('button','',t);b.dataset.q=t;g.append(b)});o.append(g);return}
+const TRY=['Hiring','Fraud','Children','ChatGPT','Interview','Salary','Budget','Banks'];
+const has=q=>{const w=q.toLowerCase().split(' ');return IX.some(i=>{const x=(i.t+' '+i.d+' '+i.s).toLowerCase();return w.every(k=>x.includes(k))})};
+const find=q=>{const o=$('#qr'),w=q.toLowerCase().replace(/'/g,'’').split(/\s+/).filter(Boolean);o.textContent='';if(!w.length){o.append(el('p','m','Try one of these'));const g=el('div','sug');TRY.filter(has).slice(0,6).forEach(t=>{const b=el('button','',t);b.dataset.q=t;g.append(b)});o.append(g);return}
 const R=IX.map(i=>{const t=i.t.toLowerCase(),d=i.d.toLowerCase();let s=0;for(const x of w){const h=t.includes(x)?5:d.includes(x)?3:i.s.includes(x)?1:0;if(!h)return null;s+=h}return{i,s:s+(i.k==='Story'||i.k==='The Daily One'?.5:0)}}).filter(Boolean).sort((a,b)=>b.s-a.s);
 o.append(el('p','m',R.length?R.length+(R.length===1?' result':' results')+(R.length>20?', first 20 shown':''):'Nothing matches “'+q+'”. Try a shorter or simpler word.'));R.slice(0,20).forEach(({i})=>{const a=el('a','qh');a.href=i.u;if(/^http/.test(i.u)){a.target='_blank';a.rel='noopener'}const w=el('span','qt');w.append(el('span','k',i.k),el('b','',i.t),el('span','m',i.d));a.append(pic(i),w);o.append(a)})};
 const open=(id,q)=>{const d=$('#'+id);if(!d.open)d.showModal?d.showModal():d.setAttribute('open','');if(id==='find'){const i=$('#q');if(q!=null)i.value=q;find(i.value);i.focus()}};
@@ -110,6 +111,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-open],[dat
 if(t.dataset.open)open(t.dataset.open);else if('close' in t.dataset)shut();else if(t.dataset.q)open('find',t.dataset.q);else if(t.dataset.int){D.int=t.dataset.int;keep();sortBy()}
 else if(t.dataset.save){const u=t.dataset.save,y=D.saved.includes(u);D.saved=y?D.saved.filter(x=>x!==u):[u,...D.saved];note(u,t);keep();marks();lists();toast(y?'Removed from saved':'Saved on this device')}else shut()});
 window.front((document.body.dataset.page||location.pathname.split('/').pop()||'index').replace('.html','')||'index');
+const asked=document.body.dataset.page==='search'&&new URLSearchParams(location.search).get('q');if(asked)open('find',asked.slice(0,80));
 $$('.pbx').forEach(box=>{if(!box.hasAttribute('tabindex'))box.tabIndex=0});
 })();
 

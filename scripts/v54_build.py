@@ -268,11 +268,17 @@ def render_home(edition):
         SITE + "/", body, "index", edition["date_label"]))
 
 
+def prompt_for(who):
+    """The reader a prompt is for, in running text. Keeps HR and IT in capitals."""
+    who = (who or "anyone").strip()
+    return who if who.isupper() and len(who) < 4 else who.lower()
+
+
 def render_today(edition, picks):
     label = edition["date_label"]
     term, prompt = picks.get("term") or {}, picks.get("prompt") or {}
     extra = f"""<section class="w x-sec"><div class="two"><div><div class="hd"><h2>A term worth knowing</h2></div><h3>{E(term.get("term", "Prompt"))}</h3><p style="margin-top:8px">{E(term.get("def", "A clear instruction you give an AI tool."))}</p></div>
-<div><div class="hd"><h2>A prompt to use today</h2></div><p class="m">For {E((prompt.get("for") or "anyone").lower())}</p><p class="an" id="pr" style="margin:10px 0 14px">{E(prompt.get("prompt", "Explain today's most important AI headline in plain English, then list one action I can take."))}</p><button class="bt" type="button" data-copy="#pr">Copy the prompt</button></div></div></section>"""
+<div><div class="hd"><h2>A prompt to use today</h2></div><p class="m">For {E(prompt_for(prompt.get("for")))}</p><p class="an" id="pr" style="margin:10px 0 14px">{E(prompt.get("prompt", "Explain today's most important AI headline in plain English, then list one action I can take."))}</p><button class="bt" type="button" data-copy="#pr">Copy the prompt</button></div></div></section>"""
     kd, past = render_key_developments(edition.get("key_developments")), edn.past()
     desc = f"AI and technology news for {ed.day(edition['date'])}: one card for each event, with every source."
     page = shell(f"Today in AI, {label} | kunalai.in", desc, SITE + "/today.html", bp.today(edition, kd, extra, past, edn.preview()), "today", label)
@@ -389,7 +395,7 @@ def render_for_you(edition):
     if first:
         do = f"""<section class="sec w" id="do"><div class="hd"><h2>One thing to do today</h2></div><div class="an dob">
 <div data-do="careers"><h3>Check what today’s story asks of your role</h3><p class="m">Because of today’s story: <a href="{E(first["url"])}">{E(first["title"])}</a></p>
-<p class="pq" id="do0">Read this headline: {E(first["title"])}. List three questions I should ask before I act on it at work. Do not invent facts beyond the headline.</p>
+<p class="pq" id="do0">Read this headline: {E(first["title"].rstrip("."))}. List three questions I should ask before I act on it at work. Do not invent facts beyond the headline.</p>
 <div class="bts"><button class="bt p" data-copy="#do0">Copy the prompt</button></div></div></div></section>"""
     body = f"""<div class="w pg"><h1>For you</h1><p class="deck">Tell this page your role and what you care about. It remembers on this device, with no account. Edition: {E(date_label)}.</p></div>
 <section class="w s2"><div class="two b"><div><h2 class="sh">What you care about</h2>

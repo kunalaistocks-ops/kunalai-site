@@ -144,6 +144,14 @@ class Preview(unittest.TestCase):
         self.assertEqual(kinds[FEED["daily_one"]["headline"]], "The Daily One")
         self.assertEqual(kinds[FEED["stories"][0]["headline"]], "Story")
 
+    def test_small_wording_and_links(self):
+        import sys
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import v54_build
+        self.assertEqual([v54_build.prompt_for(x) for x in ("HR", "Marketing", None)], ["HR", "marketing", "anyone"])
+        self.assertNotIn("..", self.read("for-you.html").split("Read this headline")[1][:400])
+        self.assertNotIn("Read the story", self.read("work.html"))
+
     def test_home_is_light(self):
         h = self.read("index.html")
         files = {u.split("?")[0].lstrip("/") for u in re.findall(r'(?:href|src)="(/[^"]+\.(?:css|js|png|jpg|webp|woff2)[^"]*)"', h)}
