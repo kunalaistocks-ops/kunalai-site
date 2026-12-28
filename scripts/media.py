@@ -205,6 +205,19 @@ def card(item, sizes, eager=False, square=False):
     return f'<span class="v v-draw v-{kind} t{1 if kind in ("number", "icon") else 0}">{art}</span>'
 
 
+def quiet_card(item, sizes, eager=False):
+    """Homepage visual: a photograph when one exists, otherwise a quiet editorial panel."""
+    photo = first_photo(item)
+    if photo and photo.get("files"):
+        return f'<span class="v v-photo">{img(photo, sizes, eager, "")}</span>'
+    lead = lead_of(item)
+    if lead and lead.get("files"):
+        return f'<span class="v v-photo">{img(lead, sizes, eager, "")}</span>'
+    if lead and lead.get("type") == "embed" and lead.get("url"):
+        return f'<span class="v v-photo">{cover(yt_id(lead["url"]))}</span>'
+    return ""
+
+
 def credit(m):
     c = f'<a href="{html.escape(m["source_url"])}" target="_blank" rel="noopener">{E(m["credit"])}</a>' if str(m.get("source_url", "")).startswith("https://") else E(m["credit"])
     return f"{c}, {licence(m['licence'])}" if m["licence"] not in ("Official embed",) else c

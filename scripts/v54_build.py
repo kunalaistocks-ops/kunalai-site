@@ -178,13 +178,11 @@ def article_ld(it, slug):
 
 def shell(title, desc, canonical, body, page, date_label, extra_head=""):
     nav = [
-        ("/", "Discover", "index"),
-        ("/today/", "Today in AI", "today"),
+        ("/today/", "Today", "today"),
         ("/human-line.html", "The Human Line", "human-line"),
         ("/what-the-ai/", "What the AI!?", "newsletter"),
-        ("/tools.html", "Free Tools", "tools"),
+        ("/tools.html", "Tools", "tools"),
         ("/about/", "About", "about"),
-        ("/contact/", "Contact", "contact"),
     ]
     current = {
         "index": "/",
@@ -211,18 +209,15 @@ def shell(title, desc, canonical, body, page, date_label, extra_head=""):
     menu = "".join(
         f'<a href="{href}">{label}</a>'
         for href, label in [
-            ("/", "Discover"),
-            ("/today/", "Today in AI"),
+            ("/", "Home"),
+            ("/today/", "Today"),
             ("/human-line.html", "The Human Line by Kunal Mukherjee"),
             ("/what-the-ai/", "What the AI!?"),
-            ("/tools.html", "Free Tools"),
+            ("/tools.html", "Tools"),
             ("/about/", "About"),
             ("/contact/", "Contact"),
             ("/learn/", "Learn"),
             ("/prompts.html", "Prompts"),
-            ("/for-you.html", "For you"),
-            ("/work.html", "Future of Work"),
-            ("/next-24-months.html", "Said vs Happened"),
             ("/saved.html", "Saved"),
             ("/standards.html", "Standards"),
             ("/privacy.html", "Privacy"),
@@ -233,10 +228,10 @@ def shell(title, desc, canonical, body, page, date_label, extra_head=""):
         auto_ld = person_site_ld()
     elif page == "human-line":
         auto_ld = human_line_ld()
-    bar_today = ' aria-current="page"' if page in ("index", "today", "story") else ""
+    bar_today = ' aria-current="page"' if page in ("today", "story") else ""
     bar_line = ' aria-current="page"' if page == "human-line" else ""
-    bar_tools = ' aria-current="page"' if page == "tools" else ""
-    bar_contact = ' aria-current="page"' if page == "contact" else ""
+    bar_tools = ' aria-current="page"' if page in ("tools", "learn", "prompts") else ""
+    bar_about = ' aria-current="page"' if page in ("about", "contact") else ""
     return f"""<!doctype html>
 <html lang="en-IN">
 <head>
@@ -268,11 +263,13 @@ def shell(title, desc, canonical, body, page, date_label, extra_head=""):
 <a class="skip" href="#main">Skip to content</a>
 <header class="mh"><div class="w">
 <a class="wm" href="/" aria-label="kunalai.in, home">kunalai<b>.</b>in</a>
-<p class="m dt">{E(date_label)}</p>
+<nav aria-label="Main"><div class="ns">{nav_html}</div></nav>
+<div class="mh-acts">
 <button class="ib" data-open="find" aria-label="Search"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Search</span></button>
 <a class="sb" href="/what-the-ai/#get">Subscribe</a>
+<button class="ib mh-menu" data-open="menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+</div>
 </div></header>
-<nav aria-label="Main"><div class="w ns">{nav_html}</div></nav>
 <main id="main">
 {body}
 </main>
@@ -289,11 +286,10 @@ def shell(title, desc, canonical, body, page, date_label, extra_head=""):
 <p class="m">What the AI!? by Kunal Mukherjee. The Human Line by Kunal Mukherjee. Draw the line.</p>
 </div></footer>
 <div class="bar5" role="navigation" aria-label="Mobile">
-<a href="/" data-bar="index"{bar_today}><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3.5 5h17v14.5h-17zM3.5 9.5h17M12 13h5M12 16h5M7 13h2v3H7z"/></svg><span>Discover</span></a>
-<a href="/human-line.html" data-bar="human-line"{bar_line}><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 19V5M4 12h16"/></svg><span>The Line</span></a>
-<a href="/tools.html" data-bar="tools"{bar_tools}><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg><span>Free tools</span></a>
-<a href="/contact/" data-bar="contact"{bar_contact}><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg><span>Contact</span></a>
-<button data-open="menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+<a href="/today/" data-bar="today"{bar_today}><span>Today</span></a>
+<a href="/human-line.html" data-bar="human-line"{bar_line}><span>The Line</span></a>
+<a href="/tools.html" data-bar="tools"{bar_tools}><span>Tools</span></a>
+<a href="/about/" data-bar="about"{bar_about}><span>About</span></a>
 </div>
 <dialog id="find" aria-label="Search"><div class="dh"><label for="q" class="vh">Search stories, tools, prompts and guides</label><input id="q" type="search" placeholder="Search stories, tools and prompts" autocomplete="off" enterkeyhint="search"><button class="ib" data-close aria-label="Close search"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div id="qr" aria-live="polite"></div></dialog>
 <dialog id="menu" aria-label="Menu"><div class="dh"><b>Menu</b><button class="ib" data-close aria-label="Close menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div class="ml2">{menu}</div></dialog>

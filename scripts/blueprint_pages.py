@@ -171,14 +171,18 @@ def impact_label(section):
 
 def compact_story(s, feature=False):
     change = s.get("what_it_changes") or s.get("deck") or ""
-    sizes = "(min-width:1000px) 640px, 100vw" if feature else "(min-width:1000px) 360px, (min-width:660px) 46vw, 100vw"
+    sizes = "(min-width:1000px) 560px, 100vw" if feature else "(min-width:1000px) 360px, (min-width:660px) 46vw, 100vw"
+    visual = media.quiet_card(s, sizes, feature)
     klass = "x-st hit feature" if feature else "x-st hit"
+    if not visual:
+        klass += " no-pic"
+    shot = f'<a class="x-shot" href="{E(s["url"])}" tabindex="-1" aria-hidden="true">{visual}</a>' if visual else ""
     return f"""<article class="{klass}" data-t="{tags(s)}" data-id="{E(s["url"])}" data-o="{s.get("order", 99)}">
-<a class="x-shot" href="{E(s["url"])}" tabindex="-1" aria-hidden="true">{media.card(s, sizes, feature)}</a>
+{shot}
 <div class="hit-body">
-<p class="x-lab"><span class="x-chip">{E(impact_label(s.get("section")))}</span></p>
+<p class="hit-tag">{E(impact_label(s.get("section")))}</p>
 <h3><a href="{E(s["url"])}">{E(s["headline"])}</a></h3>
-<p class="x-ch"><b>What it changes for you.</b> {E(change)}</p>
+<p class="x-ch">{E(change)}</p>
 </div>
 </article>"""
 
@@ -191,15 +195,15 @@ def daily_hero(s, preview=False, edition_note=""):
         take = '<p class="hero-take x-wait"><b>Kunal’s take.</b> Waiting for Kunal. This line stays off the live site until he writes it.</p>'
     changes = f'<p class="hero-change"><b>What it changes for you.</b> {E(s["what_it_changes"])}</p>' if s.get("what_it_changes") else ""
     return f"""<section class="hero-daily" aria-labelledby="daily-h">
-<div class="hero-cover">{media.card(s, "(min-width:1240px) 1280px, 100vw", True)}</div>
+<div class="hero-cover">{media.quiet_card(s, "(min-width:1240px) 720px, 100vw", True)}</div>
 <div class="w hero-stage">
-<p class="hero-kicker">Human + AI · Daily impact</p>
-<p class="hero-meta">{E(edition_note)} · The Daily One · {E(impact_label(s.get("section")))}</p>
+<p class="hero-kicker">The Daily One · {E(impact_label(s.get("section")))}</p>
+<p class="hero-meta">{E(edition_note)}</p>
 <h1 id="daily-h"><a href="{E(s["url"])}">{E(s["headline"])}</a></h1>
-<aside class="hero-callout">
+<div class="hero-note">
 {changes}{take}
-<p class="hero-acts"><a class="x-btn" href="{E(s["url"])}">Read the story</a><a class="x-txt" href="/today/">Full edition</a></p>
-</aside>
+<p class="hero-acts"><a class="hero-read" href="{E(s["url"])}">Read story →</a></p>
+</div>
 </div>
 </section>"""
 
@@ -238,58 +242,49 @@ def watch_band(e):
 
 def home(e, key_developments, preview=False):
     one = e.get("daily_one")
-    st = e["stories"][:6]
+    st = e["stories"][:5]
     st = [{**s, "order": n} for n, s in enumerate(st, 1)]
     latest = e.get("latest_issue") or {}
     latest_href = latest.get("href") or "/what-the-ai/"
-    latest_title = latest.get("title") or "Read the latest issue"
     edition_note = ("Latest edition, " if stale(e) else "") + ed.day(e["date"])
     cards = "".join(compact_story(s, feature=(n == 0)) for n, s in enumerate(st))
     hero = daily_hero(one, preview, edition_note) if one else """<section class="w brief"><h1>Human + AI daily impact</h1><p>Today’s edition will appear here after the morning rebuild.</p></section>"""
     return f"""<div class="discovery-page x-home">
 {hero}
 <section class="w brief" aria-labelledby="dev-h">
-<div class="x-hd"><div><h2 id="dev-h">Latest developments that impact humans</h2><p class="x-m">A short set, tagged by what they change for you.</p></div><a class="x-txt" href="/today/">All of today’s stories</a></div>
-<div class="x-fr">{filters("Show developments by impact")}<span class="x-m" id="discovery-count" aria-live="polite">{len(st)} {"story" if len(st) == 1 else "stories"}</span></div>
+<div class="x-hd"><h2 id="dev-h">Latest developments</h2><a class="x-txt" href="/today/">All of today’s stories →</a></div>
 <div id="ss" class="bento">{cards}</div>
 <p class="x-none" data-none="ss" hidden>No story in this section today. The full edition may have one.</p>
 </section>
 <section class="doors-band" aria-labelledby="doors-h">
 <div class="w">
-<div class="x-hd"><div><h2 id="doors-h">Three doors</h2><p>Try the framework, read the letter, or open a free tool.</p></div></div>
+<h2 id="doors-h" class="vh">Three doors</h2>
 <div class="doors">
 <article class="door">
-<p class="k">Framework</p>
 <h3>The Human Line by Kunal Mukherjee</h3>
-<p>Score a task from 0 to 10. Draw the line.</p>
+<p>Score a task from 0 to 10, then draw the line between people and AI.</p>
 <div class="scale" aria-hidden="true"><i></i><i></i><i></i></div>
-<ol class="score-preview"><li><b>0–3</b> Hand it off</li><li><b>4–6</b> Team up</li><li><b>7–10</b> Hold it yourself</li></ol>
-<a class="x-btn" href="/human-line.html">Open the scorer</a>
+<a class="door-go" href="/human-line.html">Open the scorer →</a>
 </article>
 <article class="door">
-<p class="k">Newsletter</p>
 <h3>What the AI!?</h3>
 <p>A weekly letter on practical AI for non-technical managers.</p>
-<p class="issue-card"><a href="{E(latest_href)}">{E(latest_title)}</a></p>
-<p class="id-acts"><a class="x-btn" href="https://vadersasaint.substack.com" target="_blank" rel="noopener">Subscribe on Substack</a><a class="x-btn x-ghost" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7396425243105329152" target="_blank" rel="noopener">Follow on LinkedIn</a></p>
+<a class="door-go" href="{E(latest_href)}">Read the latest issue →</a>
 </article>
 <article class="door">
-<p class="k">Utilities</p>
 <h3>Free Tools</h3>
 <p>Login-free tools for work, thinking, money and family.</p>
-<ul class="tool-mini"><li><a href="/human-line.html">The Human Line by Kunal Mukherjee</a></li><li><a href="/job-score.html">Score your job</a></li><li><a href="/brain-gym.html">The 10-Minute Brain Gym</a></li><li><a href="/buffett.html">The Buffett Check</a></li></ul>
-<a class="x-btn" href="/tools.html">See the full catalogue</a>
+<a class="door-go" href="/tools.html">See the tools →</a>
 </article>
 </div>
 </div>
 </section>
 <section class="w author-card" aria-labelledby="about-h">
-<img src="/assets/kunal-mukherjee.jpg" alt="Kunal Mukherjee" width="112" height="112">
+<img src="/assets/kunal-mukherjee.jpg" alt="Kunal Mukherjee" width="72" height="72">
 <div>
-<p class="k">Behind kunalai.in</p>
 <h2 id="about-h">About Kunal</h2>
 <p>Kunal Mukherjee is a Human + AI strategist and business builder in Mumbai, India. Built brands and businesses at Disney, UTV and Zoom TV. He writes the weekly newsletter <i>What the AI!?</i> on practical AI for non-technical managers, and created <i>The Human Line by Kunal Mukherjee</i>.</p>
-<p class="id-acts"><a class="x-btn" href="/about/">About Kunal</a><a class="x-btn x-ghost" href="/contact/">Work with Kunal</a></p>
+<p class="author-links"><a href="/about/">About</a><span aria-hidden="true">·</span><a href="/contact/">Work with Kunal</a></p>
 </div>
 </section>
 </div>"""

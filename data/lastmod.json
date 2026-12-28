@@ -5,11 +5,11 @@
  },
  "about/index.html": {
   "date": "2026-12-28",
-  "sha": "a685dfccaa8bd1199da88c151e5a7505cf665d14"
+  "sha": "017a20047dd49b9137d70ab39cdf9f89929814bd"
  },
  "brain-gym.html": {
   "date": "2026-12-28",
-  "sha": "a57426947dc177941532d7537f2232d4ea64e42a"
+  "sha": "33c79c46f54bb57130b144dbfb26f49b3b3232cd"
  },
  "brain-gym/index.html": {
   "date": "2026-12-26",
@@ -17,7 +17,7 @@
  },
  "buffett.html": {
   "date": "2026-12-28",
-  "sha": "50b5626e024f28707a0869d6d745003b23f3c2f8"
+  "sha": "af5c4b046433ea22023935b5f1b42dcca076d93a"
  },
  "built/index.html": {
   "date": "2026-12-19",
@@ -25,7 +25,7 @@
  },
  "check.html": {
   "date": "2026-12-28",
-  "sha": "9ede8aff691162aff435ef387ad218492c9b8c9b"
+  "sha": "5262d1ffa6bfac173777f9ae5972d9fb044562ea"
  },
  "check/index.html": {
   "date": "2026-12-26",
@@ -125,7 +125,7 @@
  },
  "contact/index.html": {
   "date": "2026-12-28",
-  "sha": "49b870ca3cd90e2b710d61acf644c2b0198472ca"
+  "sha": "102812c058ddbfcf3ed5273aac739c665896c524"
  },
  "explore.html": {
   "date": "2026-12-28",
@@ -161,11 +161,11 @@
  },
  "for-you.html": {
   "date": "2026-12-28",
-  "sha": "9c56f6f9fc0b3a2bf6b62311c098aa128cfe4aaf"
+  "sha": "3baf087c7fbbe5e38b8dae0a9991dd9bf7474da0"
  },
  "human-line.html": {
   "date": "2026-12-28",
-  "sha": "6646ebef6e0fb4a0ad89d4835fc4d86e02efd321"
+  "sha": "4b1d891a83018884704d85b0128a7e5bd99fa14a"
  },
  "human-line/index.html": {
   "date": "2026-12-26",
@@ -173,11 +173,11 @@
  },
  "index.html": {
   "date": "2026-12-28",
-  "sha": "34503ea49297e7f9a94b5b8d7170497a6d61ba2a"
+  "sha": "6184497dc7ad787a7592e2a0507a152fd6c7279c"
  },
  "job-score.html": {
   "date": "2026-12-28",
-  "sha": "33e4e80a7191e17fa05448afd695771191985084"
+  "sha": "361fa7c29c9bbc1e81714ffdfb709c6d5938bde3"
  },
  "jobs/index.html": {
   "date": "2026-12-26",
@@ -4189,7 +4189,7 @@
  },
  "learn/index.html": {
   "date": "2026-12-28",
-  "sha": "bcd13ec7007d23e5fe479f81c484ea204a9cbdd3"
+  "sha": "80bbccef2ed7fd6995d674a86d07e63037c88a3c"
  },
  "learn/mental-maths/index.html": {
   "date": "2026-12-19",
@@ -4217,11 +4217,11 @@
  },
  "next-24-months.html": {
   "date": "2026-12-28",
-  "sha": "94af91fb7a4153aef25428850859e607a01c5fde"
+  "sha": "395c6e9de211103bd50fe7433c0c3b65c5ba8f41"
  },
  "privacy.html": {
   "date": "2026-12-28",
-  "sha": "127df22d6a23111cd785619b167bcba2e8ec30c3"
+  "sha": "925a79566860307cc2d23c616bea94c3c02a6757"
  },
  "prompt-appraisal-notes.html": {
   "date": "2026-12-28",
@@ -4629,7 +4629,7 @@
  },
  "prompts.html": {
   "date": "2026-12-28",
-  "sha": "119dc90b7191c647fce8635ac173d7827ad82cac"
+  "sha": "08101c9fa9151647a5a0b6913cc955588bde7b80"
  },
  "saved.html": {
   "date": "2026-12-28",
@@ -4641,35 +4641,35 @@
  },
  "standards.html": {
   "date": "2026-12-28",
-  "sha": "9fcc3ac20b8366f82c8e667a443b8361d6a3282c"
+  "sha": "17ab630a851e46d874aa21eb499352dd4a49c155"
  },
  "stories/ai-needs-more-mathematicians-phd-training.html": {
   "date": "2026-12-28",
-  "sha": "19ca247f44b6b0562ce712a0639c2a27b099ea07"
+  "sha": "79c009c908bea7499fe9c7fde1d6b308f5addb0b"
  },
  "stories/anand-mahindra-ai-india-it-services-opportunity.html": {
   "date": "2026-12-28",
-  "sha": "1ee5bb9a17658c0dde56d68acd2a392de3c1a094"
+  "sha": "729ce904034555457ae46dcd6784cedbc2d80876"
  },
  "stories/india-no-official-count-of-jobs-lost-to-ai.html": {
   "date": "2026-12-28",
-  "sha": "0e799aaa6123687edf9996a0a079b9a468c5f696"
+  "sha": "3baded2d4efd797c683ecce85b7f8713077f5d71"
  },
  "stories/indian-banks-seek-more-cyber-insurance-ai-attacks.html": {
   "date": "2026-12-28",
-  "sha": "48ee00fbb9ac0131e0f632bb75948b676edf0723"
+  "sha": "9f9084bd03b00af70259c6294c418154d80751f4"
  },
  "stories/meity-consultation-ai-hiring-decisions-human-review.html": {
   "date": "2026-12-28",
-  "sha": "a9fac45e3536c4b7ad6d5beb5cc026ec7295000b"
+  "sha": "e43c74f17a8a833a17d6875bf37219c88ac9f867"
  },
  "stories/openai-academy-head-job-ai-school-for-business-leaders.html": {
   "date": "2026-12-28",
-  "sha": "1e7793dbe0855ff1605d07527ab9bc82621862dc"
+  "sha": "46a8a81eb19f9acd09758f6b8add29a79b64d621"
  },
  "stories/straive-ipo-offer-for-sale-explained.html": {
   "date": "2026-12-28",
-  "sha": "66162feef8f37438e7f98a2b81d3e27d072d51bc"
+  "sha": "1f5c18466afa8405c59fb9b4569e3abacf58cabb"
  },
  "today.html": {
   "date": "2026-12-28",
@@ -4677,19 +4677,19 @@
  },
  "today/index.html": {
   "date": "2026-12-28",
-  "sha": "438030d99ac2b71914cafa62386ec56ce5455522"
+  "sha": "97be1d5cf2b030f9739d4e899ae1d445f22bdb50"
  },
  "tools.html": {
   "date": "2026-12-28",
-  "sha": "c8679d2b74129df92b28fb2b48a3605ea4a41ad4"
+  "sha": "a330674709f54c086308969f3ccc9a569170a8d4"
  },
  "what-the-ai/index.html": {
   "date": "2026-12-28",
-  "sha": "4955f4d4f0dac1091b69c201be179e1211930935"
+  "sha": "dfb2288139aa80cf84972e6a97eae3adf0f88b10"
  },
  "work-wrapped.html": {
   "date": "2026-12-28",
-  "sha": "4e6d1f9d89355f30c44b53484637e23d2c548266"
+  "sha": "17185e75f41f1987dc78312d5398b676ad40dc41"
  },
  "work-wrapped/index.html": {
   "date": "2026-12-26",
@@ -4697,6 +4697,6 @@
  },
  "work.html": {
   "date": "2026-12-28",
-  "sha": "2eb51f650afc5612381c7af340ea76a9e9d0e2e2"
+  "sha": "9a5da5bb9f47cf0afc7ce5628ee7ceafc08e9024"
  }
 }
