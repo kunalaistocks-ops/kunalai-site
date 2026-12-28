@@ -86,7 +86,7 @@ PERSON = {
     "@id": SITE + "/#kunal",
     "name": "Kunal Mukherjee",
     "jobTitle": "Human + AI strategist and business builder",
-    "description": "Kunal Mukherjee is a Human + AI strategist and business builder in Mumbai, India. Built brands and businesses at Disney, UTV and Zoom TV.",
+    "description": "Kunal Mukherjee is a Human + AI strategist and business builder in Mumbai, India. Built brands and businesses at Disney, UTV and Zoom TV. He writes the weekly newsletter What the AI!? on practical AI for non-technical managers, and created The Human Line by Kunal Mukherjee.",
     "url": SITE + "/about/",
     "email": "mailto:kunalai.in@gmail.com",
     "image": SITE + "/assets/kunal-mukherjee.jpg",

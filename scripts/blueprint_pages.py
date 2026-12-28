@@ -169,14 +169,39 @@ def impact_label(section):
     return IMPACT.get(section, section or "Work")
 
 
-def compact_story(s):
+def compact_story(s, feature=False):
     change = s.get("what_it_changes") or s.get("deck") or ""
-    return f"""<article class="x-st hit" data-t="{tags(s)}" data-id="{E(s["url"])}" data-o="{s.get("order", 99)}">
+    sizes = "(min-width:1000px) 640px, 100vw" if feature else "(min-width:1000px) 360px, (min-width:660px) 46vw, 100vw"
+    klass = "x-st hit feature" if feature else "x-st hit"
+    return f"""<article class="{klass}" data-t="{tags(s)}" data-id="{E(s["url"])}" data-o="{s.get("order", 99)}">
+<a class="x-shot" href="{E(s["url"])}" tabindex="-1" aria-hidden="true">{media.card(s, sizes, feature)}</a>
+<div class="hit-body">
 <p class="x-lab"><span class="x-chip">{E(impact_label(s.get("section")))}</span></p>
 <h3><a href="{E(s["url"])}">{E(s["headline"])}</a></h3>
 <p class="x-ch"><b>What it changes for you.</b> {E(change)}</p>
-<p class="x-m"><a href="{E(s["url"])}">Read the story</a></p>
+</div>
 </article>"""
+
+
+def daily_hero(s, preview=False, edition_note=""):
+    take = ""
+    if s.get("kunals_take"):
+        take = f'<p class="hero-take"><b>Kunal’s take.</b> {E(s["kunals_take"])}</p>'
+    elif preview:
+        take = '<p class="hero-take x-wait"><b>Kunal’s take.</b> Waiting for Kunal. This line stays off the live site until he writes it.</p>'
+    changes = f'<p class="hero-change"><b>What it changes for you.</b> {E(s["what_it_changes"])}</p>' if s.get("what_it_changes") else ""
+    return f"""<section class="hero-daily" aria-labelledby="daily-h">
+<div class="hero-cover">{media.card(s, "(min-width:1240px) 1280px, 100vw", True)}</div>
+<div class="w hero-stage">
+<p class="hero-kicker">Human + AI · Daily impact</p>
+<p class="hero-meta">{E(edition_note)} · The Daily One · {E(impact_label(s.get("section")))}</p>
+<h1 id="daily-h"><a href="{E(s["url"])}">{E(s["headline"])}</a></h1>
+<aside class="hero-callout">
+{changes}{take}
+<p class="hero-acts"><a class="x-btn" href="{E(s["url"])}">Read the story</a><a class="x-txt" href="/today/">Full edition</a></p>
+</aside>
+</div>
+</section>"""
 
 
 def filters(label):
@@ -219,44 +244,33 @@ def home(e, key_developments, preview=False):
     latest_href = latest.get("href") or "/what-the-ai/"
     latest_title = latest.get("title") or "Read the latest issue"
     edition_note = ("Latest edition, " if stale(e) else "") + ed.day(e["date"])
+    cards = "".join(compact_story(s, feature=(n == 0)) for n, s in enumerate(st))
+    hero = daily_hero(one, preview, edition_note) if one else """<section class="w brief"><h1>Human + AI daily impact</h1><p>Today’s edition will appear here after the morning rebuild.</p></section>"""
     return f"""<div class="discovery-page x-home">
-<section class="w id-hero" aria-labelledby="who">
-<div class="id-copy">
-<p class="k">Human + AI</p>
-<h1 id="who">Kunal Mukherjee</h1>
-<p class="deck">Human + AI strategist and business builder in Mumbai, India.</p>
-<p class="id-bio">Kunal Mukherjee is a Human + AI strategist and business builder in Mumbai, India. Built brands and businesses at Disney, UTV and Zoom TV. He writes the weekly newsletter <i>What the AI!?</i> on practical AI for non-technical managers, and created <i>The Human Line by Kunal Mukherjee</i>.</p>
-<p class="id-promise">Latest AI developments that impact humans, simplified for what they actually change for you.</p>
-<p class="id-acts"><a class="x-btn" href="/today/">Today in AI</a><a class="x-btn x-ghost" href="/contact/">Work with Kunal</a></p>
-</div>
-<img class="id-photo" src="/assets/kunal-mukherjee.jpg" alt="Kunal Mukherjee" width="280" height="280">
-</section>
-<section class="w brief" aria-labelledby="brief-h">
-<div class="x-hd"><div><h2 id="brief-h">The Daily One</h2><p class="x-m">{E(edition_note)}. What happened, what it changes for you, and Kunal’s take.</p></div><a class="x-txt" href="/today/">Full edition</a></div>
-{daily_card(one, preview) if one else "<p>Today’s edition will appear here after the morning rebuild.</p>"}
-</section>
+{hero}
 <section class="w brief" aria-labelledby="dev-h">
-<div class="x-hd"><div><h2 id="dev-h">Latest developments</h2><p class="x-m">A short set, tagged by human impact.</p></div><a class="x-txt" href="/today/">All of today’s stories</a></div>
+<div class="x-hd"><div><h2 id="dev-h">Latest developments that impact humans</h2><p class="x-m">A short set, tagged by what they change for you.</p></div><a class="x-txt" href="/today/">All of today’s stories</a></div>
 <div class="x-fr">{filters("Show developments by impact")}<span class="x-m" id="discovery-count" aria-live="polite">{len(st)} {"story" if len(st) == 1 else "stories"}</span></div>
-<div id="ss" class="hits">{"".join(compact_story(s) for s in st)}</div>
+<div id="ss" class="bento">{cards}</div>
 <p class="x-none" data-none="ss" hidden>No story in this section today. The full edition may have one.</p>
 </section>
-<section class="w brief" aria-labelledby="doors-h">
-<div class="x-hd"><h2 id="doors-h">Three doors</h2></div>
+<section class="doors-band" aria-labelledby="doors-h">
+<div class="w">
+<div class="x-hd"><div><h2 id="doors-h">Three doors</h2><p>Try the framework, read the letter, or open a free tool.</p></div></div>
 <div class="doors">
 <article class="door">
 <p class="k">Framework</p>
 <h3>The Human Line by Kunal Mukherjee</h3>
-<p>Score a task from 0 to 10. 0 to 3: hand it off. 4 to 6: team up. 7 to 10: hold it yourself.</p>
+<p>Score a task from 0 to 10. Draw the line.</p>
+<div class="scale" aria-hidden="true"><i></i><i></i><i></i></div>
 <ol class="score-preview"><li><b>0–3</b> Hand it off</li><li><b>4–6</b> Team up</li><li><b>7–10</b> Hold it yourself</li></ol>
-<p class="x-m">Draw the line.</p>
 <a class="x-btn" href="/human-line.html">Open the scorer</a>
 </article>
 <article class="door">
 <p class="k">Newsletter</p>
 <h3>What the AI!?</h3>
 <p>A weekly letter on practical AI for non-technical managers.</p>
-<p><a href="{E(latest_href)}">{E(latest_title)}</a></p>
+<p class="issue-card"><a href="{E(latest_href)}">{E(latest_title)}</a></p>
 <p class="id-acts"><a class="x-btn" href="https://vadersasaint.substack.com" target="_blank" rel="noopener">Subscribe on Substack</a><a class="x-btn x-ghost" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7396425243105329152" target="_blank" rel="noopener">Follow on LinkedIn</a></p>
 </article>
 <article class="door">
@@ -267,11 +281,16 @@ def home(e, key_developments, preview=False):
 <a class="x-btn" href="/tools.html">See the full catalogue</a>
 </article>
 </div>
+</div>
 </section>
-<section class="w work-cta" aria-labelledby="work-h">
-<h2 id="work-h">Work with Kunal</h2>
-<p>Senior leadership, advisory, team workshops and speaking. For founders, brand and marketing teams, and recruiters.</p>
-<p><a class="x-btn" href="/contact/">Contact Kunal</a> <a class="x-txt" href="/about/">About Kunal</a></p>
+<section class="w author-card" aria-labelledby="about-h">
+<img src="/assets/kunal-mukherjee.jpg" alt="Kunal Mukherjee" width="112" height="112">
+<div>
+<p class="k">Behind kunalai.in</p>
+<h2 id="about-h">About Kunal</h2>
+<p>Kunal Mukherjee is a Human + AI strategist and business builder in Mumbai, India. Built brands and businesses at Disney, UTV and Zoom TV. He writes the weekly newsletter <i>What the AI!?</i> on practical AI for non-technical managers, and created <i>The Human Line by Kunal Mukherjee</i>.</p>
+<p class="id-acts"><a class="x-btn" href="/about/">About Kunal</a><a class="x-btn x-ghost" href="/contact/">Work with Kunal</a></p>
+</div>
 </section>
 </div>"""
 
