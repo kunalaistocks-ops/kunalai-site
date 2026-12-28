@@ -85,6 +85,43 @@ jobs:
         run: |
           echo "visual=${{ steps.visual.outcome }} html=${{ steps.html.outcome }} speed=${{ steps.speed.outcome }}"
           test "${{ steps.visual.outcome }}" = success && test "${{ steps.html.outcome }}" = success && test "${{ steps.speed.outcome }}" = success
+  # The text sizes on eight pages, beside the build that came before the type scale (28 December 2026).
+  type:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 31fa2e12774c81aef0019f1ebcd5b6043a6c0f5e
+          path: old
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build both
+        run: |
+          python3 -m pip install --quiet pillow
+          for d in old .; do (cd $d && cp tests/fixtures/feed.json data/site-feed.json && KUNALAI_PREVIEW=1 python3 scripts/build.py >/dev/null 2>&1) & done; wait
+      - name: Browser
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1
+          npx playwright install --with-deps chromium
+      - name: Measure and take pictures
+        id: type
+        continue-on-error: true
+        run: |
+          python3 -m http.server 8080 >/dev/null 2>&1 &
+          (cd old && python3 -m http.server 8081 >/dev/null 2>&1) &
+          sleep 2 && node tests/visual/type.mjs
+      - name: Pictures, as text for reviewers without artifact access
+        run: |
+          for f in type-out/*.jpg; do n=$(basename $f .jpg); echo "PIC $n"; base64 -w 200 $f; echo "END $n"; done
+      - name: Result
+        if: steps.type.outcome != 'success'
+        run: exit 1
   # Installs the update zip the way the robot does, on a clean copy of the live code, with the live internet and invented news.
   # It publishes nothing: this workflow has no right to write or deploy.
   rehearsal:
