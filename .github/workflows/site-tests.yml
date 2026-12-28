@@ -138,17 +138,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Make the zip from invented, approved news
+      - name: Make the zip from the edition that is live, or from invented news before the first one
         run: |
           cd branch
           python3 - <<'P'
-          import json
-          f = json.load(open("tests/fixtures/feed.json")); f["sample"] = False
-          for x in [f["daily_one"], *f["stories"], *f["briefs"], *f["tracker"], *f["corrections"]]:
-              x["approved"] = True
-          for t in f["tracker"]:
-              for e in t["evidence"]: e["approved"] = True
-          f["conversations"] = []; f["reels"] = []
+          import json, os
+          live = "../live/data/site-feed.json"
+          f = json.load(open(live)) if os.path.exists(live) else {"sample": True}
+          real = not f.get("sample")
+          if not real:
+              f = json.load(open("tests/fixtures/feed.json")); f["sample"] = False
+          if not real:
+              for x in [f["daily_one"], *f["stories"], *f["briefs"], *f["tracker"], *f["corrections"]]:
+                  x["approved"] = True
+              for t in f["tracker"]:
+                  for e in t["evidence"]: e["approved"] = True
+              f["conversations"] = []; f["reels"] = []
+          n = [len(f[k]) for k in ("stories", "briefs", "tracker")]
+          open("/tmp/expect", "w").write("1 Daily One, %d stories, %d briefs, %d predictions" % tuple(n))
           json.dump(f, open("/tmp/feed.json", "w"))
           P
           python3 tests/make_update.py /tmp/feed.json /tmp/update-rehearsal.zip
@@ -168,7 +175,7 @@ jobs:
         run: |
           cd live
           grep -E "^built|edition:|^key developments [A-Z]|warning" /tmp/build.log
-          grep -q "1 Daily One, 6 stories, 12 briefs, 5 predictions" /tmp/build.log
+          cat /tmp/expect; grep -qF "$(cat /tmp/expect)" /tmp/build.log
           test -f standards.html && test -f next-24-months.html && ls media/*.webp | wc -l && ls media/shorts | wc -l
           ! grep -q noindex index.html
           python3 -c "import re;s=open('index.html').read();print(len(re.findall('<img',s)),'pictures on the home page')"
