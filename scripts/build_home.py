@@ -188,7 +188,7 @@ def page():
         '<div><p class="kh-who"><img src="/assets/kunal-mukherjee.jpg" alt="" width="48" height="48">'
         '<span><b>Kunal Mukherjee</b>, Human + AI strategist and business builder, Mumbai</span></p>'
         '<h1 id="kh-h1">Don\'t learn AI. Get better at everything you care about.</h1>'
-        '<p class="kh-lede">I spent <b>20+ years</b> building brands and businesses at Disney, UTV and Zoom TV. '
+        '<p class="kh-lede">I spent <b>22 years</b> building brands and businesses at Disney, UTV and Zoom TV. '
         'Now I make free Human + AI tools for work and family, and write <b>What the AI!?</b> every Saturday.</p>'
         '<div class="kh-cta"><a class="kh-btn p" href="#kr-tools-h" data-kr-ev="home_cta" data-item="tools">Try a free tool</a>'
         '<a class="kh-btn s" href="#kr-news-h" data-kr-ev="home_cta" data-item="newsletter">Get the Saturday newsletter</a></div>'

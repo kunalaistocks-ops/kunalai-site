@@ -156,7 +156,7 @@ LABELS = {
     "time, budget, location and relevant preferences": "Constraints",
 }
 
-BANNED = ("\u2014", "\u2013", "Gemini", "Google", "CMO", "Times Network", "22 years")
+BANNED = ("\u2014", "\u2013", "Gemini", "Google", "CMO", "Times Network")
 
 
 def slug(name):

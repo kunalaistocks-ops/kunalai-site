@@ -27,6 +27,8 @@ on:
       - "llms.txt"
       - "privacy.html"
       - "about/**"
+      - "contact/**"
+      - "daily.css"
       - "human-line/**"
       - "what-the-ai/**"
       - "the-human-line/**"

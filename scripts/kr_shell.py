@@ -34,11 +34,13 @@ HEAD_BLOCK = (
 )
 
 NAV = [
-    ("Tools", "/built/", "built"),
-    ("Prompts", "/explore.html", "explore"),
-    ("Learn", "/learn/", "learn"),
-    ("Newsletter", "/what-the-ai/", "news"),
+    ("Discover", "/", "home"),
+    ("Today in AI", "/today/", "today"),
+    ("The Human Line", "/human-line.html", "human-line"),
+    ("What the AI!?", "/what-the-ai/", "news"),
+    ("Free Tools", "/tools.html", "tools"),
     ("About", "/about/", "about"),
+    ("Contact", "/contact/", "contact"),
 ]
 MORE = [
     ("The Human Line", "/human-line/"), ("The Check", "/check/"), ("Brain Gym", "/brain-gym/"),

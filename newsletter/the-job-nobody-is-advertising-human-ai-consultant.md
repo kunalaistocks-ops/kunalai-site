@@ -29,7 +29,7 @@ This is the person who sits between "we bought the tools" and "AI actually works
 
 You do not need to code. You do not need a data science degree. You need two things: real knowledge of how some kind of work actually gets done, and an honest sense of where AI breaks.
 
-In 20+ years across media, tech, AI and startups, I have seen this pattern with every new technology. The winners were rarely the people who understood the machine best. They were the people who understood the business best and were willing to learn the machine. AI is that moment again, only faster.
+In 22 years across media, tech, AI and startups, I have seen this pattern with every new technology. The winners were rarely the people who understood the machine best. They were the people who understood the business best and were willing to learn the machine. AI is that moment again, only faster.
 
 The role comes in four versions. Pick the one that sounds like you.
 

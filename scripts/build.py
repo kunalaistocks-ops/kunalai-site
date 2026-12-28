@@ -918,28 +918,29 @@ def write_feed(issues):
 
 
 LASTMOD_FILE = ROOT / "data" / "lastmod.json"
-SITEMAP_PAGES = [("/", "index.html"), ("/today.html", "today.html"), ("/today/", "today/index.html"),
+SITEMAP_PAGES = [("/", "index.html"), ("/today/", "today/index.html"),
                  ("/for-you.html", "for-you.html"), ("/work.html", "work.html"), ("/tools.html", "tools.html"),
-                 ("/prompts.html", "prompts.html"), ("/saved.html", "saved.html"), ("/search.html", "search.html"),
-                 ("/jobs/", "jobs/index.html"),
+                 ("/prompts.html", "prompts.html"),
+                 ("/job-score.html", "job-score.html"),
                  ("/explore/", "explore/index.html"), ("/explore/perspectives/", "explore/perspectives/index.html"),
                  ("/explore/what-to-study/", "explore/what-to-study/index.html"), ("/explore/people/", "explore/people/index.html"),
                  ("/explore/reads/", "explore/reads/index.html"),
-                 ("/about/", "about/index.html"), ("/human-line/", "human-line/index.html"),
+                 ("/about/", "about/index.html"), ("/contact/", "contact/index.html"),
+                 ("/human-line.html", "human-line.html"),
                  ("/what-the-ai/", "what-the-ai/index.html"),
-                 ("/check/", "check/index.html"), ("/learn/", "learn/index.html"), ("/brain-gym/", "brain-gym/index.html"),
+                 ("/check.html", "check.html"), ("/learn/", "learn/index.html"), ("/brain-gym.html", "brain-gym.html"),
                  ("/built/", "built/index.html"),
                  ("/learn/price-of-laziness/", "learn/price-of-laziness/index.html"),
-                 ("/learn/think-like-buffett/", "learn/think-like-buffett/index.html"),
                  ("/learn/plan-a-kids-video-journey/", "learn/plan-a-kids-video-journey/index.html"),
                  ("/learn/andaaz-se/", "learn/andaaz-se/index.html"),
                  ("/learn/mental-maths/", "learn/mental-maths/index.html"),
                  ("/learn/mental-maths/play/", "learn/mental-maths/play/index.html"),
-                 ("/family-cookbook/", "family-cookbook/index.html"), ("/work-wrapped/", "work-wrapped/index.html"),
+                 ("/family-cookbook/", "family-cookbook/index.html"), ("/work-wrapped.html", "work-wrapped.html"),
+                 ("/buffett.html", "buffett.html"),
                  ("/privacy.html", "privacy.html"),
                  ("/standards.html", "standards.html"), ("/next-24-months.html", "next-24-months.html"),
                  ("/conversations.html", "conversations.html")]
-SITEMAP_PAGES = [(u, f) for u, f in SITEMAP_PAGES if (ROOT / f).exists() or f in ("standards.html",)]
+SITEMAP_PAGES = [(u, f) for u, f in SITEMAP_PAGES if (ROOT / f).exists() or f in ("standards.html", "contact/index.html")]
 
 
 def page_lastmod(rel, known):
@@ -969,7 +970,7 @@ def write_sitemap(issues):
         known = {}
     # Prompt library pages live beside the older routes. products.html is not published.
     library = [("/explore.html", "explore.html"),
-               ("/prompt-packs/", "prompt-packs/index.html"), ("/favourites.html", "favourites.html")]
+               ("/prompt-packs/", "prompt-packs/index.html")]
     library += [(f"/{p.name}", p.name) for p in sorted(ROOT.glob("collection-*.html"))]
     library += [(f"/{p.name}", p.name) for p in sorted(ROOT.glob("prompt-*.html"))]
     library += [(f"/kai/{p.name}", f"kai/{p.name}") for p in sorted((ROOT / "kai").glob("KAI-*.html"))]

@@ -5,31 +5,43 @@
  },
  "about/index.html": {
   "date": "2026-12-28",
-  "sha": "85e29f5195ad8ed1ffa028083b5d9e03144306cb"
+  "sha": "a685dfccaa8bd1199da88c151e5a7505cf665d14"
+ },
+ "brain-gym.html": {
+  "date": "2026-12-28",
+  "sha": "a57426947dc177941532d7537f2232d4ea64e42a"
  },
  "brain-gym/index.html": {
   "date": "2026-12-26",
   "sha": "a8c14da3ef539d5d094bfb51bf829e649a88ef35"
  },
+ "buffett.html": {
+  "date": "2026-12-28",
+  "sha": "50b5626e024f28707a0869d6d745003b23f3c2f8"
+ },
  "built/index.html": {
   "date": "2026-12-19",
   "sha": "aa3675f98519e06f984af5b8464a037b206d07e6"
+ },
+ "check.html": {
+  "date": "2026-12-28",
+  "sha": "9ede8aff691162aff435ef387ad218492c9b8c9b"
  },
  "check/index.html": {
   "date": "2026-12-26",
   "sha": "a278f213b368e79fb2e4901eba310a825b9ba836"
  },
  "collection-0.html": {
-  "date": "2026-12-19",
-  "sha": "9d15deac29a1eeb6d428d43e2ecc3a62dd40fa49"
+  "date": "2026-12-28",
+  "sha": "bde4b2fbd8f869def8c2d4dfe7749bf506703cc7"
  },
  "collection-1.html": {
-  "date": "2026-12-19",
-  "sha": "c735f9f4ee48e573988e7a6def1c786cceb8b97b"
+  "date": "2026-12-28",
+  "sha": "489ef70e9207d8f61ea04bae2c75eef356639630"
  },
  "collection-10.html": {
-  "date": "2026-12-19",
-  "sha": "a8f13b70ed8868f5f004cb7797b9e00a2e803344"
+  "date": "2026-12-28",
+  "sha": "cc9427c187eaa378faa0e75fab6454f6ae916bf1"
  },
  "collection-11.html": {
   "date": "2026-12-19",
@@ -68,8 +80,8 @@
   "sha": "9f07ab505c71cbc28b61722b96680530ea53d693"
  },
  "collection-2.html": {
-  "date": "2026-12-19",
-  "sha": "622389d808ff3c81806d01bc56361fd18dc725a8"
+  "date": "2026-12-28",
+  "sha": "9edad8a39df5462d1999f239fc7ebdf9fbe6eef4"
  },
  "collection-20.html": {
   "date": "2026-12-19",
@@ -84,36 +96,40 @@
   "sha": "c1d0f6fd75d2e8258115c86f98228520c6b17a5a"
  },
  "collection-3.html": {
-  "date": "2026-12-19",
-  "sha": "a215694e16618220e21b803833c1201d28f91920"
+  "date": "2026-12-28",
+  "sha": "21c39391fa6314d0ec0593f4e794717fa2da2a60"
  },
  "collection-4.html": {
-  "date": "2026-12-19",
-  "sha": "600c5c9ed483a830846cdf03afe02d57dd83b68f"
+  "date": "2026-12-28",
+  "sha": "ceba2821e19de2ecdac9d3537dc50d92fd66deff"
  },
  "collection-5.html": {
-  "date": "2026-12-19",
-  "sha": "bd6a0d51b4bab47e4b53a154eecca8fa45607869"
+  "date": "2026-12-28",
+  "sha": "4ef429d235993cd026c3d5a83fea4cfa69b113e4"
  },
  "collection-6.html": {
-  "date": "2026-12-19",
-  "sha": "e923a3be09bb73eafceb0d8b8fd45392c1611d0a"
+  "date": "2026-12-28",
+  "sha": "67681510110dab0cf7a1ae95b4f5ec624bc0ee48"
  },
  "collection-7.html": {
-  "date": "2026-12-19",
-  "sha": "1c05dca0f07fc89b21cf75aca9b7fa59583db3fc"
+  "date": "2026-12-28",
+  "sha": "9f36526d1358f1bc688e1d8fc2fd074bdb138849"
  },
  "collection-8.html": {
-  "date": "2026-12-19",
-  "sha": "26f7aed66c97cf1d8d007e33459ea6f85bc88ed4"
+  "date": "2026-12-28",
+  "sha": "2caa54a2fbe7ed755de3dfead650250df3c80488"
  },
  "collection-9.html": {
-  "date": "2026-12-19",
-  "sha": "c9a7f9988784ec139b4a85017299f10ea6ec7e31"
+  "date": "2026-12-28",
+  "sha": "7bf62082a19e0a2cb6631dbe53a3740089a52b12"
+ },
+ "contact/index.html": {
+  "date": "2026-12-28",
+  "sha": "49b870ca3cd90e2b710d61acf644c2b0198472ca"
  },
  "explore.html": {
-  "date": "2026-12-19",
-  "sha": "49ca6d017f27a91c35f3774d16263cf0936abd4e"
+  "date": "2026-12-28",
+  "sha": "4167183bd060a8f02828e99f09573d596c098b5c"
  },
  "explore/index.html": {
   "date": "2026-12-19",
@@ -145,7 +161,11 @@
  },
  "for-you.html": {
   "date": "2026-12-28",
-  "sha": "06153aa53fe19c4290ef56be0bec1c92f5f986b2"
+  "sha": "9c56f6f9fc0b3a2bf6b62311c098aa128cfe4aaf"
+ },
+ "human-line.html": {
+  "date": "2026-12-28",
+  "sha": "6646ebef6e0fb4a0ad89d4835fc4d86e02efd321"
  },
  "human-line/index.html": {
   "date": "2026-12-26",
@@ -153,7 +173,11 @@
  },
  "index.html": {
   "date": "2026-12-28",
-  "sha": "6cc425b1d73f91f3a6a3f520ca210e2346ab58e5"
+  "sha": "34503ea49297e7f9a94b5b8d7170497a6d61ba2a"
+ },
+ "job-score.html": {
+  "date": "2026-12-28",
+  "sha": "33e4e80a7191e17fa05448afd695771191985084"
  },
  "jobs/index.html": {
   "date": "2026-12-26",
@@ -4165,7 +4189,7 @@
  },
  "learn/index.html": {
   "date": "2026-12-28",
-  "sha": "350bfd206752d390b955f86590efbbc26af02955"
+  "sha": "bcd13ec7007d23e5fe479f81c484ea204a9cbdd3"
  },
  "learn/mental-maths/index.html": {
   "date": "2026-12-19",
@@ -4191,417 +4215,421 @@
   "date": "2026-12-11",
   "sha": "8382468e354ab8c683ca2d7849d01f8dcb2e6596"
  },
+ "next-24-months.html": {
+  "date": "2026-12-28",
+  "sha": "94af91fb7a4153aef25428850859e607a01c5fde"
+ },
  "privacy.html": {
   "date": "2026-12-28",
-  "sha": "e632b79583acc7612347c9ee6f8f88f2b38fbf77"
+  "sha": "127df22d6a23111cd785619b167bcba2e8ec30c3"
  },
  "prompt-appraisal-notes.html": {
-  "date": "2026-12-19",
-  "sha": "ad9a43f3607e03b93f8912bc6cb5e5f18810ad40"
+  "date": "2026-12-28",
+  "sha": "a19e756fa49393cc822283965befdb62a6c7a871"
  },
  "prompt-birthday.html": {
-  "date": "2026-12-19",
-  "sha": "3367572a4d61c3ad2df13f0d15a19d0ba7428632"
+  "date": "2026-12-28",
+  "sha": "0db582e21d078a835b59b2b5255da7be6348e2e1"
  },
  "prompt-board-exams.html": {
-  "date": "2026-12-19",
-  "sha": "8d2037b11ee06b87944be91f2f402eec7b883a38"
+  "date": "2026-12-28",
+  "sha": "f9dcb80a02b56c2caf5b6bdc858bd466ed68f98c"
  },
  "prompt-breakfast-week.html": {
-  "date": "2026-12-19",
-  "sha": "38b709b732c9242be7cd931fa9e64e9db3fd55ad"
+  "date": "2026-12-28",
+  "sha": "95036abcd7c4dea6db44f2707f4420d56b1fdd7b"
  },
  "prompt-career-switch.html": {
-  "date": "2026-12-19",
-  "sha": "874f2fa08f492a285c08665b15cc47fe9b763aae"
+  "date": "2026-12-28",
+  "sha": "5cb2156935208307c3dcbc77edbd0b1a3b4f895d"
  },
  "prompt-client-update.html": {
-  "date": "2026-12-19",
-  "sha": "723fedd62738b0b6f06500a3e83591895e89a5b7"
+  "date": "2026-12-28",
+  "sha": "c23bc57a3b587914cf248e2a9f19b3d6f244f545"
  },
  "prompt-competitor-notes.html": {
-  "date": "2026-12-19",
-  "sha": "223257ee2222e82e68134edec77befa56bed0486"
+  "date": "2026-12-28",
+  "sha": "187a4550db8a69cf03a97a648b44cdab73808a1d"
  },
  "prompt-content-week.html": {
-  "date": "2026-12-19",
-  "sha": "5abf3ff81880a6457b5b60d1279e70d907d5a32e"
+  "date": "2026-12-28",
+  "sha": "cce4815d9f19cd017715547726a62ea8b558a48d"
  },
  "prompt-curiosity-project.html": {
-  "date": "2026-12-19",
-  "sha": "cda7168c2ee55c881d3cab78486caa82b616db22"
+  "date": "2026-12-28",
+  "sha": "c1b6ae2737a58ffadd439777d14b225fd3750067"
  },
  "prompt-customer-letter.html": {
-  "date": "2026-12-19",
-  "sha": "aa93e34626c82d93c7af8e2842f7965ccda55c52"
+  "date": "2026-12-28",
+  "sha": "bf8630444ec735069a0bbb33a91671372fdf89df"
  },
  "prompt-customers.html": {
-  "date": "2026-12-19",
-  "sha": "38e2e53de7e5dacca6813782bc4c6a3f598c316b"
+  "date": "2026-12-28",
+  "sha": "8bd0da5a50d86cb2af941abba1c04e106e179bb0"
  },
  "prompt-delegate-task.html": {
-  "date": "2026-12-19",
-  "sha": "aca68430bb476d7b6bbf24bf1f8a17dbfdbc1c4f"
+  "date": "2026-12-28",
+  "sha": "44376019556bc3bc0931fd018b0813aca4a00da2"
  },
  "prompt-diwali-gifts.html": {
-  "date": "2026-12-19",
-  "sha": "4f3dfeab85788e8d1b2261d347ffd81e3926759f"
+  "date": "2026-12-28",
+  "sha": "fa346a202991f83bd31b5f396876f1a53c945a9f"
  },
  "prompt-doctor-visit.html": {
-  "date": "2026-12-19",
-  "sha": "094b7548f96868fe23b029a8bc818ddac9e62458"
+  "date": "2026-12-28",
+  "sha": "d7277b8042e222c90c024b352d06543cc5a85778"
  },
  "prompt-dog.html": {
-  "date": "2026-12-19",
-  "sha": "944ecb04f4eba019360f2bec83efcad5405f25db"
+  "date": "2026-12-28",
+  "sha": "051d876fb3754a88e33399748dee58a99d7525d5"
  },
  "prompt-explain-simply.html": {
-  "date": "2026-12-19",
-  "sha": "c465321f89b45c9b017e610678f5becdd72ab66a"
+  "date": "2026-12-28",
+  "sha": "7cea85e78aed23519dba41e4740bb2b38a7cd0f9"
  },
  "prompt-family-meeting.html": {
-  "date": "2026-12-19",
-  "sha": "8aee1bfdc41be0537221e0f0b096e323bf9b3dea"
+  "date": "2026-12-28",
+  "sha": "b04ff270b1c9a4e0a49c5a92d51a33c1a4593785"
  },
  "prompt-festival-budget.html": {
-  "date": "2026-12-19",
-  "sha": "f9885f7c742a81c90d4c88f5ce6fc9fe89e32681"
+  "date": "2026-12-28",
+  "sha": "b4a9c7e099954c3f7aee275b588c96d554a74f4a"
  },
  "prompt-festival-campaign.html": {
-  "date": "2026-12-19",
-  "sha": "758223920f50010ace1bbbbf9ca2493a3a71765e"
+  "date": "2026-12-28",
+  "sha": "889729e478f953c2c8d2bf52381b13182e1230cc"
  },
  "prompt-first-90.html": {
-  "date": "2026-12-19",
-  "sha": "3deaa0b9ef39741cd34b13d989ab53f74b4ec924"
+  "date": "2026-12-28",
+  "sha": "8b54d971489098177af0892dec5e108106e23a78"
  },
  "prompt-food.html": {
-  "date": "2026-12-19",
-  "sha": "149e448a01585ea16ce7cfb0b6c877dc06fae2fc"
+  "date": "2026-12-28",
+  "sha": "473dd34d5da2a5cd0c2801c3dd4852b0d06d027d"
  },
  "prompt-freelance.html": {
-  "date": "2026-12-19",
-  "sha": "b2560e71fa37ab9645f2c661d96d70a30a6f8ce3"
+  "date": "2026-12-28",
+  "sha": "6e1488f5d2dd4b6b4add4864f5fa9d1f9de9b522"
  },
  "prompt-getaway.html": {
-  "date": "2026-12-19",
-  "sha": "3251233ad3ca5d93c1c5d64d3839b4bbe7647b51"
+  "date": "2026-12-28",
+  "sha": "25804e88f68cc2e997d44a26a9dba68f532bc165"
  },
  "prompt-gift.html": {
-  "date": "2026-12-19",
-  "sha": "a3a14c89c3c78f8d8be2704cd63ef4e84ce3216c"
+  "date": "2026-12-28",
+  "sha": "eb81c11209fc1b64f165f35846d0e456ba89b174"
  },
  "prompt-goa-weekend.html": {
-  "date": "2026-12-19",
-  "sha": "6ca270008cce5a58a5663da9dd95a883a4e89aa2"
+  "date": "2026-12-28",
+  "sha": "d07798b59a6800a44e177d50b7397eddf5904279"
  },
  "prompt-grandparents-visit.html": {
-  "date": "2026-12-19",
-  "sha": "bb8cebfd56b86b2c5019a71d8bfdadb15aa5019f"
+  "date": "2026-12-28",
+  "sha": "97174057ef0e7a1804fee383236d2966018e0967"
  },
  "prompt-grocery-week.html": {
-  "date": "2026-12-19",
-  "sha": "643c48ee742b3a62d24444c63dd9477cbaff7fd5"
+  "date": "2026-12-28",
+  "sha": "e8b0460f560cd95cd257c3724ff60c216b876ee6"
  },
  "prompt-hard-email.html": {
-  "date": "2026-12-19",
-  "sha": "2dd824c59d80d70f1289ad990ba84c58b9e3d607"
+  "date": "2026-12-28",
+  "sha": "89d9d21157b61ac1c3be8b49cb4628c9ebab89f9"
  },
  "prompt-hill-weekend.html": {
-  "date": "2026-12-19",
-  "sha": "a95e9ed90dab9333b97722afda1cf2a8f835217a"
+  "date": "2026-12-28",
+  "sha": "27713ea0ed2cd2104b836f39b9c8a056a3992a3d"
  },
  "prompt-hiring-post.html": {
-  "date": "2026-12-19",
-  "sha": "44deaf4957fc4fe6345834e8a79ffb6891970b2c"
+  "date": "2026-12-28",
+  "sha": "28b760d7647bf56dd0282e3ac07450d730bbc377"
  },
  "prompt-hobby-start.html": {
-  "date": "2026-12-19",
-  "sha": "f8a51ac6e0d197f7d915b601e4f7ae15608e0283"
+  "date": "2026-12-28",
+  "sha": "9f2124bd27dbcae52bcde2ea48a6971934d52476"
  },
  "prompt-holi-home.html": {
-  "date": "2026-12-19",
-  "sha": "16691c8648883bd4eb54200d87f9b78718265973"
+  "date": "2026-12-28",
+  "sha": "66a3bc74099b6ab4693ddef43ba145189eefd089"
  },
  "prompt-host-dinner.html": {
-  "date": "2026-12-19",
-  "sha": "2ed3f4c6f4dd51b269a3d952083ac84c579a815e"
+  "date": "2026-12-28",
+  "sha": "cd68585d0c3a6f27019baa2b6eb41b28157cd3e6"
  },
  "prompt-housewarming.html": {
-  "date": "2026-12-19",
-  "sha": "2da899ca15c6401d63bfacadb67992675f59bb92"
+  "date": "2026-12-28",
+  "sha": "fadae74ad70126465e49b4ac71300ce95e92603f"
  },
  "prompt-inbox.html": {
-  "date": "2026-12-19",
-  "sha": "4a7e37455cb468928b3706b2da90792ba361db24"
+  "date": "2026-12-28",
+  "sha": "a713f0dce4a872268357390fbec6047f3cf999bc"
  },
  "prompt-interview-stories.html": {
-  "date": "2026-12-19",
-  "sha": "dbf0318585410204d812450212e35c5fa8ec8d6d"
+  "date": "2026-12-28",
+  "sha": "bf24960fa4d38aa7064579685e1b0c68bb926a95"
  },
  "prompt-invoice-chase.html": {
-  "date": "2026-12-19",
-  "sha": "2ce0f3f6b3ea0dff0c838b6bc1f5529e15e114b1"
+  "date": "2026-12-28",
+  "sha": "a2603003e4989ee63717c62a84d83877b0c01602"
  },
  "prompt-job-search-week.html": {
-  "date": "2026-12-19",
-  "sha": "f43d48f22fb1596a002ec8c14dd398eeba162d3c"
+  "date": "2026-12-28",
+  "sha": "4872256d92a4ecedf1fc0af2749d27aa78a91746"
  },
  "prompt-language-20.html": {
-  "date": "2026-12-19",
-  "sha": "05c4eb33b6c5fa1d6f6bbba71a75b53c0f546d17"
+  "date": "2026-12-28",
+  "sha": "58e88791c5d77b836a5a1c10f471042621c8410e"
  },
  "prompt-launch-week.html": {
-  "date": "2026-12-19",
-  "sha": "d6aad76b102e15b326b422344e3977619c132d7f"
+  "date": "2026-12-28",
+  "sha": "e849a64e17356976290a67fe290e1bac20ea5e18"
  },
  "prompt-learn.html": {
-  "date": "2026-12-19",
-  "sha": "a4aa692f887992d11da4bc5673053744d5249812"
+  "date": "2026-12-28",
+  "sha": "39e778bd53506078490302593a23d47034072bff"
  },
  "prompt-leave-handover.html": {
-  "date": "2026-12-19",
-  "sha": "bc882921876372dd9a450b470188cf4fc7e0ed72"
+  "date": "2026-12-28",
+  "sha": "1e3467be5c382e7c22d4c687ae7c4845dfca807a"
  },
  "prompt-leftovers.html": {
-  "date": "2026-12-19",
-  "sha": "7d4e8c89449fa0bbdca3a341fe7f5c1bae5c0f86"
+  "date": "2026-12-28",
+  "sha": "01dfc01d920db736b61bb95d55eb9cfa209669e1"
  },
  "prompt-meeting-notes.html": {
-  "date": "2026-12-19",
-  "sha": "e4ca6e966ec2dbec879ce4c516bf437fbe5b27be"
+  "date": "2026-12-28",
+  "sha": "26cc5e8a7f033c623617f1c4060c83d20d2f1a38"
  },
  "prompt-memories.html": {
-  "date": "2026-12-19",
-  "sha": "80bf93d20ac30b0dae0ea822f232a2c616196e06"
+  "date": "2026-12-28",
+  "sha": "369ec152a47ac55b4a665d157728f9b97bd8b4fe"
  },
  "prompt-money.html": {
-  "date": "2026-12-19",
-  "sha": "61034c2bd2a8f94eff3e7e0f7f06e9c0222f1616"
+  "date": "2026-12-28",
+  "sha": "7c531db1e11f612eb20235b14257dc44cd9b85ba"
  },
  "prompt-monsoon-weekend.html": {
-  "date": "2026-12-19",
-  "sha": "b48202d2015e24eb514c6dfa283ac863ac573574"
+  "date": "2026-12-28",
+  "sha": "e88a24133fa70a896f91006519e0ad2a898c9712"
  },
  "prompt-month-money.html": {
-  "date": "2026-12-19",
-  "sha": "c013d6b4d7baddf57b0ec9033dabff86e7d0a80e"
+  "date": "2026-12-28",
+  "sha": "fe2c5bf9e2e6a4dc31bb346670175f9293c87d11"
  },
  "prompt-museum.html": {
-  "date": "2026-12-19",
-  "sha": "5bf9f7195cb28ad559de56a790b5a508094e69c6"
+  "date": "2026-12-28",
+  "sha": "a050ce95b145d53ba48e22269bcc3763becf47b9"
  },
  "prompt-networking-note.html": {
-  "date": "2026-12-19",
-  "sha": "2e82262d24dded3649baca9b560b3af483bb4b2e"
+  "date": "2026-12-28",
+  "sha": "cb96fc93e778b3878b5bcfa4f42fcd7d46bf456c"
  },
  "prompt-new-baby.html": {
-  "date": "2026-12-19",
-  "sha": "7199a3e133631bdf4ff14299f7b84d0d7877fa5b"
+  "date": "2026-12-28",
+  "sha": "a2c123fdd78f6040f2e1db1327171d87d82066d4"
  },
  "prompt-new-manager.html": {
-  "date": "2026-12-19",
-  "sha": "c3354996d94d49552a21a8f4b5881e29ec6eb158"
+  "date": "2026-12-28",
+  "sha": "d6aca29a29860780622f2885cce021391c8519cc"
  },
  "prompt-niche-test.html": {
-  "date": "2026-12-19",
-  "sha": "23dde3e758eac0e46ee052e2c6a2534d6e99a9de"
+  "date": "2026-12-28",
+  "sha": "6e9611b34218bfb74b6dbb97e9ff0180938d3a24"
  },
  "prompt-offer-one-pager.html": {
-  "date": "2026-12-19",
-  "sha": "0d7bef70386f4a4a7ace45bbf7cb0d7ce440a47f"
+  "date": "2026-12-28",
+  "sha": "a327a87dfd37824bbc2ffb8e2c758a0cad55ec05"
  },
  "prompt-office-dabba.html": {
-  "date": "2026-12-19",
-  "sha": "c1bdaf36358d9649c3226733dc09d20b8532b5e5"
+  "date": "2026-12-28",
+  "sha": "b458c4b3f7c03fbe271db9b0e97d14630385aa80"
  },
  "prompt-one-on-one.html": {
-  "date": "2026-12-19",
-  "sha": "526863d16637ffa4b4500ae6ae45f266365f3f2c"
+  "date": "2026-12-28",
+  "sha": "163d5c5bf687e319ec7b4248a5fb9bc9834d8a15"
  },
  "prompt-packs/index.html": {
-  "date": "2026-12-19",
-  "sha": "156ab96b5683f7949d57d22e5e975a47ef8d74bd"
+  "date": "2026-12-28",
+  "sha": "e23c4b7db5262f5216136f85ab0e00c1415e479d"
  },
  "prompt-paper-files.html": {
-  "date": "2026-12-19",
-  "sha": "9401ebe823acc04f68d4c92bc1cfab43efeb7985"
+  "date": "2026-12-28",
+  "sha": "334f1f57afed5595b0cf5960a3a65491a945c75a"
  },
  "prompt-parent-meds.html": {
-  "date": "2026-12-19",
-  "sha": "e36b113b05301355bc47d1d8572c73e28eab5408"
+  "date": "2026-12-28",
+  "sha": "5a1c0ca8399aea45dba6005f4e0c6ed5965b6a86"
  },
  "prompt-partner-note.html": {
-  "date": "2026-12-19",
-  "sha": "7d05fe16dee99f1de8ae63920f493032967f4124"
+  "date": "2026-12-28",
+  "sha": "af98574a6ce1f66542aafdb13a3ec9476007f5e4"
  },
  "prompt-party.html": {
-  "date": "2026-12-19",
-  "sha": "72ef471b3abef1460c910440a87c6e90bedb906d"
+  "date": "2026-12-28",
+  "sha": "c2611394b132726b5a7110260d335352a18c6b8e"
  },
  "prompt-pet-vet.html": {
-  "date": "2026-12-19",
-  "sha": "dd8cdb92e8df364e2391b716e1025d60cab8a08c"
+  "date": "2026-12-28",
+  "sha": "75ee43325ecde38c60e5c9241a963f61a229917b"
  },
  "prompt-phones.html": {
-  "date": "2026-12-19",
-  "sha": "1a4c62dcbf478725535265ebc43b525da2bb0c97"
+  "date": "2026-12-28",
+  "sha": "38625fa7eea3cab08a87124b0412466370e83e2f"
  },
  "prompt-photo-story.html": {
-  "date": "2026-12-19",
-  "sha": "386b69212fb92be341e2c3b63fce4eaa6bef31b7"
+  "date": "2026-12-28",
+  "sha": "9d43ff66704874945bf0169a50bc272be3ddeee9"
  },
  "prompt-picky-eater.html": {
-  "date": "2026-12-19",
-  "sha": "2211ed48daa901663772be1cfe4a0438574f5fc6"
+  "date": "2026-12-28",
+  "sha": "0e94855114a79cf10ee6a58177a8f7333ea20267"
  },
  "prompt-pitch-story.html": {
-  "date": "2026-12-19",
-  "sha": "30c7857b373a48bece471cfa43c13b1b42e8236d"
+  "date": "2026-12-28",
+  "sha": "4cd40ad46f20bb59c3d9b96c62a2008a9804c377"
  },
  "prompt-priceless.html": {
-  "date": "2026-12-19",
-  "sha": "2a6ef1103c75c4d44499236f2b8fb9dbcd820a86"
+  "date": "2026-12-28",
+  "sha": "d4bbc7201e683adaec73d8c247c986babbed13bf"
  },
  "prompt-pricing-page.html": {
-  "date": "2026-12-19",
-  "sha": "fa62805ce55725dcb9838683745b7363c9e25e63"
+  "date": "2026-12-28",
+  "sha": "9b22122bac5e0662a94153938b36d98b55fba606"
  },
  "prompt-proof-ask.html": {
-  "date": "2026-12-19",
-  "sha": "4851a6335a9d83315896f0fb6a4b75aa78aa005e"
+  "date": "2026-12-28",
+  "sha": "75614ae349f6a8abdf90fbd48b952ec82a191751"
  },
  "prompt-proposal-draft.html": {
-  "date": "2026-12-19",
-  "sha": "39a1544d5e41de410b17107381f723a0766b8c52"
+  "date": "2026-12-28",
+  "sha": "3db721afdda30fad58962135365824198db59531"
  },
  "prompt-rainy-day-kids.html": {
-  "date": "2026-12-19",
-  "sha": "87121e263e1d000b06931964d155a0ed2a139a41"
+  "date": "2026-12-28",
+  "sha": "1b55f1fd3b0386ca091549268d36bb3bea946dba"
  },
  "prompt-reading-sprint.html": {
-  "date": "2026-12-19",
-  "sha": "28065fc7fac34f63ac00fb9ee3b073cb8b5b14aa"
+  "date": "2026-12-28",
+  "sha": "1e695e9057c1bd812029cfca347a4e053dde1d91"
  },
  "prompt-referral-ask.html": {
-  "date": "2026-12-19",
-  "sha": "1a1ff77d7cf1ef8e97fd6ca78ba7e57dbafbc52c"
+  "date": "2026-12-28",
+  "sha": "ee9c6ccab68e58d99e1d779d7bf2709f9627e51d"
  },
  "prompt-rental-questions.html": {
-  "date": "2026-12-19",
-  "sha": "c1a4829f6c4ffa0f4ba049e6a2544d04abf397f5"
+  "date": "2026-12-28",
+  "sha": "b985d16a41206b415f5dd5c630a6e61bfd135c38"
  },
  "prompt-rentbuy.html": {
-  "date": "2026-12-19",
-  "sha": "006b93eaf51b4c95f09c75ecd062b02b4a19448d"
+  "date": "2026-12-28",
+  "sha": "f87b0709a7d31b967a2d78931cd9d50f7c3f2a3b"
  },
  "prompt-resume-pass.html": {
-  "date": "2026-12-19",
-  "sha": "4bc33ed944444b3baabca355e620508e890d54ed"
+  "date": "2026-12-28",
+  "sha": "c92c6c7694e5592503692131968be0faa7905482"
  },
  "prompt-review-reply.html": {
-  "date": "2026-12-19",
-  "sha": "7ab7b07bb7d62845efe964173e71eae58caf0a9f"
+  "date": "2026-12-28",
+  "sha": "d328a5a07eaea982898c6def63d5d2d71cbfa485"
  },
  "prompt-salary.html": {
-  "date": "2026-12-19",
-  "sha": "a4ebf8b98f1069114d820f3ba7dea677d53ea7b9"
+  "date": "2026-12-28",
+  "sha": "1baba59f8326bd5521378b1f0086bdd5d4785e9b"
  },
  "prompt-school-year.html": {
-  "date": "2026-12-19",
-  "sha": "8dc524f7bb8722bf94428c47b49f29fe746ef262"
+  "date": "2026-12-28",
+  "sha": "6455985cb1858c57d6c838be724e982d97bbf832"
  },
  "prompt-screen-agreement.html": {
-  "date": "2026-12-19",
-  "sha": "80269c111f5c07eb7bf07e4060e03b4b0484db78"
+  "date": "2026-12-28",
+  "sha": "e7a87e4a7ca4876889f987343ae80d07dcb55325"
  },
  "prompt-shop-description.html": {
-  "date": "2026-12-19",
-  "sha": "acc5b5b45dd75abaf86131d30a4098c4c807f96a"
+  "date": "2026-12-28",
+  "sha": "b63b705222dcd62e467d24fefa23db2ae9e12476"
  },
  "prompt-shop-diwali.html": {
-  "date": "2026-12-19",
-  "sha": "288498a97225fa94b242f06a861ef4486a70132d"
+  "date": "2026-12-28",
+  "sha": "158ad8982792d97df361e9403b9075f851affc1b"
  },
  "prompt-simple-sop.html": {
-  "date": "2026-12-19",
-  "sha": "61e3608c9a9d45259f5f679c211288136ae8c978"
+  "date": "2026-12-28",
+  "sha": "a239e52a2403874422c29a2ffa092a9339ae84e2"
  },
  "prompt-skill-drill.html": {
-  "date": "2026-12-19",
-  "sha": "ebc1e88c58144fff6a889bc236ae775453e33961"
+  "date": "2026-12-28",
+  "sha": "56224a0e535abe8c878c25936d67b39b7e0363b5"
  },
  "prompt-slide-story.html": {
-  "date": "2026-12-19",
-  "sha": "d03e06b300cd5b0885ffce8e842560e3f8d84ffb"
+  "date": "2026-12-28",
+  "sha": "9f023751f3b420bfba8763fb74e9b383ee80aed3"
  },
  "prompt-society-note.html": {
-  "date": "2026-12-19",
-  "sha": "c0fcb746312c187a81e3258945dc873acc39d7af"
+  "date": "2026-12-28",
+  "sha": "fc36d331646859a893315aa7ab6cc3e110789b34"
  },
  "prompt-speech.html": {
-  "date": "2026-12-19",
-  "sha": "7efe8141c76080afbf243fc8397c97cf4dbd5a47"
+  "date": "2026-12-28",
+  "sha": "562dd8b1d259e9464f48251761d736bd9244d0f7"
  },
  "prompt-stakeholder-map.html": {
-  "date": "2026-12-19",
-  "sha": "92a839f56ee2a8b77e24df1c54da82c32a055571"
+  "date": "2026-12-28",
+  "sha": "fcd16c52b74a0dedff533da538b1413b93073fc3"
  },
  "prompt-status-note.html": {
-  "date": "2026-12-19",
-  "sha": "c760d3296d8143c0ad01b904ede6e0cdf422a81e"
+  "date": "2026-12-28",
+  "sha": "77adc92bf788d0ebc7fa186d742a1fb7d3b8d20c"
  },
  "prompt-teach-session.html": {
-  "date": "2026-12-19",
-  "sha": "4817b2714fc091612f4ca73ffede574d4103de3f"
+  "date": "2026-12-28",
+  "sha": "2432e830ff9e6b15d429d9b1cc6b92818ff676f3"
  },
  "prompt-teacher-thanks.html": {
-  "date": "2026-12-19",
-  "sha": "6094fe44fff459d121f93403728e0de798088519"
+  "date": "2026-12-28",
+  "sha": "f8735c34ded93586802485cf9fbc09030b1371d4"
  },
  "prompt-teen-talk.html": {
-  "date": "2026-12-19",
-  "sha": "09c1714e71519c5d400ea27f8ffef5c6f73af7b7"
+  "date": "2026-12-28",
+  "sha": "6885745b30147cdb645fa5a26e0d175561eb7d25"
  },
  "prompt-tiffin.html": {
-  "date": "2026-12-19",
-  "sha": "38b3b2c24379747b6aa3eb95728bbbe717faf208"
+  "date": "2026-12-28",
+  "sha": "5f5ff1ab66802cbeb7a6de635cbc5e76491fe7c6"
  },
  "prompt-time-block.html": {
-  "date": "2026-12-19",
-  "sha": "ca53c2fe829d2274601922bafae022224513f696"
+  "date": "2026-12-28",
+  "sha": "a76b39001cd30f3cd9d6f2eb93b4b3233814cf25"
  },
  "prompt-train-night.html": {
-  "date": "2026-12-19",
-  "sha": "04c0a0b5f216eb21de1a3c678bebe374e93c5b2b"
+  "date": "2026-12-28",
+  "sha": "0fc9c59217703295b1c8f37006dbf4d1272825e3"
  },
  "prompt-upward-feedback.html": {
-  "date": "2026-12-19",
-  "sha": "d34a39e62102afcd100c9f4f16c0665cea452fed"
+  "date": "2026-12-28",
+  "sha": "d6b78f2099dddaf62d270d3bec6cd345b380bf52"
  },
  "prompt-weekend.html": {
-  "date": "2026-12-19",
-  "sha": "ff411f21a922a5742c35cf2477a78d8ebafb6d51"
+  "date": "2026-12-28",
+  "sha": "713d3479d30d9315374dad58777e7729e7897191"
  },
  "prompt-whatsapp-shop.html": {
-  "date": "2026-12-19",
-  "sha": "8392cf23b2b3c04ecbfedd304cd9eccf5f835e90"
+  "date": "2026-12-28",
+  "sha": "49173be8118bffb108920fe38bc0eed5df953a23"
  },
  "prompt-winback.html": {
-  "date": "2026-12-19",
-  "sha": "1c307d0b0a45d18181ad2e30274b02f7b86edff0"
+  "date": "2026-12-28",
+  "sha": "fe852a153ff03f4e02f77f5fd8fad0422a228d70"
  },
  "prompt-workshop-outline.html": {
-  "date": "2026-12-19",
-  "sha": "15677fafebef7291434d73891adc758e93512c44"
+  "date": "2026-12-28",
+  "sha": "32fe8808d1cf69ee526498a306f146998be73f8e"
  },
  "prompt-writing-practice.html": {
-  "date": "2026-12-19",
-  "sha": "9e9cc11a6f10e91db68f7d2a915deb26b1a824e9"
+  "date": "2026-12-28",
+  "sha": "c7efd56262a28d37e42fda1c93faa54780ec364d"
  },
  "prompts.html": {
   "date": "2026-12-28",
-  "sha": "9f6421ac4d170bbc149290d8774a992e880a7b9c"
+  "sha": "119dc90b7191c647fce8635ac173d7827ad82cac"
  },
  "saved.html": {
   "date": "2026-12-28",
@@ -4613,35 +4641,35 @@
  },
  "standards.html": {
   "date": "2026-12-28",
-  "sha": "ce151b56d0b6f2d8bb00e4cfe8d2a50c053cc214"
+  "sha": "9fcc3ac20b8366f82c8e667a443b8361d6a3282c"
  },
  "stories/ai-needs-more-mathematicians-phd-training.html": {
   "date": "2026-12-28",
-  "sha": "340a48c4297d14ed8519d8e1f202df03bbfacafc"
+  "sha": "19ca247f44b6b0562ce712a0639c2a27b099ea07"
  },
  "stories/anand-mahindra-ai-india-it-services-opportunity.html": {
   "date": "2026-12-28",
-  "sha": "547c67ee4d2c25b1925bbb6878f44fa051efc10b"
+  "sha": "1ee5bb9a17658c0dde56d68acd2a392de3c1a094"
  },
  "stories/india-no-official-count-of-jobs-lost-to-ai.html": {
   "date": "2026-12-28",
-  "sha": "379015c99c40dd0cb6bbebbfbf81cff9770493dd"
+  "sha": "0e799aaa6123687edf9996a0a079b9a468c5f696"
  },
  "stories/indian-banks-seek-more-cyber-insurance-ai-attacks.html": {
   "date": "2026-12-28",
-  "sha": "05b4f9d14de2cdd0899de3497c7ae2de0a9b76b3"
+  "sha": "48ee00fbb9ac0131e0f632bb75948b676edf0723"
  },
  "stories/meity-consultation-ai-hiring-decisions-human-review.html": {
   "date": "2026-12-28",
-  "sha": "0211a343954827aed08529a8ed8f927353b940e7"
+  "sha": "a9fac45e3536c4b7ad6d5beb5cc026ec7295000b"
  },
  "stories/openai-academy-head-job-ai-school-for-business-leaders.html": {
   "date": "2026-12-28",
-  "sha": "7e23538f35a55d9c3619ec7b1b50aa44c223a2c4"
+  "sha": "1e7793dbe0855ff1605d07527ab9bc82621862dc"
  },
  "stories/straive-ipo-offer-for-sale-explained.html": {
   "date": "2026-12-28",
-  "sha": "fbf48b2b737198342e9764f89a58cc3f14773041"
+  "sha": "66162feef8f37438e7f98a2b81d3e27d072d51bc"
  },
  "today.html": {
   "date": "2026-12-28",
@@ -4649,15 +4677,19 @@
  },
  "today/index.html": {
   "date": "2026-12-28",
-  "sha": "9458499d70c31f3154089578b7577b1210d4e99a"
+  "sha": "f5f0bf682171581904bc0321f1ad97347d806031"
  },
  "tools.html": {
   "date": "2026-12-28",
-  "sha": "9329a0cb30d6821df1b8599faafdf7b2e0b7a4e0"
+  "sha": "c8679d2b74129df92b28fb2b48a3605ea4a41ad4"
  },
  "what-the-ai/index.html": {
   "date": "2026-12-28",
-  "sha": "a124dce34d9f6e621d479b87aa9ab00b25f00a9f"
+  "sha": "4955f4d4f0dac1091b69c201be179e1211930935"
+ },
+ "work-wrapped.html": {
+  "date": "2026-12-28",
+  "sha": "4e6d1f9d89355f30c44b53484637e23d2c548266"
  },
  "work-wrapped/index.html": {
   "date": "2026-12-26",
@@ -4665,6 +4697,6 @@
  },
  "work.html": {
   "date": "2026-12-28",
-  "sha": "c4680d5903bf002fe6eaba1c7f26231811de0228"
+  "sha": "2eb51f650afc5612381c7af340ea76a9e9d0e2e2"
  }
 }
