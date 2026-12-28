@@ -629,6 +629,20 @@ def write_index(edition, issues):
         ("/for-you.html", "For you", "Page", "Today’s briefing for your role."),
     ]:
         ix.append({"u": u, "t": t, "k": k, "d": d, "s": (t + " " + d).lower()})
+    # The hand-made prompts, so a search for "interview" or "budget" finds one
+    for page in sorted(ROOT.glob("prompt-*.html")):
+        head = page.read_text(encoding="utf-8")[:6000]
+        name, line = (re.search(p, head) for p in (r"<title>([^<|]+)", r'<meta name="description" content="([^"]*)"'))
+        if name:
+            line = html.unescape(line.group(1)).split(" A free prompt by")[0] if line else "A free prompt to copy."
+            add(f"/{page.name}", html.unescape(name.group(1)).strip(), "Prompt", line, page.stem.replace("-", " "))
+    for u, t, d in [
+        ("/learn/price-of-laziness/", "The Price of Laziness", "Find out what your convenience spending adds up to."),
+        ("/family-cookbook/", "Andaaz Se", "Preserve family recipes in the words of the people who made them."),
+        ("/learn/plan-a-kids-video-journey/", "Raise a Curious Kid with AI", "Make AI a partner in your child's curiosity and learning. For parents and children."),
+        ("/learn/doing/", "Learn by doing", "Tasks from work and life, in steps, with a prompt for each."),
+    ]:
+        add(u, t, "Guide", d)
     write("ix.js", "window.IX=" + json.dumps(ix, ensure_ascii=False) + ";\n")
     write("data/ix.json", json.dumps(ix, ensure_ascii=False, indent=1))
 

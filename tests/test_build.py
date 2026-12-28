@@ -152,6 +152,13 @@ class Preview(unittest.TestCase):
         self.assertNotIn("..", self.read("for-you.html").split("Read this headline")[1][:400])
         self.assertNotIn("Read the story", self.read("work.html"))
 
+    def test_every_suggested_search_finds_something(self):
+        ix = json.loads(self.read("ix.js").split("=", 1)[1].rstrip(";\n"))
+        words = re.search(r"const TRY=\[([^]]+)", (ROOT / "v54.js").read_text(encoding="utf-8")).group(1)
+        for w in ("interview", "salary", "budget", "children"):
+            self.assertTrue(any(w in i["s"] for i in ix), w)
+        self.assertGreaterEqual(words.count("'") // 2, 6)
+
     def test_home_is_light(self):
         h = self.read("index.html")
         files = {u.split("?")[0].lstrip("/") for u in re.findall(r'(?:href|src)="(/[^"]+\.(?:css|js|png|jpg|webp|woff2)[^"]*)"', h)}
