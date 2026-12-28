@@ -530,3 +530,49 @@ a.x-play.v{border-radius:10px}
 .nl-mast h1,.tools-intro h1,.hub-hero h1,.nl-issue-head h1,.nl-feature-copy h2{letter-spacing:-.03em}
 /* On About, "v" marks a belief, not a picture. */
 .an p.v{aspect-ratio:auto;height:auto;min-height:0;background:none;border-radius:0;overflow:visible;container-type:normal;display:block}
+
+/* Human + AI homepage, About and Contact. 28 December 2026 */
+.id-hero{display:grid;gap:28px;padding-top:clamp(28px,4vw,56px);padding-bottom:12px;align-items:center}
+.id-hero h1{font-size:clamp(2.1rem,4.4vw,3.4rem);line-height:1.04;letter-spacing:-.03em}
+.id-bio,.id-promise{max-width:38em;margin-top:14px;font:400 var(--t-r)/1.55 var(--se);color:var(--body)}
+.id-promise{color:var(--ink)}
+.id-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.id-photo{width:min(220px,56vw);height:auto;aspect-ratio:1;object-fit:cover;border-radius:18px;justify-self:start}
+.brief{padding-top:clamp(36px,5vw,64px)}
+.hits{display:grid;gap:0}
+.hit{border-top:1px solid var(--line);padding:18px 0}
+.hit h3{margin:8px 0}
+.hit h3 a{text-decoration:none}
+.hit h3 a:hover{color:var(--forest);text-decoration:underline;text-underline-offset:3px}
+.doors{display:grid;gap:18px;margin-top:8px}
+.door{border:1px solid var(--line);border-radius:16px;padding:22px 22px 24px;background:#fff}
+.door h3{margin:6px 0 10px}
+.door p+p{margin-top:10px}
+.score-preview,.tool-mini{margin:14px 0 16px;display:grid;gap:8px}
+.score-preview li,.tool-mini li{font-size:var(--t-m);color:var(--body)}
+.score-preview b{color:var(--forest);margin-right:8px}
+.work-cta{margin-top:clamp(40px,6vw,72px);padding:clamp(28px,4vw,44px);background:var(--mint);border-radius:18px}
+.work-cta h2{margin-bottom:10px}
+.work-cta p+p{margin-top:16px}
+@media(min-width:800px){
+ .id-hero{grid-template-columns:minmax(0,1fr) 240px;gap:48px}
+ .id-photo{width:240px;justify-self:end}
+ .doors{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+}
+@media(max-width:799px){
+ .id-hero{grid-template-columns:88px minmax(0,1fr);gap:16px 18px}
+ .id-photo{width:88px;grid-column:1;grid-row:1}
+ .id-copy{grid-column:1/-1}
+ .id-hero .id-photo{grid-column:1;grid-row:1}
+ .id-copy .k,.id-copy h1,.id-copy .deck{grid-column:auto}
+}
+/* Keep the identity block readable on a phone: photo beside the name, bio full width. */
+@media(max-width:799px){
+ .id-hero{display:grid;grid-template-columns:88px minmax(0,1fr)}
+ .id-photo{grid-column:1;grid-row:1/4;align-self:start}
+ .id-copy{display:contents}
+ .id-copy .k{grid-column:2;grid-row:1}
+ .id-copy h1{grid-column:2;grid-row:2}
+ .id-copy .deck{grid-column:2;grid-row:3}
+ .id-bio,.id-promise,.id-acts{grid-column:1/-1}
+}

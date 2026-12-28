@@ -92,7 +92,7 @@ def daily_card(s, preview=False):
         take = f'<p class="x-take"><b>Kunal\u2019s take.</b> {E(s["kunals_take"])}</p>'
     elif preview:
         take = '<p class="x-take x-wait"><b>Kunal\u2019s take.</b> Waiting for Kunal. This line stays off the live site until he writes it.</p>'
-    changes = f'<p class="x-one-w"><b>What it changes.</b> {E(s["what_it_changes"])}</p>' if s.get("what_it_changes") else ""
+    changes = f'<p class="x-one-w"><b>What it changes for you.</b> {E(s["what_it_changes"])}</p>' if s.get("what_it_changes") else ""
     return f"""<article class="x-one" data-id="{E(s["url"])}">
 <a class="x-shot" href="{E(s["url"])}" tabindex="-1" aria-hidden="true">{media.card(s, "(min-width:1240px) 780px, (min-width:1000px) 64vw, (min-width:660px) 100vw, 68vw", True)}</a>
 <div class="x-slab"><p class="x-lab"><b>The Daily One</b><span>{E(s["section"])}</span></p>
@@ -160,7 +160,23 @@ def soonest(entries):
 
 
 # ---------- Home ----------
-FILTERS = [("all", "All"), ("careers", "Work"), ("business", "Business"), ("money", "Money"), ("family", "Life and family")]
+FILTERS = [("all", "All"), ("careers", "Work"), ("business", "Business"), ("money", "Decisions"), ("family", "Life")]
+
+IMPACT = {"Work": "Work", "Business": "Business", "Money": "Decisions", "Life and family": "Life"}
+
+
+def impact_label(section):
+    return IMPACT.get(section, section or "Work")
+
+
+def compact_story(s):
+    change = s.get("what_it_changes") or s.get("deck") or ""
+    return f"""<article class="x-st hit" data-t="{tags(s)}" data-id="{E(s["url"])}" data-o="{s.get("order", 99)}">
+<p class="x-lab"><span class="x-chip">{E(impact_label(s.get("section")))}</span></p>
+<h3><a href="{E(s["url"])}">{E(s["headline"])}</a></h3>
+<p class="x-ch"><b>What it changes for you.</b> {E(change)}</p>
+<p class="x-m"><a href="{E(s["url"])}">Read the story</a></p>
+</article>"""
 
 
 def filters(label):
@@ -197,28 +213,66 @@ def watch_band(e):
 
 def home(e, key_developments, preview=False):
     one = e.get("daily_one")
-    st, br, tr = e["stories"], e["briefs"], e.get("tracker") or []
-    # The two places beside the lead go to the first two stories with a photo or video. The rest keep the Desk's order.
-    top = [s for s in st if (media.lead_of(s) or {}).get("type") in ("image", "embed", "video", "gif")][:2]
-    st = [{**s, "order": n} for n, s in enumerate(top + [s for s in st if s not in top], 1)]
-    front = f"""{daily_card(one, preview) if one else ""}
-<div class="x-fr">{filters("Show news about")}<span class="x-m" id="discovery-count" aria-live="polite">{len(st)} {"story" if len(st) == 1 else "stories"}</span></div><a id="cont" hidden></a>
-<h2 class="x-sr">{"Worth knowing" if stale(e) else "Worth knowing today"}</h2><div id="ss">{"".join(story_card(s) for s in st)}</div><p class="x-none" data-none="ss" hidden>No story in this section today. The briefs may have one.</p>
-{shorts_band()}"""
-    rail = f"""<section class="x-brs" aria-labelledby="br-h"><div class="x-hd"><h2 id="br-h">Briefs</h2><span class="x-m" id="discovery-brief-count" aria-live="polite">{len(br)} briefs</span></div>
-<div id="bs">{"".join(brief_card(b) for b in br)}</div>{f'<button class="x-btn x-ghost x-mb" id="mb" type="button">Show all {len(br)} briefs</button>' if len(br) > 6 else ""}<p class="x-none" data-none="bs" hidden>No brief in this section today.</p></section>""" if br else ""
-    latest = (e.get("latest_issue") or {}).get("href") or "/what-the-ai/"
-    tools = "".join(f'<a href="{h}"><b>{E(t)}</b><span>{E(d)}</span></a>' for h, t, d in TOOLS)
-    made = media.credits(e)
+    st = e["stories"][:6]
+    st = [{**s, "order": n} for n, s in enumerate(st, 1)]
+    latest = e.get("latest_issue") or {}
+    latest_href = latest.get("href") or "/what-the-ai/"
+    latest_title = latest.get("title") or "Read the latest issue"
+    edition_note = ("Latest edition, " if stale(e) else "") + ed.day(e["date"])
     return f"""<div class="discovery-page x-home">
-<div class="w x-prom"><h1>A changing world. A better informed you.</h1><p>{"Latest edition, " if stale(e) else ""}{ed.day(e["date"], True)[:-5]}<span> {e["date"][:4]}</span></p></div>
-<div class="w x-top">{front}</div>
-<div class="w x-mid">{rail}<div class="x-side">{tracker_card(tr, e.get("tracker_lead"), clip=e.get("clip"), today_=e["date"])}
-<section class="x-news" aria-labelledby="nl-h"><div><h2 id="nl-h">WHAT THE AI!?</h2><p>One human perspective on an AI world. Saturdays.</p></div><div><a class="x-btn" href="/what-the-ai/#get">Subscribe free</a><a class="x-txt" href="{E(latest)}">Read the latest issue</a></div></section></div></div>
-{watch_band(e)}
-<div class="w x-low">{key_developments}
-<section class="x-tools" aria-labelledby="to-h"><div class="x-hd"><h2 id="to-h">Free tools</h2><a class="x-txt" href="/tools.html">See all</a></div><div class="x-tl">{tools}</div></section>
-{f'<details class="x-more x-cr"><summary>Picture credits{icon("down")}</summary><ul class="x-fix">{made}</ul></details>' if made else ""}</div>
+<section class="w id-hero" aria-labelledby="who">
+<div class="id-copy">
+<p class="k">Human + AI</p>
+<h1 id="who">Kunal Mukherjee</h1>
+<p class="deck">Human + AI strategist and business builder in Mumbai, India.</p>
+<p class="id-bio">Kunal Mukherjee is a Human + AI strategist and business builder in Mumbai, India. Built brands and businesses at Disney, UTV and Zoom TV. He writes the weekly newsletter <i>What the AI!?</i> on practical AI for non-technical managers, and created <i>The Human Line by Kunal Mukherjee</i>.</p>
+<p class="id-promise">Latest AI developments that impact humans, simplified for what they actually change for you.</p>
+<p class="id-acts"><a class="x-btn" href="/today/">Today in AI</a><a class="x-btn x-ghost" href="/contact/">Work with Kunal</a></p>
+</div>
+<img class="id-photo" src="/assets/kunal-mukherjee.jpg" alt="Kunal Mukherjee" width="280" height="280">
+</section>
+<section class="w brief" aria-labelledby="brief-h">
+<div class="x-hd"><div><h2 id="brief-h">The Daily One</h2><p class="x-m">{E(edition_note)}. What happened, what it changes for you, and Kunal’s take.</p></div><a class="x-txt" href="/today/">Full edition</a></div>
+{daily_card(one, preview) if one else "<p>Today’s edition will appear here after the morning rebuild.</p>"}
+</section>
+<section class="w brief" aria-labelledby="dev-h">
+<div class="x-hd"><div><h2 id="dev-h">Latest developments</h2><p class="x-m">A short set, tagged by human impact.</p></div><a class="x-txt" href="/today/">All of today’s stories</a></div>
+<div class="x-fr">{filters("Show developments by impact")}<span class="x-m" id="discovery-count" aria-live="polite">{len(st)} {"story" if len(st) == 1 else "stories"}</span></div>
+<div id="ss" class="hits">{"".join(compact_story(s) for s in st)}</div>
+<p class="x-none" data-none="ss" hidden>No story in this section today. The full edition may have one.</p>
+</section>
+<section class="w brief" aria-labelledby="doors-h">
+<div class="x-hd"><h2 id="doors-h">Three doors</h2></div>
+<div class="doors">
+<article class="door">
+<p class="k">Framework</p>
+<h3>The Human Line by Kunal Mukherjee</h3>
+<p>Score a task from 0 to 10. 0 to 3: hand it off. 4 to 6: team up. 7 to 10: hold it yourself.</p>
+<ol class="score-preview"><li><b>0–3</b> Hand it off</li><li><b>4–6</b> Team up</li><li><b>7–10</b> Hold it yourself</li></ol>
+<p class="x-m">Draw the line.</p>
+<a class="x-btn" href="/human-line.html">Open the scorer</a>
+</article>
+<article class="door">
+<p class="k">Newsletter</p>
+<h3>What the AI!?</h3>
+<p>A weekly letter on practical AI for non-technical managers.</p>
+<p><a href="{E(latest_href)}">{E(latest_title)}</a></p>
+<p class="id-acts"><a class="x-btn" href="https://vadersasaint.substack.com" target="_blank" rel="noopener">Subscribe on Substack</a><a class="x-btn x-ghost" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7396425243105329152" target="_blank" rel="noopener">Follow on LinkedIn</a></p>
+</article>
+<article class="door">
+<p class="k">Utilities</p>
+<h3>Free Tools</h3>
+<p>Login-free tools for work, thinking, money and family.</p>
+<ul class="tool-mini"><li><a href="/human-line.html">The Human Line by Kunal Mukherjee</a></li><li><a href="/job-score.html">Score your job</a></li><li><a href="/brain-gym.html">The 10-Minute Brain Gym</a></li><li><a href="/buffett.html">The Buffett Check</a></li></ul>
+<a class="x-btn" href="/tools.html">See the full catalogue</a>
+</article>
+</div>
+</section>
+<section class="w work-cta" aria-labelledby="work-h">
+<h2 id="work-h">Work with Kunal</h2>
+<p>Senior leadership, advisory, team workshops and speaking. For founders, brand and marketing teams, and recruiters.</p>
+<p><a class="x-btn" href="/contact/">Contact Kunal</a> <a class="x-txt" href="/about/">About Kunal</a></p>
+</section>
 </div>"""
 
 
@@ -295,7 +349,7 @@ def story(s, e, preview=False):
     more = "".join(f'<li>{media.card(x, "112px", square=True)}<div><span class="x-m">{E(x["section"])}</span><a href="{E(x["url"])}">{E(x["headline"])}</a></div></li>' for x in pool if x["slug"] != s["slug"])
     line_tool = '<a class="x-go" href="/check.html"><span>Which tasks should your team hand to AI? Try The Human Line Check</span>' + icon("next") + "</a>" if s["section"] in ("Work", "Business") else ""
     return f"""<div class="w"><article class="x-art"><header class="pg">
-<p class="x-lab">{chip(s["label"])}<a href="/today.html">{E(s["section"])}</a></p>
+<p class="x-lab">{chip(s["label"])}<a href="/today/">{E(s["section"])}</a></p>
 <h1>{E(s["headline"])}</h1><p class="deck">{E(s.get("deck") or "")}</p></header>
 {media.big_photo(s) or media.big_drawn(s)}
 <div class="x-mt"><p class="x-meta">{"".join(f"<span>{x}</span>" for x in line if x)}</p>

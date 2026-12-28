@@ -81,58 +81,162 @@ def anthropic(system, user, max_tokens=3500):
 RIBBON = '<aside class="x-rib" aria-label="Preview notice"><b>Preview, not live.</b> Drafts waiting for Kunal.</aside>'
 
 
+PERSON = {
+    "@type": "Person",
+    "@id": SITE + "/#kunal",
+    "name": "Kunal Mukherjee",
+    "jobTitle": "Human + AI strategist and business builder",
+    "description": "Kunal Mukherjee is a Human + AI strategist and business builder in Mumbai, India. Built brands and businesses at Disney, UTV and Zoom TV.",
+    "url": SITE + "/about/",
+    "email": "mailto:kunalai.in@gmail.com",
+    "image": SITE + "/assets/kunal-mukherjee.jpg",
+    "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"},
+    "sameAs": [
+        "https://www.linkedin.com/in/kunal--mukherjee/",
+        "https://x.com/mukherjee_kunal",
+        "https://www.youtube.com/@whattheai2027",
+        "https://www.instagram.com/whattheai2027/",
+        "https://vadersasaint.substack.com",
+    ],
+}
+WEBSITE = {
+    "@type": "WebSite",
+    "@id": SITE + "/#site",
+    "url": SITE + "/",
+    "name": "kunalai.in",
+    "description": "Latest AI developments that impact humans, simplified for what they change for you. By Kunal Mukherjee.",
+    "inLanguage": "en-IN",
+    "publisher": {"@id": SITE + "/#kunal"},
+    "author": {"@id": SITE + "/#kunal"},
+}
+
+
+def ld_script(data):
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+
+
+def person_site_ld():
+    return ld_script({"@context": "https://schema.org", "@graph": [PERSON, WEBSITE]})
+
+
+def human_line_ld():
+    url = SITE + "/human-line.html"
+    graph = [
+        PERSON,
+        {
+            "@type": "DefinedTerm",
+            "@id": url + "#term",
+            "name": "The Human Line by Kunal Mukherjee",
+            "description": "A framework for deciding what AI should do, what humans should do, and where they work together. Draw the line.",
+            "url": url,
+            "inDefinedTermSet": url,
+        },
+        {
+            "@type": "HowTo",
+            "@id": url + "#howto",
+            "name": "Score a task with The Human Line by Kunal Mukherjee",
+            "description": "Score a task from 0 to 10 on reversibility, verification, confidentiality, judgment and relationships.",
+            "step": [
+                {"@type": "HowToStep", "position": 1, "name": "Name the task"},
+                {"@type": "HowToStep", "position": 2, "name": "Score the five factors from 0 to 2"},
+                {"@type": "HowToStep", "position": 3, "name": "Read the zone: hand it off, team up, or hold it yourself"},
+            ],
+        },
+        {
+            "@type": "WebApplication",
+            "@id": url + "#app",
+            "name": "The Human Line by Kunal Mukherjee",
+            "url": url,
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Any",
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"},
+            "author": {"@id": SITE + "/#kunal"},
+        },
+    ]
+    return ld_script({"@context": "https://schema.org", "@graph": graph})
+
+
+def article_ld(it, slug):
+    url = f"{SITE}/newsletter/{slug}.html"
+    date = it["date"].isoformat() if hasattr(it.get("date"), "isoformat") else str(it.get("date") or "")
+    data = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": url + "#article",
+        "headline": it.get("title") or "What the AI!?",
+        "description": it.get("summary") or it.get("title") or "",
+        "datePublished": date,
+        "inLanguage": "en-IN",
+        "mainEntityOfPage": url,
+        "author": {"@id": SITE + "/#kunal"},
+        "publisher": {"@id": SITE + "/#kunal"},
+        "isPartOf": {"@id": SITE + "/what-the-ai/#newsletter"},
+        "image": SITE + "/og-image.png",
+    }
+    return ld_script(data)
+
+
 def shell(title, desc, canonical, body, page, date_label, extra_head=""):
     nav = [
         ("/", "Discover", "index"),
-        ("/today.html", "Today in AI", "today"),
-        ("/for-you.html", "For you", "for-you"),
-        ("/work.html", "Future of Work", "work"),
+        ("/today/", "Today in AI", "today"),
+        ("/human-line.html", "The Human Line", "human-line"),
+        ("/what-the-ai/", "What the AI!?", "newsletter"),
         ("/tools.html", "Free Tools", "tools"),
-        ("/what-the-ai/", "Newsletter", "newsletter"),
         ("/about/", "About", "about"),
+        ("/contact/", "Contact", "contact"),
     ]
     current = {
         "index": "/",
-        "today": "/today.html",
-        "story": "/today.html",
-        "for-you": "/for-you.html",
-        "work": "/work.html",
+        "today": "/today/",
+        "story": "/today/",
+        "for-you": "/",
+        "work": "/today/",
         "tools": "/tools.html",
+        "human-line": "/human-line.html",
         "newsletter": "/what-the-ai/",
         "about": "/about/",
-        "learn": "/learn/",
-        "prompts": "/prompts.html",
-        "saved": "/saved.html",
-        "privacy": "/privacy.html",
+        "contact": "/contact/",
+        "learn": "/tools.html",
+        "prompts": "/tools.html",
+        "saved": "/",
+        "privacy": "/",
         "search": "/",
         "standards": "", "tracker": "", "conversations": "", "404": "",
     }.get(page, "/")
     nav_html = "".join(
-        f'<a href="{href}"{" aria-current=\"page\"" if href == current or (page == "story" and href == "/today.html") else ""}>{label}</a>'
+        f'<a href="{href}"{" aria-current=\"page\"" if href == current or (page == "story" and href == "/today/") else ""}>{label}</a>'
         for href, label, _ in nav
     )
     menu = "".join(
         f'<a href="{href}">{label}</a>'
         for href, label in [
-            ("/today.html", "Today in AI"),
-            ("/next-24-months.html", "Said vs Happened"),
-            ("/work.html", "Future of Work"),
+            ("/", "Discover"),
+            ("/today/", "Today in AI"),
             ("/human-line.html", "The Human Line by Kunal Mukherjee"),
+            ("/what-the-ai/", "What the AI!?"),
             ("/tools.html", "Free Tools"),
-            ("/prompts.html", "Prompts"),
-            ("/learn/", "Learn"),
-            ("/what-the-ai/", "Newsletter"),
             ("/about/", "About"),
+            ("/contact/", "Contact"),
+            ("/learn/", "Learn"),
+            ("/prompts.html", "Prompts"),
             ("/for-you.html", "For you"),
+            ("/work.html", "Future of Work"),
+            ("/next-24-months.html", "Said vs Happened"),
             ("/saved.html", "Saved"),
             ("/standards.html", "Standards"),
             ("/privacy.html", "Privacy"),
         ]
     )
+    auto_ld = ""
+    if page in ("index", "about", "contact"):
+        auto_ld = person_site_ld()
+    elif page == "human-line":
+        auto_ld = human_line_ld()
     bar_today = ' aria-current="page"' if page in ("index", "today", "story") else ""
-    bar_you = ' aria-current="page"' if page == "for-you" else ""
+    bar_line = ' aria-current="page"' if page == "human-line" else ""
     bar_tools = ' aria-current="page"' if page == "tools" else ""
-    bar_saved = ' aria-current="page"' if page == "saved" else ""
+    bar_contact = ' aria-current="page"' if page == "contact" else ""
     return f"""<!doctype html>
 <html lang="en-IN">
 <head>
@@ -151,10 +255,13 @@ def shell(title, desc, canonical, body, page, date_label, extra_head=""):
 <meta property="og:type" content="website">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="What the AI!?" href="/feed.xml">
+<link rel="author" href="{SITE}/about/">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Guide for AI assistants">
 <link rel="preload" href="/assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/v54.css">
 <link rel="stylesheet" href="/daily.css">
 <script>document.documentElement.classList.add("js")</script>
+{auto_ld}
 {extra_head}
 </head>
 <body data-page="{E(page)}">{RIBBON if edn.preview() else ""}
@@ -163,7 +270,6 @@ def shell(title, desc, canonical, body, page, date_label, extra_head=""):
 <a class="wm" href="/" aria-label="kunalai.in, home">kunalai<b>.</b>in</a>
 <p class="m dt">{E(date_label)}</p>
 <button class="ib" data-open="find" aria-label="Search"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Search</span></button>
-<a class="free-tools-cta" href="/tools.html">Free Tools <span aria-hidden="true">↗</span></a>
 <a class="sb" href="/what-the-ai/#get">Subscribe</a>
 </div></header>
 <nav aria-label="Main"><div class="w ns">{nav_html}</div></nav>
@@ -173,20 +279,20 @@ def shell(title, desc, canonical, body, page, date_label, extra_head=""):
 <footer><div class="w">
 <a class="wm" href="/">kunalai<b>.</b>in</a>
 <div class="ln">
-<a href="/standards.html">Standards</a><a href="/standards.html#corrections">Corrections</a><a href="/next-24-months.html">Said vs Happened</a><a href="/about/">About</a><a href="/tools.html">Free Tools</a><a href="/prompts.html">Prompts</a><a href="/learn/">Learn</a>
+<a href="/about/">About</a><a href="/contact/">Contact</a><a href="/today/">Today in AI</a><a href="/human-line.html">The Human Line</a><a href="/what-the-ai/">What the AI!?</a><a href="/tools.html">Free Tools</a><a href="/learn/">Learn</a>
 <a href="https://www.linkedin.com/in/kunal--mukherjee/" target="_blank" rel="noopener">LinkedIn</a>
-<a href="https://www.instagram.com/whattheai2027/" target="_blank" rel="noopener">Instagram</a>
-<a href="https://www.youtube.com/@whattheai2027" target="_blank" rel="noopener">YouTube</a>
+<a href="https://x.com/mukherjee_kunal" target="_blank" rel="noopener">X</a>
+<a href="/standards.html">Standards</a>
 <a href="/privacy.html">Privacy</a>
 </div>
-<p class="m">Published in Mumbai by Kunal Mukherjee. Every item links to its sources and says how it was made.</p>
+<p class="m">Kunal Mukherjee, Human + AI strategist and business builder in Mumbai, India. Every news item links to its sources and says how it was made.</p>
 <p class="m">What the AI!? by Kunal Mukherjee. The Human Line by Kunal Mukherjee. Draw the line.</p>
 </div></footer>
 <div class="bar5" role="navigation" aria-label="Mobile">
-<a href="/" data-bar="index"{bar_today}><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3.5 5h17v14.5h-17zM3.5 9.5h17M12 13h5M12 16h5M7 13h2v3H7z"/></svg><span>Today</span></a>
-<a href="/for-you.html" data-bar="for-you"{bar_you}><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c.8-4 4-6 8-6s7.2 2 8 6"/></svg><span>For you</span></a>
+<a href="/" data-bar="index"{bar_today}><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3.5 5h17v14.5h-17zM3.5 9.5h17M12 13h5M12 16h5M7 13h2v3H7z"/></svg><span>Discover</span></a>
+<a href="/human-line.html" data-bar="human-line"{bar_line}><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 19V5M4 12h16"/></svg><span>The Line</span></a>
 <a href="/tools.html" data-bar="tools"{bar_tools}><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg><span>Free tools</span></a>
-<a href="/saved.html" data-bar="saved"{bar_saved}><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4.6-6 4.6z"/></svg><span>Saved</span><em data-n hidden></em></a>
+<a href="/contact/" data-bar="contact"{bar_contact}><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg><span>Contact</span></a>
 <button data-open="menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
 </div>
 <dialog id="find" aria-label="Search"><div class="dh"><label for="q" class="vh">Search stories, tools, prompts and guides</label><input id="q" type="search" placeholder="Search stories, tools and prompts" autocomplete="off" enterkeyhint="search"><button class="ib" data-close aria-label="Close search"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div id="qr" aria-live="polite"></div></dialog>
@@ -263,8 +369,8 @@ def head_story(s, edition):
 def render_home(edition):
     body = bp.home(edition, render_key_developments(edition.get("key_developments")), edn.preview())
     write("index.html", shell(
-        "AI news, and what it changes for you | kunalai.in",
-        "One AI story a day done properly, with the briefs worth knowing: what happened, what it changes for your work, money and family, and every source.",
+        "Kunal Mukherjee | Human + AI strategist and business builder",
+        "Kunal Mukherjee is a Human + AI strategist and business builder in Mumbai, India. Latest AI developments that impact humans, simplified for what they change for you.",
         SITE + "/", body, "index", edition["date_label"]))
 
 
@@ -275,9 +381,9 @@ def render_today(edition, picks):
 <div><div class="hd"><h2>A prompt to use today</h2></div><p class="m">For {E((prompt.get("for") or "anyone").lower())}</p><p class="an" id="pr" style="margin:10px 0 14px">{E(prompt.get("prompt", "Explain today's most important AI headline in plain English, then list one action I can take."))}</p><button class="bt" type="button" data-copy="#pr">Copy the prompt</button></div></div></section>"""
     kd, past = render_key_developments(edition.get("key_developments")), edn.past()
     desc = f"AI and technology news for {ed.day(edition['date'])}: one card for each event, with every source."
-    page = shell(f"Today in AI, {label} | kunalai.in", desc, SITE + "/today.html", bp.today(edition, kd, extra, past, edn.preview()), "today", label)
-    write("today.html", page)
-    write("today/index.html", page.replace(SITE + "/today.html", SITE + "/today/"))
+    page = shell(f"Today in AI, {label} | kunalai.in", desc, SITE + "/today/", bp.today(edition, kd, extra, past, edn.preview()), "today", label)
+    write("today/index.html", page)
+    write("today.html", redirect_page("/today/"))
     write_dated(edition)
 
 
@@ -408,9 +514,8 @@ def render_for_you(edition):
 
 
 def title_line(edition):
-    """Decision 1 of the blueprint, taken by Kunal on 26 December 2026. One title, set in one place."""
-    t = ((edition.get("settings") or {}).get("title_line") or {}).get("value")
-    return t or "Editor, KunalAI.in"
+    """Public title. Never reduce Kunal to a site-editor label."""
+    return "Human + AI strategist and business builder"
 
 
 def render_static(edition, issues):
@@ -438,14 +543,18 @@ def render_static(edition, issues):
 <section class="sec w"><div class="hd"><h2>All ten roles</h2></div><table class="r"><thead><tr><th>Role</th><th>AI exposure</th><th>The skill to build next</th></tr></thead><tbody>{rows}</tbody></table></section>"""
     write("work.html", shell("Future of Work | kunalai.in", "What AI is changing in ten professional roles, what stays with people and the skill to build next.", SITE + "/work.html", work, "work", date_label))
 
-    # About — facts from the live About page
-    about = f"""<div class="w pg"><div class="ed"><img src="/assets/kunal-mukherjee.jpg" alt="Kunal Mukherjee" width="400" height="400"><div class="stack"><h1>Kunal Mukherjee</h1><p class="deck">{E(title_line(edition))}. Mumbai, India.</p><p class="m"><a href="/standards.html">How kunalai.in is made: our standards</a></p></div></div></div>
-<section class="w" style="margin-top:44px"><div class="two a"><div class="pr"><p>Kunal Mukherjee is a Human + AI strategist and business builder, creator of The Human Line by Kunal Mukherjee and writer of What the AI!? by Kunal Mukherjee.</p>
-<p>He spent 20+ years building brands and businesses in Indian media, technology and consumer companies, including Disney, UTV and Zoom TV.</p>
-<p>The Human Line by Kunal Mukherjee is a framework for deciding what AI should do, what humans should do, and where they work together. The sign-off is Draw the line.</p></div>
+    # About — verified career facts only
+    about = f"""<div class="w pg"><div class="ed"><img src="/assets/kunal-mukherjee.jpg" alt="Kunal Mukherjee" width="400" height="400"><div class="stack"><p class="k">Human + AI</p><h1>Kunal Mukherjee</h1><p class="deck">{E(title_line(edition))}. Mumbai, India.</p><p class="m"><a href="/standards.html">How kunalai.in is made: our standards</a></p></div></div></div>
+<section class="w" style="margin-top:44px"><div class="two a"><div class="pr"><p>Kunal Mukherjee is a Human + AI strategist and business builder in Mumbai, India. Built brands and businesses at Disney, UTV and Zoom TV.</p>
+<p>He has 22 years across media, technology, AI, and startup ecosystems. He writes the weekly newsletter What the AI!? by Kunal Mukherjee on practical AI for non-technical managers, and created The Human Line by Kunal Mukherjee.</p>
+<p>The Human Line by Kunal Mukherjee is a framework for deciding what AI should do, what humans should do, and where they work together. Draw the line.</p></div>
 <div class="an"><p class="h">What I believe</p><p class="v">AI should make humans more capable, not merely more efficient.</p><p class="v">AI can do the work. You still own the call.</p></div></div></section>
-<section class="sec w"><div class="two a"><div><div class="hd"><h2>Career</h2></div><ul class="cv">
-<li><time>2024</time><span><b>GIFT City</b>Head of Marketing, June to October</span></li>
+<section class="sec w" id="strategy"><div class="hd"><h2>Commercial strategy, and the startup ecosystem</h2></div>
+<div class="two a"><div class="pr"><p>His work has been commercial: brand, marketing, product, go-to-market and operating roles in media companies and consumer businesses.</p>
+<p>The startup and venture years sit on the same timeline: VP Product and Go-to-Market at Emotix; Chief Operating Officer at K&amp;U Designer Wear; Country Director, India at TotallyAwesome; Co-founder of MomsKnowBest; Chief Operating Officer at Kool Kanya; Head of Business Development at Ikonz Studios.</p></div>
+<div class="an"><p class="h">How he works with leaders</p><p class="v">Senior leadership conversations, advisory for brand and marketing teams, team workshops using The Human Line by Kunal Mukherjee, and speaking.</p><p style="margin-top:18px"><a class="bt p" href="/contact/">Work with Kunal</a></p></div></div></section>
+<section class="sec w" id="timeline"><div class="two a"><div><div class="hd"><h2>Career</h2></div><ul class="cv">
+<li><time>2024</time><span><b>GIFT City</b>Head of Marketing (Jun 2024 – Oct 2024)</span></li>
 <li><time>2023 to 2024</time><span><b>Ikonz Studios</b>Head of Business Development</span></li>
 <li><time>2021 to 2023</time><span><b>Kool Kanya</b>Chief Operating Officer</span></li>
 <li><time>2020 to 2021</time><span><b>MomsKnowBest</b>Co-founder</span></li>
@@ -461,10 +570,32 @@ def render_static(edition, issues):
 <div class="li"><a class="h" href="https://www.exchange4media.com/people-movement-news/kunal-mukherjee-appointed-as-head-of-marketing-at-gift-city-135352.html" target="_blank" rel="noopener"><h3>Appointed Head of Marketing at GIFT City</h3></a><p class="m">exchange4media, 2024</p></div>
 <div class="li"><a class="h" href="https://www.afaqs.com/people-spotting/gift-city-appoints-kunal-mukherjee-as-its-head-of-marketing" target="_blank" rel="noopener"><h3>GIFT City appoints Kunal Mukherjee</h3></a><p class="m">afaqs!, 2024</p></div>
 <div class="li"><a class="h" href="https://www.socialsamosa.com/industry-updates/kunal-mukherjee-head-marketing-gift-city-4788641" target="_blank" rel="noopener"><h3>Head of Marketing at GIFT City</h3></a><p class="m">Social Samosa, 2024</p></div>
-</div></div></section>"""
-    about_page = shell("About Kunal Mukherjee | kunalai.in", "Kunal Mukherjee is a Human + AI strategist and business builder in Mumbai. 20+ years across media and startups, including Disney, UTV and Zoom TV.", SITE + "/about/", about, "about", date_label)
+</div></div></section>
+<section class="sec w" id="work-with"><div class="hd"><h2>Work with Kunal</h2></div>
+<div class="doors">
+<a class="door" href="/contact/#leadership"><b>Senior leadership</b><span>Conversations for roles that need a Human + AI operator.</span></a>
+<a class="door" href="/contact/#advisory"><b>Advisory</b><span>For founders and brand or marketing teams.</span></a>
+<a class="door" href="/contact/#workshops"><b>Team workshops</b><span>The Human Line by Kunal Mukherjee, used on real work.</span></a>
+<a class="door" href="/contact/#speaking"><b>Speaking</b><span>Practical AI for non-technical managers.</span></a>
+</div>
+<p style="margin-top:22px"><a class="bt p" href="/contact/">Contact Kunal</a></p></section>"""
+    about_page = shell("About Kunal Mukherjee | Human + AI strategist and business builder", "Kunal Mukherjee is a Human + AI strategist and business builder in Mumbai, India. Built brands and businesses at Disney, UTV and Zoom TV. 22 years across media, technology, AI, and startup ecosystems.", SITE + "/about/", about, "about", date_label)
     write("about/index.html", about_page)
-    write("about.html", about_page.replace(SITE + "/about/", SITE + "/about.html"))
+    write("about.html", redirect_page("/about/"))
+
+    contact = """<div class="w pg"><p class="k">Work with Kunal</p><h1>Contact</h1><p class="deck">Senior leadership, advisory, team workshops and speaking. Write with the decision you need help making.</p></div>
+<section class="w s2"><div class="two a"><div class="pr">
+<p>Kunal Mukherjee is a Human + AI strategist and business builder in Mumbai, India. Built brands and businesses at Disney, UTV and Zoom TV.</p>
+<p>Email <a href="mailto:kunalai.in@gmail.com">kunalai.in@gmail.com</a>. You can also write on <a href="https://www.linkedin.com/in/kunal--mukherjee/" target="_blank" rel="noopener">LinkedIn</a> or <a href="https://x.com/mukherjee_kunal" target="_blank" rel="noopener">X</a>.</p>
+</div>
+<div class="an"><p class="h">What to include</p><p class="v">Who you are, the decision or team, and whether you want a leadership conversation, advisory, a workshop, or a talk.</p></div></div></section>
+<section class="sec w" id="leadership"><div class="hd"><h2>Senior leadership</h2></div><p class="pr">For organisations looking for a leader who has built brands and businesses, and who can translate AI into operating choices.</p></section>
+<section class="sec w" id="advisory"><div class="hd"><h2>Advisory</h2></div><p class="pr">For founders, brand teams and marketing teams deciding where AI should do the work, and where a named person still owns the call.</p></section>
+<section class="sec w" id="workshops"><div class="hd"><h2>Team workshops</h2></div><p class="pr">A working session with The Human Line by Kunal Mukherjee: score real tasks, then move one task across the line. Draw the line.</p></section>
+<section class="sec w" id="speaking"><div class="hd"><h2>Speaking</h2></div><p class="pr">Talks for non-technical managers on the latest AI developments that affect work, decisions, business and daily life.</p></section>
+<section class="sec w"><p><a class="bt p" href="mailto:kunalai.in@gmail.com?subject=Work%20with%20Kunal">Email Kunal</a> <a class="bt" href="/about/">About Kunal</a></p></section>"""
+    write("contact/index.html", shell("Contact Kunal Mukherjee | Work with Kunal", "Contact Kunal Mukherjee for senior leadership roles, advisory, team workshops and speaking.", SITE + "/contact/", contact, "contact", date_label))
+    write("contact.html", redirect_page("/contact/"))
 
     privacy_src = (ROOT / "privacy.html").read_text(encoding="utf-8") if (ROOT / "privacy.html").exists() else ""
     # keep existing privacy substance, restyle chrome
@@ -555,6 +686,7 @@ def render_static(edition, issues):
                 render_issue(it, issues),
                 "newsletter",
                 date_label,
+                extra_head=article_ld(it, slug),
             ),
         )
 
@@ -606,6 +738,7 @@ def write_index(edition, issues):
     for u, t, k, d in [
         ("/work.html", "Future of Work", "Page", "What AI is changing in ten professional roles."),
         ("/human-line.html", "The Human Line by Kunal Mukherjee", "Tool", "A framework for deciding what AI should do, what humans should do, and where they work together."),
+        ("/contact/", "Contact Kunal Mukherjee", "Page", "Senior leadership, advisory, workshops and speaking."),
         ("/job-score.html", "Score your job", "Tool", "Ten questions on how you spend your week."),
         ("/check.html", "The Human Line Check", "Tool", "Map your team’s human and AI responsibilities."),
         ("/brain-gym.html", "The 10-Minute Brain Gym", "Tool", "Seven ten-minute exercises."),
@@ -613,7 +746,7 @@ def write_index(edition, issues):
         ("/work-wrapped.html", "Work Wrapped", "Tool", "Your year at work in six lines."),
         ("/course.html", "Prompting in 20 steps", "Guide", "From a first question to a template you can reuse."),
         ("/what-the-ai/", "What the AI!? newsletter", "Page", "A weekly newsletter by Kunal Mukherjee."),
-        ("/about/", "About Kunal Mukherjee", "Page", "Editor of kunalai.in, in Mumbai."),
+        ("/about/", "About Kunal Mukherjee", "Page", "Human + AI strategist and business builder in Mumbai, India."),
         ("/tools.html", "Free Tools", "Page", "Free tools for work, thinking, money and family."),
         ("/prompts.html", "Prompts", "Prompts", "Prompt Packs and everyday prompts."),
         ("/learn/", "Learn", "Guide", "Learn AI on work you already have to do."),
@@ -629,7 +762,7 @@ def write_index(edition, issues):
 
 PAGE_META = {
     "tools": ("Free Tools | kunalai.in", "Free tools by Kunal Mukherjee for work, thinking, money and family.", "/tools.html", "tools"),
-    "human-line": ("The Human Line by Kunal Mukherjee | kunalai.in", "Score a task and decide what to hand to AI, what to share, and what to keep.", "/human-line.html", "tools"),
+    "human-line": ("The Human Line by Kunal Mukherjee | kunalai.in", "Score a task and decide what to hand to AI, what to share, and what to keep.", "/human-line.html", "human-line"),
     "job-score": ("Score your job | kunalai.in", "Ten questions on how you spend your week. Two scores, and what to do next.", "/job-score.html", "tools"),
     "check": ("The Human Line Check | kunalai.in", "Map your team’s human and AI responsibilities.", "/check.html", "tools"),
     "work-wrapped": ("Work Wrapped | kunalai.in", "Your year at work in six lines.", "/work-wrapped.html", "tools"),
@@ -710,6 +843,7 @@ def emit_v54_tools(edition):
         write(dest, shell(title, desc, SITE + canon, body, page, date_label))
     redirects = {
         "human-line/index.html": "/human-line.html",
+        "the-human-line/index.html": "/human-line.html",
         "jobs/index.html": "/job-score.html",
         "check/index.html": "/check.html",
         "brain-gym/index.html": "/brain-gym.html",
