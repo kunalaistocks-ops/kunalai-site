@@ -4,8 +4,8 @@
   "sha": "4ba09c4a6fd19214ec38aa88192a452d05410194"
  },
  "about/index.html": {
-  "date": "2026-12-27",
-  "sha": "f4fd55579c4d551381299943e065f013bc6489ed"
+  "date": "2026-12-28",
+  "sha": "8036c87538fb0946ff004b073dbb262204c594c4"
  },
  "brain-gym/index.html": {
   "date": "2026-12-26",
@@ -144,16 +144,16 @@
   "sha": "a7c0f807bbc98ab11c3a10af23e25bb018883978"
  },
  "for-you.html": {
-  "date": "2026-12-27",
-  "sha": "8a716874b23540cab9a11b69c15bef048ce6a179"
+  "date": "2026-12-28",
+  "sha": "8040082fec624cbf74cf368ab34643baf43dad08"
  },
  "human-line/index.html": {
   "date": "2026-12-26",
   "sha": "733546da518d948e688fa17fe6aac1c34b3b4f05"
  },
  "index.html": {
-  "date": "2026-12-27",
-  "sha": "a71f666c12d941ed1d2afc5196b3471e8ce22ed7"
+  "date": "2026-12-28",
+  "sha": "14965be1d1b27cf9b2ad4f69b06bc40451fe08f4"
  },
  "jobs/index.html": {
   "date": "2026-12-26",
@@ -4164,8 +4164,8 @@
   "sha": "875c3ebf987b46571493723a0df07e3e01c43b3e"
  },
  "learn/index.html": {
-  "date": "2026-12-27",
-  "sha": "2f90ba156b7f8976ee699cdd9e349d3c13b66750"
+  "date": "2026-12-28",
+  "sha": "bd36a744c853b1a1f073a4e9ffbbf71908607cb0"
  },
  "learn/mental-maths/index.html": {
   "date": "2026-12-19",
@@ -4192,8 +4192,8 @@
   "sha": "8382468e354ab8c683ca2d7849d01f8dcb2e6596"
  },
  "privacy.html": {
-  "date": "2026-12-27",
-  "sha": "2381c54190ca7e9e6a6bb235bb192325a154267f"
+  "date": "2026-12-28",
+  "sha": "fc3647cd8657794d5cdbe06be15fd0e9240a2c41"
  },
  "prompt-appraisal-notes.html": {
   "date": "2026-12-19",
@@ -4600,39 +4600,39 @@
   "sha": "9e9cc11a6f10e91db68f7d2a915deb26b1a824e9"
  },
  "prompts.html": {
-  "date": "2026-12-27",
-  "sha": "220ca3703e6fddf90b0988fb7abbe1262fbd9e0f"
+  "date": "2026-12-28",
+  "sha": "cb6d5d642aaba16af228ac06c9117cfbf5681708"
  },
  "saved.html": {
-  "date": "2026-12-27",
-  "sha": "659ddd9d49394e6610af3a88ee0b2c70a3091bea"
+  "date": "2026-12-28",
+  "sha": "a98f5acb33042bf0b5d956694c159f272b607df6"
  },
  "search.html": {
-  "date": "2026-12-27",
-  "sha": "c5c883caf545f06f7287c4fcadd6dd877cad4720"
+  "date": "2026-12-28",
+  "sha": "0c63a4a27ef2663fa346f2e30f160c6072b1a065"
  },
  "today.html": {
-  "date": "2026-12-27",
-  "sha": "1fef0d15ce4a2cb3c176da9cfa87c8f1b554c01d"
+  "date": "2026-12-28",
+  "sha": "fc2c0880d1a58c2c869df91d9c0859a04aa4c301"
  },
  "today/index.html": {
-  "date": "2026-12-27",
-  "sha": "499c831ae742c6a6fbdebcbb92e62e4d2e1cc57e"
+  "date": "2026-12-28",
+  "sha": "0abcde438b44bac33e2be2ba0bdf10b5699adf82"
  },
  "tools.html": {
-  "date": "2026-12-27",
-  "sha": "0a5d0eb30b055428d9c777cef72eb03790ee84e3"
+  "date": "2026-12-28",
+  "sha": "388bd0bbf9bff9e0f3f129df16bba0f737cbefe4"
  },
  "what-the-ai/index.html": {
-  "date": "2026-12-27",
-  "sha": "89ae43ac59a6a0b0b7a17f44a61771c9bcb93076"
+  "date": "2026-12-28",
+  "sha": "add0b93f835c9935e54956a9d2189757dc37dbf7"
  },
  "work-wrapped/index.html": {
   "date": "2026-12-26",
   "sha": "9dbf594a5c9ad361d423aca3b872c31e5a2a665d"
  },
  "work.html": {
-  "date": "2026-12-27",
-  "sha": "feddd443235394584d8f1b6f382204c7966c71b0"
+  "date": "2026-12-28",
+  "sha": "b008cfec70630c0f7976a251a1e73789ef676eac"
  }
 }
