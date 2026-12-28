@@ -96,11 +96,9 @@ TAB_FEEDS = {
 FEED_FALLBACKS = {
     "https://openai.com/news/rss.xml": [
         "https://openai.com/blog/rss.xml",
-        "https://news.google.com/rss/search?q=site:openai.com+when:21d&hl=en-US&gl=US&ceid=US:en",
     ],
     "https://blog.google/technology/ai/rss/": [
         "https://blog.google/rss/",
-        "https://news.google.com/rss/search?q=site:blog.google+Gemini+when:21d&hl=en-US&gl=US&ceid=US:en",
     ],
     "https://deepmind.google/blog/rss.xml": [
         "https://blog.google/technology/google-deepmind/rss/",

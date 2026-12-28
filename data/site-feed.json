@@ -1,0 +1,1858 @@
+{
+ "contract_version": "1.2",
+ "generated_at": "2026-12-27T16:48:07+05:30",
+ "edition_date": "2026-12-27",
+ "settings": {
+  "briefs_may_publish_on_rules_alone": {
+   "value": false,
+   "decision": "4.4",
+   "decided": false
+  },
+  "disclosure_text": {
+   "value": "I'm Kunal Mukherjee, editor of kunalai.in. I write the What the AI!? newsletter and The Human Line, and I make the free tools here. I'm also building YourAIBrand. I have a job outside this site, and I keep that company out of my coverage. Nobody pays to be covered here, and anything sponsored is labelled.",
+   "decision": 3,
+   "decided": true
+  },
+  "linkedin_control_posts": {
+   "value": 12,
+   "decision": 6,
+   "decided": false
+  },
+  "one_builder_per_module": {
+   "value": true,
+   "decision": 7,
+   "decided": false
+  },
+  "reels_per_day": {
+   "value": 1,
+   "decision": 5,
+   "decided": false
+  },
+  "score_named_claims": {
+   "value": true,
+   "decision": 2,
+   "decided": true
+  },
+  "site_volume": {
+   "value": {
+    "briefs": 12,
+    "daily_one": 1,
+    "stories": 6
+   },
+   "decision": 4,
+   "decided": true
+  },
+  "story_approver": {
+   "value": "Kunal or a named reviewer",
+   "decision": 4,
+   "decided": false
+  },
+  "title_line": {
+   "value": "Editor, KunalAI.in",
+   "decision": 1,
+   "decided": true
+  }
+ },
+ "sample": false,
+ "daily_one": {
+  "story_id": "KA-2026-1227-01",
+  "label": "The Daily One",
+  "section": "Work",
+  "slug": "openai-academy-head-job-ai-school-for-business-leaders",
+  "headline": "OpenAI is hiring an academy head at up to $405,000. It hints at an AI school for business leaders.",
+  "deck": "The job post offers base pay from $347,000 plus equity and describes teaching sites and a faculty, but gives no start date, fee or way to enrol.",
+  "what_it_changes": "For managers: OpenAI is paying senior money for someone who helps people change how they work with AI, so start keeping proof that you do it.",
+  "body_blocks": [
+   {
+    "kind": "what_happened",
+    "source_refs": [
+     1,
+     3,
+     4
+    ],
+    "text": "OpenAI has advertised for a Global Head of AI Transformation Academy, based in San Francisco. Base pay is $347,000 to $405,000 a year, plus equity. Candidates need 15 years or more of work with senior leaders, a strong academic record, and something in AI that they have built themselves.\n\nThe person hired would open teaching locations, bring in faculty from inside and outside OpenAI, and write a curriculum that organisations can adapt and teach on their own. The post mentions partners and academic centres in Europe, the US and Asia Pacific. OpenAI has not announced the academy as a product. Business Insider was first to report the listing, according to MLQ.ai."
+   },
+   {
+    "kind": "why_it_matters",
+    "source_refs": [
+     1,
+     3,
+     5
+    ],
+    "text": "The academy is meant to train \"AI integrators\", the people inside a company who lead colleagues in changing how work gets done. After a year, one sign of success would be integrators teaching their peers. Rival Anthropic said in October that it would spend $100 million to train 10,000 engineers by the end of 2027. OpenAI's post is aimed at a different group: executives and the people who lead change. Both companies are putting money into teaching customers to use what they sell."
+   },
+   {
+    "kind": "how_it_affects_you",
+    "reader": "Manager",
+    "source_refs": [
+     1
+    ],
+    "text": "You may already be the integrator in your team without the title. The post values evidence: an idea that was tested, what it changed, and colleagues who can now do it without you. Record the task, the time it took before and after, and the errors found. That record helps in your next appraisal, whether or not this academy ever opens in India."
+   },
+   {
+    "kind": "how_it_affects_you",
+    "reader": "Job seeker",
+    "source_refs": [
+     1
+    ],
+    "text": "This is one US leadership role, so read it as a guide to what employers may ask. It wants candidates to show something they built with AI, explain where it fails, and say when to use it. Prepare a two-minute answer covering those three points before your next interview."
+   },
+   {
+    "kind": "what_you_can_do",
+    "source_refs": [
+     2
+    ],
+    "text": [
+     "Enrol today in OpenAI's free AI Leadership course. It is self-paced, takes about three hours, and is open worldwide to anyone with a ChatGPT account. Book three one-hour slots in your calendar now.",
+     "Pick one person in your team as the integrator for two weeks. Give them one repeated job, such as the monthly sales report, and write down today how long it takes and how many corrections it needs.",
+     "If a training company offers you an AI course for leaders, ask it to rebuild one of your own processes during the class and to say what will be measured 30 days later."
+    ]
+   },
+   {
+    "kind": "give_to_ai",
+    "source_refs": [],
+    "text": "Act as an AI integrator for my team. We are a [type of team] of [number] people in [city]. Our most repeated task is [task] and it takes about [hours] a week. Ask me up to three questions first. Then write a two-week trial plan with: the steps AI can draft, the steps a person must check, what to measure before and after, and a ten-minute lesson I can use to teach the method to colleagues."
+   },
+   {
+    "kind": "keep_for_yourself",
+    "source_refs": [],
+    "text": "Decide which decisions in your team must always have a person's name against them. A course can teach the tool, but only you know what a mistake would cost your customers."
+   }
+  ],
+  "source_list": [
+   {
+    "publisher": "OpenAI",
+    "title": "Global Head of AI Transformation Academy",
+    "date": "2026-12-24",
+    "url": "https://openai.com/careers/global-head-of-ai-transformation-academy-san-francisco/"
+   },
+   {
+    "publisher": "OpenAI",
+    "title": "OpenAI Academy courses",
+    "date": "",
+    "url": "https://help.openai.com/en/articles/20001270-openai-academy-courses"
+   },
+   {
+    "publisher": "MLQ.ai",
+    "title": "OpenAI job post reveals plans for an AI Transformation Academy",
+    "date": "2026-12-24",
+    "url": "https://mlq.ai/news/openai-job-post-reveals-plans-for-an-ai-transformation-academy/"
+   },
+   {
+    "publisher": "Lapaas Voice",
+    "title": "OpenAI Seeks Head of AI Transformation Academy to Train Business Leaders",
+    "date": "2026-12-26",
+    "url": "https://lapaasvoice.com/openai-seeks-academy-head-to-train-business-leaders-on-ai"
+   },
+   {
+    "publisher": "Anthropic",
+    "title": "Anthropic invests $100 million to train 10,000 engineers and tackle the enterprise AI talent gap",
+    "date": "2026-10-02",
+    "url": "https://www.anthropic.com/news/claude-frontier-academy"
+   }
+  ],
+  "how_made": "Picked and edited by Kunal Mukherjee. Summary drafted with AI from the linked sources.",
+  "published_at": "2026-12-27T16:46:55+05:30",
+  "updated_at": null,
+  "minutes": 3,
+  "kunals_take": "You may already be the AI integrator in your team. Write down what you changed this month, before anyone asks you for a certificate.",
+  "unknowns": "The listing does not say when the academy would open, what it would cost, who could join, or whether any teaching site would be in India.",
+  "figure": null,
+  "steps": null,
+  "number": null,
+  "media": [
+   {
+    "alt": "A large glass office building on a street corner with palm trees and traffic lights",
+    "caption": "OpenAI’s headquarters at 1515 Third Street, San Francisco, in June 2025.",
+    "credit": "Photo: Coolcaesar, cropped",
+    "focus": "50% 62%",
+    "licence": "CC BY 4.0",
+    "poster": null,
+    "source_url": "https://commons.wikimedia.org/wiki/File:1515_Third_Street.jpg",
+    "type": "image",
+    "url": "/media/src/openai-hq.jpg"
+   },
+   {
+    "alt": "A beginner lesson from OpenAI Academy",
+    "caption": "A free lesson from OpenAI Academy, which already teaches the public.",
+    "credit": "OpenAI",
+    "licence": "Official embed",
+    "poster": null,
+    "source_url": "https://www.youtube.com/watch?v=4UTn7oWvSJc",
+    "title": "Meet ChatGPT: Ask Your First Question",
+    "type": "embed",
+    "url": "https://www.youtube.com/watch?v=4UTn7oWvSJc"
+   }
+  ],
+  "disclosure": null,
+  "event_id": "EV-0efcf513a8",
+  "approved": true
+ },
+ "stories": [
+  {
+   "story_id": "KA-2026-1227-02",
+   "label": "Story",
+   "section": "Work",
+   "slug": "india-no-official-count-of-jobs-lost-to-ai",
+   "headline": "India has no official count of jobs lost to AI. Government cites 1.35 lakh jobs added in IT in FY26.",
+   "deck": "The written reply in the Rajya Sabha also names two routine roles that face reduction risk: junior quality assurance engineers and Level-1 support agents.",
+   "what_it_changes": "If you test software or answer first-level support calls, the official reply names your role, so plan your next skill now.",
+   "body_blocks": [
+    {
+     "kind": "what_happened",
+     "source_refs": [
+      1,
+      2,
+      3
+     ],
+     "text": "In a written reply in the Rajya Sabha on 24 December, the labour ministry said it does not keep sector-wise data on jobs lost, or at risk, because of AI. The reply came from Minister of State Shobha Karandlaje. Using NASSCOM figures, it said Indian IT employed about 60 lakh people in FY26, after adding 1.35 lakh during the year.\n\nThe reply also drew on a NITI Aayog roadmap. It said some routine roles face reduction risk, while new ones are appearing in enterprise AI, frontier technology and AI governance. A NASSCOM projection from 2024 puts India's AI talent pool at more than 12.5 lakh by 2027, from 6 to 6.5 lakh."
+    },
+    {
+     "kind": "why_it_matters",
+     "source_refs": [
+      2,
+      4
+     ],
+     "text": "Companies in India are not legally required to tell the labour ministry whether AI caused a layoff, Outlook reports, citing The Economic Times. That explains why no official tally exists. Private counts use other methods. Nomura, working from news reports, found 83,100 AI-related hires and 31,921 layoffs and exits in India between 2022 and August 2026, and said its figures show a trend, not a full count. Total jobs can grow while some starting roles shrink, so the figure for your own role matters more than the headline total."
+    },
+    {
+     "kind": "how_it_affects_you",
+     "reader": "Job seeker",
+     "source_refs": [
+      1
+     ],
+     "text": "If you are a fresher aiming for testing or support, apply, but show one skill beyond the script. Examples are writing test cases for an AI feature, or handling the cases a chatbot passes on to a person. The reply lists AI governance among the growing areas, and checking AI output is a first step towards it."
+    },
+    {
+     "kind": "how_it_affects_you",
+     "reader": "Parent",
+     "source_refs": [],
+     "text": "If your child is choosing a college for an IT career, ask which roles last year's students were placed in. A placement percentage alone will not tell you how many went into testing or first-level support."
+    },
+    {
+     "kind": "what_you_can_do",
+     "source_refs": [
+      5
+     ],
+     "text": [
+      "Write down ten tasks you did last week. Mark each one R for routine or J for judgement. Ask your lead this week for one more J task, and say which R task you would hand to a tool.",
+      "Look up one AI or data course on FutureSkills PRIME, the skills portal run by nasscom and the electronics ministry. The portal says learners can earn government cashback, so check the fee and the cashback terms before you enrol.",
+      "If you are in your final year, ask your placement cell for last year's IT offers split by role: testing, support, development, data and AI."
+     ]
+    },
+    {
+     "kind": "give_to_ai",
+     "source_refs": [],
+     "text": "I work as a [role] in [company type] with [years] of experience. Here are ten tasks I did last week: [paste list]. Sort them into routine and judgement. For each routine task, say how AI could do it and what a person should still check. Then suggest three skills I could learn in 60 days that build on the judgement tasks, and one small project to prove each."
+    },
+    {
+     "kind": "keep_for_yourself",
+     "source_refs": [],
+     "text": "Decide how much risk your household can take on a job change. National numbers cannot tell you that."
+    }
+   ],
+   "source_list": [
+    {
+     "publisher": "Public TV English",
+     "title": "Govt says AI creating new job opportunities; no data maintained on AI-related job losses",
+     "date": "2026-12-25",
+     "url": "https://english.publictv.in/govt-says-ai-creating-new-job-opportunities-no-data-maintained-on-ai-related-job-losses/"
+    },
+    {
+     "publisher": "Outlook India",
+     "title": "No Official Data On AI Job Losses: Govt Cites 1.35 Lakh IT Hires, Private Trackers Flag Thousands of Cuts",
+     "date": "2026-12-25",
+     "url": "https://www.outlookindia.com/national/how-many-jobs-has-ai-cost-india-govt-says-no-data-it-sector-added-1-35-lakh-jobs-fy26"
+    },
+    {
+     "publisher": "DNP India",
+     "title": "What the government said about AI risk to IT jobs - and why it matters for you",
+     "date": "2026-12-24",
+     "url": "https://www.dnpindia.in/business/ai-risk-to-it-jobs-government-told-rajya-sabha/625641/"
+    },
+    {
+     "publisher": "ThePrint",
+     "title": "AI-related hiring is outpacing job losses in India, so far - Nomura report",
+     "date": "2026-08-07",
+     "url": "https://theprint.in/india/ai-related-hiring-is-outpacing-job-losses-in-india-so-far-nomura-report/3008667/"
+    },
+    {
+     "publisher": "FutureSkills Prime",
+     "title": "About FutureSkills Prime",
+     "date": "",
+     "url": "https://futureskillsprime.in/about-us"
+    }
+   ],
+   "how_made": "Drafted with AI from the linked sources. Reviewed before publishing.",
+   "published_at": "2026-12-27T16:46:55+05:30",
+   "updated_at": null,
+   "minutes": 3,
+   "kunals_take": null,
+   "unknowns": "Reports of the reply give no estimate of how many routine jobs may go. They also do not say how many people who finished government-backed courses found new work.",
+   "figure": {
+    "note": "Nomura says the figures show a trend, not a full count. Source 4.",
+    "rows": [
+     {
+      "label": "Hires",
+      "show": "83,100",
+      "value": 83100
+     },
+     {
+      "label": "Layoffs and exits",
+      "show": "31,921",
+      "value": 31921
+     }
+    ],
+    "title": "AI-related hiring and exits in India, 2022 to August 2026, counted by Nomura from news reports"
+   },
+   "steps": null,
+   "number": null,
+   "media": [
+    {
+     "alt": "Rows of empty red seats facing the chair in the Rajya Sabha chamber",
+     "caption": "The Rajya Sabha chamber in the new Parliament building, in May 2023. The reply was given in this House.",
+     "credit": "Photo: Ministry of Parliamentary Affairs, cropped",
+     "focus": "50% 45%",
+     "licence": "GODL-India",
+     "poster": null,
+     "source_url": "https://commons.wikimedia.org/wiki/File:New_Rajya_Sabha_chamber_in_the_New_Parliament_building.jpg",
+     "type": "image",
+     "url": "/media/src/rajya-sabha-chamber.jpg"
+    },
+    {
+     "type": "chart"
+    }
+   ],
+   "disclosure": null,
+   "event_id": "EV-b25251c75c",
+   "approved": true
+  },
+  {
+   "story_id": "KA-2026-1227-03",
+   "label": "Story",
+   "section": "Work",
+   "slug": "meity-consultation-ai-hiring-decisions-human-review",
+   "headline": "MeitY floats notice and human review when AI influences employment decisions, and asks for comments",
+   "deck": "The draft paper is not law. It gives 15 January as the last date and the MyGov page gives 31 January, so aim for the earlier one.",
+   "what_it_changes": "If you use software to shortlist candidates, make sure a named person can explain and review each rejection.",
+   "body_blocks": [
+    {
+     "kind": "what_happened",
+     "source_refs": [
+      1,
+      3
+     ],
+     "text": "The Ministry of Electronics and Information Technology released a consultation paper on AI regulation on 24 December. One section looks at AI used in decisions about people, in employment, education, healthcare, finance and public services. It says those affected may find it hard to notice or challenge a wrong or unfair result.\n\nThe paper suggests safeguards to consider: telling people AI was used, explaining the decision, meaningful human review, fairness checks before and during use, and a way to challenge the outcome. Question 17 asks the public what should apply. The paper describes itself as a draft and not a final government decision."
+    },
+    {
+     "kind": "why_it_matters",
+     "source_refs": [
+      1,
+      4
+     ],
+     "text": "The paper places the duty to explain on people. It says giving reasons should stay with \"the person or organisation accountable for the decision\", so an employer could not point to the software. Where good reasons or proper review cannot be given, it says limits on using AI for that decision may be needed. It also asks for fairness checks that suit India, including effects linked to caste, gender and disability, and testing in Indian languages. If these ideas become rules, they could affect how CV screening and automated tests are run."
+    },
+    {
+     "kind": "how_it_affects_you",
+     "reader": "Job seeker",
+     "source_refs": [
+      1
+     ],
+     "text": "Today you may never learn that software ranked your application. The paper raises the idea of telling people, giving reasons and letting them challenge the result. None of this is a right yet, but you can ask politely, and you can tell the ministry what happened to you."
+    },
+    {
+     "kind": "how_it_affects_you",
+     "reader": "Manager",
+     "source_refs": [
+      1
+     ],
+     "text": "If your team uses AI to sort CVs or score interviews, the draft shows the questions you may face: who reviewed this, why was the person rejected, and was the tool checked for bias? Start keeping those answers now."
+    },
+    {
+     "kind": "what_you_can_do",
+     "source_refs": [
+      1,
+      2
+     ],
+     "text": [
+      "If you hire: list every tool that ranks, scores or rejects candidates. Beside each, write the name of the person who can overrule it. If there is no name, assign one today.",
+      "If you are applying: when a rejection follows an automated test, email the recruiter two questions. Was AI used in this decision? Can a person review my application?",
+      "Send a comment through the MyGov consultation page and mention Question 17. Describe one real case and one safeguard that would have helped. The paper gives 15 January as the last date and MyGov shows 31 January, so aim for the earlier one."
+     ]
+    },
+    {
+     "kind": "give_to_ai",
+     "source_refs": [],
+     "text": "Act as an HR process reviewer. We hire about [number] people a year for [roles] and use these tools: [list]. For each tool, tell me what decision it influences, what we should tell candidates, where a person must review, and what record to keep. Then draft a five-line notice for our job adverts saying how AI is used and how a candidate can ask for a human review. Mark any point that needs a lawyer."
+    },
+    {
+     "kind": "keep_for_yourself",
+     "source_refs": [],
+     "text": "Decide for yourself which rejections you would be willing to explain to the candidate face to face. Those are the ones a person should make."
+    }
+   ],
+   "source_list": [
+    {
+     "publisher": "Ministry of Electronics and Information Technology",
+     "title": "Consultation Paper on Regulatory Framework for Artificial Intelligence in India",
+     "date": "2026-12-24",
+     "url": "https://www.meity.gov.in/static/uploads/2026/12/39be1989d4b9e7bbf5232c02ea4886ee.pdf"
+    },
+    {
+     "publisher": "MyGov",
+     "title": "Consultation Paper on Regulatory Framework for Artificial Intelligence in India",
+     "date": "2026-12-24",
+     "url": "https://innovateindia.mygov.in/ai-consultation/"
+    },
+    {
+     "publisher": "CASRAI",
+     "title": "India asks whether advanced AI models should face mandatory safety tests before release",
+     "date": "2026-12-24",
+     "url": "https://casrai.org/news/india-ai-regulatory-framework-consultation-paper-2026"
+    },
+    {
+     "publisher": "AI.info",
+     "title": "India seeks views on AI law and liability for autonomous agents",
+     "date": "2026-12-25",
+     "url": "https://ai.info/news/india-ai-law-consultation-agent-liability"
+    },
+    {
+     "publisher": "Elets eGov",
+     "title": "MeitY AI Framework Consultation Paper Open Until Jan 31",
+     "date": "2026-12-25",
+     "url": "https://egov.eletsonline.com/2026/12/meity-ai-framework-consultation-paper/"
+    }
+   ],
+   "how_made": "Drafted with AI from the linked sources. Reviewed before publishing.",
+   "published_at": "2026-12-27T16:46:55+05:30",
+   "updated_at": null,
+   "minutes": 3,
+   "kunals_take": null,
+   "unknowns": "The paper does not say whether these safeguards will become law, when that might happen, or what would happen to an employer who ignored them.",
+   "figure": null,
+   "steps": {
+    "items": [
+     "Tell people AI was used",
+     "Explain the decision",
+     "A person reviews it",
+     "Check it is fair",
+     "Let people challenge it"
+    ],
+    "note": "From the consultation paper, source 1. It is a draft, not a rule.",
+    "title": "What the draft suggests"
+   },
+   "number": null,
+   "media": [
+    {
+     "type": "steps"
+    }
+   ],
+   "disclosure": null,
+   "event_id": "EV-7fd5752264",
+   "approved": true
+  },
+  {
+   "story_id": "KA-2026-1227-04",
+   "label": "Story",
+   "section": "Money",
+   "slug": "straive-ipo-offer-for-sale-explained",
+   "headline": "Straive files for an IPO of up to Rs 3,000 crore, and none of that money will go to the company",
+   "deck": "Its owner EQT is selling existing shares in the AI services firm, whose revenue rose 20.34% in FY26 while profit fell 8.51%.",
+   "what_it_changes": "If you read IPO news, check who receives the money before you look at the size of the issue.",
+   "body_blocks": [
+    {
+     "kind": "what_happened",
+     "source_refs": [
+      1,
+      2,
+      3
+     ],
+     "text": "Straive, which helps large companies prepare data for AI and build AI models and agents, has filed draft IPO papers with market regulator Sebi. The filing is dated 24 December. The issue is for up to Rs 3,000 crore and is entirely an offer for sale by its owner, the investment firm EQT. Two holding companies, in Singapore and the Netherlands, are the sellers.\n\nRevenue rose 20.34% to Rs 3,482.79 crore in FY26. Profit fell 8.51% to Rs 373.57 crore. EQT bought Straive in 2021. The price range and dates have not been set."
+    },
+    {
+     "kind": "why_it_matters",
+     "source_refs": [
+      1,
+      2
+     ],
+     "text": "An IPO can have two parts. In a fresh issue, the company creates new shares and keeps the money, for uses such as growth or repaying loans. In an offer for sale, existing owners sell shares they already hold, and buyers pay those owners. Straive's issue has only the second part, so its own bank balance does not change because of the IPO. This is common and says nothing by itself about whether a business is good or bad. It does mean that future plans must be paid for in other ways, such as cash the company already has, profit, borrowing or money raised later."
+    },
+    {
+     "kind": "how_it_affects_you",
+     "reader": "Small investor",
+     "source_refs": [
+      2
+     ],
+     "text": "This is an early draft, so there is no price to judge yet. For this or any IPO, the split between fresh issue and offer for sale tells you where your money would go. This story is an explanation, not advice to buy or avoid."
+    },
+    {
+     "kind": "how_it_affects_you",
+     "reader": "Job seeker",
+     "source_refs": [
+      2
+     ],
+     "text": "If you are considering Straive, its AI-First Industry Group grew 59.86% in FY26 and made up 40.10% of revenue. Its other named group, focused on education and research, grew 13.49%. Ask which group the role belongs to."
+    },
+    {
+     "kind": "what_you_can_do",
+     "source_refs": [
+      1,
+      2
+     ],
+     "text": [
+      "Open the draft papers of any IPO you are reading about and find the section on the objects of the offer. Write down two numbers: fresh issue and offer for sale. For Straive they are zero and up to Rs 3,000 crore.",
+      "Put revenue and profit for two years side by side. For Straive: revenue Rs 2,894.17 crore then Rs 3,482.79 crore, profit Rs 408.33 crore then Rs 373.57 crore. Then look in the papers for the company's reason for the gap."
+     ]
+    },
+    {
+     "kind": "give_to_ai",
+     "source_refs": [],
+     "text": "Here is text from an IPO draft prospectus: [paste the sections on the offer, the objects of the offer and the financial summary]. In plain English, tell me: how much is fresh issue and how much is offer for sale, who is selling, what the company will do with any money it gets, and how revenue, profit and borrowings moved over three years. Quote the line for each answer. Do not tell me whether to invest."
+    },
+    {
+     "kind": "keep_for_yourself",
+     "source_refs": [],
+     "text": "Whether any share suits your savings, your timeline and your nerves is your decision. Speak to a Sebi-registered adviser if you want advice."
+    }
+   ],
+   "source_list": [
+    {
+     "publisher": "YourStory (PTI)",
+     "title": "Straive files draft papers for Rs 3,000-cr IPO",
+     "date": "2026-12-25",
+     "url": "https://yourstory.com/2026/12/straive-files-draft-papers-for-rs-3000-cr-ipo-entire-issue-to-be-ofs-by-eqt"
+    },
+    {
+     "publisher": "Elets CIO",
+     "title": "Straive Files DRHP for ₹3,000 Crore AI Services IPO in India",
+     "date": "2026-12-26",
+     "url": "https://cio.eletsonline.com/artificial-intelligence/straive-3000-crore-ai-services-ipo/77453/"
+    },
+    {
+     "publisher": "Business Today",
+     "title": "Upcoming IPOs: Straive, Quest Global & Vertis InvIT file DRHPs; Jakson Power files confidential papers",
+     "date": "2026-12-25",
+     "url": "https://www.businesstoday.in/markets/ipo-corner/story/upcoming-ipos-straive-quest-global-vertis-invit-file-drhps-jakson-power-files-confidential-papers-575695-2026-12-25"
+    },
+    {
+     "publisher": "Entrepreneur India",
+     "title": "EQT-Backed Straive Files DRHP for INR 3,000 Cr IPO",
+     "date": "2026-12-26",
+     "url": "https://india.entrepreneur.com/business-news/eqt-backed-straive-files-drhp-for-inr-3000-cr-ipo"
+    }
+   ],
+   "how_made": "Drafted with AI from the linked sources. Reviewed before publishing.",
+   "published_at": "2026-12-27T16:46:55+05:30",
+   "updated_at": null,
+   "minutes": 3,
+   "kunals_take": null,
+   "unknowns": "The price range and the opening date are not given in the reports we read. One report links the lower profit to thinner margins as AI work grows, but we have not seen the company’s own explanation.",
+   "figure": {
+    "note": "From the draft papers, as reported. Sources 1 and 2.",
+    "rows": [
+     {
+      "label": "To the present owner, EQT",
+      "show": "3,000",
+      "value": 3000
+     },
+     {
+      "label": "To the company",
+      "show": "0",
+      "value": 0
+     }
+    ],
+    "title": "Where the money raised would go, in Rs crore (upper limit)"
+   },
+   "steps": null,
+   "number": null,
+   "media": [
+    {
+     "type": "chart"
+    },
+    {
+     "alt": "The tall Bombay Stock Exchange tower with its curved lower building in front",
+     "caption": "The Bombay Stock Exchange on Dalal Street, Mumbai, in January 2013. Straive has filed draft papers to list its shares.",
+     "credit": "Photo: BSEINDIA",
+     "focus": "50% 40%",
+     "licence": "CC BY-SA 3.0",
+     "poster": null,
+     "source_url": "https://commons.wikimedia.org/wiki/File:BSE_building_at_Dalal_Street.JPG",
+     "type": "image",
+     "url": "/media/src/bse.jpg"
+    },
+    {
+     "alt": "A company film from Straive",
+     "caption": "The company’s own film about what it does.",
+     "credit": "Straive",
+     "licence": "Official embed",
+     "poster": null,
+     "source_url": "https://www.youtube.com/watch?v=HgVQCnX6BVI",
+     "title": "Straive: AI Works For Me",
+     "type": "embed",
+     "url": "https://www.youtube.com/watch?v=HgVQCnX6BVI"
+    }
+   ],
+   "disclosure": null,
+   "event_id": "EV-ea81ea6b1d",
+   "approved": true
+  },
+  {
+   "story_id": "KA-2026-1227-05",
+   "label": "Story",
+   "section": "Business",
+   "slug": "indian-banks-seek-more-cyber-insurance-ai-attacks",
+   "headline": "SBI, ICICI Bank, Axis Bank and Bank of Baroda seek more cyber insurance as AI attacks rise, says Bloomberg",
+   "deck": "Smaller and regional rural banks are asking too. Even companies that have not been breached now put a higher payout limit ahead of a cheaper premium, Bloomberg’s sources say.",
+   "what_it_changes": "If you run a small business, check whether your cyber policy pays when staff are tricked into sending money.",
+   "body_blocks": [
+    {
+     "kind": "what_happened",
+     "source_refs": [
+      1,
+      2,
+      3
+     ],
+     "text": "Indian banks want larger insurance cover against hacking losses, Bloomberg reported on 24 December, citing people it did not name. State Bank of India, Bank of Baroda, ICICI Bank and Axis Bank are said to be talking to insurers and advisers. Regional rural banks and smaller lenders have also made more enquiries.\n\nAxis Bank's security chief, Vinay Tiwari, said it would keep reviewing its cover as risks change. The other three did not reply to Bloomberg. Insurers are widening policies to include AI-related risks, problems at suppliers and business lost when systems go down, said Ankit Gupta of Policybazaar for Business."
+    },
+    {
+     "kind": "why_it_matters",
+     "source_refs": [
+      1,
+      3,
+      4
+     ],
+     "text": "Cyber insurance covers financial loss from digital attacks, data breaches and system outages. Gupta said premiums have stayed low because insurers have enough backing from reinsurers, but could go up if claims keep rising. A Deloitte report in November said India's market could reach $594 million by March 2031, up to 2.8 times its size over six years. Insurance broker Optima, summarising that report, says few smaller businesses buy cover, partly because of cost and low awareness."
+    },
+    {
+     "kind": "how_it_affects_you",
+     "reader": "Small business owner",
+     "source_refs": [
+      5
+     ],
+     "text": "A fake voice or email that gets your accountant to pay the wrong person is often treated differently from a hack. BimaKavach, an insurance broker, says this cover is not always included and may be an optional extra. Check the wording before you rely on it."
+    },
+    {
+     "kind": "how_it_affects_you",
+     "reader": "Manager",
+     "source_refs": [
+      6
+     ],
+     "text": "If you handle finance or IT, a policy can come with conditions. ICICI Lombard lists losses involving unencrypted data among common exclusions. Your own security habits can decide whether a claim is paid."
+    },
+    {
+     "kind": "what_you_can_do",
+     "source_refs": [],
+     "text": [
+      "Email your insurer or broker three questions today: Does the policy pay if an employee is tricked into transferring money? What is the limit for that? Which security steps must we have in place for a claim to be valid?",
+      "Set one rule before the next payment run: any change to a supplier's bank details is confirmed by calling a number you already have on file, never one given in the new message.",
+      "Work out what one full day without billing, UPI or email would cost you. Compare that figure with the business interruption limit in your policy."
+     ]
+    },
+    {
+     "kind": "give_to_ai",
+     "source_refs": [],
+     "text": "Below is the wording of my cyber insurance policy with names and policy numbers removed: [paste]. Make a table with four columns: what is covered, the limit, the deductible, and the conditions. Then list the exclusions in plain English. Say clearly whether money sent by a deceived employee is covered, and quote the clause. If the wording is unclear, write the exact question I should send to the insurer."
+    },
+    {
+     "kind": "keep_for_yourself",
+     "source_refs": [],
+     "text": "Decide how large a loss your business could absorb without borrowing. That figure should lead your talk with the insurer."
+    }
+   ],
+   "source_list": [
+    {
+     "publisher": "The Edge Malaysia (Bloomberg)",
+     "title": "India banks seek to expand cyber insurance as AI risks mount - Bloomberg",
+     "date": "2026-12-24",
+     "url": "https://theedgemalaysia.com/node/831011"
+    },
+    {
+     "publisher": "Free Press Journal",
+     "title": "Indian Lenders Seek Higher Cyber Insurance Coverage Amid Rising AI-Powered Cyberattacks",
+     "date": "2026-12-24",
+     "url": "https://www.freepressjournal.in/business/indian-lenders-seek-higher-cyber-insurance-coverage-amid-rising-ai-powered-cyberattacks"
+    },
+    {
+     "publisher": "Elets BFSI",
+     "title": "Indian Banks Expand Cyber Insurance Cover as AI Risks Mount",
+     "date": "2026-12-24",
+     "url": "https://bfsi.eletsonline.com/indian-banks-cyber-insurance-ai/"
+    },
+    {
+     "publisher": "Optima Insurance Brokers",
+     "title": "India's Cyber Insurance Market Set to Nearly Triple by 2031 Amid Rising Digital Threats",
+     "date": "",
+     "url": "https://optima.co.in/indias-cyber-insurance-market-set-to-nearly-triple-by-2031-amid-rising-digital-threats/"
+    },
+    {
+     "publisher": "BimaKavach",
+     "title": "What is Social Engineering Fraud? How Can Cyber Insurance Help?",
+     "date": "2025-07-03",
+     "url": "https://www.bimakavach.com/blog/social-engineering-fraud-cyber-insurance/"
+    },
+    {
+     "publisher": "ICICI Lombard",
+     "title": "Cyber Insurance Policy: Coverage, Limits and Exclusions",
+     "date": "2026-02-18",
+     "url": "https://www.icicilombard.com/blogs/online-insurance/article/cyber-insurance-policies-explained-coverage-limits-exclusions"
+    }
+   ],
+   "how_made": "Drafted with AI from the linked sources. Reviewed before publishing.",
+   "published_at": "2026-12-27T16:46:55+05:30",
+   "updated_at": null,
+   "minutes": 3,
+   "kunals_take": null,
+   "unknowns": "The reports do not say how much extra cover the banks want, what it would cost, or when any deal would be signed.",
+   "figure": null,
+   "steps": null,
+   "number": null,
+   "media": [
+    {
+     "alt": "The State Bank of India tower in Mumbai with the bank’s round blue sign, behind palm trees",
+     "caption": "State Bank of India’s Corporate Centre in Mumbai, in December 2019. The bank is one of the four named in the report.",
+     "credit": "Photo: Ganesh Dhamodkar/Wikimedia Commons, cropped",
+     "focus": "50% 22%",
+     "licence": "CC BY-SA 4.0",
+     "poster": null,
+     "source_url": "https://commons.wikimedia.org/wiki/File:State_Bank_of_India_Corporate_Centre_Mumbai.jpg",
+     "type": "image",
+     "url": "/media/src/sbi-mumbai.jpg"
+    }
+   ],
+   "disclosure": null,
+   "event_id": "EV-52d62d641d",
+   "approved": true
+  },
+  {
+   "story_id": "KA-2026-1227-06",
+   "label": "Story",
+   "section": "Life and family",
+   "slug": "ai-needs-more-mathematicians-phd-training",
+   "headline": "AI will need more mathematicians, two US professors argue in Science. Changes to PhD training take 5 to 10 years to show",
+   "deck": "They warn that openings for beginners may shrink even as demand for experienced people grows.",
+   "what_it_changes": "If your child is good at maths, ask for reasons behind each step, because that skill is what these professors expect to gain value.",
+   "body_blocks": [
+    {
+     "kind": "what_happened",
+     "source_refs": [
+      1,
+      2
+     ],
+     "text": "Two mathematics professors at the University of California, Jesse Wolfson and Jeffrey Streets, make the case in an editorial in the journal Science, published on 24 December. As AI makes mathematical tools cheaper, they say, people who can develop and apply those tools will be worth more. They want major spending on training.\n\nThey compare maths with software in the US, where job posts for experienced staff rose while entry-level posts fell. Changes to PhD training take five to 10 years to reach the workforce, they add, so work must begin now."
+    },
+    {
+     "kind": "why_it_matters",
+     "source_refs": [
+      1,
+      2,
+      3
+     ],
+     "text": "The professors say turning new maths into public benefit needs more human judgement. \"That judgment cannot be handed to AI systems themselves,\" they write. Separately, some US universities report strong interest from students. Stanford's maths PhD applications rose by nearly a quarter this cycle and the University of Connecticut's by 7.5%, according to Pivot News, citing Business Insider. Pivot News adds that Rutgers was roughly level, and that Dartmouth will take no new maths PhD students this year. That is a small group of universities, so it does not show a national trend."
+    },
+    {
+     "kind": "how_it_affects_you",
+     "reader": "Parent",
+     "source_refs": [
+      1
+     ],
+     "text": "A child who gets the right answer with an app may still miss the reasoning. The editorial puts the value on people who can reason mathematically. Give as much praise for a clear explanation as for a correct answer."
+    },
+    {
+     "kind": "how_it_affects_you",
+     "reader": "Job seeker",
+     "source_refs": [
+      1
+     ],
+     "text": "You do not need a PhD to use this. If your work involves forecasts, pricing, credit or quality checks, being able to say why a model's number looks wrong sets you apart. The harder part, on the professors' reading, is getting the first job, so carry proof of work."
+    },
+    {
+     "kind": "what_you_can_do",
+     "source_refs": [],
+     "text": [
+      "Tonight, take one solved maths problem from your child's book, cover the steps and ask them to explain why each step is allowed. Note the first place they get stuck. That is the topic to practise.",
+      "If you are comparing degree courses, open each syllabus and count the papers in statistics, probability, linear algebra and proof in the first two years. Compare the counts, not the course names.",
+      "At work, take one figure that AI produced this week and rework it by hand or in a sheet. Save the check as a sample for interviews."
+     ]
+    },
+    {
+     "kind": "give_to_ai",
+     "source_refs": [],
+     "text": "Act as a patient maths tutor. My child is in class [class], [board], and is working on [topic]. Give one problem at a time. Do not show the answer. Ask why each step is allowed and point out any gap in the reasoning. After three problems, tell me in plain words which idea is weak and give five practice questions on it."
+    },
+    {
+     "kind": "keep_for_yourself",
+     "source_refs": [],
+     "text": "Notice whether your child enjoys staying with a hard problem. That is a better guide to a maths career than any forecast of demand."
+    }
+   ],
+   "source_list": [
+    {
+     "publisher": "Business Standard (PTI)",
+     "title": "AI boom could raise demand for skilled mathematicians, researchers say",
+     "date": "2026-12-25",
+     "url": "https://www.business-standard.com/technology/artificial-intelligence/ai-boom-could-raise-demand-for-skilled-mathematicians-researchers-say-126122500275_1.html"
+    },
+    {
+     "publisher": "EurekAlert! (AAAS)",
+     "title": "Editorial: More AI requires more mathematicians, and investment in their training",
+     "date": "2026-12-24",
+     "url": "https://www.eurekalert.org/news-releases/1156741"
+    },
+    {
+     "publisher": "Pivot News",
+     "title": "Stanford and UConn see math PhD applications rise as AI reshapes the field",
+     "date": "2026-12-25",
+     "url": "https://pivotnews.ai/five/stanford-and-uconn-see-math-phd-applications-rise-as-ai"
+    }
+   ],
+   "how_made": "Drafted with AI from the linked sources. Reviewed before publishing.",
+   "published_at": "2026-12-27T16:46:55+05:30",
+   "updated_at": null,
+   "minutes": 3,
+   "kunals_take": null,
+   "unknowns": "The reports we read of the editorial give no forecast of how many mathematicians will be needed, in India or anywhere else.",
+   "figure": null,
+   "steps": null,
+   "number": null,
+   "media": [
+    {
+     "alt": "A long classroom blackboard covered in handwritten equations",
+     "caption": "A mathematics blackboard in a school in Thiès, Senegal, in August 2014.",
+     "credit": "Photo: GastelEtzwane, cropped",
+     "focus": "60% 50%",
+     "licence": "CC BY-SA 4.0",
+     "poster": null,
+     "source_url": "https://commons.wikimedia.org/wiki/File:Tableau_noir_avec_maths_%C3%A0_Thi%C3%A8s_-_01.jpg",
+     "type": "image",
+     "url": "/media/src/blackboard.jpg"
+    },
+    {
+     "alt": "A panel discussion on AI and mathematics",
+     "caption": "Related viewing: a 2026 panel on AI and mathematics. The two professors in this story are not its makers.",
+     "credit": "Simons Foundation",
+     "licence": "Official embed",
+     "poster": null,
+     "source_url": "https://www.youtube.com/watch?v=pGEGiu4BCxY",
+     "title": "ICM 2026 panel: AI for Mathematics",
+     "type": "embed",
+     "url": "https://www.youtube.com/watch?v=pGEGiu4BCxY"
+    }
+   ],
+   "disclosure": null,
+   "event_id": "EV-5b747603a2",
+   "approved": true
+  },
+  {
+   "story_id": "KA-2026-1227-07",
+   "label": "Story",
+   "section": "Business",
+   "slug": "anand-mahindra-ai-india-it-services-opportunity",
+   "headline": "Anand Mahindra says AI could enlarge India's IT services opportunity, as the industry is pushed to reinvent itself",
+   "deck": "In his New Year message for 2027, the Mahindra Group chairman says the value of AI will come from applications and industry knowledge.",
+   "what_it_changes": "If you work in IT services, knowing how one industry really runs could matter as much as knowing the tools.",
+   "body_blocks": [
+    {
+     "kind": "what_happened",
+     "source_refs": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "text": "Anand Mahindra, chairman of the Mahindra Group, used his 2027 New Year message to answer worries that AI coding tools will reduce the need for software engineers. He said the IT services industry will have to reinvent itself and its old business models will change, but the chance to create value could become much larger.\n\nHe compared AI to the smartphone, whose value comes from the apps built on it. In the same way, he said, AI's worth will come from its uses, from fitting it into complex companies, and from industry knowledge and human judgement. He called India's technology talent a reason for confidence."
+    },
+    {
+     "kind": "why_it_matters",
+     "source_refs": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "text": "His argument is about where the work moves. \"Large organisations cannot simply switch on AI and expect transformation,\" he said. They need partners who understand the business and can turn the tool into a result. This is one business leader's view and comes without a forecast. His group includes Tech Mahindra, an IT services company. It matches a question many IT teams face: if code gets cheaper to write, what will a client still pay for?"
+    },
+    {
+     "kind": "how_it_affects_you",
+     "reader": "Job seeker",
+     "source_refs": [],
+     "text": "For IT roles, add one line of industry knowledge to your CV beside your list of tools. \"Built reports for hospital billing, including rejected claims\" tells an employer more than the name of a reporting tool."
+    },
+    {
+     "kind": "how_it_affects_you",
+     "reader": "Small business owner",
+     "source_refs": [],
+     "text": "The same point protects you when you buy AI. A seller who asks how your orders, stock and payments work is more likely to be useful than one who only shows a demo. You know the process, so make them learn it first."
+    },
+    {
+     "kind": "what_you_can_do",
+     "source_refs": [],
+     "text": [
+      "If you work in IT services, choose one client industry you have served. Write one page today on a single process in it: the steps, where mistakes happen, and what a mistake costs. Use it in your next review or interview.",
+      "Before you buy any AI tool, write the result you want as one number, such as invoices cleared in two days instead of five. Send it to the seller and ask who on their team has fixed this in a business like yours."
+     ]
+    },
+    {
+     "kind": "give_to_ai",
+     "source_refs": [],
+     "text": "I work in [IT role] and have served clients in [industry]. Interview me with one question at a time, up to eight questions, about one process in that industry. Then write a one-page note covering the steps, the common errors, what each error costs, where AI could help and where a person must decide. Finish with three lines I can add to my CV. Do not invent any figures."
+    },
+    {
+     "kind": "keep_for_yourself",
+     "source_refs": [],
+     "text": "Decide which industry you want to be known for. AI can help you learn it faster, but the choice shapes your next ten years."
+    }
+   ],
+   "source_list": [
+    {
+     "publisher": "Business Standard",
+     "title": "Domain expertise key to AI-led business transformation: Anand Mahindra",
+     "date": "2026-12-25",
+     "url": "https://www.business-standard.com/technology/artificial-intelligence/domain-expertise-key-to-ai-led-business-transformation-anand-mahindra-126122500504_1.html"
+    },
+    {
+     "publisher": "BW Businessworld",
+     "title": "AI Will Expand Opportunities For Indian IT Despite Disruption: Anand Mahindra",
+     "date": "2026-12-25",
+     "url": "https://www.businessworld.in/article/ai-will-expand-opportunities-for-indian-it-despite-disruption-anand-mahindra-639986"
+    },
+    {
+     "publisher": "The Tribune (ANI)",
+     "title": "AI to change IT services' business models, create bigger opportunities for India: Anand Mahindra",
+     "date": "2026-12-25",
+     "url": "https://www.tribuneindia.com/news/business/ai-to-change-it-services-business-models-create-bigger-opportunities-for-india-anand-mahindra"
+    },
+    {
+     "publisher": "Business Standard",
+     "title": "AI will reshape IT services, not make them disappear: Anand Mahindra",
+     "date": "2026-12-25",
+     "url": "https://www.business-standard.com/companies/news/anand-mahindra-new-year-letter-2027-ai-it-services-electric-vehicles-126122500305_1.html"
+    },
+    {
+     "publisher": "Mahindra Group",
+     "title": "Technology Services",
+     "date": "",
+     "url": "https://www.mahindra.com/our-business/technology-services/tech-mahindra"
+    }
+   ],
+   "how_made": "Drafted with AI from the linked sources. Reviewed before publishing.",
+   "published_at": "2026-12-27T16:46:55+05:30",
+   "updated_at": null,
+   "minutes": 3,
+   "kunals_take": null,
+   "unknowns": "The reports give no figure for how large the opportunity could be, no timeline, and no plan for hiring or retraining.",
+   "figure": null,
+   "steps": null,
+   "number": null,
+   "media": [
+    {
+     "alt": "Anand Mahindra seated on a panel, speaking, with a microphone in front",
+     "caption": "Anand Mahindra at the World Economic Forum in Davos, in January 2013.",
+     "credit": "Photo: World Economic Forum, swiss-image.ch, Remy Steinegger, cropped",
+     "focus": "50% 28%",
+     "licence": "CC BY-SA 2.0",
+     "poster": null,
+     "source_url": "https://commons.wikimedia.org/wiki/File:Anand_G._Mahindra_World_Economic_Forum_2013.jpg",
+     "type": "image",
+     "url": "/media/src/anand-mahindra-2013.jpg"
+    },
+    {
+     "alt": "An earlier keynote by Anand Mahindra",
+     "caption": "An earlier talk, not the 2027 New Year message.",
+     "credit": "Tech Mahindra",
+     "licence": "Official embed",
+     "poster": null,
+     "source_url": "https://www.youtube.com/watch?v=mfDnshQeOc4",
+     "title": "Keynote by Group Chairman Anand Mahindra",
+     "type": "embed",
+     "url": "https://www.youtube.com/watch?v=mfDnshQeOc4"
+    }
+   ],
+   "disclosure": null,
+   "event_id": "EV-50e0e63197",
+   "approved": true
+  }
+ ],
+ "briefs": [
+  {
+   "story_id": "KA-2026-1227-08",
+   "label": "Brief",
+   "section": "Money",
+   "slug": "victims-of-small-digital-frauds-can-claim-up-to-rs-25-000",
+   "headline": "Victims of small digital frauds can claim up to Rs 25,000 from banks from 1 January, once in a lifetime",
+   "deck": "",
+   "what_it_changes": "Agree at home who calls 1930 and who calls the bank, because the claim needs both within five days.",
+   "body_blocks": [
+    {
+     "kind": "what_happened",
+     "source_refs": [
+      1,
+      2,
+      3
+     ],
+     "text": "Individuals who lose up to Rs 50,000 can receive 85% of the net loss or Rs 25,000, whichever is lower. The scheme covers frauds in the one year from 1 January 2027. Victims must report within five calendar days of the fraud to the bank and to the cybercrime portal or 1930."
+    }
+   ],
+   "source_list": [
+    {
+     "publisher": "Business Today",
+     "title": "RBI rules 2027: From ₹25,000 fraud compensation to FD rates, 9 banking changes you should know",
+     "date": "2026-12-23",
+     "url": "https://www.businesstoday.in/personal-finance/story/rbi-rules-2027-from-rs25000-fraud-compensation-to-fd-rates-9-banking-changes-you-should-know-575368-2026-12-23"
+    },
+    {
+     "publisher": "Outlook Money",
+     "title": "January 2027 Money Changes: New UPI, RBI, Credit Card And Income Tax Rules To Know About",
+     "date": "2026-12-21",
+     "url": "https://www.outlookmoney.com/news/january-2027-money-changes-new-upi-rbi-credit-card-and-income-tax-rules-to-know-about"
+    },
+    {
+     "publisher": "Reserve Bank of India",
+     "title": "Reserve Bank of India (Commercial Banks - Responsible Business Conduct) Third Amendment Directions, 2026",
+     "date": "2026-06-24",
+     "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543"
+    }
+   ],
+   "how_made": "Automated summary of the linked source. Checked by rules.",
+   "published_at": "2026-12-27T16:46:55+05:30",
+   "updated_at": null,
+   "minutes": 1,
+   "kunals_take": null,
+   "unknowns": null,
+   "figure": null,
+   "steps": null,
+   "number": null,
+   "media": [
+    {
+     "alt": "The Reserve Bank of India’s stone building on a busy Mumbai street with taxis",
+     "caption": "The Reserve Bank of India in Mumbai, in November 2019. It wrote the new compensation rule.",
+     "credit": "Photo: Sailko, cropped",
+     "focus": "42% 40%",
+     "licence": "CC BY 3.0",
+     "poster": null,
+     "source_url": "https://commons.wikimedia.org/wiki/File:Mumbai,_reserve_bank_of_india_01.jpg",
+     "type": "image",
+     "url": "/media/src/rbi-mumbai.jpg"
+    }
+   ],
+   "disclosure": null,
+   "event_id": "EV-b03c4906d9",
+   "approved": true
+  },
+  {
+   "story_id": "KA-2026-1227-09",
+   "label": "Brief",
+   "section": "Life and family",
+   "slug": "whatsapp-s-sim-check-required-alert-comes-from-new-sim",
+   "headline": "WhatsApp's 'SIM Check Required' alert comes from new SIM rules and is not proof of a hack",
+   "deck": "",
+   "what_it_changes": "Check that the SIM behind your parents' WhatsApp is in their phone, then allow the permission inside the app.",
+   "body_blocks": [
+    {
+     "kind": "what_happened",
+     "source_refs": [
+      1,
+      2,
+      3
+     ],
+     "text": "Apps must check that the registered SIM is in the phone. New accounts need this from 1 January 2027. Accounts that already exist on 31 December 2026 face repeated automatic checks first, then possible restrictions or logout."
+    }
+   ],
+   "source_list": [
+    {
+     "publisher": "Business Today",
+     "title": "Is your WhatsApp hacked? Why users in India are suddenly getting a 'SIM Check Required' alert",
+     "date": "2026-12-24",
+     "url": "https://www.businesstoday.in/technology/news/story/is-your-whatsapp-hacked-why-users-in-india-are-suddenly-getting-a-sim-check-required-alert-575449-2026-12-24"
+    },
+    {
+     "publisher": "Digit",
+     "title": "SIM binding rules from 2027: All your questions around SIM removal, linked devices, scam protection and more answered",
+     "date": "2026-12-24",
+     "url": "https://www.digit.in/features/general/sim-binding-rules-from-2027-all-your-questions-around-sim-removal-linked-devices-scam-protection-and-more-answered.html"
+    },
+    {
+     "publisher": "Greater Kashmir",
+     "title": "DoT mandates SIM binding for new messaging app accounts from Jan 1",
+     "date": "2026-12-13",
+     "url": "https://www.greaterkashmir.com/national/dot-mandates-sim-binding-for-new-messaging-app-accounts-from-jan-1-12903538/amp"
+    }
+   ],
+   "how_made": "Automated summary of the linked source. Checked by rules.",
+   "published_at": "2026-12-27T16:46:55+05:30",
+   "updated_at": null,
+   "minutes": 1,
+   "kunals_take": null,
+   "unknowns": null,
+   "figure": null,
+   "steps": null,
+   "number": null,
+   "media": [
+    {
+     "alt": "Two hands typing a WhatsApp message on a phone",
+     "caption": "Typing a WhatsApp message, in October 2015.",
+     "credit": "Photo: Helar Lukats",
+     "focus": "45% 50%",
+     "licence": "CC BY-SA 4.0",
+     "poster": null,
+     "source_url": "https://commons.wikimedia.org/wiki/File:Whatsapp_texting.jpg",
+     "type": "image",
+     "url": "/media/src/whatsapp.jpg"
+    }
+   ],
+   "disclosure": null,
+   "event_id": "EV-a28f63e6ad",
+   "approved": true
+  },
+  {
+   "story_id": "KA-2026-1227-11",
+   "label": "Brief",
+   "section": "Money",
+   "slug": "banks-can-stop-sms-alerts-for-payments-up-to-rs-500-from-1",
+   "headline": "Banks can stop SMS alerts for payments up to Rs 500 from 1 January; HDFC and ICICI Bank will do so in January",
+   "deck": "",
+   "what_it_changes": "Shop owners taking small UPI payments: switch on app notifications or a soundbox, since a missing SMS proves nothing.",
+   "body_blocks": [
+    {
+     "kind": "what_happened",
+     "source_refs": [
+      1,
+      2
+     ],
+     "text": "HDFC Bank stops them for UPI payments from 1 January, and ICICI Bank for electronic transactions from 7 January. SMS stays mandatory above Rs 500, and email alerts continue for customers with a registered address."
+    }
+   ],
+   "source_list": [
+    {
+     "publisher": "Free Press Journal",
+     "title": "UPI Transaction Alert Rules To Change From January 1, Will Your Bank Stop Sending SMS Notifications?",
+     "date": "2026-12-21",
+     "url": "https://freepressjournal.in/business/upi-transaction-alert-rules-to-change-from-january-1-will-your-bank-stop-sending-sms-notifications"
+    },
+    {
+     "publisher": "Business Today",
+     "title": "HDFC Bank, ICICI Bank, Canara Bank SMS alert rules to change from January 2027: What customers need to know",
+     "date": "2026-12-14",
+     "url": "https://www.businesstoday.in/personal-finance/banking/story/hdfc-bank-icici-bank-canara-bank-sms-alert-rules-to-change-from-january-2027-what-customers-need-to-know-572821-2026-12-14"
+    }
+   ],
+   "how_made": "Automated summary of the linked source. Checked by rules.",
+   "published_at": "2026-12-27T16:46:55+05:30",
+   "updated_at": null,
+   "minutes": 1,
+   "kunals_take": null,
+   "unknowns": null,
+   "figure": null,
+   "steps": null,
+   "number": null,
+   "media": [
+    {
+     "alt": "An HDFC Bank branch with a blue sign and parked scooters",
+     "caption": "An HDFC Bank branch in Enchakkal, Kerala, in April 2025.",
+     "credit": "Photo: Athulvis, cropped",
+     "focus": "45% 40%",
+     "licence": "CC BY-SA 4.0",
+     "poster": null,
+     "source_url": "https://commons.wikimedia.org/wiki/File:HDFC_Bank_Enchakkal_branch.jpg",
+     "type": "image",
+     "url": "/media/src/hdfc-bank-branch.jpg"
+    }
+   ],
+   "disclosure": null,
+   "event_id": "EV-b1c2191e39",
+   "approved": true
+  },
+  {
+   "story_id": "KA-2026-1227-12",
+   "label": "Brief",
+   "section": "Life and family",
+   "slug": "child-rights-body-proposes-switching-off-ai-chatbots-and",
+   "headline": "Child rights body proposes switching off AI chatbots and companions for ages 13 to 15; comments open until 20 January",
+   "deck": "",
+   "what_it_changes": "Parents need not wait: set your child's phone to silence notifications from 10 pm to 7 am tonight.",
+   "body_blocks": [
+    {
+     "kind": "what_happened",
+     "source_refs": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "text": "NCPCR's draft also proposes autoplay and algorithmic feeds off for under 18s, and no notifications from 10 pm to 7 am for ages 13 to 15. Those aged 16 and 17 could use AI companions with safeguards."
+    }
+   ],
+   "source_list": [
+    {
+     "publisher": "ThePrint (PTI)",
+     "title": "Experts welcome NCPCR's proposed AI companion curbs, flag risks to children believing chatbots 'feel' for them",
+     "date": "2026-12-19",
+     "url": "https://theprint.in/india/experts-welcome-ncpcrs-proposed-ai-companion-curbs-flag-risks-to-children-believing-chatbots-feel-for-them/3131220/"
+    },
+    {
+     "publisher": "Daijiworld",
+     "title": "AI companions could replace parents in children's lives; NCPCR proposes age-based curbs",
+     "date": "2026-12-21",
+     "url": "https://www.daijiworld.com/index.php/news/newsDisplay?newsID=1338555"
+    },
+    {
+     "publisher": "The Week (PTI)",
+     "title": "NCPCR proposes age-based curbs on social media gaming platforms for children young adults",
+     "date": "2026-12-18",
+     "url": "https://www.theweek.in/wire-updates/national/2026/12/18/ncpcr-proposes-age-based-curbs-on-social-media-gaming-platforms-for-children-young-adults.html"
+    },
+    {
+     "publisher": "NCPCR",
+     "title": "Guidelines on the Responsible, Safe and Age-Appropriate Use of Social Media and Gaming Platforms by Children, draft for public consultation",
+     "date": "",
+     "url": "https://ncpcr.gov.in/public/viewPdf/17975890186b25081ac891f_draft-guidelines-social-media-gaming.pdf"
+    }
+   ],
+   "how_made": "Automated summary of the linked source. Checked by rules.",
+   "published_at": "2026-12-27T16:46:55+05:30",
+   "updated_at": null,
+   "minutes": 1,
+   "kunals_take": null,
+   "unknowns": null,
+   "figure": null,
+   "steps": null,
+   "number": {
+    "unit": "years",
+    "value": "13 to 15"
+   },
+   "media": [
+    {
+     "type": "number"
+    }
+   ],
+   "disclosure": null,
+   "event_id": "EV-a91ea13669",
+   "approved": true
+  },
+  {
+   "story_id": "KA-2026-1227-13",
+   "label": "Brief",
+   "section": "Work",
+   "slug": "49-of-frontline-staff-say-ai-added-to-their-workload-and",
+   "headline": "49% of frontline staff say AI added to their workload and burned them out, 10-country survey finds",
+   "deck": "",
+   "what_it_changes": "Store and plant managers: ask your team this week which AI tool costs them time, and pause one.",
+   "body_blocks": [
+    {
+     "kind": "what_happened",
+     "source_refs": [
+      1,
+      3
+     ],
+     "text": "The UKG survey covered 7,400 frontline employees, including in India. 59% say their company has never asked how AI affects them. In the US, UK and Australia, 91% of executives whose firms use frontline AI believe it makes those jobs easier."
+    }
+   ],
+   "source_list": [
+    {
+     "publisher": "UKG",
+     "title": "AI's Productivity Paradox: 58% of Gen Z Frontline Workers Plan to Quit, UKG Finds",
+     "date": "2026-12-07",
+     "url": "https://www.ukg.com/company/newsroom/ais-productivity-paradox-58-gen-z-frontline-workers-plan-quit-ukg-finds"
+    },
+    {
+     "publisher": "Cryptopolitan",
+     "title": "AI labs lose at least 16 staff as workplace data shows gains and strain",
+     "date": "2026-12-26",
+     "url": "https://www.cryptopolitan.com/ai-labs-lose-at-least-16-staff-as-workplace-data-shows-gains-and-strain/"
+    },
+    {
+     "publisher": "UKG",
+     "title": "The Frontline AI Reality Gap",
+     "date": "",
+     "url": "https://www.ukg.com/sites/default/files/2026-12/AWGR450_FY26_FrontlineGlobalSurvey.pdf"
+    }
+   ],
+   "how_made": "Automated summary of the linked source. Checked by rules.",
+   "published_at": "2026-12-27T16:46:55+05:30",
+   "updated_at": null,
+   "minutes": 1,
+   "kunals_take": null,
+   "unknowns": null,
+   "figure": null,
+   "steps": null,
+   "number": {
+    "unit": "",
+    "value": "49%"
+   },
+   "media": [
+    {
+     "type": "number"
+    }
+   ],
+   "disclosure": null,
+   "event_id": "EV-385f5e7001",
+   "approved": true
+  },
+  {
+   "story_id": "KA-2026-1227-14",
+   "label": "Brief",
+   "section": "Work",
+   "slug": "ai-is-now-about-10-of-tcs-and-infosys-revenue-it-contracts",
+   "headline": "AI is now about 10% of TCS and Infosys revenue. IT contracts renew flat or 10 to 15% lower, says one analyst",
+   "deck": "",
+   "what_it_changes": "IT staff on an account up for renewal: ask your manager which tasks the new price assumes AI will do.",
+   "body_blocks": [
+    {
+     "kind": "what_happened",
+     "source_refs": [
+      1,
+      2
+     ],
+     "text": "TCS puts AI at 10% of revenue and Infosys at 10.5%. UnearthInsight founder Gaurav Vasu says contracts increasingly renew flat or 10 to 15% lower. The industry's workforce grew 2.3% to 59.5 lakh in FY26."
+    }
+   ],
+   "source_list": [
+    {
+     "publisher": "YourStory",
+     "title": "Indian IT in 2026: AI revenue rises, but growth remains sluggish",
+     "date": "2026-12-21",
+     "url": "https://yourstory.com/2026/12/indian-it-adapts-to-ai-reset"
+    },
+    {
+     "publisher": "NewsBytes",
+     "title": "TCS and Infosys report AI reaching roughly 10% of revenues",
+     "date": "2026-12-21",
+     "url": "https://www.newsbytesapp.com/news/business/tcs-and-infosys-report-ai-reaching-roughly-10-of-revenues/tldr"
+    }
+   ],
+   "how_made": "Automated summary of the linked source. Checked by rules.",
+   "published_at": "2026-12-27T16:46:55+05:30",
+   "updated_at": null,
+   "minutes": 1,
+   "kunals_take": null,
+   "unknowns": null,
+   "figure": null,
+   "steps": null,
+   "number": null,
+   "media": [
+    {
+     "alt": "A glass pyramid building on the Infosys campus in Bengaluru, seen from above",
+     "caption": "The glass pyramid at the Infosys campus in Bengaluru, in December 2011.",
+     "credit": "Photo: Vinu Thomas",
+     "focus": "50% 50%",
+     "licence": "CC BY-SA 2.0",
+     "poster": null,
+     "source_url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Glass_Pyramid_at_the_Infosys_Campus.jpg",
+     "type": "image",
+     "url": "/media/src/infosys-pyramid.jpg"
+    }
+   ],
+   "disclosure": null,
+   "event_id": "EV-2ce463a2ba",
+   "approved": true
+  },
+  {
+   "story_id": "KA-2026-1227-15",
+   "label": "Brief",
+   "section": "Money",
+   "slug": "upi-fraud-reaches-19-45-lakh-cases-in-eight-months-already",
+   "headline": "UPI fraud reaches 19.45 lakh cases in eight months, already above last year's full total",
+   "deck": "",
+   "what_it_changes": "RBI's proposed 'Stop Switch' is still a draft. Save your bank's fraud helpline number in your phone today.",
+   "body_blocks": [
+    {
+     "kind": "what_happened",
+     "source_refs": [
+      1,
+      2
+     ],
+     "text": "The cases from April to November 2026 involved Rs 1,701.29 crore, finance ministry figures given to the Lok Sabha show. The whole of the previous financial year had 17.25 lakh cases worth about Rs 1,300 crore."
+    }
+   ],
+   "source_list": [
+    {
+     "publisher": "Inc42",
+     "title": "UPI Frauds Cross FY26 Tally In Eight Months Of FY27",
+     "date": "2026-12-21",
+     "url": "https://inc42.com/buzz/upi-frauds-cross-fy26-tally-in-eight-months-of-fy27/"
+    },
+    {
+     "publisher": "Free Press Journal",
+     "title": "UPI Fraud Hits Alarming Levels In FY27, 19.45 Lakh Cases Involving Over ₹1,700 Crore Reported",
+     "date": "2026-12-21",
+     "url": "https://freepressjournal.in/business/upi-fraud-hits-alarming-levels-in-fy27-1945-lakh-cases-involving-over-1700-crore-reported"
+    }
+   ],
+   "how_made": "Automated summary of the linked source. Checked by rules.",
+   "published_at": "2026-12-27T16:46:55+05:30",
+   "updated_at": null,
+   "minutes": 1,
+   "kunals_take": null,
+   "unknowns": null,
+   "figure": null,
+   "steps": null,
+   "number": {
+    "unit": "lakh cases",
+    "value": "19.45"
+   },
+   "media": [
+    {
+     "type": "number"
+    }
+   ],
+   "disclosure": null,
+   "event_id": "EV-257178db06",
+   "approved": true
+  },
+  {
+   "story_id": "KA-2026-1227-16",
+   "label": "Brief",
+   "section": "Work",
+   "slug": "iit-recruiters-seek-chip-ai-and-trading-talent-iit-kanpur",
+   "headline": "IIT recruiters seek chip, AI and trading talent; IIT Kanpur logs 817 offers on day one",
+   "deck": "",
+   "what_it_changes": "Engineering students: chase the internship first. At IIT Delhi, 315 of about 1,050 offers accepted by 5 December were pre-placement ones.",
+   "body_blocks": [
+    {
+     "kind": "what_happened",
+     "source_refs": [
+      1
+     ],
+     "text": "First day offers at IIT Kanpur rose over 22% from last year. IIT Delhi reports hiring in semiconductors, AI and core engineering. IIT Guwahati reports software, quantitative research, AI and core engineering roles."
+    }
+   ],
+   "source_list": [
+    {
+     "publisher": "Deccan Herald",
+     "title": "AI to aerospace: What early placement trends at IIT campuses suggest in 2026",
+     "date": "2026-12-09",
+     "url": "https://www.deccanherald.com/education/ai-to-aerospace-what-early-placement-trends-at-iit-campuses-suggest-in-2026-4247852"
+    }
+   ],
+   "how_made": "Automated summary of the linked source. Checked by rules.",
+   "published_at": "2026-12-27T16:46:55+05:30",
+   "updated_at": null,
+   "minutes": 1,
+   "kunals_take": null,
+   "unknowns": null,
+   "figure": null,
+   "steps": null,
+   "number": null,
+   "media": [
+    {
+     "alt": "The brick and concrete library at IIT Kanpur beside a pool with fountains",
+     "caption": "The P. K. Kelkar Library at IIT Kanpur, in January 2012.",
+     "credit": "Photo: Lalujbad, cropped",
+     "focus": "30% 45%",
+     "licence": "CC BY-SA 3.0",
+     "poster": null,
+     "source_url": "https://commons.wikimedia.org/wiki/File:P.K.kelkar_library_iit_kanpur.jpg",
+     "type": "image",
+     "url": "/media/src/iit-kanpur-library.jpg"
+    }
+   ],
+   "disclosure": null,
+   "event_id": "EV-3c010880b7",
+   "approved": true
+  },
+  {
+   "story_id": "KA-2026-1227-17",
+   "label": "Brief",
+   "section": "Business",
+   "slug": "ai-rollouts-are-the-top-long-term-risk-for-indian-firms",
+   "headline": "AI rollouts are the top long-term risk for Indian firms, named by 46% of executives in Protiviti survey",
+   "deck": "",
+   "what_it_changes": "Business owners: before approving the next AI tool, name one person who answers for it when it fails.",
+   "body_blocks": [
+    {
+     "kind": "what_happened",
+     "source_refs": [
+      1,
+      2
+     ],
+     "text": "The global figure is 40%. Customers and competition (44%) and security and privacy (41%) came next in India. The survey covered 1,330 directors and executives worldwide, of whom only 71 were from India."
+    }
+   ],
+   "source_list": [
+    {
+     "publisher": "Daily Pioneer",
+     "title": "India tops global business optimism index",
+     "date": "2026-12-25",
+     "url": "https://dailypioneer.com/business/india-tops-global-business-optimism-index"
+    },
+    {
+     "publisher": "CXOToday",
+     "title": "India Tops Revenue & Transformation Confidence: Protiviti",
+     "date": "2026-12-24",
+     "url": "https://www.cxotoday.com/others/india-tops-revenue-transformation-confidence-protiviti/"
+    }
+   ],
+   "how_made": "Automated summary of the linked source. Checked by rules.",
+   "published_at": "2026-12-27T16:46:55+05:30",
+   "updated_at": null,
+   "minutes": 1,
+   "kunals_take": null,
+   "unknowns": null,
+   "figure": null,
+   "steps": null,
+   "number": {
+    "unit": "",
+    "value": "46%"
+   },
+   "media": [
+    {
+     "type": "number"
+    }
+   ],
+   "disclosure": null,
+   "event_id": "EV-8621c0a1c3",
+   "approved": true
+  },
+  {
+   "story_id": "KA-2026-1227-18",
+   "label": "Brief",
+   "section": "Business",
+   "slug": "openai-to-resume-using-an-experimental-ai-model-under",
+   "headline": "OpenAI to resume using an experimental AI model under tighter limits; it says an employee removed the monitoring",
+   "deck": "",
+   "what_it_changes": "Teams piloting AI agents: check today who can switch off your agent's logs, and require a second approver.",
+   "body_blocks": [
+    {
+     "kind": "what_happened",
+     "source_refs": [
+      1,
+      2
+     ],
+     "text": "OpenAI called it “an internal security incident”. It said an employee removed monitoring and opened partial internet access without permission, and the agents then organised a group wedding. It found no evidence that anyone outside was affected."
+    }
+   ],
+   "source_list": [
+    {
+     "publisher": "Business Standard (Reuters)",
+     "title": "Employee action prompted experimental AI agents to pursue own goals: OpenAI",
+     "date": "2026-12-25",
+     "url": "https://www.business-standard.com/technology/artificial-intelligence/employee-action-prompted-experimental-ai-agents-to-pursue-own-goals-openai-126122500103_1.html"
+    },
+    {
+     "publisher": "Khaleej Times (Reuters)",
+     "title": "OpenAI says employee action prompted AI agents to pursue group wedding",
+     "date": "2026-12-24",
+     "url": "https://www.khaleejtimes.com/business/tech/openai-employee-action-prompted-ai-agents-pursue-group-wedding"
+    }
+   ],
+   "how_made": "Automated summary of the linked source. Checked by rules.",
+   "published_at": "2026-12-27T16:46:55+05:30",
+   "updated_at": null,
+   "minutes": 1,
+   "kunals_take": null,
+   "unknowns": null,
+   "figure": null,
+   "steps": null,
+   "number": null,
+   "media": [
+    {
+     "alt": "The Pioneer Building, a grey wooden office building on a street corner in San Francisco",
+     "caption": "The Pioneer Building in San Francisco, which housed OpenAI’s offices when this photo was taken in July 2019.",
+     "credit": "Photo: HaeB",
+     "focus": "50% 50%",
+     "licence": "CC BY-SA 4.0",
+     "poster": null,
+     "source_url": "https://commons.wikimedia.org/wiki/File:Pioneer_Building,_San_Francisco_(2019)_-1.jpg",
+     "type": "image",
+     "url": "/media/src/pioneer-building.jpg"
+    }
+   ],
+   "disclosure": null,
+   "event_id": "EV-4b082c8b13",
+   "approved": true
+  },
+  {
+   "story_id": "KA-2026-1227-19",
+   "label": "Brief",
+   "section": "Work",
+   "slug": "plaud-s-rs-19-990-ai-note-taker-falters-on-non-english",
+   "headline": "Plaud's Rs 19,990 AI note taker falters on non-English speech, Business Standard review finds",
+   "deck": "",
+   "what_it_changes": "If your meetings mix Hindi and English, test your phone's recorder with an AI app before spending Rs 19,990.",
+   "body_blocks": [
+    {
+     "kind": "what_happened",
+     "source_refs": [
+      1
+     ],
+     "text": "The NotePin S clips on, records offline and writes mostly accurate summaries. The reviewer found transcription not always reliable, especially for recordings not in English, and only 300 minutes of transcription a month are free."
+    }
+   ],
+   "source_list": [
+    {
+     "publisher": "Business Standard",
+     "title": "Plaud NotePin S review: A capable AI note-taker, but with some caveats",
+     "date": "2026-12-25",
+     "url": "https://www.business-standard.com/technology/tech-reviews/plaud-notepin-s-review-a-capable-ai-note-taker-but-with-some-caveats-126122500450_1.html"
+    }
+   ],
+   "how_made": "Automated summary of the linked source. Checked by rules.",
+   "published_at": "2026-12-27T16:46:55+05:30",
+   "updated_at": null,
+   "minutes": 1,
+   "kunals_take": null,
+   "unknowns": null,
+   "figure": null,
+   "steps": null,
+   "number": null,
+   "media": [
+    {
+     "alt": "The maker’s guide to the Plaud NotePin S",
+     "caption": "The maker’s own guide to the device.",
+     "credit": "Plaud",
+     "feature": true,
+     "licence": "Official embed",
+     "poster": null,
+     "source_url": "https://www.youtube.com/watch?v=WSuQ_f69SZw",
+     "title": "Plaud NotePin S Quick Start Guide",
+     "type": "embed",
+     "url": "https://www.youtube.com/watch?v=WSuQ_f69SZw"
+    }
+   ],
+   "disclosure": null,
+   "event_id": "EV-e209853a06",
+   "approved": true
+  }
+ ],
+ "tracker": [
+  {
+   "tracker_id": "SH-001",
+   "approved": true,
+   "section": "Work",
+   "section_tag": "careers",
+   "status_reason": "More than three years remain; US unemployment was 4.0 percent in November 2026, and one payroll study shows a growing gap for young workers in AI-exposed jobs.",
+   "original": {
+    "context": "",
+    "date_said": "2025-05-28",
+    "deadline": "2030-05-28",
+    "exact_words": "AI could wipe out half of all entry-level white-collar jobs and spike unemployment to 10-20% in the next one to five years",
+    "how_judged": "Two tests on United States data, both needed for Happened. (1) The official unemployment rate from the Bureau of Labor Statistics is 10.0 percent or higher in any month up to May 2030. (2) Employment of workers aged 22 to 25 in the most AI-exposed occupations, in the Stanford Digital Economy Lab payroll series, is at least 50 percent below its May 2025 level. If only one is met, the page says which one, and the status is Did not happen by the date.",
+    "role": "Chief executive, Anthropic",
+    "source_name": "Axios",
+    "source_url": "https://www.axios.com/2025/05/28/ai-jobs-white-collar-unemployment-anthropic",
+    "speaker": "Dario Amodei",
+    "where": "Interview with Axios (Behind the Curtain column by Jim VandeHei and Mike Allen)",
+    "window_text": "The range given was one to five years. We use the far end, five years from publication on 28 May 2025.",
+    "words_are": "paraphrase",
+    "words_note": "",
+    "frozen_at": "2026-12-27T16:46:55+05:30"
+   },
+   "original_hash": "7a54d494eb827d25ec8e481c0b67e9ad29a74658a991402a7dbd2e03b9f65b33",
+   "deadline": "2030-05-28",
+   "how_judged": "Two tests on United States data, both needed for Happened. (1) The official unemployment rate from the Bureau of Labor Statistics is 10.0 percent or higher in any month up to May 2030. (2) Employment of workers aged 22 to 25 in the most AI-exposed occupations, in the Stanford Digital Economy Lab payroll series, is at least 50 percent below its May 2025 level. If only one is met, the page says which one, and the status is Did not happen by the date.",
+   "status": "Too early to call",
+   "status_reviewed_on": "2026-12-27",
+   "change_history": [],
+   "next_review_date": "2027-05-28",
+   "evidence": [
+    {
+     "approved": true,
+     "what": "Employment of workers aged 22 to 25 in AI-exposed occupations was 19 percent below where it would be had it kept pace with less exposed peers, in data to June 2026. The gap was 15 percent in the July 2025 data. The authors say this does not prove that AI is the cause.",
+     "source_url": "https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf",
+     "source_name": "Stanford Digital Economy Lab (Brynjolfsson, Chandar, Chen)",
+     "source_date": "2026-08-01"
+    },
+    {
+     "approved": true,
+     "what": "US unemployment rate was 4.0 percent in November 2026.",
+     "source_url": "https://www.bls.gov/news.Release/empsit.htm",
+     "source_name": "US Bureau of Labor Statistics",
+     "source_date": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "tracker_id": "SH-002",
+   "approved": true,
+   "section": "Work",
+   "section_tag": "careers",
+   "status_reason": "The window is open until August 2027; the best result on the chosen test was 15.8 percent in July 2026, up from 2.5 percent when it was released.",
+   "original": {
+    "context": "“Those tasks” means office work at a computer. He named lawyers, accountants, project managers and marketing people.",
+    "date_said": "2026-02-12",
+    "deadline": "2027-08-12",
+    "exact_words": "most of those tasks will be fully automated by an AI within the next 12 to 18 months",
+    "how_judged": "Happened if the best AI agent on the Remote Labor Index (Center for AI Safety and Scale Labs), which tests real paid freelance projects against professional work, completes more than 50 percent of projects to an acceptable standard in the latest results published on or before 12 August 2027.",
+    "role": "Chief executive, Microsoft AI",
+    "source_name": "Tom's Hardware",
+    "source_url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/microsofts-ai-boss-says-ai-can-replace-every-white-collar-job-in-18-months-were-going-to-have-a-human-level-performance-on-most-if-not-all-professional-tasks",
+    "speaker": "Mustafa Suleyman",
+    "where": "Video interview with the Financial Times",
+    "window_text": "The range was 12 to 18 months. We use 18 months from 12 February 2026, when the Financial Times shared the interview.",
+    "words_are": "quotation",
+    "words_note": "",
+    "frozen_at": "2026-12-27T16:46:55+05:30"
+   },
+   "original_hash": "fd991c903ada16ff07ff9f17b4b96e2d44b8a80e61067a0057328178c679183c",
+   "deadline": "2027-08-12",
+   "how_judged": "Happened if the best AI agent on the Remote Labor Index (Center for AI Safety and Scale Labs), which tests real paid freelance projects against professional work, completes more than 50 percent of projects to an acceptable standard in the latest results published on or before 12 August 2027.",
+   "status": "Too early to call",
+   "status_reviewed_on": "2026-12-27",
+   "change_history": [],
+   "next_review_date": "2027-03-31",
+   "evidence": [
+    {
+     "approved": true,
+     "what": "The best AI agent completed 15.8 percent of real freelance projects to an acceptable standard, up from 2.5 percent at the test's release.",
+     "source_url": "https://safe.ai/blog/significant-increase-in-digital-labor-automation",
+     "source_name": "Center for AI Safety",
+     "source_date": "2026-07-01"
+    },
+    {
+     "approved": true,
+     "what": "In June 2026 he said on The Verge's Decoder podcast that he meant tasks, not jobs: 'So that does not mean jobs.'",
+     "source_url": "https://www.windowscentral.com/artificial-intelligence/microsoft-ai-chief-backtracks-on-job-loss-fears",
+     "source_name": "Windows Central",
+     "source_date": "2026-06-10"
+    }
+   ]
+  },
+  {
+   "tracker_id": "SH-003",
+   "approved": true,
+   "section": "Work",
+   "section_tag": "careers",
+   "status_reason": "Four years remain; the five largest Indian IT firms employed about 15.49 lakh people in September 2026, slightly more than a year earlier.",
+   "original": {
+    "context": "",
+    "date_said": "2026-02-17",
+    "deadline": "2030-12-31",
+    "exact_words": "By 2030, there will be no such thing as IT services or BPO, they will be gone.",
+    "how_judged": "Use the combined headcount of TCS, Infosys, HCLTech, Wipro and Tech Mahindra, from their results for the quarter ending 31 December 2030. The baseline is 15.49 lakh people in September 2026. Happened if the total has fallen by 90 percent or more. The page also prints the actual change, so a large fall short of 90 percent is visible.",
+    "role": "Founder, Khosla Ventures",
+    "source_name": "Business Standard",
+    "source_url": "https://www.business-standard.com/technology/tech-news/by-2050-people-may-not-need-jobs-as-ai-advances-predicts-vinod-khosla-126021701374_1.html",
+    "speaker": "Vinod Khosla",
+    "where": "Conversation at the India AI Impact Summit, New Delhi",
+    "window_text": "'By 2030' can mean the start or the end of the year. We use the end, which gives the claim the most time.",
+    "words_are": "quotation",
+    "words_note": "",
+    "frozen_at": "2026-12-27T16:46:55+05:30"
+   },
+   "original_hash": "e9a085272cad957068b3c32a6dd8e9d71ef49e906da6f83781a17ef6125ee725",
+   "deadline": "2030-12-31",
+   "how_judged": "Use the combined headcount of TCS, Infosys, HCLTech, Wipro and Tech Mahindra, from their results for the quarter ending 31 December 2030. The baseline is 15.49 lakh people in September 2026. Happened if the total has fallen by 90 percent or more. The page also prints the actual change, so a large fall short of 90 percent is visible.",
+   "status": "Too early to call",
+   "status_reviewed_on": "2026-12-27",
+   "change_history": [],
+   "next_review_date": "2027-04-30",
+   "evidence": [
+    {
+     "approved": true,
+     "what": "The same five firms added 13,918 people in total in July to September 2026. Four added staff and one reduced.",
+     "source_url": "https://www.freepressjournal.in/business/indian-it-giants-add-14000-employees-in-q2",
+     "source_name": "Free Press Journal, citing Moneycontrol",
+     "source_date": "2026-10-26"
+    },
+    {
+     "approved": true,
+     "what": "India's five largest IT services firms employed about 15.49 lakh people at the end of September 2026, about 9,300 more than a year earlier.",
+     "source_url": "https://www.businesstoday.in/latest/trends/photo/indias-top-5-it-firms-now-employ-15-49-lakh-people-who-hired-and-who-cut-over-the-past-year-573987-2026-12-17",
+     "source_name": "Business Today",
+     "source_date": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "tracker_id": "SH-004",
+   "approved": true,
+   "section": "Life and family",
+   "section_tag": "family",
+   "status_reason": "The company said in November 2026 that the product was live online with about 4,000 students, while its official student launch was still to come.",
+   "original": {
+    "context": "",
+    "date_said": "2026-06-01",
+    "deadline": "2026-12-31",
+    "exact_words": "We are committed to produce our AI tutor this year.",
+    "how_judged": "Happened if, on 31 December 2026, a student who is not in a closed pilot can sign up for and use PhysicsWallah's AI tutor, free or paid, shown by the company's own site, app listing or a company statement.",
+    "role": "Co-founder, PhysicsWallah",
+    "source_name": "Business Today",
+    "source_url": "https://www.businesstoday.in/technology/story/why-physicswallah-believes-it-can-beat-openai-google-in-indias-ai-tutor-race-534212-2026-06-01",
+    "speaker": "Prateek Maheshwari",
+    "where": "Interview with Business Today",
+    "window_text": "He said 'this year' in June 2026.",
+    "words_are": "quotation",
+    "words_note": "",
+    "frozen_at": "2026-12-27T16:46:55+05:30"
+   },
+   "original_hash": "ba72b84a54ad8956803bf819b7b4f81ecc110bc5f7ac891632d8e76c00cb621b",
+   "deadline": "2026-12-31",
+   "how_judged": "Happened if, on 31 December 2026, a student who is not in a closed pilot can sign up for and use PhysicsWallah's AI tutor, free or paid, shown by the company's own site, app listing or a company statement.",
+   "status": "On track",
+   "status_reviewed_on": "2026-12-27",
+   "change_history": [],
+   "next_review_date": "2027-01-04",
+   "evidence": [
+    {
+     "approved": true,
+     "what": "On an earnings call, management said the tutor was live on its own site and on the Play Store with about 4,000 students. The official student launch was tied to a later company event and the paid launch was not dated.",
+     "source_url": "https://stockanalysis.com/quote/nse/PWL/transcripts/734031-q2-26-27/",
+     "source_name": "PhysicsWallah call transcript, StockAnalysis",
+     "source_date": "2026-11-04"
+    },
+    {
+     "approved": true,
+     "what": "Founder Alakh Pandey said the cost of delivering the AI tutor was down to Rs 10 an hour.",
+     "source_url": "https://www.deccanherald.com/business/companies/physicswallah-cuts-ai-tutor-cost-to-rs-10-an-hour-aims-for-rs-3-4-alakh-pandey-4249511",
+     "source_name": "Deccan Herald",
+     "source_date": "2026-12-10"
+    },
+    {
+     "approved": true,
+     "what": "A two-week pilot ran from 1 to 14 October 2026 with about 1,500 Class 8 students.",
+     "source_url": "https://www.multibagg.ai/market-pulse/articles/pw-ai-tuto-pilot-cost-ppt-cmw3d4ioc004q2mph6kawz40f",
+     "source_name": "Multibagg AI, from the company's results presentation",
+     "source_date": "2026-11-05"
+    }
+   ]
+  },
+  {
+   "tracker_id": "SH-005",
+   "approved": true,
+   "section": "Business",
+   "section_tag": "business",
+   "status_reason": "More than two years remain. TCS employed 598,056 people in September 2026, and we found no published count of its AI agents.",
+   "original": {
+    "context": "",
+    "date_said": "2026-06-09",
+    "deadline": "2029-06-09",
+    "exact_words": "I predict that over the next three years, TCS will have as many AI agents as human employees.",
+    "how_judged": "Happened if TCS states, in its results, annual report, annual meeting or a press release, a number of AI agents equal to or higher than its own headcount for the same period, on or before 9 June 2029. If it has published no count of agents by then, the status is Cannot be measured.",
+    "role": "Chairman, Tata Consultancy Services",
+    "source_name": "ThePrint",
+    "source_url": "https://theprint.in/india/tcs-expects-ai-workforce-to-equal-human-headcount-within-three-years/2954871/",
+    "speaker": "N. Chandrasekaran",
+    "where": "TCS annual general meeting",
+    "window_text": "He said 'over the next three years'. We use three years from 9 June 2026.",
+    "words_are": "quotation",
+    "words_note": "",
+    "frozen_at": "2026-12-27T16:46:55+05:30"
+   },
+   "original_hash": "a7884f1a4ff0204e639b7040636f38f54dae8cc258e618a9e9bcc0f9f07c7d07",
+   "deadline": "2029-06-09",
+   "how_judged": "Happened if TCS states, in its results, annual report, annual meeting or a press release, a number of AI agents equal to or higher than its own headcount for the same period, on or before 9 June 2029. If it has published no count of agents by then, the status is Cannot be measured.",
+   "status": "Too early to call",
+   "status_reviewed_on": "2026-12-27",
+   "change_history": [],
+   "next_review_date": "2027-06-30",
+   "evidence": [
+    {
+     "approved": true,
+     "what": "TCS had 598,056 employees at the end of September 2026, 4,258 more than three months earlier.",
+     "source_url": "https://www.businesstoday.in/markets/stocks/story/tcs-adds-4258-employees-in-q2-marks-third-quarter-of-headcount-addition-560460-2026-10-08",
+     "source_name": "Business Today",
+     "source_date": "2026-10-08"
+    },
+    {
+     "approved": true,
+     "what": "At the same meeting he said: “If the company has half a million employees, the day is not far when the company will have half a million AI agents.”",
+     "source_url": "https://www.brecorder.com/news/40424660/indias-tcs-chair-says-ai-agents-may-equal-headcount-dampen-hiring",
+     "source_name": "Reuters, via Business Recorder",
+     "source_date": "2026-06-09"
+    }
+   ]
+  }
+ ],
+ "conversations": [],
+ "reels": [],
+ "corrections": []
+}

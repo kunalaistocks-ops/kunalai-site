@@ -5,7 +5,7 @@
  },
  "about/index.html": {
   "date": "2026-12-28",
-  "sha": "8036c87538fb0946ff004b073dbb262204c594c4"
+  "sha": "85e29f5195ad8ed1ffa028083b5d9e03144306cb"
  },
  "brain-gym/index.html": {
   "date": "2026-12-26",
@@ -145,7 +145,7 @@
  },
  "for-you.html": {
   "date": "2026-12-28",
-  "sha": "d3debafcbe2697e45ef0199376f13778bb41095a"
+  "sha": "06153aa53fe19c4290ef56be0bec1c92f5f986b2"
  },
  "human-line/index.html": {
   "date": "2026-12-26",
@@ -153,7 +153,7 @@
  },
  "index.html": {
   "date": "2026-12-28",
-  "sha": "f46c1d451e41c495d743c0a9dca3cca3c60792a4"
+  "sha": "6cc425b1d73f91f3a6a3f520ca210e2346ab58e5"
  },
  "jobs/index.html": {
   "date": "2026-12-26",
@@ -4165,7 +4165,7 @@
  },
  "learn/index.html": {
   "date": "2026-12-28",
-  "sha": "bd36a744c853b1a1f073a4e9ffbbf71908607cb0"
+  "sha": "350bfd206752d390b955f86590efbbc26af02955"
  },
  "learn/mental-maths/index.html": {
   "date": "2026-12-19",
@@ -4193,7 +4193,7 @@
  },
  "privacy.html": {
   "date": "2026-12-28",
-  "sha": "fc3647cd8657794d5cdbe06be15fd0e9240a2c41"
+  "sha": "e632b79583acc7612347c9ee6f8f88f2b38fbf77"
  },
  "prompt-appraisal-notes.html": {
   "date": "2026-12-19",
@@ -4601,31 +4601,63 @@
  },
  "prompts.html": {
   "date": "2026-12-28",
-  "sha": "cb6d5d642aaba16af228ac06c9117cfbf5681708"
+  "sha": "9f6421ac4d170bbc149290d8774a992e880a7b9c"
  },
  "saved.html": {
   "date": "2026-12-28",
-  "sha": "a98f5acb33042bf0b5d956694c159f272b607df6"
+  "sha": "2a57e39c20ac0727456602d0459c355fec4d6d29"
  },
  "search.html": {
   "date": "2026-12-28",
-  "sha": "0c63a4a27ef2663fa346f2e30f160c6072b1a065"
+  "sha": "390b3cfcd53d6255de43aef4a3624edc671fbedb"
+ },
+ "standards.html": {
+  "date": "2026-12-28",
+  "sha": "ce151b56d0b6f2d8bb00e4cfe8d2a50c053cc214"
+ },
+ "stories/ai-needs-more-mathematicians-phd-training.html": {
+  "date": "2026-12-28",
+  "sha": "340a48c4297d14ed8519d8e1f202df03bbfacafc"
+ },
+ "stories/anand-mahindra-ai-india-it-services-opportunity.html": {
+  "date": "2026-12-28",
+  "sha": "547c67ee4d2c25b1925bbb6878f44fa051efc10b"
+ },
+ "stories/india-no-official-count-of-jobs-lost-to-ai.html": {
+  "date": "2026-12-28",
+  "sha": "379015c99c40dd0cb6bbebbfbf81cff9770493dd"
+ },
+ "stories/indian-banks-seek-more-cyber-insurance-ai-attacks.html": {
+  "date": "2026-12-28",
+  "sha": "05b4f9d14de2cdd0899de3497c7ae2de0a9b76b3"
+ },
+ "stories/meity-consultation-ai-hiring-decisions-human-review.html": {
+  "date": "2026-12-28",
+  "sha": "0211a343954827aed08529a8ed8f927353b940e7"
+ },
+ "stories/openai-academy-head-job-ai-school-for-business-leaders.html": {
+  "date": "2026-12-28",
+  "sha": "7e23538f35a55d9c3619ec7b1b50aa44c223a2c4"
+ },
+ "stories/straive-ipo-offer-for-sale-explained.html": {
+  "date": "2026-12-28",
+  "sha": "fbf48b2b737198342e9764f89a58cc3f14773041"
  },
  "today.html": {
   "date": "2026-12-28",
-  "sha": "ceeace9041d14e3e3f1704882b17925d2c1a0967"
+  "sha": "204a6ecc10cc8055506a24d14ac915ad1e659e40"
  },
  "today/index.html": {
   "date": "2026-12-28",
-  "sha": "a68f64da06948e3e61aa1a504aaf1f6c032fa5ca"
+  "sha": "9458499d70c31f3154089578b7577b1210d4e99a"
  },
  "tools.html": {
   "date": "2026-12-28",
-  "sha": "a546b6498a050ade03df33c1ef159fc3d2ba536a"
+  "sha": "9329a0cb30d6821df1b8599faafdf7b2e0b7a4e0"
  },
  "what-the-ai/index.html": {
   "date": "2026-12-28",
-  "sha": "add0b93f835c9935e54956a9d2189757dc37dbf7"
+  "sha": "a124dce34d9f6e621d479b87aa9ab00b25f00a9f"
  },
  "work-wrapped/index.html": {
   "date": "2026-12-26",
@@ -4633,6 +4665,6 @@
  },
  "work.html": {
   "date": "2026-12-28",
-  "sha": "b008cfec70630c0f7976a251a1e73789ef676eac"
+  "sha": "c4680d5903bf002fe6eaba1c7f26231811de0228"
  }
 }

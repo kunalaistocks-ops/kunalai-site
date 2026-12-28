@@ -101,3 +101,34 @@ Shared design tokens, the unified header and footer, and the card and layout ref
 - The "Was this useful?" block (`kai-feedback.js`) is stamped by `kr_shell.py` on the pages listed in its `FEEDBACK` map. Notes are emailed through FormSubmit; the first note triggers a one-time activation email to the site mailbox. The plan and the weekly read are in the agent notes (`site-tracking-plan.md`).
 - The homepage strip and newsletter block sit between `<!--KR-TOOLS-->` and `<!--KR-NEWS-->` markers in `index.html`; do not edit between them by hand, edit `data/built.json`.
 - The push filter in `.github/workflows/daily.yml` does not cover `built/**`, `brain-gym/**`, `kai-*.js` or `kai-refresh.css`. Run the "Daily update" workflow by hand (workflow_dispatch) after merging changes that only touch those.
+
+## Blueprint v2.0 pages (version 1.0, 26 December 2026)
+
+Goes live through one update zip. The tests, the invented sample news and the zip maker stay on the branch `build/blueprint-v2`.
+
+| Part | File |
+|---|---|
+| Rules: one event per card, source counts, how-made lines, frozen predictions | `scripts/editorial.py` |
+| Today's edition: reads approved items, refuses the rest | `scripts/edition.py` |
+| Pages: home, Today, stories, Standards, Said vs Happened, Conversations | `scripts/blueprint_pages.py`, `daily.css`, `daily.js` |
+| Reads article text, and respects each site's robots.txt | `scripts/read_sources.py` |
+| Tests | `tests/`, and the workflow `site-tests.yml` |
+
+How it decides what to show:
+
+1. It reads `data/site-feed.json`, the file the Desk exports. An item appears only if it carries `"approved": true`. A file marked `"sample": true` is refused.
+2. If nothing new is approved, the last approved edition stays up under its own date.
+3. Briefs written by rules alone are off. The switch is `briefs_may_publish_on_rules_alone` in `site.config.json`.
+4. A correction in the feed appears on the item it fixes, on any day, and in the log on the Standards page.
+
+5. Every story and brief shows something. `scripts/media.py` takes the first of these that exists: the visual chosen in the Desk (photo, silent clip, official YouTube video, chart, steps or number), the story's own chart or steps, the number in its headline, a plain drawing.
+6. A photo or video without a licence on the list, a credit, a source address and alt text is left out, and the log says why. Photos are cut to 480, 800 and 1280 pixels in `/media/`.
+7. YouTube's player loads only after a press on play. Clips are silent, play only on screen, can be paused, and stay still for readers who ask for less motion.
+
+Text sizes: eight steps, set once at the top of `v54.css` (`--t-s` to `--t-4`). Headlines stop at 35px on a computer and 26px on a phone, and running text is 16 to 17px. The headline steps come from utopia-core 1.6.0 (ISC licence). Use these steps for new styles, not a one-off size. `tests/visual/type.mjs` fails a page that uses any other size.
+
+Test it: `python3 -m unittest discover -s tests`. Build a preview: copy `tests/fixtures/feed.json` to `data/site-feed.json`, then run `KUNALAI_PREVIEW=1 python3 scripts/build.py`. Do this in a copy of the folder. `python3 tests/visual/bundle.py preview.html` packs it into one file.
+
+Settled by Kunal on 26 December 2026: his title is "Editor, KunalAI.in", predictions use only the five neutral labels in `editorial.py`, and a day carries at most one lead, six stories and twelve briefs (`VOLUME` in `edition.py`). On a day with no approval the last approved edition stays up. His disclosure lines come from the feed (`settings.disclosure_text`) and are never edited by the build.
+
+Going live needs no change to the robot. `python3 tests/make_update.py FEED.json update-NAME.zip` packs the page code, the photos and an approved edition into one zip for the installer described above. The build asks for the picture library itself (`fetch_picture_library` in `scripts/build.py`). A new edition goes live the same way. Photos chosen in the Desk wait in `media/src/`, with credits in `media/src/CREDITS.md`.
