@@ -18,8 +18,9 @@ ix = json.loads(re.search(r"\[.*\]", rd("ix.js"), re.S).group(0))
 
 pages = {"home": ("index.html", ["/", "/index.html"]), "today": ("today.html", ["/today.html", "/today/"]), "said-vs-happened": ("next-24-months.html", ["/next-24-months.html"]),
          "standards": ("standards.html", ["/standards.html"]), "conversations": ("conversations.html", ["/conversations.html"]), "about": ("about/index.html", ["/about/", "/about.html"]),
-         "for-you": ("for-you.html", ["/for-you.html"]), "saved": ("saved.html", ["/saved.html"]), "future-of-work": ("work.html", ["/work.html"]), "free-tools": ("tools.html", ["/tools.html"]),
+         "for-you": ("for-you.html", ["/for-you.html"]), "saved": ("saved.html", ["/saved.html"]), "future-of-work": ("work.html", ["/work.html"]), "free-tools": ("tools.html", ["/tools.html"]), "newsletter": ("newsletter.html", ["/newsletter.html"]),
          "not-found": ("404.html", ["/404.html"])}
+pages = {k: v for k, v in pages.items() if Path(v[0]).exists()}
 home = rd("index.html")
 for n, u in enumerate(dict.fromkeys(re.findall(r'<h[23]><a href="(/stories/[^"]+)"', home)), 1):
     pages[f"story-{n}"] = (u.lstrip("/"), [u])
