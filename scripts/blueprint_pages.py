@@ -169,13 +169,19 @@ def impact_label(section):
     return IMPACT.get(section, section or "Work")
 
 
-def compact_story(s, feature=False):
+def rail_story(s):
     change = s.get("what_it_changes") or s.get("deck") or ""
-    sizes = "(min-width:1000px) 560px, 100vw" if feature else "(min-width:1000px) 360px, (min-width:660px) 46vw, 100vw"
-    visual = media.quiet_card(s, sizes, feature)
-    klass = "x-st hit feature" if feature else "x-st hit"
-    if not visual:
-        klass += " no-pic"
+    return f"""<article class="rail-item x-st" data-t="{tags(s)}" data-id="{E(s["url"])}" data-o="{s.get("order", 99)}">
+<p class="hit-tag">{E(impact_label(s.get("section")))}</p>
+<h3><a href="{E(s["url"])}">{E(s["headline"])}</a></h3>
+<p class="x-ch">{E(change)}</p>
+</article>"""
+
+
+def strip_story(s):
+    change = s.get("what_it_changes") or s.get("deck") or ""
+    visual = media.quiet_card(s, "(min-width:1000px) 380px, (min-width:660px) 46vw, 100vw")
+    klass = "x-st hit" + ("" if visual else " no-pic")
     shot = f'<a class="x-shot" href="{E(s["url"])}" tabindex="-1" aria-hidden="true">{visual}</a>' if visual else ""
     return f"""<article class="{klass}" data-t="{tags(s)}" data-id="{E(s["url"])}" data-o="{s.get("order", 99)}">
 {shot}
@@ -194,9 +200,10 @@ def daily_hero(s, preview=False, edition_note=""):
     elif preview:
         take = '<p class="hero-take x-wait"><b>Kunal’s take.</b> Waiting for Kunal. This line stays off the live site until he writes it.</p>'
     changes = f'<p class="hero-change"><b>What it changes for you.</b> {E(s["what_it_changes"])}</p>' if s.get("what_it_changes") else ""
-    return f"""<section class="hero-daily" aria-labelledby="daily-h">
-<div class="hero-cover">{media.quiet_card(s, "(min-width:1240px) 720px, 100vw", True)}</div>
-<div class="w hero-stage">
+    photo = media.quiet_card(s, "(min-width:980px) 760px, 100vw", True)
+    cover = f'<a class="hero-cover" href="{E(s["url"])}" tabindex="-1" aria-hidden="true">{photo}</a>' if photo else ""
+    return f"""<div class="front-lead">
+{cover}
 <p class="hero-kicker">The Daily One · {E(impact_label(s.get("section")))}</p>
 <p class="hero-meta">{E(edition_note)}</p>
 <h1 id="daily-h"><a href="{E(s["url"])}">{E(s["headline"])}</a></h1>
@@ -204,8 +211,7 @@ def daily_hero(s, preview=False, edition_note=""):
 {changes}{take}
 <p class="hero-acts"><a class="hero-read" href="{E(s["url"])}">Read story →</a></p>
 </div>
-</div>
-</section>"""
+</div>"""
 
 
 def filters(label):
@@ -242,20 +248,36 @@ def watch_band(e):
 
 def home(e, key_developments, preview=False):
     one = e.get("daily_one")
-    st = e["stories"][:5]
-    st = [{**s, "order": n} for n, s in enumerate(st, 1)]
+    stories = [{**s, "order": n} for n, s in enumerate(e["stories"], 1)]
+    rail, rest = stories[:4], stories[4:]
     latest = e.get("latest_issue") or {}
     latest_href = latest.get("href") or "/what-the-ai/"
     edition_note = ("Latest edition, " if stale(e) else "") + ed.day(e["date"])
-    cards = "".join(compact_story(s, feature=(n == 0)) for n, s in enumerate(st))
-    hero = daily_hero(one, preview, edition_note) if one else """<section class="w brief"><h1>Human + AI daily impact</h1><p>Today’s edition will appear here after the morning rebuild.</p></section>"""
-    return f"""<div class="discovery-page x-home">
-{hero}
-<section class="w brief" aria-labelledby="dev-h">
-<div class="x-hd"><h2 id="dev-h">Latest developments</h2><a class="x-txt" href="/today/">All of today’s stories →</a></div>
-<div id="ss" class="bento">{cards}</div>
+    lead = daily_hero(one, preview, edition_note) if one else """<div class="front-lead"><h1 id="daily-h">Human + AI daily impact</h1><p>Today’s edition will appear here after the morning rebuild.</p></div>"""
+    rail_html = ""
+    if rail:
+        rail_html = (
+            '<aside class="front-rail" aria-labelledby="also-h">'
+            '<div class="rail-hd"><h2 id="also-h">Also today</h2></div>'
+            f'<div class="rail-list">{"".join(rail_story(s) for s in rail)}</div>'
+            + ('' if rest else '<p class="rail-more"><a class="x-txt" href="/today/">All of today’s stories →</a></p>')
+            + "</aside>"
+        )
+    rest_html = ""
+    if rest:
+        rest_html = f"""<section class="w brief" aria-labelledby="dev-h">
+<div class="x-hd"><h2 id="dev-h">More from today</h2><a class="x-txt" href="/today/">All of today’s stories →</a></div>
+<div id="ss" class="more-today">{"".join(strip_story(s) for s in rest)}</div>
 <p class="x-none" data-none="ss" hidden>No story in this section today. The full edition may have one.</p>
+</section>"""
+    elif not rail:
+        rest_html = '<p class="w x-none">No story in this section today. The full edition may have one.</p>'
+    return f"""<div class="discovery-page x-home">
+<section class="w front-fold" aria-labelledby="daily-h">
+{lead}
+{rail_html}
 </section>
+{rest_html}
 <section class="doors-band" aria-labelledby="doors-h">
 <div class="w">
 <h2 id="doors-h" class="vh">Three doors</h2>
