@@ -526,5 +526,7 @@ a.x-play.v{border-radius:10px}
 /* Desktop reading, 28 December 2026: 34em holds a line of running text near 80 characters. */
 .x-pr p,.x-pr>ol li,.pr>p,.nl-prose p,.nl-prose li{max-width:34em}
 @media(min-width:760px){.mh .wm{font-size:30px}}
+/* Tight letter spacing was set for poster sizes; at 35px it runs letters together. */
+.nl-mast h1,.tools-intro h1,.hub-hero h1,.nl-issue-head h1,.nl-feature-copy h2{letter-spacing:-.03em}
 /* On About, "v" marks a belief, not a picture. */
 .an p.v{aspect-ratio:auto;height:auto;min-height:0;background:none;border-radius:0;overflow:visible;container-type:normal;display:block}

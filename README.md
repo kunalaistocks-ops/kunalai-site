@@ -125,6 +125,8 @@ How it decides what to show:
 6. A photo or video without a licence on the list, a credit, a source address and alt text is left out, and the log says why. Photos are cut to 480, 800 and 1280 pixels in `/media/`.
 7. YouTube's player loads only after a press on play. Clips are silent, play only on screen, can be paused, and stay still for readers who ask for less motion.
 
+Text sizes: eight steps, set once at the top of `v54.css` (`--t-s` to `--t-4`). Headlines stop at 35px on a computer and 26px on a phone, and running text is 16 to 17px. The headline steps come from utopia-core 1.6.0 (ISC licence). Use these steps for new styles, not a one-off size. `tests/visual/type.mjs` fails a page that uses any other size.
+
 Test it: `python3 -m unittest discover -s tests`. Build a preview: copy `tests/fixtures/feed.json` to `data/site-feed.json`, then run `KUNALAI_PREVIEW=1 python3 scripts/build.py`. Do this in a copy of the folder. `python3 tests/visual/bundle.py preview.html` packs it into one file.
 
 Settled by Kunal on 26 December 2026: his title is "Editor, KunalAI.in", predictions use only the five neutral labels in `editorial.py`, and a day carries at most one lead, six stories and twelve briefs (`VOLUME` in `edition.py`). On a day with no approval the last approved edition stays up. His disclosure lines come from the feed (`settings.disclosure_text`) and are never edited by the build.

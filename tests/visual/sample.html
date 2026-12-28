@@ -490,7 +490,7 @@ nav{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}nav .ns
 .nl-cover{background:var(--forest);color:#fff;min-height:168px;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
 .nl-cover.lg{min-height:240px}
 .nl-cover-k,.nl-cover-t{font:700 var(--t-s)/1.3 var(--sa);letter-spacing:.12em;text-transform:uppercase;color:#d7eadc}
-.nl-cover b{font:800 var(--t-3)/.9 var(--sa);letter-spacing:-.06em}
+.nl-cover b{font:800 56px/.9 var(--sa);letter-spacing:-.06em}
 .nl-feature-copy{padding:8px 22px 24px}
 .nl-feature-copy h2{font:800 var(--t-3)/1.08 var(--sa);letter-spacing:-.04em;margin:8px 0 12px;color:var(--ink)}
 .nl-deck2{font:400 var(--t-r)/1.45 var(--se);color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:38em}
@@ -1228,6 +1228,8 @@ a.x-play.v{border-radius:10px}
 /* Desktop reading, 28 December 2026: 34em holds a line of running text near 80 characters. */
 .x-pr p,.x-pr>ol li,.pr>p,.nl-prose p,.nl-prose li{max-width:34em}
 @media(min-width:760px){.mh .wm{font-size:30px}}
+/* Tight letter spacing was set for poster sizes; at 35px it runs letters together. */
+.nl-mast h1,.tools-intro h1,.hub-hero h1,.nl-issue-head h1,.nl-feature-copy h2{letter-spacing:-.03em}
 /* On About, "v" marks a belief, not a picture. */
 .an p.v{aspect-ratio:auto;height:auto;min-height:0;background:none;border-radius:0;overflow:visible;container-type:normal;display:block}
 </style><script>document.documentElement.classList.add("js")</script></head>
