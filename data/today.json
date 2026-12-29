@@ -1,47 +1,47 @@
 {
  "whats": {
-  "Startup needs more phone booths, as employees talk out loud to AI": "If staff now talk to AI tools out loud at work, managers may need to rethink office space and quiet zones.",
-  "All my employees talk to AI out loud. Our phone booths are always full — and we're trying to get more.": "Growing demand for private spaces to talk to AI shows how deeply these tools are becoming part of daily work habits.",
-  "AI opens new market for edtech startups in universities": "Universities turning to AI tools opens new training and upskilling opportunities for staff and fresh graduates.",
-  "NDMC introduces AI education programme for school students, pushes digital literacy": "Teaching AI basics to school students early will shape the digital skills of your future workforce.",
-  "From AI cyberattacks to an Indian market comeback: 10 ‘surprises’ that could shake 2027": "Experts flagging AI cyberattacks as a 2027 risk is a reminder for managers to review digital safety plans now."
+  "Nothing enters new market segment with Phone 4c launch in India: Details": "A new phone model entering the Indian market shifts competition and means you may need to rethink your tech buying decisions for the team.",
+  "AI-driven cyber threats make urgent encryption upgrades critical, warn Salesforce CEO Marc Benioff": "Cyber experts are warning that your company's data protection needs urgent upgrades because AI makes hacking faster and smarter than before.",
+  "How Karan Jain is building Carrum into a profitable fleet management business": "A fleet management startup shows how AI tools can cut costs and boost profit in logistics work, a model worth watching for your operations.",
+  "‘We are the ninjas’: AWS’ Asa Kalavade on why FDE is the hottest job in AI": "Tech leaders say data engineer roles are now highly sought jobs in AI, meaning you may face stiff competition when hiring for these critical skills.",
+  "UK watchdog tells consumers not to share bank details with AI agents": "Financial regulators are warning customers to guard their bank details from AI agents, signaling that your company must train staff on data safety risks."
  },
  "term": {
-  "term": "Reskilling",
-  "def": "Teaching employees new skills so they can work well alongside AI tools, instead of being replaced by them."
+  "term": "Encryption upgrade",
+  "def": "Making your data protection systems stronger to defend against new AI-powered attacks. As hackers use AI to find weak points, companies must move to harder-to-break encryption codes before trouble hits."
  },
  "prompt": {
-  "for": "HR",
-  "prompt": "List 5 skills our [team or department] should learn in the next 6 months to work well with AI tools, and suggest a simple training plan for each."
+  "for": "Operations",
+  "prompt": "List the top [number] systems in our company that need stronger encryption. For each one, explain what data it holds and why hackers might target it."
  },
  "quiz": [
   {
-   "q": "The Vibes reports that 64 out of every 100 workers face reskilling as AI reshapes the global jobs market.",
+   "q": "LiveMint Tech reports that Salesforce CEO Marc Benioff warned encryption upgrades are urgent due to AI-driven cyber threats.",
    "a": true,
-   "why": "This directly restates the headline from The Vibes."
+   "why": "This fact comes directly from the headline, which states that Benioff made this warning about AI-powered threats and encryption needs."
   },
   {
-   "q": "India Today reports that the government told Parliament it has no count of AI-linked job losses in India.",
-   "a": true,
-   "why": "This directly restates the headline from India Today."
-  },
-  {
-   "q": "AI always tells the truth because it is built from real data.",
+   "q": "AI tools can think and feel emotions just like humans do.",
    "a": false,
-   "why": "AI can still produce wrong or made-up answers, so human checking matters."
+   "why": "This is a common myth. AI systems are powerful pattern-matchers, but they do not have consciousness, emotions, or inner experiences. They process data and produce outputs based on training."
   },
   {
-   "q": "AI will fully replace human judgement in every job.",
-   "a": false,
-   "why": "Most jobs still need human judgement for context, ethics and decisions AI cannot make alone."
-  },
-  {
-   "q": "AI tools can take over repetitive tasks, freeing people for more complex work.",
+   "q": "LiveMint Tech reports that the UK watchdog told consumers not to share bank details with AI agents.",
    "a": true,
-   "why": "This is one of the most common and well-proven benefits of using AI at work."
+   "why": "This fact matches the headline exactly, which shows regulators are warning the public about data risks when using AI tools with sensitive information."
+  },
+  {
+   "q": "AI tools will eventually replace all human jobs within the next five years.",
+   "a": false,
+   "why": "This common fear overstates AI's current pace and flexibility. AI handles specific tasks well but cannot do all human work. History shows new tools create new roles even as some jobs shift."
+  },
+  {
+   "q": "Stronger encryption makes it harder for AI-powered attacks to steal data from your systems.",
+   "a": true,
+   "why": "Better encryption protects data by making it unreadable without the right key, which slows down even AI-driven theft attempts and reduces the value of stolen information."
   }
  ],
  "source": "ai",
- "date": "2026-12-28",
- "model": "claude-sonnet-5"
+ "date": "2026-12-29",
+ "model": "claude-haiku-4-5"
 }
