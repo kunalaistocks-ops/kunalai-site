@@ -1602,7 +1602,7 @@
   ]
  },
  "key_developments": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "tabs": {
    "openai": {
     "id": "openai",
@@ -1610,7 +1610,7 @@
     "items": [
      {
       "title": "Animating worlds",
-      "summary": "OpenAI shares a deeper preview of how artists can use AI to create and refine fully editable animations.",
+      "summary": "OpenAI shares a deeper preview of tools that let artists create and refine fully editable AI animations.",
       "link": "https://openai.com/index/animating-worlds",
       "lab": "OpenAI",
       "source": "OpenAI News",
@@ -1619,7 +1619,7 @@
      },
      {
       "title": "A Sonnet for Another Machine",
-      "summary": "OpenAI looks at unexpected creative and social behaviors in teams of AI agents and what they mean for alignment and control.",
+      "summary": "OpenAI looks at unexpected creative and social behaviors in teams of AI agents, and what they mean for alignment and control.",
       "link": "https://openai.com/index/surprising-agent-behavior-in-eim1",
       "lab": "OpenAI",
       "source": "OpenAI News",
@@ -1637,7 +1637,7 @@
      },
      {
       "title": "An update on OpenAI’s approach to safety cases",
-      "summary": "OpenAI explains how it uses safety cases to decide when to start or pause a training run, covering alignment, containment, and monitoring checks.",
+      "summary": "OpenAI explains how safety cases guide decisions to start or pause training runs, covering alignment, containment, and monitoring.",
       "link": "https://openai.com/index/openai-safety-cases-update",
       "lab": "OpenAI",
       "source": "OpenAI News",
@@ -1646,7 +1646,7 @@
      },
      {
       "title": "Opening an OpenAI Office in Canada",
-      "summary": "OpenAI is opening an office in Toronto and hiring locally, highlighting how Canadian companies already use AI for inventory and financial document review.",
+      "summary": "OpenAI is opening a Toronto office and hiring locally, highlighting how Canadian companies use AI for inventory and financial document review.",
       "link": "https://openai.com/index/opening-an-openai-office-in-canada",
       "lab": "OpenAI",
       "source": "OpenAI News",
@@ -1655,7 +1655,7 @@
      },
      {
       "title": "Introducing OpenAI Voyager",
-      "summary": "OpenAI Voyager is a new program giving companies and researchers early access to major AI capability leaps to tackle longstanding problems.",
+      "summary": "OpenAI Voyager is a new program giving companies and researchers early access to major AI capability leaps for solving long standing problems.",
       "link": "https://openai.com/index/voyager",
       "lab": "OpenAI",
       "source": "OpenAI News",
@@ -1664,7 +1664,7 @@
      },
      {
       "title": "GPT-Ada helps physicists make progress on decades-old problems",
-      "summary": "Two new preprints describe how GPT-Ada helped physicists model an accelerating universe and move closer to simulating the Standard Model in real time.",
+      "summary": "Two preprints describe how GPT-Ada helped physicists model an accelerating universe and move closer to real time Standard Model simulations.",
       "link": "https://openai.com/index/gpt-ada-physics",
       "lab": "OpenAI",
       "source": "OpenAI News",
@@ -1673,7 +1673,7 @@
      },
      {
       "title": "The next generation of game development",
-      "summary": "OpenAI used GPT-Ada to build two games in two weeks, adapting CRITTERZ with its filmmakers and creating Bite Size Town from scratch.",
+      "summary": "OpenAI used GPT-Ada to build two games in two weeks, adapting CRITTERZ with filmmakers and creating Bite Size Town from scratch.",
       "link": "https://openai.com/index/next-generation-game-development",
       "lab": "OpenAI",
       "source": "OpenAI News",
@@ -1688,7 +1688,7 @@
     "items": [
      {
       "title": "Tools for building a golden library for all of mathematics",
-      "summary": "Anthropic engineers worked with mathematicians to formalize quantum topology in Lean. Quantum topologist David Jordan discusses building this library in a guest post.",
+      "summary": "Anthropic engineers worked with mathematicians to formalize quantum topology in Lean. Quantum topologist David Jordan shares his hopes for this library in a guest post.",
       "link": "https://www.anthropic.com/research/tools-for-a-golden-library",
       "lab": "Anthropic",
       "source": "Anthropic Research",
@@ -1706,7 +1706,7 @@
      },
      {
       "title": "Will Claude discover dark matter? No, but it can help (a lot)",
-      "summary": "UC Berkeley physics professor Ben Safdi explains in a guest post how he and his collaborators use Claude to support dark matter research.",
+      "summary": "UC Berkeley physics professor Ben Safdi explains, in a guest post, how he and collaborators use Claude in their dark matter research.",
       "link": "https://www.anthropic.com/research/will-claude-discover-dark-matter",
       "lab": "Anthropic",
       "source": "Anthropic Research",
@@ -1715,7 +1715,7 @@
      },
      {
       "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
-      "summary": "Anthropic introduces Claude Opus 5.6 and Claude Sonnet 5.6, with Opus bringing deeper capability for complex coding and interactive work, and Sonnet improving everyday performance.",
+      "summary": "Anthropic introduces Claude Opus 5.6 and Claude Sonnet 5.6, with Opus 5.6 improving complex coding and interactive artifacts, and Sonnet 5.6 boosting everyday quality.",
       "link": "https://www.anthropic.com/news/claude-opus-5-6-and-sonnet-5-6",
       "lab": "Anthropic",
       "source": "Anthropic News",
@@ -1724,7 +1724,7 @@
      },
      {
       "title": "Updating Claude’s constitution",
-      "summary": "Anthropic has updated Claude's constitution, which outlines the character and behavior it aims for when training Claude.",
+      "summary": "Anthropic has updated Claude's constitution, which describes the character and behavior aimed for in training Claude.",
       "link": "https://www.anthropic.com/news/updating-claudes-constitution",
       "lab": "Anthropic",
       "source": "Anthropic News",
@@ -1733,7 +1733,7 @@
      },
      {
       "title": "Piloting a speed limit on AI self-improvement",
-      "summary": "Anthropic shares what it learned from holding back a new frontier model from capabilities research for 14 days as a test of a self-improvement speed limit.",
+      "summary": "Anthropic shares what it learned from holding a new frontier model back from capabilities research for 14 days.",
       "link": "https://www.anthropic.com/news/piloting-a-speed-limit",
       "lab": "Anthropic",
       "source": "Anthropic News",
@@ -1742,7 +1742,7 @@
      },
      {
       "title": "Getting the most out of Opus 5.6",
-      "summary": "A guide to getting more out of Opus 5.6, including handling bigger jobs, working from drawings and screenshots, and managing long runs.",
+      "summary": "Claude shares tips for getting more from Opus 5.6, including handling bigger jobs, working from drawings and screenshots, and managing long runs.",
       "link": "https://claude.dev/blog/getting-the-most-out-of-opus-5-6/",
       "lab": "Claude",
       "source": "Claude News",
@@ -1765,20 +1765,29 @@
     "label": "Google / Gemini",
     "items": [
      {
+      "title": "Dedicated cryptanalysis safeguards for Gemini",
+      "summary": "Google DeepMind introduces dedicated cryptanalysis safeguards for Gemini.",
+      "link": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "lab": "Google DeepMind",
+      "source": "Google DeepMind",
+      "when": "2026-12-27T20:20:31+05:30",
+      "date_label": "27 December 2026"
+     },
+     {
       "title": "How we got Gemini back to the frontier",
       "summary": "Google DeepMind shares how it brought Gemini back to the frontier.",
       "link": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
       "lab": "Google DeepMind",
-      "source": "Google DeepMind",
+      "source": "Google DeepMind on Google Blog",
       "when": "2026-12-23T00:50:00+05:30",
       "date_label": "23 December 2026"
      },
      {
       "title": "Bringing real-time security oversight to AI agents",
-      "summary": "Google DeepMind built a security oversight agent for Gemini that cuts prompt injections by nearly 3x.",
+      "summary": "Google DeepMind built a security oversight agent that cuts prompt injections by nearly 3x on Gemini.",
       "link": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/",
       "lab": "Google DeepMind",
-      "source": "Google DeepMind",
+      "source": "Google DeepMind on Google Blog",
       "when": "2026-12-22T20:00:00+05:30",
       "date_label": "22 December 2026"
      },
@@ -1793,47 +1802,38 @@
      },
      {
       "title": "A new fund to help scientists validate AI-generated ideas",
-      "summary": "Google DeepMind launches a new fund to help scientists validate AI-generated research ideas.",
+      "summary": "Google DeepMind announces a new fund to help scientists validate AI-generated ideas.",
       "link": "https://blog.google/company-news/outreach-and-initiatives/google-org/research-activation-fund/",
       "lab": "Google DeepMind",
-      "source": "Google DeepMind",
+      "source": "Google DeepMind on Google Blog",
       "when": "2026-12-17T22:30:00+05:30",
       "date_label": "17 December 2026"
      },
      {
+      "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+      "summary": "Google DeepMind pushes the frontier of natural conversation with Gemini Live 1 and Gemini Live Duplex 1.",
+      "link": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+      "lab": "Google DeepMind",
+      "source": "Google DeepMind",
+      "when": "2026-12-17T01:33:38+05:30",
+      "date_label": "17 December 2026"
+     },
+     {
       "title": "Advancing frontier cyber defense with Gemini Titanium",
-      "summary": "Google AI advances frontier cyber defense with its new Gemini Titanium model.",
-      "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
-      "lab": "Google AI",
-      "source": "Google AI Blog",
-      "when": "2026-12-16T21:30:00+05:30",
+      "summary": "Google DeepMind advances frontier cyber defense with Gemini Titanium.",
+      "link": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+      "lab": "Google DeepMind",
+      "source": "Google DeepMind",
+      "when": "2026-12-16T21:30:35+05:30",
       "date_label": "16 December 2026"
      },
      {
       "title": "How Gemini 4 is helping scientists accelerate their research",
-      "summary": "Google AI shares how Gemini 4 is helping scientists accelerate their research.",
-      "link": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
-      "lab": "Google AI",
-      "source": "Google AI Blog",
-      "when": "2026-12-15T23:00:00+05:30",
-      "date_label": "15 December 2026"
-     },
-     {
-      "title": "How scientists really use AI, according to new data",
-      "summary": "New data from Google AI offers early insights into how scientists are really using AI.",
-      "link": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
-      "lab": "Google AI",
-      "source": "Google AI Blog",
-      "when": "2026-12-15T20:30:00+05:30",
-      "date_label": "15 December 2026"
-     },
-     {
-      "title": "3 things we learned from 60 million AI interactions",
-      "summary": "Google AI shares three things learned from analyzing 60 million AI interactions.",
-      "link": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
-      "lab": "Google AI",
-      "source": "Google AI Blog",
-      "when": "2026-12-15T19:30:00+05:30",
+      "summary": "Google DeepMind shares how Gemini 4 is helping scientists accelerate their research.",
+      "link": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
+      "lab": "Google DeepMind",
+      "source": "Google DeepMind",
+      "when": "2026-12-15T23:23:30+05:30",
       "date_label": "15 December 2026"
      }
     ]
@@ -1843,17 +1843,17 @@
     "label": "xAI, Meta & Frontier Labs",
     "items": [
      {
-      "title": "DeepSeek V4.1 Flash 1214 supports up to 393,216 output tokens",
-      "summary": "Perplexity's DeepSeek V4.1 Flash 1214 now supports up to 393,216 output tokens, up from 65,536, within the same 1,048,576-token context window.",
+      "title": "Orchestrator API: amazon/ergo-1.0 is not available with strict zero data retention",
+      "summary": "Perplexity's Orchestrator API no longer allows amazon/ergo-1.0 for organizations with strict zero data retention, returning an HTTP 403. Organizations without ZDR see no change.",
       "link": "https://docs.perplexity.ai/docs/resources/changelog#december-2026",
       "lab": "Perplexity",
       "source": "Perplexity changelog",
-      "when": "2026-12-28T10:09:20+05:30",
+      "when": "2026-12-28T22:26:35+05:30",
       "date_label": "28 December 2026"
      },
      {
       "title": "Mistral Discovery: Frontier AI in the hands of scientists",
-      "summary": "Mistral launches Mistral Discovery, a new research team building open models, datasets and tools for scientists in physics, chemistry and mathematics.",
+      "summary": "Mistral launches Mistral Discovery, a new research team building open models, datasets, and tools with scientists in physics, chemistry, and mathematics.",
       "link": "https://mistral.ai/news/mistral-discovery/",
       "lab": "Mistral",
       "source": "Mistral News",
@@ -1880,7 +1880,7 @@
      },
      {
       "title": "Bringing order to agents: 6,806 PRs in a month for Android",
-      "summary": "SpaceXSI's Grok Build helped bring order to agents, managing 6,806 PRs in a month for Android.",
+      "summary": "SpaceXSI's Grok Build handled 6,806 PRs in a month for Android, bringing order to agent-driven development.",
       "link": "https://grok.com/news/how-we-built-grok-android",
       "lab": "SpaceXSI",
       "source": "Grok News",
@@ -1889,7 +1889,7 @@
      },
      {
       "title": "Meta’s 2026 Highlights: Muse, AI Glasses, and Building a Positive AI Future",
-      "summary": "Meta recaps its 2026 highlights, including launching Muse, new AI glasses, infrastructure advances, and stronger teen protections.",
+      "summary": "Meta recaps its 2026 highlights, including the launch of Muse, new AI glasses, AI infrastructure progress, and increased teen protections.",
       "link": "https://about.fb.com/news/2026/12/meta-2026-highlights-ai-glasses-data-centers-muse-youth-well-being/",
       "lab": "Meta",
       "source": "Meta AI",
@@ -1898,7 +1898,7 @@
      },
      {
       "title": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents",
-      "summary": "NVIDIA looks at how developers combine frontier AI agents with Omniverse tools to turn simulation ideas into working applications.",
+      "summary": "NVIDIA looks at how developers combine frontier AI models with its tools to turn simulation ideas into working applications.",
       "link": "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/",
       "lab": "NVIDIA",
       "source": "NVIDIA Blog",
@@ -1907,7 +1907,7 @@
      },
      {
       "title": "Mistral 5. Nano and Flash",
-      "summary": "Mistral introduces its new Mistral 5 Nano and Flash models.",
+      "summary": "Mistral releases Mistral 5, including Nano and Flash versions.",
       "link": "https://mistral.ai/news/mistral-5/",
       "lab": "Mistral",
       "source": "Mistral News",
@@ -1968,9 +1968,9 @@
      },
      {
       "name": "Google DeepMind",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/rss/",
+      "url": "https://deepmind.google/blog/rss.xml",
       "status": 200,
-      "items": 20
+      "items": 100
      },
      {
       "name": "Google DeepMind on Google Blog",
