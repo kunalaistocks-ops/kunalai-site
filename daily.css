@@ -406,6 +406,7 @@ span.v-ch{padding:0 7cqw;display:grid;gap:5cqw}
 .x-br summary .v{aspect-ratio:1;border-radius:8px}
 .x-br summary b{margin:3px 0 0}
 .x-br summary .v-num{padding:0 5px}.x-br summary .v b{margin:0;color:inherit;letter-spacing:-.05em;line-height:1;font-size:31cqw}
+.x-br summary .v-st b{display:none}.x-br summary .v-num i{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .x-br summary .v-m b{font-size:24cqw}.x-br summary .v-s b{font-size:21cqw}
 .x-br .x-bb .x-ch{margin:9px 0 2px;font-size:var(--t-m);color:var(--body)}
 .x-br .x-bb .x-ch b{color:var(--ink)}

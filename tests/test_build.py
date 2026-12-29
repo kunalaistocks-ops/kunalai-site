@@ -76,6 +76,7 @@ class Preview(unittest.TestCase):
         self.assertEqual(at, sorted(at))
         self.assertEqual(h.count('<article class="x-st hit'), 5)
         t = self.read("today/index.html")
+        self.assertIn("Show all 12 briefs", t)
         self.assertEqual((t.count('<article class="x-st"'), t.count('class="nb x-br"')), (7, 12))
 
     def test_every_card_has_label_and_source_count(self):

@@ -99,6 +99,15 @@ await part('site', async () => {
   await page.goto(base + '/next-24-months.html#SH-902');
   ok('A link to one prediction opens its evidence', await page.$eval('#SH-902 .x-more', d => d.open));
 });
+await part('briefs', async () => {
+  const p = await (await b.newContext({ viewport: { width: 390, height: 664 }, isMobile: true, hasTouch: true })).newPage(); p.setDefaultTimeout(5000);
+  await p.goto(base + '/today/');
+  const shown = () => p.$$eval('#bs .x-br', x => x.filter(e => e.offsetHeight).length);
+  ok('Today on a phone: six briefs first', (await shown()) === 6);
+  await p.tap('#mb');
+  ok('Today on a phone: the button shows all twelve', (await shown()) === 12 && !(await p.isVisible('#mb')));
+  ok('Small drawings are not cut', await p.$$eval('#bs summary .v-st, #bs summary .v-num', x => x.every(e => { const f = e.closest('.v'); return e.offsetHeight <= f.clientHeight + 1; })));
+});
 await part('search', async () => {
   const p = await (await b.newContext({ viewport: { width: 360, height: 664 } })).newPage(); p.setDefaultTimeout(5000);
   await p.goto(base + '/');

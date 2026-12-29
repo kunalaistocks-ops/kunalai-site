@@ -12,8 +12,8 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-# Only the files this work changed. The rest belongs to the redesign that is live, so an upload never carries it.
-FILES = ["v54.js", "scripts/v54_build.py", "data/v54/work.html"]
+# Only the files this work changed, each made from the live one. The rest belongs to the redesign that is live, so an upload never carries it.
+FILES = ["v54.js", "daily.css", "scripts/blueprint_pages.py", "scripts/v54_build.py", "data/v54/work.html"]
 
 
 def items(feed):

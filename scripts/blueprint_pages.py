@@ -304,7 +304,7 @@ def today(e, key_developments, extra, past, preview=False, dated=False):
     return f"""<div class="discovery-page x-home"><div class="w pg x-pg"><h1>{title}</h1><p class="deck">{ed.day(e["date"])}. {n} {"story" if n == 1 else "stories"} and {len(e["briefs"])} briefs. One card for each event, with every source.</p></div>
 <div class="w x-front"><div class="x-main">{filters("Show news about")}
 <div class="x-grid x-list" id="ss">{rows}</div><p class="x-none" data-none="ss" hidden>No story in this section today.</p></div>
-<section class="x-rail" aria-labelledby="br-h"><div class="x-hd"><h2 id="br-h">Briefs</h2><span class="x-m" id="discovery-brief-count" aria-live="polite">{len(e["briefs"])} briefs</span></div><div id="bs">{"".join(brief_card(b) for b in e["briefs"])}</div><p class="x-none" data-none="bs" hidden>No brief in this section today.</p></section></div>
+<section class="x-rail" aria-labelledby="br-h"><div class="x-hd"><h2 id="br-h">Briefs</h2><span class="x-m" id="discovery-brief-count" aria-live="polite">{len(e["briefs"])} briefs</span></div><div id="bs">{"".join(brief_card(b) for b in e["briefs"])}</div>{f'<button class="x-btn x-ghost x-mb" id="mb" type="button">Show all {len(e["briefs"])} briefs</button>' if len(e["briefs"]) > 6 else ""}<p class="x-none" data-none="bs" hidden>No brief in this section today.</p></section></div>
 {"" if dated else key_developments}{"" if dated else extra}{earlier}</div>"""
 
 
