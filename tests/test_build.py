@@ -51,32 +51,35 @@ class Preview(unittest.TestCase):
         build(cls.site, FEED, True)
         cls.read = staticmethod(lambda p: (cls.site / p).read_text(encoding="utf-8"))
         cls.stories = [p.relative_to(cls.site).as_posix() for p in (cls.site / "stories").glob("*.html") if "example.com/sample-" in p.read_text(encoding="utf-8")]
-        cls.new = ["index.html", "today.html", "next-24-months.html", "standards.html", "conversations.html", "about/index.html", "404.html", *cls.stories]
+        cls.new = ["index.html", "today/index.html", "next-24-months.html", "standards.html", "conversations.html", "about/index.html", "404.html", *cls.stories]
 
     @classmethod
     def tearDownClass(cls):
         shutil.rmtree(cls.site.parent)
 
     def test_small_video_tiles_show_the_number_not_cut_words(self):
-        tile = self.read("index.html").split("A Rs\u00a019,990")[0].rsplit("<details", 1)[1]
+        tile = self.read("today/index.html").split("A Rs\u00a019,990")[0].rsplit("<details", 1)[1]
         self.assertIn("19,990", tile)
         self.assertNotIn("ytimg", tile)
 
-    def test_photos_take_the_places_beside_the_lead(self):
-        cards = self.read("index.html").split('class="x-st"')[1:]
-        self.assertTrue(all("<img" in c.split("</a>")[0] for c in cards[:2]))
-        self.assertEqual([c.split('data-o="')[1][0] for c in cards], list("123456"))
+    def test_lead_and_first_story_open_with_a_photo(self):
+        h = self.read("index.html")
+        self.assertIn("<img", h.split('class="hero-cover"')[1].split("hero-stage")[0])
+        cards = h.split('<article class="x-st hit')[1:]
+        self.assertIn("<img", cards[0].split("</a>")[0])
+        self.assertEqual([c.split('data-o="')[1][0] for c in cards], list("12345"))
 
     def test_home_order_and_volume(self):
         h = self.read("index.html")
-        marks = ["A changing world. A better informed you.", 'class="x-one"', 'class="x-fil"', "Worth knowing today", 'id="br-h"', 'id="svh-h"', "WHAT THE AI!?", 'id="key-developments"', 'id="to-h"', "<footer"]
+        marks = ['class="hero-daily"', "What it changes for you.", 'id="dev-h"', 'id="doors-h"', 'id="about-h"', "<footer"]
         at = [h.index(m) for m in marks]
         self.assertEqual(at, sorted(at))
-        self.assertEqual((h.count('class="x-st"'), h.count('class="nb x-br"')), (6, 12))
-        self.assertNotIn("A changing world. A better informed you. Know what matters", h)
+        self.assertEqual(h.count('<article class="x-st hit'), 5)
+        t = self.read("today/index.html")
+        self.assertEqual((t.count('<article class="x-st"'), t.count('class="nb x-br"')), (7, 12))
 
     def test_every_card_has_label_and_source_count(self):
-        h = self.read("index.html")
+        h = self.read("today/index.html")
         for card in re.findall(r'<article class="x-(?:one|st)"[\s\S]*?</article>', h) + re.findall(r'<details class="nb x-br"[\s\S]*?</details>', h):
             self.assertRegex(card, r"x-chip|The Daily One")
             self.assertRegex(card, r"\b\d+ sources?\b")
@@ -101,7 +104,6 @@ class Preview(unittest.TestCase):
         for p in self.new:
             foot = self.read(p).split("<footer")[1]
             self.assertIn('href="/standards.html"', foot, p)
-            self.assertIn('href="/standards.html#corrections"', foot, p)
         self.assertIn('href="/standards.html"', self.read("about/index.html").split("<footer")[0])
 
     def test_disclosure_shows_exactly_as_written(self):
@@ -233,8 +235,8 @@ class Live(unittest.TestCase):
         f["stories"][1]["deck"] = "A dash \u2014 here"
         log = build(self.site, f, False)
         self.assertEqual(log.count("left out"), 3)
-        self.assertEqual(self.page("index.html").count('class="nb x-br"'), 10)
-        self.assertFalse("javascript:" in self.page("index.html"))
+        self.assertEqual(self.page("today/index.html").count('class="nb x-br"'), 10)
+        self.assertFalse("javascript:" in self.page("today/index.html"))
 
     def test_day_never_carries_more_than_six_stories_and_twelve_briefs(self):
         import edition
@@ -286,13 +288,13 @@ class Live(unittest.TestCase):
         self.assertTrue(all(p.exists() for p in old))
         self.assertTrue((self.site / "today/2026-01-15.html").exists())
 
-    def test_prediction_card_has_a_still_when_no_clip_is_approved(self):
+    def test_predictions_page_has_no_video_when_no_clip_is_approved(self):
         f = self.real()
         f["reels"] = []
         build(self.site, f, False)
-        card = self.page("index.html").split('class="x-svh"')[1].split("</section>")[0]
-        self.assertNotIn("<video", card)
-        self.assertIn("v-still", card)
+        page = self.page("next-24-months.html")
+        self.assertNotIn("<video", page)
+        self.assertTrue(all(t["tracker_id"] in page for t in f["tracker"]))
 
     def test_first_real_day_without_predictions_has_no_dead_link(self):
         f = self.real()

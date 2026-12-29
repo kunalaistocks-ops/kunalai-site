@@ -16,15 +16,15 @@ LIVE = "https://kunalai.in"
 rd = lambda p: Path(p).read_text(encoding="utf-8")
 ix = json.loads(re.search(r"\[.*\]", rd("ix.js"), re.S).group(0))
 
-pages = {"home": ("index.html", ["/", "/index.html"]), "today": ("today.html", ["/today.html", "/today/"]), "said-vs-happened": ("next-24-months.html", ["/next-24-months.html"]),
-         "standards": ("standards.html", ["/standards.html"]), "conversations": ("conversations.html", ["/conversations.html"]), "about": ("about/index.html", ["/about/", "/about.html"]),
+pages = {"home": ("index.html", ["/", "/index.html"]), "today": ("today/index.html", ["/today/", "/today.html"]), "said-vs-happened": ("next-24-months.html", ["/next-24-months.html"]),
+         "standards": ("standards.html", ["/standards.html"]), "conversations": ("conversations.html", ["/conversations.html"]), "about": ("about/index.html", ["/about/", "/about.html"]), "contact": ("contact/index.html", ["/contact/"]),
          "for-you": ("for-you.html", ["/for-you.html"]), "saved": ("saved.html", ["/saved.html"]), "future-of-work": ("work.html", ["/work.html"]), "free-tools": ("tools.html", ["/tools.html"]), "newsletter": ("newsletter.html", ["/newsletter.html"]),
          "not-found": ("404.html", ["/404.html"])}
 pages = {k: v for k, v in pages.items() if Path(v[0]).exists()}
 home = rd("index.html")
-for n, u in enumerate(dict.fromkeys(re.findall(r'<h[23]><a href="(/stories/[^"]+)"', home)), 1):
+for n, u in enumerate(dict.fromkeys(re.findall(r'<h[123][^>]*><a href="(/stories/[^"]+)"', home + rd("today/index.html"))), 1):
     pages[f"story-{n}"] = (u.lstrip("/"), [u])
-dated = re.search(r'/today/(\d{4}-\d\d-\d\d)\.html#', home)
+dated = re.search(r'/today/(\d{4}-\d\d-\d\d)\.html#', home + rd("ix.js"))
 if dated:
     pages["today"][1].append(f"/today/{dated.group(1)}.html")
 where = {u: k for k, (_, us) in pages.items() for u in us}
@@ -76,6 +76,10 @@ head_js = "".join(re.findall(r"<script>[^<]*</script>", home[:home.index("</head
 assert "classList.add" in head_js, "the page head changed: update bundle.py"
 head_open = home.index("<body")
 shell_top = home[home.index(">", head_open) + 1:re.search(r"<main[^>]*>", home).start()]
+# The bar on top says it is a draft and opens the pages a reader checks first.
+NOTE = f'<aside class="x-rib" aria-label="Preview notice"><b>{html.escape(TITLE)}.</b> Not live. Open: <a href="/">Homepage</a>, <a href="/today/">all stories and briefs</a>, <a href="/next-24-months.html">predictions</a>, <a href="/standards.html">standards</a></aside>'
+shell_top = re.sub(r'<aside class="x-rib"[\s\S]*?</aside>', "", shell_top)
+shell_top = NOTE + shell_top
 main_tag = re.search(r"<main[^>]*>", home).group(0)
 shell_end = home[home.index("</main>") + 7:home.index("</body>")]
 shell_end = re.sub(r"<script[\s\S]*?</script>", "", shell_end)

@@ -4,7 +4,7 @@ import { chromium } from 'playwright';
 import fs from 'node:fs';
 fs.mkdirSync('type-out', { recursive: true });
 const story = fs.readdirSync('stories').find(f => f.startsWith('example-labs'));
-const pages = { home: '/', story: '/stories/' + story, today: '/today.html', standards: '/standards.html', tracker: '/next-24-months.html', about: '/about/', tools: '/tools.html', newsletter: '/newsletter.html' };
+const pages = { home: '/', story: '/stories/' + story, today: '/today/', standards: '/standards.html', tracker: '/next-24-months.html', about: '/about/', tools: '/tools.html', newsletter: '/newsletter.html' };
 const sizes = { d1280: [1280, 800], d1440: [1440, 900], d1920: [1920, 1080], p390: [390, 844] };
 const b = await chromium.launch(); const out = []; let bad = 0;
 for (const [side, port] of [['before', 8081], ['after', 8080]]) for (const [size, [width, height]] of Object.entries(sizes)) {
@@ -23,7 +23,7 @@ for (const [side, port] of [['before', 8081], ['after', 8080]]) for (const [size
       document.querySelectorAll('h1,h2,h3,p,a,button').forEach(e => { if (vis(e) && getComputedStyle(e).overflow === 'hidden' && !/clamp|line/.test(getComputedStyle(e).display) && getComputedStyle(e).webkitLineClamp === 'none' && e.scrollHeight > e.clientHeight + 3) cut.push(e.className + ':' + e.innerText.slice(0, 30)); });
       document.querySelectorAll('p').forEach(e => { if (!vis(e) || e.innerText.length < 200) return; const s = getComputedStyle(e), lines = Math.round(e.getBoundingClientRect().height / parseFloat(s.lineHeight)); const c = e.innerText.length / Math.max(1, lines - .4); if (c > 92) long.push(Math.round(c) + ' ' + e.innerText.slice(0, 40)); });
       document.querySelectorAll('.an p').forEach(e => { if (vis(e) && getComputedStyle(e).aspectRatio !== 'auto') cut.push('text in a picture box: ' + e.innerText.slice(0, 30)); });
-      const h = document.querySelector('.x-one h2') || document.querySelector('h1'), fs = q => { const e = document.querySelector(q); return e ? parseFloat(getComputedStyle(e).fontSize).toFixed(1) : ''; };
+      const h = document.querySelector('h1'), fs = q => { const e = document.querySelector(q); return e ? parseFloat(getComputedStyle(e).fontSize).toFixed(1) : ''; };
       return { hist, off, cut, long: long.slice(0, 4), wide: document.documentElement.scrollWidth - innerWidth, head: h ? h.tagName + ' ' + parseFloat(getComputedStyle(h).fontSize).toFixed(1) : '', height: document.documentElement.scrollHeight };
     });
     out.push({ side, size, name, ...m });

@@ -12,10 +12,8 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FILES = ["README.md", "site.config.json", "daily.css", "daily.js", "v54.css", "v54.js", "data/shorts.json", "data/v54/job-score.html",
-         "scripts/blueprint_pages.py", "scripts/build.py", "scripts/edition.py", "scripts/editorial.py", "scripts/key_developments.py",
-         "scripts/media.py", "scripts/read_sources.py", "scripts/v54_build.py",
-         "assets/fonts/OFL-libre-franklin.txt", "assets/fonts/OFL-source-serif-4.txt", "assets/fonts/libre-franklin.woff2", "assets/fonts/source-serif-4.woff2"]
+# Only the files this work changed. The rest belongs to the redesign that is live, so an upload never carries it.
+FILES = ["v54.js", "scripts/v54_build.py", "data/v54/work.html"]
 
 
 def items(feed):

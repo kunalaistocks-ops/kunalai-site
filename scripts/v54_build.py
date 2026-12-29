@@ -556,7 +556,7 @@ def render_static(edition, issues):
 <p>The startup and venture years sit on the same timeline: VP Product and Go-to-Market at Emotix; Chief Operating Officer at K&amp;U Designer Wear; Country Director, India at TotallyAwesome; Co-founder of MomsKnowBest; Chief Operating Officer at Kool Kanya; Head of Business Development at Ikonz Studios.</p></div>
 <div class="an"><p class="h">How he works with leaders</p><p class="v">Senior leadership conversations, advisory for brand and marketing teams, team workshops using The Human Line by Kunal Mukherjee, and speaking.</p><p style="margin-top:18px"><a class="bt p" href="/contact/">Work with Kunal</a></p></div></div></section>
 <section class="sec w" id="timeline"><div class="two a"><div><div class="hd"><h2>Career</h2></div><ul class="cv">
-<li><time>2024</time><span><b>GIFT City</b>Head of Marketing (Jun 2024 – Oct 2024)</span></li>
+<li><time>2024</time><span><b>GIFT City</b>Head of Marketing (Jun to Oct 2024)</span></li>
 <li><time>2023 to 2024</time><span><b>Ikonz Studios</b>Head of Business Development</span></li>
 <li><time>2021 to 2023</time><span><b>Kool Kanya</b>Chief Operating Officer</span></li>
 <li><time>2020 to 2021</time><span><b>MomsKnowBest</b>Co-founder</span></li>

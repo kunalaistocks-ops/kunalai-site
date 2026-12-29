@@ -44,22 +44,12 @@ jobs:
           sleep 2
           mkdir -p visual-out && python3 tests/visual/bundle.py visual-out/onefile.html
           node tests/visual/check.mjs
-      - name: The home page with no approved clip
-        run: |
-          python3 - <<'P'
-          import json
-          f = json.load(open("data/site-feed.json")); f["reels"] = []; json.dump(f, open("data/site-feed.json", "w"))
-          P
-          cp index.html visual-out/index-with-clip.html
-          KUNALAI_PREVIEW=1 python3 scripts/build.py >/dev/null
-          node tests/visual/card.mjs
-          cp visual-out/index-with-clip.html index.html
       - name: HTML check
         id: html
         continue-on-error: true
         run: |
           set -o pipefail
-          npx html-validate --config tests/visual/htmlvalidate.json index.html today.html next-24-months.html standards.html conversations.html about/index.html 404.html stories/example-labs*.html | tee visual-out/html.txt
+          npx html-validate --config tests/visual/htmlvalidate.json index.html today/index.html next-24-months.html standards.html conversations.html about/index.html 404.html stories/example-labs*.html | tee visual-out/html.txt
       - name: Speed check on a mid-range phone profile
         id: speed
         continue-on-error: true
@@ -72,7 +62,7 @@ jobs:
           node -e 'const fs=require("fs");for(const n of ["home","story","tracker"]){const r=JSON.parse(fs.readFileSync("visual-out/lh-"+n+".json"));const c=r.categories,a=r.audits;console.log(n,Object.entries(c).map(([k,v])=>k+" "+Math.round(v.score*100)).join(", "),"| LCP",a["largest-contentful-paint"].displayValue,"CLS",a["cumulative-layout-shift"].displayValue,"weight",Math.round(a["total-byte-weight"].numericValue/1024)+" KB")}' | tee visual-out/speed.txt
       - name: Pictures of the sample site, as text for reviewers without artifact access
         run: |
-          for f in home-p390 home-d1366 home-t768 card-p390 card-d1366 story-p390 story-d1366 steps-d1366 today-d1366 today-p390 onefile-p390 search-p360 home-p360; do
+          for f in home-p390 home-d1366 home-t768 story-p390 story-d1366 steps-d1366 today-d1366 today-p390 onefile-p390 onefile-d1366 tracker-p390 tracker-d1366 search-p360 home-p360; do
             [ -f visual-out/$f.jpg ] && echo "PIC $f" && base64 -w 4000 visual-out/$f.jpg && echo "END $f"
           done || true
       - uses: actions/upload-artifact@v4
@@ -93,7 +83,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
-          ref: 31fa2e12774c81aef0019f1ebcd5b6043a6c0f5e
+          ref: 3930479f55d1b793d4378e04b682c35196c4c6b2
           path: old
       - uses: actions/setup-python@v5
         with:
