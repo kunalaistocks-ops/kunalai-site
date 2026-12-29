@@ -106,11 +106,15 @@ jobs:
           python3 -m http.server 8080 >/dev/null 2>&1 &
           (cd old && python3 -m http.server 8081 >/dev/null 2>&1) &
           sleep 2 && node tests/visual/type.mjs
+      - name: Shape of a draft, without its words
+        id: shape
+        continue-on-error: true
+        run: '[ ! -f tests/visual/shape.html ] || node tests/visual/shape.mjs'
       - name: Pictures, as text for reviewers without artifact access
         run: |
-          for f in type-out/*.jpg; do n=$(basename $f .jpg); echo "PIC $n"; base64 -w 200 $f; echo "END $n"; done
+          for f in type-out/*.jpg shape-out/*.jpg; do [ -f $f ] || continue; n=$(basename $f .jpg); echo "PIC $n"; base64 -w 200 $f; echo "END $n"; done
       - name: Result
-        if: steps.type.outcome != 'success'
+        if: steps.type.outcome != 'success' || steps.shape.outcome != 'success'
         run: exit 1
   # Installs the update zip the way the robot does, on a clean copy of the live code, with the live internet and invented news.
   # It publishes nothing: this workflow has no right to write or deploy.
