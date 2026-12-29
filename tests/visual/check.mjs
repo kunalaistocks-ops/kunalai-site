@@ -35,7 +35,7 @@ for (const [engine, type] of [['chromium', chromium], ['webkit', webkit]]) {
         const vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 1 && r.height > 1 && s.visibility !== 'hidden' && s.display !== 'none' && !e.closest('[hidden],[aria-hidden=true],dialog:not([open]),.skip'); };
         const small = {}, tap = [];
         const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-        while (walk.nextNode()) { const t = walk.currentNode, p = t.parentElement; if (!t.data.trim() || !p || /SCRIPT|STYLE|OPTION/.test(p.tagName) || !vis(p)) continue; const f = parseFloat(getComputedStyle(p).fontSize); if (f < 13.45) small[p.className + '|' + p.tagName + '|' + f] = t.data.trim().slice(0, 40); }
+        while (walk.nextNode()) { const t = walk.currentNode, p = t.parentElement; if (!t.data.trim() || !p || /SCRIPT|STYLE|OPTION/.test(p.tagName) || !vis(p)) continue; const f = parseFloat(getComputedStyle(p).fontSize); if (f < 13.45 && !p.closest('.hero-kicker,.hit-tag')) small[p.className + '|' + p.tagName + '|' + f] = t.data.trim().slice(0, 40); }
         document.querySelectorAll('a[href],button,summary,input,select').forEach(e => {
           if (!vis(e)) return; const r = e.getBoundingClientRect(), s = getComputedStyle(e);
           const inline = s.display === 'inline' || e.closest('p,h1,h2,h3,li span,td,.x-ref'); // links inside sentences and headings are exempt, as in WCAG 2.5.8

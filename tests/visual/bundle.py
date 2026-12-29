@@ -77,7 +77,7 @@ assert "classList.add" in head_js, "the page head changed: update bundle.py"
 head_open = home.index("<body")
 shell_top = home[home.index(">", head_open) + 1:re.search(r"<main[^>]*>", home).start()]
 # The bar on top says it is a draft and opens the pages a reader checks first.
-NOTE = f'<aside class="x-rib" aria-label="Preview notice"><b>{html.escape(TITLE)}.</b> Not live. Open: <a href="/">Homepage</a>, <a href="/today/">all stories and briefs</a>, <a href="/next-24-months.html">predictions</a>, <a href="/standards.html">standards</a></aside>'
+NOTE = f'<aside class="x-rib" aria-label="Preview notice"><b>{html.escape(TITLE)}.</b> Not live. Open: <a style="color:#fff;text-decoration:underline" href="/">Homepage</a>, <a style="color:#fff;text-decoration:underline" href="/today/">all stories and briefs</a>, <a style="color:#fff;text-decoration:underline" href="/next-24-months.html">predictions</a>, <a style="color:#fff;text-decoration:underline" href="/standards.html">standards</a></aside>'
 shell_top = re.sub(r'<aside class="x-rib"[\s\S]*?</aside>', "", shell_top)
 shell_top = NOTE + shell_top
 main_tag = re.search(r"<main[^>]*>", home).group(0)
@@ -104,7 +104,7 @@ router = """
       M.replaceChildren(T[name].content.cloneNode(true)); now = name; document.title = T[name].dataset.t;
       window.PATH = URLS[name];
       document.querySelectorAll('header a, nav a, .bar5 a, #menu a').forEach(a => { a.dataset.go === (a.closest('.bar5') && /^(story-|today)/.test(name) ? 'home' : name) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
-      M.querySelectorAll('[data-m]').forEach(i => { i.src = MEDIA[i.dataset.m]; });
+      M.querySelectorAll('[data-m]').forEach(i => { i.loading = 'eager'; i.src = MEDIA[i.dataset.m]; });
       M.querySelectorAll('[data-mp]').forEach(v => { v.poster = MEDIA[v.dataset.mp]; v.dataset.src = MEDIA[v.dataset.mv]; });
       window.look(); window.start(); window.front(/^story-/.test(name) ? 'story' : name);
       if (top) scrollTo(0, 0);

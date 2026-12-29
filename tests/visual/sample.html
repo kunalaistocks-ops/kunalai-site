@@ -1350,7 +1350,7 @@ body>nav[aria-label="Main"]{display:none!important}
  .doors-band .door+.door{padding-top:24px;border-top:1px solid rgba(255,255,255,.18)}
 }
 </style><script>document.documentElement.classList.add("js")</script></head>
-<body data-page="index"><aside class="x-rib" aria-label="Preview notice"><b>Sample edition for tests.</b> Not live. Open: <a href="#home" data-go="home">Homepage</a>, <a href="#today" data-go="today">all stories and briefs</a>, <a href="#said-vs-happened" data-go="said-vs-happened">predictions</a>, <a href="#standards" data-go="standards">standards</a></aside>
+<body data-page="index"><aside class="x-rib" aria-label="Preview notice"><b>Sample edition for tests.</b> Not live. Open: <a style="color:#fff;text-decoration:underline" href="#home" data-go="home">Homepage</a>, <a style="color:#fff;text-decoration:underline" href="#today" data-go="today">all stories and briefs</a>, <a style="color:#fff;text-decoration:underline" href="#said-vs-happened" data-go="said-vs-happened">predictions</a>, <a style="color:#fff;text-decoration:underline" href="#standards" data-go="standards">standards</a></aside>
 <a class="skip" href="#main">Skip to content</a>
 <header class="mh"><div class="w">
 <a class="wm" href="#home" data-go="home" aria-label="kunalai.in, home">kunalai<b>.</b>in</a>
@@ -2096,7 +2096,7 @@ tick();
       M.replaceChildren(T[name].content.cloneNode(true)); now = name; document.title = T[name].dataset.t;
       window.PATH = URLS[name];
       document.querySelectorAll('header a, nav a, .bar5 a, #menu a').forEach(a => { a.dataset.go === (a.closest('.bar5') && /^(story-|today)/.test(name) ? 'home' : name) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
-      M.querySelectorAll('[data-m]').forEach(i => { i.src = MEDIA[i.dataset.m]; });
+      M.querySelectorAll('[data-m]').forEach(i => { i.loading = 'eager'; i.src = MEDIA[i.dataset.m]; });
       M.querySelectorAll('[data-mp]').forEach(v => { v.poster = MEDIA[v.dataset.mp]; v.dataset.src = MEDIA[v.dataset.mv]; });
       window.look(); window.start(); window.front(/^story-/.test(name) ? 'story' : name);
       if (top) scrollTo(0, 0);
