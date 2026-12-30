@@ -157,8 +157,7 @@ def shell(title, description, canonical, body, current="", extra_ld=None, og_typ
 <link rel="alternate" type="application/rss+xml" title="What the AI!?" href="/feed.xml">
 <link rel="author" href="https://kunalai.in/about/">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Guide for AI assistants">
-<link rel="preload" href="/assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/type.css">
 <link rel="stylesheet" href="/editorial.css">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>

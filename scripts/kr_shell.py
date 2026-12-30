@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CSS_VERSION = "20261218a"
+CSS_VERSION = "20261230a"
 JS_VERSION = "20261218a"
 
 FONT_HREF = ("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400"
@@ -28,6 +28,7 @@ HEAD_BLOCK = (
     '<link rel="preconnect" href="https://fonts.googleapis.com">'
     '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
     '<link rel="stylesheet" href="' + FONT_HREF + '">'
+    '<link rel="stylesheet" href="/type.css">'
     '<link rel="stylesheet" href="/kai-refresh.css?v=' + CSS_VERSION + '">'
     + AI_LINKS + '<!--KR-->'
     '<script defer src="/kai-analytics.js?v=' + JS_VERSION + '"></script>'
@@ -312,6 +313,8 @@ def refresh_shared(page, rel):
         return page
     page = ensure_ai_links(page)
     page = re.sub(r"/kai-refresh\.css\?v=[0-9a-z]+", "/kai-refresh.css?v=" + CSS_VERSION, page)
+    if 'href="/type.css"' not in page:
+        page = page.replace("/kai-refresh.css?v=" + CSS_VERSION, "/type.css\"><link rel=\"stylesheet\" href=\"/kai-refresh.css?v=" + CSS_VERSION, 1)
     if "/kai-analytics.js" not in page:
         page = page.replace("<!--KR-->", "<!--KR--><script defer src=\"/kai-analytics.js?v=" + JS_VERSION + "\"></script>", 1)
     page = re.sub(r"/kai-analytics\.js\?v=[0-9a-z]+", "/kai-analytics.js?v=" + JS_VERSION, page)

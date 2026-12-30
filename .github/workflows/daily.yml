@@ -53,6 +53,7 @@ on:
       - "newsroom/**"
       - "editorial.css"
       - "editorial.js"
+      - "type.css"
 
 permissions:
   contents: write
@@ -117,6 +118,8 @@ jobs:
 
       - name: Build today's edition
         run: python scripts/build.py
+      - name: Lint typography tokens
+        run: python scripts/lint_typography.py
 
       - name: Save the update to the repository
         run: |

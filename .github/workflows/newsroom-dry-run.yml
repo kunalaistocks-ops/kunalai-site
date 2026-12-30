@@ -22,6 +22,8 @@ jobs:
         run: python scripts/newsroom.py --dry-run
       - name: Build the site
         run: python scripts/build.py
+      - name: Lint typography tokens
+        run: python scripts/lint_typography.py
       - name: Show the candidates file and dry-run report
         run: |
           python - <<'PY'

@@ -1,7 +1,7 @@
 {
-  "started": "2026-12-30T10:44:36.825958+05:30",
+  "started": "2026-12-30T11:17:51.704982+05:30",
   "dry_run": true,
-  "raw_signals": 84,
+  "raw_signals": 92,
   "unique_signals": 50,
   "feed_errors": [
     {
@@ -11,10 +11,6 @@
     {
       "feed": "decoder",
       "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "feed": "nopriors",
-      "error": "empty rss status=200 final=https://www.youtube.com/feeds/videos.xml?channel_id=UCSI7h9hydQ40K5MJHnCrQvw"
     }
   ],
   "shortlist": [

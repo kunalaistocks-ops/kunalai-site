@@ -776,6 +776,7 @@ PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/type.css">
 <link rel="stylesheet" href="/styles.css">
 <script type="application/ld+json">{ld}</script>
 </head>
@@ -842,6 +843,7 @@ REDIRECT_STUB = """<!doctype html>
 <meta name="robots" content="noindex, follow">
 <meta http-equiv="refresh" content="0; url=/what-the-ai/">
 <script>location.replace("/what-the-ai/" + location.hash);</script>
+<link rel="stylesheet" href="/type.css">
 <link rel="stylesheet" href="/site.css">
 </head>
 <body>
@@ -1136,7 +1138,7 @@ def main():
 # ---- Type scale guard (Nov 2026): pages may only use the var(--fs-*) tokens defined in styles.css.
 # Any px/em font-size written into a page's inline styles is snapped to the nearest token.
 def _fs_token(px):
-    for lim, t in ((14.5, "xs"), (15.5, "sm"), (17.9, "base"), (22.4, "md"), (28, "lg"), (35, "xl"), (43.7, "2xl"), (54, "3xl")):
+    for lim, t in ((14.4, "meta"), (15.6, "small"), (19.4, "body"), (23.0, "title-3"), (30.5, "title-2"), (42.0, "title-1")):
         if px <= lim: return t
     return "display"
 

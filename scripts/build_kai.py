@@ -482,8 +482,8 @@ def patch_explore():
     extra = ".cats{justify-content:flex-start!important}.kai-sub{display:flex;align-items:center;gap:12px;padding:4px 0 14px;flex-wrap:wrap}.kai-sub select{height:42px;border-radius:999px;border:1px solid #d5ddd4;padding:0 14px;max-width:100%;background:#fff}.morewrap{display:flex;justify-content:center;padding:8px 0 48px}.morewrap .btn{height:48px;padding:0 22px;border-radius:999px;background:#173b29;color:#fff;font-weight:700}a.card{color:inherit}"
     if "kai-sub" not in text.split("id=\"polish\"")[-1][:2500]:
         text = text.replace(
-            "@media(max-width:760px){main.wrap.sect{padding:28px 20px 48px!important}.brand{font-size:23px}}\n</style>",
-            "@media(max-width:760px){main.wrap.sect{padding:28px 20px 48px!important}.brand{font-size:23px}}\n" + extra + "\n</style>",
+            "@media(max-width:760px){main.wrap.sect{padding:28px 20px 48px!important}.brand{font-size:var(--fs-title-3)}}\n</style>",
+            "@media(max-width:760px){main.wrap.sect{padding:28px 20px 48px!important}.brand{font-size:var(--fs-title-3)}}\n" + extra + "\n</style>",
             1,
         )
     path.write_text(text, encoding="utf-8")
