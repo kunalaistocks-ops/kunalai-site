@@ -1129,6 +1129,8 @@ def main():
     build_v54(news, picks, issues, TODAY, developments)
     write_sitemap(issues)
     print(f"built {TODAY}: {len(news)} headlines, {len(issues)} newsletter issues, daily picks from {picks['source']}")
+    from build_editorial import build_editorial
+    build_editorial()
 
 
 # ---- Type scale guard (Nov 2026): pages may only use the var(--fs-*) tokens defined in styles.css.

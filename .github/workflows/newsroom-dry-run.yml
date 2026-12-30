@@ -1,0 +1,31 @@
+name: Newsroom dry run
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: pip install feedparser==6.0.11 markdown==3.7 pyyaml==6.0.2
+      - name: Dry-run the newsroom
+        run: python scripts/newsroom.py --dry-run
+      - name: Build the site
+        run: python scripts/build.py
+      - name: Show the dry-run report
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          runs = sorted(Path("newsroom/runs").glob("*-dry.json"))
+          print(runs[-1].read_text() if runs else "no dry-run report")
+          PY

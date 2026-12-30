@@ -1,0 +1,198 @@
+#!/usr/bin/env python3
+"""Load and validate Markdown/YAML stories for the kunalai.in newsroom."""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import re
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+NEWSROOM = ROOT / "newsroom"
+STORIES = NEWSROOM / "stories"
+HELD = NEWSROOM / "held"
+CORRECTIONS = NEWSROOM / "corrections"
+IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+
+REQUIRED = [
+    "id", "canonical_slug", "headline", "dek", "published_at_ist", "updated_at",
+    "author_id", "type", "beat", "subbeat", "lens", "utility_flag", "startup_flag",
+    "subject", "original_source_urls", "source_type", "source_pubdate",
+    "quote_exact", "attribution", "timestamp", "corroboration", "evidence_status",
+    "fact_claims", "confidence", "why_it_matters", "takeaway", "who_benefits",
+    "who_bears_risk", "what_is_unknown", "geography", "visual_rights",
+    "related_ids", "newsletter_id", "seo_title", "seo_description", "og_image",
+    "corrections", "status",
+]
+TYPES = {"analysis", "signal", "explainer", "test", "opinion"}
+BEATS = {"work-money", "brands-business", "life-trust"}
+LENSES = {"opportunity", "caution"}
+STATUSES = {"draft", "review", "published", "held"}
+GRADES = {"A", "B", "C"}
+HIGH_STAKES = re.compile(
+    r"\b(bank|deposit|insurance|fraud|otp|password|health|medical|diagnos|"
+    r"legal|court|lawsuit|security|cyber|hack|encryption|crypto|loan|invest|"
+    r"tax|salary cut|layoff)\b",
+    re.I,
+)
+BANNED = [
+    "your money is next",
+    "jobs are gone",
+    "ai can steal your entire bank balance",
+    "your savings are only insured",
+]
+
+
+def now_ist():
+    return dt.datetime.now(IST)
+
+
+def parse_front_matter(text: str):
+    if not text.startswith("---"):
+        raise ValueError("story file must start with YAML front matter")
+    parts = text.split("---", 2)
+    if len(parts) < 3:
+        raise ValueError("unclosed YAML front matter")
+    meta = yaml.safe_load(parts[1]) or {}
+    body = parts[2].lstrip("\n")
+    return meta, body
+
+
+def dump_story(meta: dict, body: str) -> str:
+    dumped = yaml.safe_dump(meta, sort_keys=False, allow_unicode=True).strip()
+    return f"---\n{dumped}\n---\n\n{body.rstrip()}\n"
+
+
+def load_story(path: Path) -> dict:
+    meta, body = parse_front_matter(path.read_text(encoding="utf-8"))
+    meta["_body"] = body
+    meta["_path"] = str(path)
+    return meta
+
+
+def load_stories(folder: Path | None = None, status: str | None = None) -> list[dict]:
+    folder = folder or STORIES
+    if not folder.exists():
+        return []
+    out = []
+    for path in sorted(folder.glob("*.md")):
+        if path.name.startswith("_"):
+            continue
+        story = load_story(path)
+        if status and story.get("status") != status:
+            continue
+        out.append(story)
+    out.sort(key=lambda s: str(s.get("published_at_ist") or ""), reverse=True)
+    return out
+
+
+def published_stories() -> list[dict]:
+    return [s for s in load_stories(STORIES) if s.get("status") == "published"]
+
+
+def validate_story(story: dict) -> list[str]:
+    errors = []
+    for key in REQUIRED:
+        if key not in story:
+            errors.append(f"missing {key}")
+    if story.get("type") not in TYPES:
+        errors.append("bad type")
+    if story.get("beat") not in BEATS:
+        errors.append("bad beat")
+    if story.get("lens") not in LENSES:
+        errors.append("bad lens")
+    if story.get("status") not in STATUSES:
+        errors.append("bad status")
+    grade = str(story.get("evidence_status") or "")
+    if grade not in GRADES:
+        errors.append("bad evidence_status")
+    if grade == "C" and story.get("status") == "published":
+        errors.append("grade C cannot be published")
+    urls = story.get("original_source_urls") or []
+    if not urls:
+        errors.append("no original source")
+    text = " ".join([
+        str(story.get("headline") or ""),
+        str(story.get("dek") or ""),
+        str(story.get("_body") or ""),
+        str(story.get("takeaway") or ""),
+    ]).lower()
+    for phrase in BANNED:
+        if phrase in text:
+            errors.append(f"banned framing: {phrase}")
+    return errors
+
+
+def is_high_stakes(story: dict) -> bool:
+    blob = " ".join([
+        str(story.get("headline") or ""),
+        str(story.get("dek") or ""),
+        str(story.get("subject") or ""),
+        str(story.get("beat") or ""),
+        " ".join(story.get("fact_claims") or []),
+        str(story.get("_body") or ""),
+    ])
+    return bool(HIGH_STAKES.search(blob))
+
+
+def fear_test(story: dict) -> dict:
+    """Five-question fear test. Returns pass/fail plus notes."""
+    body = str(story.get("_body") or "")
+    notes = []
+    ok = True
+    if not (story.get("original_source_urls") or []):
+        ok = False
+        notes.append("No original source for what actually happened.")
+    if not story.get("why_it_matters"):
+        ok = False
+        notes.append("Consequence is not explained.")
+    if not story.get("who_benefits") and not story.get("who_bears_risk"):
+        notes.append("Counterweight is thin.")
+    if not story.get("takeaway"):
+        ok = False
+        notes.append("No proportionate action.")
+    if not story.get("what_is_unknown"):
+        ok = False
+        notes.append("No statement of what would change our mind.")
+    blob = (str(story.get("headline") or "") + " " + body).lower()
+    for phrase in BANNED:
+        if phrase in blob:
+            ok = False
+            notes.append(f"Banned framing: {phrase}")
+    if "what we don't know" not in body.lower() and "what we do not know" not in body.lower():
+        if not story.get("what_is_unknown"):
+            ok = False
+            notes.append("Uncertainty is not visible.")
+    return {"ok": ok, "notes": notes}
+
+
+def story_url(story: dict) -> str:
+    return f"/stories/{story['canonical_slug']}/"
+
+
+def load_corrections(story_id: str) -> list[dict]:
+    path = CORRECTIONS / f"{story_id}.json"
+    if not path.exists():
+        return []
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if isinstance(data, dict):
+        return data.get("corrections") or []
+    return data if isinstance(data, list) else []
+
+
+def all_corrections() -> list[dict]:
+    rows = []
+    if not CORRECTIONS.exists():
+        return rows
+    for path in sorted(CORRECTIONS.glob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        items = data.get("corrections") if isinstance(data, dict) else data
+        story_id = data.get("story_id") if isinstance(data, dict) else path.stem
+        for item in items or []:
+            row = dict(item)
+            row["story_id"] = story_id
+            rows.append(row)
+    rows.sort(key=lambda r: str(r.get("at") or ""), reverse=True)
+    return rows
