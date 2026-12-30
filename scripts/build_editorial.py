@@ -74,15 +74,44 @@ BEAT_LABEL = {
 LENS_LABEL = {"opportunity": "Opportunity", "caution": "Measured caution"}
 
 
-def nice_date(value):
+IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+
+
+def parse_when(value):
     if not value:
-        return ""
-    text = str(value)[:10]
+        return None
+    text = str(value).strip()
     try:
-        d = dt.date.fromisoformat(text)
+        if len(text) == 10:
+            return dt.datetime.fromisoformat(text).replace(tzinfo=IST)
+        return dt.datetime.fromisoformat(text.replace("Z", "+00:00")).astimezone(IST)
     except ValueError:
-        return E(str(value))
-    return f"{d.day} {d.strftime('%B %Y')}"
+        return None
+
+
+def nice_date(value):
+    when = parse_when(value)
+    if not when:
+        return E(str(value or ""))
+    return f"{when.day} {when.strftime('%B %Y')}"
+
+
+def nice_datetime(value):
+    when = parse_when(value)
+    if not when:
+        return E(str(value or ""))
+    if len(str(value).strip()) == 10:
+        return nice_date(value)
+    hour = when.strftime("%I").lstrip("0") or "12"
+    return f"{when.day} {when.strftime('%B %Y')}, {hour}:{when.strftime('%M')} {when.strftime('%p')} IST"
+
+
+def time_html(value, with_time=False):
+    iso = str(value or "").strip()
+    shown = nice_datetime(value) if with_time else nice_date(value)
+    if not iso:
+        return shown
+    return f'<time datetime="{E(iso)}">{shown}</time>'
 
 
 def md_to_html(text: str) -> str:
@@ -196,6 +225,7 @@ def card(story, show_thumb=True):
 <span class="pill {E(lens)}">{E(LENS_LABEL.get(lens, lens))}</span>
 <span class="pill">{E(BEAT_LABEL.get(beat, beat))}</span>
 <h3><a href="{story_url(story)}">{E(story['headline'])}</a></h3>
+<p class="meta">Published {time_html(story.get('published_at_ist'))} · Updated {time_html(story.get('updated_at'), with_time=True)}</p>
 <p>{E(story.get('takeaway') or story.get('dek') or '')}</p>
 </article>"""
 
@@ -326,7 +356,7 @@ def story_page(story):
     corrections = load_corrections(story["id"]) or story.get("corrections") or []
     if corrections:
         corr_html = "<ul>" + "".join(
-            f"<li><time>{E(c.get('at',''))}</time> {E(c.get('note',''))}</li>" for c in corrections
+            f"<li>{time_html(c.get('at'), with_time=True)} {E(c.get('note',''))}</li>" for c in corrections
         ) + "</ul>"
     else:
         corr_html = "<p>None.</p>"
@@ -359,7 +389,7 @@ def story_page(story):
   <div class="measure">
     <h1>{E(story['headline'])}</h1>
     <p class="dek">{E(story['dek'])}</p>
-    <p class="meta">Published {nice_date(story.get('published_at_ist'))} · Updated {E(str(story.get('updated_at')))} · Kunal Mukherjee · Evidence grade {E(grade)}</p>
+    <p class="meta">Published {time_html(story.get('published_at_ist'))} · Updated {time_html(story.get('updated_at'), with_time=True)} · Kunal Mukherjee · Evidence grade {E(grade)}</p>
     <p class="meta">{E(grade_note)}</p>
     <p><span class="pill {E(story.get('lens'))}">{E(LENS_LABEL.get(story.get('lens'), ''))}</span> <span class="pill">{E(BEAT_LABEL.get(story.get('beat'), ''))}</span></p>
     {md_to_html(story.get('_body') or '')}
@@ -545,7 +575,7 @@ def standards_page():
   </ol>
   <p>We do not publish framings such as “your money is next” or “jobs are gone” without proof.</p>
   <h2>How AI is used</h2>
-  <p>The daily newsroom captures public feeds, scores candidates and drafts from the linked sources. Grade C items stay unpublished. Financial, health, legal or security claims publish only at grade A, or from an official primary source. Draft social packages are written as files and are not posted automatically.</p>
+  <p>The daily newsroom captures public feeds, scores candidates and drafts from the linked sources. Grade C items stay unpublished. Financial, health, legal or security claims publish only at grade A, or from an official primary source. If the writing model is unavailable, the run publishes nothing new and the last good stories stay on the site. Draft social packages are written as files and are not posted automatically.</p>
   <h2>Corrections</h2>
   <p>Fixes appear on the story and on <a href="/corrections/">the corrections page</a>.</p>
 </div></section>
@@ -557,7 +587,7 @@ def corrections_page():
     rows = all_corrections()
     if rows:
         items = "".join(
-            f"<li><b>{E(r.get('story_id',''))}</b> · {E(r.get('at',''))}<br>{E(r.get('note',''))}</li>"
+            f"<li><b>{E(r.get('story_id',''))}</b> · {time_html(r.get('at'), with_time=True)}<br>{E(r.get('note',''))}</li>"
             for r in rows
         )
         listing = f"<ul>{items}</ul>"
@@ -616,9 +646,17 @@ def update_feed(stories):
     items = []
     for story in stories[:30]:
         link = f"{SITE}{story_url(story)}"
+        published = parse_when(story.get("published_at_ist"))
+        pub = published.strftime("%a, %d %b %Y %H:%M:%S %z") if published else ""
+        display = (
+            f"{story.get('dek') or ''} "
+            f"Published {nice_date(story.get('published_at_ist'))}. "
+            f"Updated {nice_datetime(story.get('updated_at'))}."
+        )
         items.append(
             f"<item><title>{E(story['headline'])}</title><link>{E(link)}</link>"
-            f"<guid>{E(link)}</guid><description>{E(story.get('dek') or '')}</description></item>"
+            f"<guid>{E(link)}</guid><pubDate>{E(pub)}</pubDate>"
+            f"<description>{E(display.strip())}</description></item>"
         )
     write(ROOT / "stories.xml",
           '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'

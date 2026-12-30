@@ -476,7 +476,15 @@ def run(dry_run=False):
         if lead_needed <= 0 and signal_slots <= 0:
             row["decision"] = "held-capacity"
             continue
-        written = anthropic_write(row, row["grade"], row["score"]) or fallback_write(row, row["grade"])
+        if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
+            row["decision"] = "held-llm-secret-missing"
+            log("ANTHROPIC_API_KEY is missing; publishing nothing new and keeping the last good stories.")
+            break
+        written = anthropic_write(row, row["grade"], row["score"])
+        if not written:
+            row["decision"] = "held-llm-failed"
+            log("LLM call failed; publishing nothing new and keeping the last good stories.")
+            break
         want_lead = lead_needed > 0 and row["score"]["total"] >= FEEDS["limits"]["lead"]
         status = "published"
         story = make_story(row, row["grade"], row["score"], written, status)
