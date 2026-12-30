@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Daily newsroom for kunalai.in.
 
-Capture, verify, score, write, gate, publish, and derive. Designed to run
-unattended in GitHub Actions. Use --dry-run to capture and score without
-publishing new stories.
+Bot-fed mode is the default. The morning job captures watch-desk feeds,
+dedupes them and writes a candidates file with rule scores. No secret is
+required. Finished stories arrive as JSON in newsroom/inbox/ and publish
+only after the automatic gate. An Anthropic writer runs only when
+ANTHROPIC_API_KEY is set; otherwise that path is skipped.
 """
 from __future__ import annotations
 
@@ -24,9 +26,14 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from story_io import (  # noqa: E402
-    CORRECTIONS, HELD, IST, NEWSROOM, STORIES, dump_story, fear_test,
-    is_high_stakes, load_stories, now_ist, published_stories, validate_story,
+    CORRECTIONS, HELD, IST, NEWSROOM, REQUIRED, STORIES, dump_story, fear_test,
+    is_high_stakes, load_stories, load_story, now_ist, published_stories, validate_story,
 )
+
+INBOX = NEWSROOM / "inbox"
+CANDIDATES = NEWSROOM / "candidates"
+BOT_BLOCK = {401, 403, 429}
+REQUIRED_SECTIONS = ("the signal", "what it changes", "what to do", "what we don't know")
 
 try:
     import feedparser
@@ -433,6 +440,174 @@ def balance_snapshot(stories):
     return snap
 
 
+def guess_lens(item):
+    text = f"{item.get('title') or ''} {item.get('summary') or ''}"
+    if HIGH_STAKES_WORDS.search(text) or re.search(r"\b(risk|warn|fraud|privacy|ban|harm)\b", text, re.I):
+        return "caution"
+    return "opportunity"
+
+
+def write_candidates(day, unique, ranked_lookup, errors):
+    CANDIDATES.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for item in unique:
+        score = ranked_lookup.get(item["url"]) or {}
+        rows.append({
+            "headline": item["title"],
+            "source_url": item["url"],
+            "source_name": item["source"],
+            "published_date": item.get("published") or "",
+            "beat_guess": item.get("beat_hint") or "life-trust",
+            "lens_guess": guess_lens(item),
+            "rule_score": (score.get("score") or {}).get("total"),
+            "evidence_grade_guess": score.get("grade"),
+        })
+    rows.sort(key=lambda r: r.get("rule_score") or 0, reverse=True)
+    payload = {
+        "date": day,
+        "generated_at_ist": now_ist().isoformat(timespec="seconds"),
+        "note": "Rule-scored watch-desk candidates for the morning bot. No model key is required.",
+        "feed_errors": errors,
+        "candidates": rows,
+    }
+    path = CANDIDATES / f"{day}.json"
+    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    log(f"Wrote {path.relative_to(ROOT)} ({len(rows)} candidates)")
+    return path
+
+
+def check_source_url(url):
+    headers = {"User-Agent": UA, "Accept": "*/*"}
+    last = None
+    for method in ("HEAD", "GET"):
+        try:
+            req = urllib.request.Request(url, headers=headers, method=method)
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                return {"url": url, "status": resp.status, "ok": 200 <= resp.status < 400, "note": ""}
+        except urllib.error.HTTPError as exc:
+            last = exc.code
+            if exc.code in BOT_BLOCK:
+                return {"url": url, "status": exc.code, "ok": True, "note": "bot-block, not fatal"}
+            if method == "HEAD":
+                continue
+            return {"url": url, "status": exc.code, "ok": False, "note": f"HTTP {exc.code}"}
+        except Exception as exc:  # noqa: BLE001
+            last = str(exc)
+            if method == "HEAD":
+                continue
+            return {"url": url, "status": None, "ok": False, "note": str(exc)}
+    return {"url": url, "status": last, "ok": False, "note": "source check failed"}
+
+
+def load_inbox_file(path: Path):
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError("inbox file must be a JSON object")
+    body = data.pop("body", "")
+    ledger = data.pop("ledger", None)
+    story = data
+    story["_body"] = body
+    story["_path"] = str(path)
+    return story, ledger
+
+
+def section_errors(story):
+    body = str(story.get("_body") or "").lower()
+    missing = []
+    for name in REQUIRED_SECTIONS:
+        if name in body:
+            continue
+        if name == "what we don't know" and "what we do not know" in body:
+            continue
+        missing.append(name)
+    return [f"missing section: {name}" for name in missing]
+
+
+def hold_inbox(story, reasons, source_path: Path):
+    HELD.mkdir(parents=True, exist_ok=True)
+    slug = story.get("canonical_slug") or source_path.stem
+    held = {k: v for k, v in story.items() if not str(k).startswith("_")}
+    held["status"] = "held"
+    held["hold_reasons"] = reasons
+    held["body"] = story.get("_body") or ""
+    (HELD / f"{slug}.json").write_text(json.dumps(held, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    source_path.unlink(missing_ok=True)
+    log(f"HELD {slug}: {reasons}")
+
+
+def publish_inbox(dry_run=False):
+    INBOX.mkdir(parents=True, exist_ok=True)
+    files = sorted(INBOX.glob("*/*.json"))
+    report = {"checked": [], "published": [], "held": [], "site_changed": False}
+    if not files:
+        log("Inbox empty; site stays as it was.")
+        return report
+    for path in files:
+        reasons = []
+        notes = []
+        try:
+            story, ledger = load_inbox_file(path)
+        except Exception as exc:  # noqa: BLE001
+            reasons.append(f"invalid JSON: {exc}")
+            story = {"canonical_slug": path.stem, "_body": ""}
+            ledger = None
+        if not reasons:
+            for key in REQUIRED:
+                if key not in story:
+                    reasons.append(f"missing {key}")
+            if not story.get("_body"):
+                reasons.append("missing body")
+            if ledger is None:
+                reasons.append("missing ledger")
+            reasons.extend(section_errors(story))
+            reasons.extend(validate_story(story))
+            reasons.extend(gate(story))
+            for url in story.get("original_source_urls") or []:
+                result = check_source_url(url)
+                notes.append(result)
+                if not result["ok"]:
+                    reasons.append(f"source did not return 200: {url} ({result['note']})")
+                elif result["note"]:
+                    log(f"NOTE {url}: {result['note']}")
+        reasons = list(dict.fromkeys(reasons))
+        entry = {
+            "file": str(path.relative_to(ROOT)),
+            "slug": story.get("canonical_slug"),
+            "reasons": reasons,
+            "sources": notes,
+        }
+        report["checked"].append(entry)
+        if dry_run:
+            log(("WOULD HOLD " if reasons else "WOULD PUBLISH ") + str(path.relative_to(ROOT)) + (f" {reasons}" if reasons else ""))
+            continue
+        if reasons:
+            hold_inbox(story, reasons, path)
+            report["held"].append(entry)
+            continue
+        story["status"] = "published"
+        story.pop("_path", None)
+        write_story(story, STORIES)
+        if ledger:
+            ledger_dir = NEWSROOM / "ledger"
+            ledger_dir.mkdir(parents=True, exist_ok=True)
+            ledger_path = ledger_dir / f"{story.get('canonical_slug')}.json"
+            ledger_path.write_text(
+                json.dumps({"story_id": story.get("id"), "entries": ledger}, indent=2, ensure_ascii=False) + "\n",
+                encoding="utf-8",
+            )
+        path.unlink(missing_ok=True)
+        report["published"].append(story.get("canonical_slug"))
+        report["site_changed"] = True
+        log(f"PUBLISHED {story.get('canonical_slug')} from inbox")
+    runs = NEWSROOM / "runs"
+    runs.mkdir(exist_ok=True)
+    out = runs / f"{now_ist().date().isoformat()}-inbox{'-dry' if dry_run else ''}.json"
+    out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if not report["published"] and not dry_run:
+        log("No inbox story passed; site stays as it was.")
+    return report
+
+
 def run(dry_run=False):
     started = now_ist()
     day = started.date().isoformat()
@@ -463,27 +638,31 @@ def run(dry_run=False):
         ranked.append(row)
     ranked.sort(key=lambda r: r["score"]["total"], reverse=True)
     log(f"Shortlist {len(ranked)} candidates scoring 75+")
+    by_url = {row["url"]: row for row in ledger}
+    candidates_path = write_candidates(day, unique, by_url, errors)
 
     published_today = []
     held_today = []
     weekday = started.weekday() < 5
     lead_needed = 1 if weekday else 0
     signal_slots = 2
+    llm_key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+    if not dry_run and not llm_key:
+        log("No ANTHROPIC_API_KEY; skipping the optional model writer.")
     for row in ranked:
         if dry_run:
             row["decision"] = "dry-run-shortlist"
             continue
+        if not llm_key:
+            row["decision"] = "bot-fed-candidates-only"
+            continue
         if lead_needed <= 0 and signal_slots <= 0:
             row["decision"] = "held-capacity"
             continue
-        if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
-            row["decision"] = "held-llm-secret-missing"
-            log("ANTHROPIC_API_KEY is missing; publishing nothing new and keeping the last good stories.")
-            break
         written = anthropic_write(row, row["grade"], row["score"])
         if not written:
             row["decision"] = "held-llm-failed"
-            log("LLM call failed; publishing nothing new and keeping the last good stories.")
+            log("Optional LLM call failed; leaving this candidate for the bot and publishing nothing from the model.")
             break
         want_lead = lead_needed > 0 and row["score"]["total"] >= FEEDS["limits"]["lead"]
         status = "published"
@@ -539,6 +718,7 @@ def run(dry_run=False):
         "balance": balance,
         "derivatives": str(deriv_dir.relative_to(ROOT)),
         "newsletter": str(nl.relative_to(ROOT)) if nl else None,
+        "candidates": str(candidates_path.relative_to(ROOT)),
         "llm": bool(os.environ.get("ANTHROPIC_API_KEY", "").strip()),
     }
     runs = NEWSROOM / "runs"
@@ -555,8 +735,18 @@ def run(dry_run=False):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--capture", action="store_true", help="Capture feeds and write the candidates file.")
+    parser.add_argument("--publish-inbox", action="store_true", help="Validate and publish inbox stories.")
     args = parser.parse_args()
+    if args.publish_inbox:
+        publish_inbox(dry_run=args.dry_run)
+        if not args.dry_run:
+            saturday_newsletter(now_ist().date().isoformat())
+        return
     run(dry_run=args.dry_run)
+    if not args.dry_run:
+        publish_inbox(dry_run=False)
+        saturday_newsletter(now_ist().date().isoformat())
 
 
 if __name__ == "__main__":

@@ -1,0 +1,16 @@
+{
+  "story_id": "s-2026-12-27-encryption-deposits",
+  "entries": [
+    {
+      "claim": "On 27 December 2026 DeepMind said it had started rolling out cryptanalysis safeguards on Gemini models Carbon and Neon.",
+      "source_url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "source_name": "Google DeepMind",
+      "published_date": "2026-12-27",
+      "scope": "Model safeguards announcement, not evidence of a bank breach.",
+      "corroboration": [
+        "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/"
+      ],
+      "evidence_grade": "A"
+    }
+  ]
+}

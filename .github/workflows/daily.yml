@@ -2,7 +2,7 @@ name: Daily update
 
 on:
   schedule:
-    - cron: "0 2 * * *"   # 7:30 AM IST every day, matching the newsroom scan window
+    - cron: "30 1 * * *"   # 7:00 AM IST every day: capture candidates for the morning bot
   workflow_dispatch:        # lets you run it by hand from the Actions tab
   push:
     branches: [main, master]
@@ -82,8 +82,8 @@ jobs:
       - name: Install tools
         run: pip install feedparser==6.0.11 markdown==3.7 pyyaml==6.0.2
 
-      - name: Run the daily newsroom
-        run: python scripts/newsroom.py
+      - name: Capture candidates and publish any inbox stories
+        run: python scripts/newsroom.py --capture
 
       - name: Install any update zip
         # Drop a file named update-<anything>.zip in the main folder and this step

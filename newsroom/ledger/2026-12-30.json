@@ -1211,8 +1211,12 @@
       "error": "HTTP Error 403: Forbidden"
     },
     {
-      "feed": "nopriors",
+      "feed": "decoder",
       "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "feed": "nopriors",
+      "error": "empty rss status=200 final=https://www.youtube.com/feeds/videos.xml?channel_id=UCSI7h9hydQ40K5MJHnCrQvw"
     }
   ]
 }

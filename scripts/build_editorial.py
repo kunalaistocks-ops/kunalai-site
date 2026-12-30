@@ -697,8 +697,48 @@ def update_llms(stories):
     write(ROOT / "llms.txt", "\n".join(lines))
 
 
+def saturday_from_stories(stories):
+    today = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).date()
+    if today.weekday() != 5 or not stories:
+        return
+    slug = f"week-of-{today.isoformat()}"
+    path = ROOT / "newsletter" / f"{slug}.md"
+    if path.exists():
+        return
+    week = [s for s in stories if str(s.get("published_at_ist") or "")[:10] >= (today - dt.timedelta(days=6)).isoformat()]
+    chosen = week or stories[:6]
+    lines = [
+        "---",
+        f"title: What the AI!? — week of {today.isoformat()}",
+        f"date: {today.isoformat()}",
+        "topic: Weekly",
+        "summary: One important idea from the week's stories, with a human point of view.",
+        "---",
+        "",
+        "**THINK.** What changed this week.",
+        "",
+        "**LEARN.** Why it matters for work, money, brands or daily life.",
+        "",
+        "**DO.** One proportionate action.",
+        "",
+    ]
+    for story in chosen[:6]:
+        lines += [
+            f"## {story['headline']}",
+            "",
+            story.get("dek") or "",
+            "",
+            f"What you can do: {story.get('takeaway')}",
+            "",
+            f"[Read the story](https://kunalai.in/stories/{story['canonical_slug']}/)",
+            "",
+        ]
+    path.write_text("\n".join(lines), encoding="utf-8")
+
+
 def build_editorial():
     stories = published_stories()
+    saturday_from_stories(stories)
     if not stories:
         raise SystemExit("no published stories")
     homepage(stories)
