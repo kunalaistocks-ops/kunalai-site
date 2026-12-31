@@ -1,19 +1,11 @@
 {
   "date": "2026-12-31",
-  "generated_at_ist": "2026-12-31T09:33:15+05:30",
+  "generated_at_ist": "2026-12-31T19:52:39+05:30",
   "note": "Rule-scored watch-desk candidates for the morning bot. No model key is required.",
   "feed_errors": [
     {
       "feed": "pib",
       "error": "HTTP Error 403: Forbidden"
-    },
-    {
-      "feed": "decoder",
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "feed": "nopriors",
-      "error": "empty rss status=200 final=https://www.youtube.com/feeds/videos.xml?channel_id=UCSI7h9hydQ40K5MJHnCrQvw"
     }
   ],
   "candidates": [
@@ -198,12 +190,22 @@
       "evidence_grade_guess": "B"
     },
     {
-      "headline": "A guide to Congress’ big plans for Big Tech",
-      "source_url": "https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers",
-      "source_name": "The Verge AI",
-      "published_date": "2026-12-29T08:00:00-05:00",
+      "headline": "WIRED’s 2026 News Quiz: From Robotic Ducks to Viral Raccoons",
+      "source_url": "https://www.wired.com/story/expired-tired-wired-2026-news-quiz/",
+      "source_name": "WIRED AI",
+      "published_date": "Thu, 31 Dec 2026 11:00:00 +0000",
       "beat_guess": "life-trust",
       "lens_guess": "opportunity",
+      "rule_score": 73,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "I’m a Nurse. This Is What I Wish Patients Knew About AI Medical Scribes",
+      "source_url": "https://www.wired.com/story/nurse-advice-about-ai-medical-scribes/",
+      "source_name": "WIRED AI",
+      "published_date": "Thu, 31 Dec 2026 10:30:00 +0000",
+      "beat_guess": "life-trust",
+      "lens_guess": "caution",
       "rule_score": 73,
       "evidence_grade_guess": "B"
     },
@@ -418,6 +420,16 @@
       "evidence_grade_guess": "B"
     },
     {
+      "headline": "2026’s biggest power play",
+      "source_url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+      "source_name": "The Verge AI",
+      "published_date": "2026-12-31T07:00:00-05:00",
+      "beat_guess": "life-trust",
+      "lens_guess": "opportunity",
+      "rule_score": 71,
+      "evidence_grade_guess": "B"
+    },
+    {
       "headline": "Nvidia funded an explosion of AI companies — now it might leave them hanging",
       "source_url": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing",
       "source_name": "The Verge AI",
@@ -462,26 +474,6 @@
       "source_url": "https://www.wired.com/story/expired-tired-wired-ai-home-manufacturing/",
       "source_name": "WIRED AI",
       "published_date": "Sun, 27 Dec 2026 11:00:00 +0000",
-      "beat_guess": "life-trust",
-      "lens_guess": "opportunity",
-      "rule_score": 71,
-      "evidence_grade_guess": "B"
-    },
-    {
-      "headline": "It’s Official. I’m a Widget Guy Now",
-      "source_url": "https://www.wired.com/story/its-official-im-a-widget-guy-now-anthropic-claude/",
-      "source_name": "WIRED AI",
-      "published_date": "Sun, 27 Dec 2026 10:30:00 +0000",
-      "beat_guess": "life-trust",
-      "lens_guess": "opportunity",
-      "rule_score": 71,
-      "evidence_grade_guess": "B"
-    },
-    {
-      "headline": "Google Gemini AI Gems Are Becoming Skills—and They’re Free for Everyone to Use",
-      "source_url": "https://www.wired.com/story/google-gemini-ai-gems-are-becoming-skills-and-theyre-free-for-everyone-to-use/",
-      "source_name": "WIRED AI",
-      "published_date": "Sat, 26 Dec 2026 10:30:00 +0000",
       "beat_guess": "life-trust",
       "lens_guess": "opportunity",
       "rule_score": 71,
