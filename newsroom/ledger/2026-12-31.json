@@ -214,7 +214,7 @@
       },
       "claim": "Newsroom \\ Anthropic",
       "scope": "Newsroom \\ Anthropic Skip to main content News Research Policy Commitments Company Try Claude News Latest news December 31, 2026 Announcements Dec 21, 2026 Introducing Claude Opus 5.6 and Claude Sonnet 5.6 More intelligent models for coding",
-      "decision": "dry-run-shortlist"
+      "decision": "published"
     },
     {
       "feed": "gemini",
@@ -504,7 +504,7 @@
       },
       "claim": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
       "scope": "",
-      "decision": "dry-run-shortlist"
+      "decision": "published"
     },
     {
       "feed": "deepmind",
@@ -530,7 +530,7 @@
       },
       "claim": "Advancing frontier cyber defense with Gemini Titanium",
       "scope": "",
-      "decision": "dry-run-shortlist"
+      "decision": "published"
     },
     {
       "feed": "deepmind",
@@ -698,7 +698,7 @@
       },
       "claim": "The year AI hacked it all",
       "scope": "2026 was the year of fibermaxxing, Robert Pattinson's omnipresence, and the Knicks' historic championship run. It was also, undoubtedly, the year of AI security disasters - and the people trying to stop them. Starting in April, AI cybersecu",
-      "decision": "dry-run-shortlist"
+      "decision": "held"
     },
     {
       "feed": "verge",
@@ -746,7 +746,7 @@
       },
       "claim": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
       "scope": "Alexandr Wang, Meta's 29-year-old AI chief, told a room of startup founders at a private event this year that the AI his company and others are developing would \"obviously\" outrun their capabilities at some point, reports The New York Times",
-      "decision": "dry-run-shortlist"
+      "decision": "published"
     },
     {
       "feed": "verge",
@@ -770,7 +770,7 @@
       },
       "claim": "PlayStation has been training AI on your personal data for months",
       "scope": "Sony may have been using personal data it automatically collects from PlayStation accounts to train its AI systems for the last few months despite informing users of the change only last week. According to a notification sent to PlayStation",
-      "decision": "dry-run-shortlist"
+      "decision": "published"
     },
     {
       "feed": "verge",
@@ -794,7 +794,7 @@
       },
       "claim": "Claude’s office suite is a logical step toward workplace slopification",
       "scope": "Claude's version of Google Docs makes perfect sense. If you spend a lot of time with Claude at work, and I know people who do, then why not have a handy place to build shareable documents right alongside the chatbot? But something slippery ",
-      "decision": "dry-run-shortlist"
+      "decision": "published"
     },
     {
       "feed": "verge",
@@ -842,7 +842,7 @@
       },
       "claim": "AI Agents Are Destroying Online Privacy in Entirely New Ways",
       "scope": "If you think targeted advertising is bad—wait until you see what happens when you ask AI agents to fix your life.",
-      "decision": "dry-run-shortlist"
+      "decision": "published"
     },
     {
       "feed": "wired",
@@ -938,7 +938,7 @@
       },
       "claim": "The Most Dangerous People on the Internet in 2026",
       "scope": "From AI leaders to Iranian hackers, here are the figures who made life online scarier and more out of control this year.",
-      "decision": "dry-run-shortlist"
+      "decision": "held"
     },
     {
       "feed": "wired",
@@ -1178,7 +1178,7 @@
       },
       "claim": "AI’s gift to workers in 2027 could be more security holes to patch",
       "scope": "AI hasn't brought a job apocalypse yet, but it's squeezing junior programmers while creating construction work and, potentially, more demand for people to defend against cyber threats.",
-      "decision": "dry-run-shortlist"
+      "decision": "held"
     },
     {
       "feed": "techcrunch",

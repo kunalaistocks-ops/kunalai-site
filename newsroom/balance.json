@@ -1,13 +1,13 @@
 {
   "date": "2026-12-31",
   "beats": {
-    "brands-business": 4,
-    "work-money": 9,
-    "life-trust": 4
+    "brands-business": 5,
+    "work-money": 13,
+    "life-trust": 6
   },
   "lens": {
-    "opportunity": 6,
-    "caution": 11
+    "opportunity": 8,
+    "caution": 16
   },
-  "n": 17
+  "n": 24
 }
