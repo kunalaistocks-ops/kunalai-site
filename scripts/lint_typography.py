@@ -15,6 +15,7 @@ TOKENS = {
     "var(--fs-title-2)",
     "var(--fs-title-1)",
     "var(--fs-display)",
+    "var(--fs-strap)",
 }
 ALIASES = {
     "var(--fs-xs)",

@@ -175,7 +175,7 @@ def shell(title, description, canonical, body, current="", extra_ld=None, og_typ
     </nav>
   </div>
 </header>
-<div class="strap"><div class="wrap">{E(STRAP)}</div></div>
+<div class="strap"><div class="wrap"><p class="strap-line">AI is changing the world.</p><p class="strap-line strap-line-2">Understand what it means for yours.</p></div></div>
 <main id="main">
 {body}
 </main>
