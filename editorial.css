@@ -27,12 +27,8 @@ h1 a:hover,h2 a:hover,h3 a:hover{color:var(--forest);text-decoration:underline}
 .site-menu a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;text-decoration:none;color:var(--muted);font-weight:var(--fw-medium);font-size:var(--fs-small)}
 .site-menu a[aria-current="page"],.site-menu a:hover{color:var(--ink)}
 .nav-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;background:var(--forest);color:#fff!important;text-decoration:none;border-radius:980px;font-weight:var(--fw-medium);font-size:var(--fs-small)}
-.brief{border-bottom:1px solid var(--line);background:var(--wash)}
-.brief .wrap{display:flex;align-items:center;gap:12px;min-height:44px;flex-wrap:wrap;padding:8px 0}
-.brief-kicker{font-size:var(--fs-meta);font-weight:var(--fw-medium);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--forest)}
-.brief span:nth-child(2){font-size:var(--fs-small);color:var(--ink)}
-.brief a{margin-left:auto;font-size:var(--fs-small);font-weight:var(--fw-medium);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-.strap{padding:20px 0 28px}
+.strap{padding:16px 0 20px}
+.strap .kicker{margin:0 0 8px}
 .strap-line{margin:0;font-family:var(--font-sans);font-size:var(--fs-strap);font-weight:var(--fw-medium);line-height:var(--lh-strap);letter-spacing:var(--ls-strap);color:var(--ink);text-wrap:balance}
 .strap-line-2{color:var(--forest)}
 .kicker{margin:0 0 8px;font-size:var(--fs-meta);font-weight:var(--fw-medium);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--forest)}
@@ -155,8 +151,7 @@ h3{font-size:var(--fs-title-2);margin:8px 0}
 @media (max-width:760px){
   .header-inner{flex-wrap:wrap;padding:4px 0}
   .menu-button{display:inline-flex;margin-left:auto}
-  .strap{padding:12px 0 20px}
-  .brief a{margin-left:0}
+  .strap{padding:12px 0 16px}
   .lead h1{max-width:none}
   .site-nav{width:100%;margin:0}
   .site-menu{display:none;flex-direction:column;align-items:stretch;padding:8px 0 12px}

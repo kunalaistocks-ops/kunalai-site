@@ -28,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from story_io import (  # noqa: E402
     CORRECTIONS, HELD, IST, NEWSROOM, REQUIRED, STORIES, dump_story, fear_test,
     is_high_stakes, load_stories, load_story, normalize_story, now_ist, published_stories,
-    validate_story,
+    sentence_case, validate_story,
 )
 
 INBOX = NEWSROOM / "inbox"
@@ -283,7 +283,7 @@ def make_story(item, grade, score, written, status):
     return {
         "id": story_id,
         "canonical_slug": slug,
-        "headline": written["headline"],
+        "headline": sentence_case(written["headline"]),
         "dek": written["dek"],
         "published_at_ist": now.isoformat(timespec="seconds"),
         "updated_at": now.isoformat(timespec="seconds"),
@@ -314,7 +314,7 @@ def make_story(item, grade, score, written, status):
         "visual_rights": "Typographic card. No unlicensed image.",
         "related_ids": [],
         "newsletter_id": "",
-        "seo_title": written["headline"][:70],
+        "seo_title": sentence_case(written["headline"])[:70],
         "seo_description": written["dek"][:155],
         "og_image": "https://kunalai.in/og-image.png",
         "corrections": [],

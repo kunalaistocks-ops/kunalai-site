@@ -26,11 +26,11 @@ Kunal Mukherjee is a Human + AI strategist and business builder in Mumbai, India
 
 ## Latest stories
 - [Anthropic lists Claude Opus 5.6 and Sonnet 5.6, aimed at coding, analysis and visual work](https://kunalai.in/stories/anthropic-lists-claude-opus-5-6-and-sonnet-5-6-aimed-at-coding-analysi/)
-- [Sony Confirms PlayStation Account Data Has Been Used to Train AI Systems](https://kunalai.in/stories/sony-confirms-playstation-account-data-has-been-used-to-train-ai-syste/)
+- [Sony confirms PlayStation account data has been used to train AI systems](https://kunalai.in/stories/sony-confirms-playstation-account-data-has-been-used-to-train-ai-syste/)
 - [Google DeepMind publishes a post on Gemini Titanium and frontier cyber defense](https://kunalai.in/stories/google-deepmind-publishes-a-post-on-gemini-titanium-and-frontier-cyber/)
 - [Google DeepMind releases Gemini Live and Gemini Live Duplex for natural conversations](https://kunalai.in/stories/google-deepmind-releases-gemini-live-and-gemini-live-duplex-for-natura/)
-- [Claude Adds a Document and Slide Builder, Raising Questions About Workplace Content Quality](https://kunalai.in/stories/claude-adds-a-document-and-slide-builder-raising-questions-about-workp/)
-- [Meta's AI Chief Predicts AI Will 'Obviously' Surpass Human Ability](https://kunalai.in/stories/meta-s-ai-chief-predicts-ai-will-obviously-surpass-human-ability/)
+- [Claude adds a document and slide builder, raising questions about workplace content quality](https://kunalai.in/stories/claude-adds-a-document-and-slide-builder-raising-questions-about-workp/)
+- [Meta's AI chief predicts AI will 'obviously' surpass human ability](https://kunalai.in/stories/meta-s-ai-chief-predicts-ai-will-obviously-surpass-human-ability/)
 - [WIRED warns AI agents could raise new privacy risks beyond targeted ads](https://kunalai.in/stories/wired-warns-ai-agents-could-raise-new-privacy-risks-beyond-targeted-ad/)
 - [Build a family scam-response plan before an urgent payment request arrives.](https://kunalai.in/stories/family-scam-response-plan-verify-before-you-pay/)
 - [DeepMind is limiting Gemini’s use for breaking widely used cryptography.](https://kunalai.in/stories/deepmind-gemini-cryptanalysis-safeguards/)

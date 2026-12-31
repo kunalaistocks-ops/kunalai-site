@@ -1,7 +1,7 @@
 ---
 id: s-20261231-sony-confirms-playstation-account-data-h
 canonical_slug: sony-confirms-playstation-account-data-has-been-used-to-train-ai-syste
-headline: Sony Confirms PlayStation Account Data Has Been Used to Train AI Systems
+headline: Sony confirms PlayStation account data has been used to train AI systems
 dek: A quiet privacy policy update reveals Sony was using PlayStation account data
   for AI training before telling users about the change.
 published_at_ist: '2026-12-31T07:48:55+05:30'
@@ -39,7 +39,7 @@ geography: Global
 visual_rights: Typographic card. No unlicensed image.
 related_ids: []
 newsletter_id: ''
-seo_title: Sony Confirms PlayStation Account Data Has Been Used to Train AI Syste
+seo_title: Sony confirms PlayStation account data has been used to train AI syste
 seo_description: A quiet privacy policy update reveals Sony was using PlayStation
   account data for AI training before telling users about the change.
 og_image: https://kunalai.in/og-image.png

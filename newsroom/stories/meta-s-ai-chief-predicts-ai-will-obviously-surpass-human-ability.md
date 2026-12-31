@@ -1,7 +1,7 @@
 ---
 id: s-20261231-meta-s-ai-chief-predicts-ai-will-obvious
 canonical_slug: meta-s-ai-chief-predicts-ai-will-obviously-surpass-human-ability
-headline: Meta's AI Chief Predicts AI Will 'Obviously' Surpass Human Ability
+headline: Meta's AI chief predicts AI will 'obviously' surpass human ability
 dek: Alexandr Wang told startup founders that AI from Meta and other labs would eventually
   exceed human capabilities, calling people 'stupid' by comparison.
 published_at_ist: '2026-12-31T07:46:39+05:30'
@@ -42,7 +42,7 @@ geography: Global
 visual_rights: Typographic card. No unlicensed image.
 related_ids: []
 newsletter_id: ''
-seo_title: Meta's AI Chief Predicts AI Will 'Obviously' Surpass Human Ability
+seo_title: Meta's AI chief predicts AI will 'obviously' surpass human ability
 seo_description: Alexandr Wang told startup founders that AI from Meta and other labs
   would eventually exceed human capabilities, calling people 'stupid' by comparison.
 og_image: https://kunalai.in/og-image.png

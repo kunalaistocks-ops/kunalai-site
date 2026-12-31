@@ -200,8 +200,7 @@ def shell(title, description, canonical, body, current="", extra_ld=None, og_typ
     </nav>
   </div>
 </header>
-<div class="brief"><div class="wrap"><span class="brief-kicker">The AI Brief</span><span>{E(BRIEF)}</span><a href="/today/">Latest edition</a></div></div>
-<div class="strap"><div class="wrap"><p class="strap-line">AI is changing the world.</p><p class="strap-line strap-line-2">Understand what it means for yours.</p></div></div>
+<div class="strap"><div class="wrap"><p class="kicker">The AI Brief</p><p class="strap-line">AI is changing the world.</p><p class="strap-line strap-line-2">Understand what it means for yours.</p></div></div>
 <main id="main">
 {body}
 </main>
@@ -212,7 +211,7 @@ def shell(title, description, canonical, body, current="", extra_ld=None, og_typ
   </div>
   <div>
     <h2>Explore</h2>
-    <a href="/today/">Today’s edition</a>
+    <a href="/today/">Latest edition</a>
     <a href="/newsletter/">What the AI!?</a>
     <a href="/tools/">Free tools and learning</a>
     <a href="/human-line.html">The Human Line by Kunal Mukherjee</a>
@@ -259,12 +258,18 @@ def lens_tag(story):
     return f'<span class="lens {E(lens)}">{E(LENS_LABEL.get(lens, lens))} · {E(beat)}</span>'
 
 
+def same_day(left, right):
+    return str(left or "")[:10] == str(right or "")[:10] and bool(str(left or "")[:10])
+
+
 def story_meta(story):
     fields = card_fields(story)
-    return (
-        f'{time_html(story.get("published_at_ist"))} · {read_minutes(story)} min'
-        f' · Refreshed {time_html(fields["refreshed_at"])}'
-    )
+    published = story.get("published_at_ist")
+    refreshed = fields["refreshed_at"]
+    meta = f'{time_html(published)} · {read_minutes(story)} min'
+    if refreshed and not same_day(published, refreshed):
+        meta += f' · Refreshed {time_html(refreshed)}'
+    return meta
 
 
 def card(story, show_thumb=True):
@@ -804,8 +809,12 @@ def update_feed(stories):
         display = (
             f"{story.get('dek') or ''} "
             f"What it means: {card_fields(story)['what_it_means']} "
-            f"Published {nice_date(story.get('published_at_ist'))}. "
-            f"Refreshed {nice_date(card_fields(story)['refreshed_at'])}."
+            f"Published {nice_date(story.get('published_at_ist'))}."
+            + (
+                f" Refreshed {nice_date(card_fields(story)['refreshed_at'])}."
+                if not same_day(story.get("published_at_ist"), card_fields(story)["refreshed_at"])
+                else ""
+            )
         )
         items.append(
             f"<item><title>{E(story['headline'])}</title><link>{E(link)}</link>"

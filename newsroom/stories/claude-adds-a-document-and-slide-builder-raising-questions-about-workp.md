@@ -1,8 +1,8 @@
 ---
 id: s-20261231-claude-adds-a-document-and-slide-builder
 canonical_slug: claude-adds-a-document-and-slide-builder-raising-questions-about-workp
-headline: Claude Adds a Document and Slide Builder, Raising Questions About Workplace
-  Content Quality
+headline: Claude adds a document and slide builder, raising questions about workplace
+  content quality
 dek: Anthropic's chatbot now lets users create shareable documents and slides directly
   inside Claude, following a pattern set by other AI office tools.
 published_at_ist: '2026-12-31T07:47:04+05:30'
@@ -41,7 +41,7 @@ geography: Global
 visual_rights: Typographic card. No unlicensed image.
 related_ids: []
 newsletter_id: ''
-seo_title: Claude Adds a Document and Slide Builder, Raising Questions About Work
+seo_title: Claude adds a document and slide builder, raising questions about work
 seo_description: Anthropic's chatbot now lets users create shareable documents and
   slides directly inside Claude, following a pattern set by other AI office tools.
 og_image: https://kunalai.in/og-image.png
