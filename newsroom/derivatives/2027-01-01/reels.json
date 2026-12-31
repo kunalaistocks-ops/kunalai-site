@@ -10,18 +10,18 @@
   },
   {
     "slot": 2,
-    "story_id": "s-20261231-delhi-hc-ai-petition-costs",
-    "hook": "Delhi High Court orders ₹10,000 costs over an unchecked AI-drafted petition",
-    "payoff": "Before you send any AI-drafted document today, read it line by line and remove leftover prompts, blanks and placeholder text.",
+    "story_id": "s-20261231-managers-trust-ai-assisted-work",
+    "hook": "Managers trust employees less when AI helps write their work",
+    "payoff": "Today, ask your manager when AI use is encouraged, allowed or not allowed in your work; if you manage people, write down those rules and share them with your team.",
     "seconds": 30,
     "channel": "WHAT THE AI!? Instagram",
     "note": "Draft brief only. Do not post from this pipeline."
   },
   {
     "slot": 3,
-    "story_id": "s-20261231-fca-ai-agents-bank-passwords",
-    "hook": "UK regulator tells people never to share bank passwords with AI agents",
-    "payoff": "Today, check which apps and AI assistants have access to your bank or payment accounts, and remove access for any you do not use or do not recognise.",
+    "story_id": "s-20261231-delhi-hc-ai-petition-costs",
+    "hook": "Delhi High Court orders ₹10,000 costs over an unchecked AI-drafted petition",
+    "payoff": "Before you send any AI-drafted document today, read it line by line and remove leftover prompts, blanks and placeholder text.",
     "seconds": 30,
     "channel": "WHAT THE AI!? Instagram",
     "note": "Draft brief only. Do not post from this pipeline."

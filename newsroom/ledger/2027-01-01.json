@@ -214,7 +214,7 @@
       },
       "claim": "Newsroom \\ Anthropic",
       "scope": "Newsroom \\ Anthropic Skip to main content News Research Policy Commitments Company Try Claude News Latest news December 31, 2026 Announcements Dec 21, 2026 Introducing Claude Opus 5.6 and Claude Sonnet 5.6 More intelligent models for coding",
-      "decision": "held"
+      "decision": "duplicate-of-published"
     },
     {
       "feed": "gemini",
@@ -504,7 +504,7 @@
       },
       "claim": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
       "scope": "",
-      "decision": "held"
+      "decision": "duplicate-of-published"
     },
     {
       "feed": "deepmind",
@@ -530,7 +530,7 @@
       },
       "claim": "Advancing frontier cyber defense with Gemini Titanium",
       "scope": "",
-      "decision": "held"
+      "decision": "duplicate-of-published"
     },
     {
       "feed": "deepmind",
@@ -890,7 +890,7 @@
       },
       "claim": "AI Agents Are Destroying Online Privacy in Entirely New Ways",
       "scope": "If you think targeted advertising is bad—wait until you see what happens when you ask AI agents to fix your life.",
-      "decision": "held"
+      "decision": "duplicate-of-published"
     },
     {
       "feed": "wired",
@@ -1010,30 +1010,6 @@
       },
       "claim": "Vibe Printing Is the Future of Manufacturing",
       "scope": "Made in China? Not anymore. Using AI chatbots and 3D printers, a new movement spent this year making toys, props, and housewares right at home.",
-      "decision": "below-threshold"
-    },
-    {
-      "feed": "techcrunch",
-      "source": "TechCrunch AI",
-      "role": "news",
-      "title": "The AI graveyard: a running list of projects and startups that didn’t make it",
-      "url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
-      "summary": "From Apple's repeatedly delayed Siri AI to OpenAI's messy \"super app\" launch, here's a look at the AI projects that shut down or missed expectations.",
-      "published": "Thu, 31 Dec 2026 18:30:00 +0000",
-      "beat_hint": "brands-business",
-      "corroboration": [],
-      "grade": "B",
-      "score": {
-        "human": 16,
-        "evidence": 18,
-        "novelty": 12,
-        "action": 16,
-        "share": 6,
-        "lens": 3,
-        "total": 71
-      },
-      "claim": "The AI graveyard: a running list of projects and startups that didn’t make it",
-      "scope": "From Apple's repeatedly delayed Siri AI to OpenAI's messy \"super app\" launch, here's a look at the AI projects that shut down or missed expectations.",
       "decision": "below-threshold"
     },
     {
@@ -1203,6 +1179,30 @@
       "claim": "AI’s gift to workers in 2027 could be more security holes to patch",
       "scope": "AI hasn't brought a job apocalypse yet, but it's squeezing junior programmers while creating construction work and, potentially, more demand for people to defend against cyber threats.",
       "decision": "duplicate-of-published"
+    },
+    {
+      "feed": "techcrunch",
+      "source": "TechCrunch AI",
+      "role": "news",
+      "title": "Can a word-guessing game keep AI under control?",
+      "url": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
+      "summary": "Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds.",
+      "published": "Mon, 28 Dec 2026 21:27:00 +0000",
+      "beat_hint": "brands-business",
+      "corroboration": [],
+      "grade": "B",
+      "score": {
+        "human": 16,
+        "evidence": 18,
+        "novelty": 12,
+        "action": 18,
+        "share": 6,
+        "lens": 3,
+        "total": 73
+      },
+      "claim": "Can a word-guessing game keep AI under control?",
+      "scope": "Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds.",
+      "decision": "below-threshold"
     }
   ],
   "errors": [

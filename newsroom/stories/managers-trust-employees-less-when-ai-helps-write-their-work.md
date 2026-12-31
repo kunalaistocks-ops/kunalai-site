@@ -86,7 +86,7 @@ updates_checked:
     and OpenAlex does not mark it as retracted. No correction or retraction was found.
     The full journal paper could not be accessed; this story is based on the full
     reports listed in the ledger.
-refreshed_at: '2027-01-01T00:15:18+05:30'
+refreshed_at: '2027-01-01T00:18:23+05:30'
 ---
 
 ## The signal

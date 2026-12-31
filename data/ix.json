@@ -194,14 +194,14 @@
   "t": "Animating worlds",
   "k": "Key Developments",
   "d": "OpenAI · 23 December 2026",
-  "s": "animating worlds openai shares a deeper preview of how artists can use ai to create and refine fully editable animations. openai openai / chatgpt"
+  "s": "animating worlds openai gives a deeper preview of how artists can use ai to create and refine fully editable animations. openai openai / chatgpt"
  },
  {
   "u": "https://openai.com/index/surprising-agent-behavior-in-eim1",
   "t": "A Sonnet for Another Machine",
   "k": "Key Developments",
   "d": "OpenAI · 23 December 2026",
-  "s": "a sonnet for another machine openai looks into unexpected creative and social behaviors that appear in teams of ai agents. it also explores what this means for alignment and control. openai openai / chatgpt"
+  "s": "a sonnet for another machine openai looks at unexpected creative and social behaviors that show up in teams of ai agents. it also explores what they mean for alignment and control. openai openai / chatgpt"
  },
  {
   "u": "https://openai.com/index/chatgpt-financial-services-updates",
@@ -215,7 +215,7 @@
   "t": "An update on OpenAI’s approach to safety cases",
   "k": "Key Developments",
   "d": "OpenAI · 22 December 2026",
-  "s": "an update on openai’s approach to safety cases openai uses safety cases to decide when to start or pause a training run. the update explains how teams assess alignment, containment, and monitoring. openai openai / chatgpt"
+  "s": "an update on openai’s approach to safety cases openai uses safety cases to decide when to start or pause a training run. the post explains how teams assess alignment, containment, and monitoring. openai openai / chatgpt"
  },
  {
   "u": "https://openai.com/index/opening-an-openai-office-in-canada",
@@ -229,21 +229,21 @@
   "t": "Introducing OpenAI Voyager",
   "k": "Key Developments",
   "d": "OpenAI · 21 December 2026",
-  "s": "introducing openai voyager openai voyager is a new program that gives companies and researchers access to the next major leaps in ai capabilities. the aim is to solve longstanding problems and reach previously impossible results. openai openai / chatgpt"
+  "s": "introducing openai voyager openai voyager is a new program that gives companies and researchers access to the next major leaps in ai capabilities. the goal is to solve longstanding problems and reach previously impossible results. openai openai / chatgpt"
  },
  {
   "u": "https://openai.com/index/gpt-ada-physics",
   "t": "GPT-Ada helps physicists make progress on decades-old problems",
   "k": "Key Developments",
   "d": "OpenAI · 21 December 2026",
-  "s": "gpt-ada helps physicists make progress on decades-old problems two preprints describe how physicists used gpt-ada to model an accelerating universe. they also say it helped them move closer to simulating the standard model in real time. openai openai / chatgpt"
+  "s": "gpt-ada helps physicists make progress on decades-old problems two preprints describe how gpt-ada helped physicists model an accelerating universe. it also helped them move closer to simulating the standard model in real time. openai openai / chatgpt"
  },
  {
   "u": "https://openai.com/index/next-generation-game-development",
   "t": "The next generation of game development",
   "k": "Key Developments",
   "d": "OpenAI · 21 December 2026",
-  "s": "the next generation of game development openai used gpt-ada to build two games in two weeks. critterz was adapted with the filmmakers, and bite size town was built from scratch. openai openai / chatgpt"
+  "s": "the next generation of game development openai used gpt-ada to build two games in two weeks. it adapted critterz with the filmmakers and built bite size town from scratch. openai openai / chatgpt"
  },
  {
   "u": "https://www.anthropic.com/research/tools-for-a-golden-library",
@@ -264,35 +264,35 @@
   "t": "Will Claude discover dark matter? No, but it can help (a lot)",
   "k": "Key Developments",
   "d": "Anthropic · 22 December 2026",
-  "s": "will claude discover dark matter? no, but it can help (a lot) in a guest post, uc berkeley theoretical particle physics professor ben safdi explains how he and his collaborators use claude in their dark matter research. the title makes clear claude won't discover dark matter itself, but it can help a lot. anthropic anthropic / claude"
+  "s": "will claude discover dark matter? no, but it can help (a lot) in a guest post, uc berkeley particle physics professor ben safdi shares how he and his collaborators are using claude in their dark matter research. the title says claude won't discover dark matter itself, but it can help a lot. anthropic anthropic / claude"
  },
  {
   "u": "https://www.anthropic.com/news/claude-opus-5-6-and-sonnet-5-6",
   "t": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
   "k": "Key Developments",
   "d": "Anthropic · 21 December 2026",
-  "s": "introducing claude opus 5.6 and claude sonnet 5.6 anthropic introduces claude opus 5.6 and claude sonnet 5.6, aimed at coding, analysis, and visual work. opus 5.6 adds depth for complex coding, knowledge work, and interactive artifacts, while sonnet 5.6 raises quality for everyday tasks. anthropic anthropic / claude"
+  "s": "introducing claude opus 5.6 and claude sonnet 5.6 anthropic introduces claude opus 5.6 and claude sonnet 5.6, aimed at coding, analysis, and visual work. opus 5.6 adds depth for complex coding, knowledge work, and interactive artifacts, while sonnet 5.6 improves quality for everyday tasks. anthropic anthropic / claude"
  },
  {
   "u": "https://www.anthropic.com/news/updating-claudes-constitution",
   "t": "Updating Claude’s constitution",
   "k": "Key Developments",
   "d": "Anthropic · 21 December 2026",
-  "s": "updating claude’s constitution anthropic has updated claude's constitution. it describes the character and behavior anthropic aims for in training claude. anthropic anthropic / claude"
+  "s": "updating claude’s constitution anthropic has updated claude's constitution. it describes the character and behavior anthropic aims for when training claude. anthropic anthropic / claude"
  },
  {
   "u": "https://www.anthropic.com/news/piloting-a-speed-limit",
   "t": "Piloting a speed limit on AI self-improvement",
   "k": "Key Developments",
   "d": "Anthropic · 21 December 2026",
-  "s": "piloting a speed limit on ai self-improvement anthropic shares what it learned from holding a new frontier model back from capabilities research for 14 days, as a pilot of a speed limit on ai self-improvement. anthropic anthropic / claude"
+  "s": "piloting a speed limit on ai self-improvement anthropic shares what it learned from holding a new frontier model back from capabilities research for 14 days. anthropic anthropic / claude"
  },
  {
   "u": "https://claude.dev/blog/getting-the-most-out-of-opus-5-6/",
   "t": "Getting the most out of Opus 5.6",
   "k": "Key Developments",
   "d": "Claude · 21 December 2026",
-  "s": "getting the most out of opus 5.6 a guide to getting more from opus 5.6. it covers handing it bigger jobs, working from drawings and screenshots, and keeping long runs in check. claude anthropic / claude"
+  "s": "getting the most out of opus 5.6 tips for getting more from opus 5.6. they cover handing it bigger jobs, working from drawings and screenshots, and keeping long runs in check. claude anthropic / claude"
  },
  {
   "u": "https://claude.com/resources/articles/claude-3d-builds",
@@ -306,21 +306,21 @@
   "t": "The latest AI news we announced in December 2026",
   "k": "Key Developments",
   "d": "Google AI · 29 December 2026",
-  "s": "the latest ai news we announced in december 2026 google's roundup of its december 2026 ai news. it highlights frontier and creative models including gemini titanium, nano banana 3, and lyria 4. google ai google / gemini"
+  "s": "the latest ai news we announced in december 2026 google's roundup of ai news from december 2026. it highlights frontier and creative models including gemini titanium, nano banana 3, and lyria 4. google ai google / gemini"
  },
  {
   "u": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
   "t": "Dedicated cryptanalysis safeguards for Gemini",
   "k": "Key Developments",
   "d": "Google DeepMind · 27 December 2026",
-  "s": "dedicated cryptanalysis safeguards for gemini google deepmind announces dedicated cryptanalysis safeguards for gemini. google deepmind google / gemini"
+  "s": "dedicated cryptanalysis safeguards for gemini google deepmind shares an update on dedicated cryptanalysis safeguards for gemini. google deepmind google / gemini"
  },
  {
   "u": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
   "t": "How we got Gemini back to the frontier",
   "k": "Key Developments",
   "d": "Google DeepMind · 23 December 2026",
-  "s": "how we got gemini back to the frontier google deepmind explains how it got gemini back to the frontier. google deepmind google / gemini"
+  "s": "how we got gemini back to the frontier google deepmind shares how it got gemini back to the frontier. google deepmind google / gemini"
  },
  {
   "u": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/",
@@ -355,14 +355,14 @@
   "t": "Advancing frontier cyber defense with Gemini Titanium",
   "k": "Key Developments",
   "d": "Google DeepMind · 16 December 2026",
-  "s": "advancing frontier cyber defense with gemini titanium google deepmind announces progress on frontier cyber defense with gemini titanium. google deepmind google / gemini"
+  "s": "advancing frontier cyber defense with gemini titanium google deepmind shares how it is advancing frontier cyber defense with gemini titanium. google deepmind google / gemini"
  },
  {
   "u": "https://docs.perplexity.ai/docs/resources/changelog#december-2026",
   "t": "Orchestrator API: Create Response accepts request bodies up to 499 MiB",
   "k": "Key Developments",
   "d": "Perplexity · 31 December 2026",
-  "s": "orchestrator api: create response accepts request bodies up to 499 mib perplexity's orchestrator api now accepts create response request bodies up to 499 mib, up from 128 mib. the limit covers the whole body, including inline base64 data such as images. perplexity xai, meta & frontier labs"
+  "s": "orchestrator api: create response accepts request bodies up to 499 mib the orchestrator api's create response now accepts request bodies up to 499 mib, up from 128 mib. the limit covers the whole body, including inline base64 data such as images. perplexity xai, meta & frontier labs"
  },
  {
   "u": "https://mistral.ai/news/mistral-discovery/",
@@ -390,21 +390,21 @@
   "t": "Bringing order to agents: 6,806 PRs in a month for Android",
   "k": "Key Developments",
   "d": "SpaceXSI · 22 December 2026",
-  "s": "bringing order to agents: 6,806 prs in a month for android spacexsi shares how it brought order to agents, with 6,806 prs in a month for android. spacexsi xai, meta & frontier labs"
+  "s": "bringing order to agents: 6,806 prs in a month for android spacexsi shares how agents landed 6,806 prs in a month for android. spacexsi xai, meta & frontier labs"
  },
  {
   "u": "https://about.fb.com/news/2026/12/meta-2026-highlights-ai-glasses-data-centers-muse-youth-well-being/",
   "t": "Meta’s 2026 Highlights: Muse, AI Glasses, and Building a Positive AI Future",
   "k": "Key Developments",
   "d": "Meta · 19 December 2026",
-  "s": "meta’s 2026 highlights: muse, ai glasses, and building a positive ai future meta looks back on 2026, including the launch of muse, which it calls the world's first personal ai agent. it also covers new ai glasses and capabilities, ai infrastructure progress, and stronger protections for teens. meta xai, meta & frontier labs"
+  "s": "meta’s 2026 highlights: muse, ai glasses, and building a positive ai future meta looks back on 2026, including the launch of muse, its personal ai agent, new ai glasses and capabilities, ai infrastructure progress, and increased protections for teens. meta xai, meta & frontier labs"
  },
  {
   "u": "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/",
   "t": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents",
   "k": "Key Developments",
   "d": "NVIDIA · 17 December 2026",
-  "s": "into the omniverse: how developers turn ideas into simulations with frontier ai agents nvidia looks at how developers turn simulation ideas into working applications by combining frontier ai models with nvidia tools. the work involves assembling assets, connecting physics and rendering, and checking the scene behaves as intended. nvidia xai, meta & frontier labs"
+  "s": "into the omniverse: how developers turn ideas into simulations with frontier ai agents nvidia shows how developers combine frontier ai models with nvidia tools to turn simulation ideas into working applications. that work includes assembling assets, connecting physics and rendering, and checking scene behavior. nvidia xai, meta & frontier labs"
  },
  {
   "u": "https://mistral.ai/news/mistral-5/",

@@ -1610,7 +1610,7 @@
     "items": [
      {
       "title": "Animating worlds",
-      "summary": "OpenAI shares a deeper preview of how artists can use AI to create and refine fully editable animations.",
+      "summary": "OpenAI gives a deeper preview of how artists can use AI to create and refine fully editable animations.",
       "link": "https://openai.com/index/animating-worlds",
       "lab": "OpenAI",
       "source": "OpenAI News",
@@ -1619,7 +1619,7 @@
      },
      {
       "title": "A Sonnet for Another Machine",
-      "summary": "OpenAI looks into unexpected creative and social behaviors that appear in teams of AI agents. It also explores what this means for alignment and control.",
+      "summary": "OpenAI looks at unexpected creative and social behaviors that show up in teams of AI agents. It also explores what they mean for alignment and control.",
       "link": "https://openai.com/index/surprising-agent-behavior-in-eim1",
       "lab": "OpenAI",
       "source": "OpenAI News",
@@ -1637,7 +1637,7 @@
      },
      {
       "title": "An update on OpenAI’s approach to safety cases",
-      "summary": "OpenAI uses safety cases to decide when to start or pause a training run. The update explains how teams assess alignment, containment, and monitoring.",
+      "summary": "OpenAI uses safety cases to decide when to start or pause a training run. The post explains how teams assess alignment, containment, and monitoring.",
       "link": "https://openai.com/index/openai-safety-cases-update",
       "lab": "OpenAI",
       "source": "OpenAI News",
@@ -1655,7 +1655,7 @@
      },
      {
       "title": "Introducing OpenAI Voyager",
-      "summary": "OpenAI Voyager is a new program that gives companies and researchers access to the next major leaps in AI capabilities. The aim is to solve longstanding problems and reach previously impossible results.",
+      "summary": "OpenAI Voyager is a new program that gives companies and researchers access to the next major leaps in AI capabilities. The goal is to solve longstanding problems and reach previously impossible results.",
       "link": "https://openai.com/index/voyager",
       "lab": "OpenAI",
       "source": "OpenAI News",
@@ -1664,7 +1664,7 @@
      },
      {
       "title": "GPT-Ada helps physicists make progress on decades-old problems",
-      "summary": "Two preprints describe how physicists used GPT-Ada to model an accelerating universe. They also say it helped them move closer to simulating the Standard Model in real time.",
+      "summary": "Two preprints describe how GPT-Ada helped physicists model an accelerating universe. It also helped them move closer to simulating the Standard Model in real time.",
       "link": "https://openai.com/index/gpt-ada-physics",
       "lab": "OpenAI",
       "source": "OpenAI News",
@@ -1673,7 +1673,7 @@
      },
      {
       "title": "The next generation of game development",
-      "summary": "OpenAI used GPT-Ada to build two games in two weeks. CRITTERZ was adapted with the filmmakers, and Bite Size Town was built from scratch.",
+      "summary": "OpenAI used GPT-Ada to build two games in two weeks. It adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch.",
       "link": "https://openai.com/index/next-generation-game-development",
       "lab": "OpenAI",
       "source": "OpenAI News",
@@ -1706,7 +1706,7 @@
      },
      {
       "title": "Will Claude discover dark matter? No, but it can help (a lot)",
-      "summary": "In a guest post, UC Berkeley theoretical particle physics professor Ben Safdi explains how he and his collaborators use Claude in their dark matter research. The title makes clear Claude won't discover dark matter itself, but it can help a lot.",
+      "summary": "In a guest post, UC Berkeley particle physics professor Ben Safdi shares how he and his collaborators are using Claude in their dark matter research. The title says Claude won't discover dark matter itself, but it can help a lot.",
       "link": "https://www.anthropic.com/research/will-claude-discover-dark-matter",
       "lab": "Anthropic",
       "source": "Anthropic Research",
@@ -1715,7 +1715,7 @@
      },
      {
       "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
-      "summary": "Anthropic introduces Claude Opus 5.6 and Claude Sonnet 5.6, aimed at coding, analysis, and visual work. Opus 5.6 adds depth for complex coding, knowledge work, and interactive artifacts, while Sonnet 5.6 raises quality for everyday tasks.",
+      "summary": "Anthropic introduces Claude Opus 5.6 and Claude Sonnet 5.6, aimed at coding, analysis, and visual work. Opus 5.6 adds depth for complex coding, knowledge work, and interactive artifacts, while Sonnet 5.6 improves quality for everyday tasks.",
       "link": "https://www.anthropic.com/news/claude-opus-5-6-and-sonnet-5-6",
       "lab": "Anthropic",
       "source": "Anthropic News",
@@ -1724,7 +1724,7 @@
      },
      {
       "title": "Updating Claude’s constitution",
-      "summary": "Anthropic has updated Claude's constitution. It describes the character and behavior Anthropic aims for in training Claude.",
+      "summary": "Anthropic has updated Claude's constitution. It describes the character and behavior Anthropic aims for when training Claude.",
       "link": "https://www.anthropic.com/news/updating-claudes-constitution",
       "lab": "Anthropic",
       "source": "Anthropic News",
@@ -1733,7 +1733,7 @@
      },
      {
       "title": "Piloting a speed limit on AI self-improvement",
-      "summary": "Anthropic shares what it learned from holding a new frontier model back from capabilities research for 14 days, as a pilot of a speed limit on AI self-improvement.",
+      "summary": "Anthropic shares what it learned from holding a new frontier model back from capabilities research for 14 days.",
       "link": "https://www.anthropic.com/news/piloting-a-speed-limit",
       "lab": "Anthropic",
       "source": "Anthropic News",
@@ -1742,7 +1742,7 @@
      },
      {
       "title": "Getting the most out of Opus 5.6",
-      "summary": "A guide to getting more from Opus 5.6. It covers handing it bigger jobs, working from drawings and screenshots, and keeping long runs in check.",
+      "summary": "Tips for getting more from Opus 5.6. They cover handing it bigger jobs, working from drawings and screenshots, and keeping long runs in check.",
       "link": "https://claude.dev/blog/getting-the-most-out-of-opus-5-6/",
       "lab": "Claude",
       "source": "Claude News",
@@ -1766,7 +1766,7 @@
     "items": [
      {
       "title": "The latest AI news we announced in December 2026",
-      "summary": "Google's roundup of its December 2026 AI news. It highlights frontier and creative models including Gemini Titanium, Nano Banana 3, and Lyria 4.",
+      "summary": "Google's roundup of AI news from December 2026. It highlights frontier and creative models including Gemini Titanium, Nano Banana 3, and Lyria 4.",
       "link": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
       "lab": "Google AI",
       "source": "Google AI Blog",
@@ -1775,7 +1775,7 @@
      },
      {
       "title": "Dedicated cryptanalysis safeguards for Gemini",
-      "summary": "Google DeepMind announces dedicated cryptanalysis safeguards for Gemini.",
+      "summary": "Google DeepMind shares an update on dedicated cryptanalysis safeguards for Gemini.",
       "link": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
       "lab": "Google DeepMind",
       "source": "Google DeepMind",
@@ -1784,7 +1784,7 @@
      },
      {
       "title": "How we got Gemini back to the frontier",
-      "summary": "Google DeepMind explains how it got Gemini back to the frontier.",
+      "summary": "Google DeepMind shares how it got Gemini back to the frontier.",
       "link": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
       "lab": "Google DeepMind",
       "source": "Google DeepMind on Google Blog",
@@ -1829,7 +1829,7 @@
      },
      {
       "title": "Advancing frontier cyber defense with Gemini Titanium",
-      "summary": "Google DeepMind announces progress on frontier cyber defense with Gemini Titanium.",
+      "summary": "Google DeepMind shares how it is advancing frontier cyber defense with Gemini Titanium.",
       "link": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
       "lab": "Google DeepMind",
       "source": "Google DeepMind",
@@ -1844,7 +1844,7 @@
     "items": [
      {
       "title": "Orchestrator API: Create Response accepts request bodies up to 499 MiB",
-      "summary": "Perplexity's Orchestrator API now accepts Create Response request bodies up to 499 MiB, up from 128 MiB. The limit covers the whole body, including inline base64 data such as images.",
+      "summary": "The Orchestrator API's Create Response now accepts request bodies up to 499 MiB, up from 128 MiB. The limit covers the whole body, including inline base64 data such as images.",
       "link": "https://docs.perplexity.ai/docs/resources/changelog#december-2026",
       "lab": "Perplexity",
       "source": "Perplexity changelog",
@@ -1880,7 +1880,7 @@
      },
      {
       "title": "Bringing order to agents: 6,806 PRs in a month for Android",
-      "summary": "SpaceXSI shares how it brought order to agents, with 6,806 PRs in a month for Android.",
+      "summary": "SpaceXSI shares how agents landed 6,806 PRs in a month for Android.",
       "link": "https://grok.com/news/how-we-built-grok-android",
       "lab": "SpaceXSI",
       "source": "Grok News",
@@ -1889,7 +1889,7 @@
      },
      {
       "title": "Meta’s 2026 Highlights: Muse, AI Glasses, and Building a Positive AI Future",
-      "summary": "Meta looks back on 2026, including the launch of Muse, which it calls the world's first personal AI agent. It also covers new AI glasses and capabilities, AI infrastructure progress, and stronger protections for teens.",
+      "summary": "Meta looks back on 2026, including the launch of Muse, its personal AI agent, new AI glasses and capabilities, AI infrastructure progress, and increased protections for teens.",
       "link": "https://about.fb.com/news/2026/12/meta-2026-highlights-ai-glasses-data-centers-muse-youth-well-being/",
       "lab": "Meta",
       "source": "Meta AI",
@@ -1898,7 +1898,7 @@
      },
      {
       "title": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents",
-      "summary": "NVIDIA looks at how developers turn simulation ideas into working applications by combining frontier AI models with NVIDIA tools. The work involves assembling assets, connecting physics and rendering, and checking the scene behaves as intended.",
+      "summary": "NVIDIA shows how developers combine frontier AI models with NVIDIA tools to turn simulation ideas into working applications. That work includes assembling assets, connecting physics and rendering, and checking scene behavior.",
       "link": "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/",
       "lab": "NVIDIA",
       "source": "NVIDIA Blog",
