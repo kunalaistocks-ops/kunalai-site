@@ -125,7 +125,7 @@ def cover_visual(it, large=False):
     if cover:
         return (
             f'<div class="{cls} has-art">'
-            f'<img src="{E(cover)}" alt="" width="1920" height="1080">'
+            f'<img src="{E(cover)}" alt="">'
             f"</div>"
         )
     return (
@@ -214,7 +214,7 @@ def render_issue(it, issues):
         alt = E(clean_text(it.get("title") or "What the AI!?"))
         hero = (
             f'<div class="w"><figure class="nl-hero">'
-            f'<img src="{E(cover)}" alt="{alt}" width="1920" height="1080" fetchpriority="high">'
+            f'<img src="{E(cover)}" alt="{alt}" fetchpriority="high">'
             f"</figure></div>\n"
         )
         body = re.sub(
