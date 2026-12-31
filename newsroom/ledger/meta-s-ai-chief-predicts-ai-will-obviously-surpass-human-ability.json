@@ -1,0 +1,18 @@
+{
+  "story_id": "s-20261231-meta-s-ai-chief-predicts-ai-will-obvious",
+  "entries": [
+    {
+      "claim": "On 29 December 2026 Alexandr Wang apologised on X for language he used at a private event last summer.",
+      "source_url": "https://www.macrumors.com/2026/12/30/meta-ai-chief-ai-comments/",
+      "source_name": "MacRumors",
+      "published_date": "2026-12-30",
+      "scope": "Quotes Wang's X post dated December 29, 2026.",
+      "corroboration": [
+        "https://www.cnn.com/2026/12/30/business/meta-ai-chief-alexandr-wang-apology-hnk",
+        "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording"
+      ],
+      "evidence_grade": "B",
+      "full_text_read": true
+    }
+  ]
+}

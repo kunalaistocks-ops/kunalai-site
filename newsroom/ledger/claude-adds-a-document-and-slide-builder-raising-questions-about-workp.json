@@ -1,0 +1,18 @@
+{
+  "story_id": "s-20261231-claude-adds-a-document-and-slide-builder",
+  "entries": [
+    {
+      "claim": "Claude Docs lets users ask for a doc in any conversation, edit it and share it by link; Slides builds presentations that can be exported to PowerPoint or PDF.",
+      "source_url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+      "source_name": "Claude Help Center",
+      "published_date": "",
+      "scope": "Product documentation.",
+      "corroboration": [
+        "https://support.claude.com/en/articles/16923645-get-started-with-claude-docs"
+      ],
+      "evidence_grade": "A",
+      "full_text_read": true,
+      "official": true
+    }
+  ]
+}

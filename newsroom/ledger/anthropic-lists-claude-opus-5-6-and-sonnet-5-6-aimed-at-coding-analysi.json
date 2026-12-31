@@ -1,0 +1,16 @@
+{
+  "story_id": "s-20261231-anthropic-lists-claude-opus-5-6-and-sonn",
+  "entries": [
+    {
+      "claim": "Opus 5.6 costs $4 per million input tokens and $20 per million output tokens; Sonnet 5.6 costs $2 per million input tokens and $10 per million output tokens. Both are available on all platforms.",
+      "source_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "source_name": "Anthropic",
+      "published_date": "2026-12-21",
+      "scope": "Company announcement.",
+      "corroboration": [],
+      "evidence_grade": "A",
+      "full_text_read": true,
+      "official": true
+    }
+  ]
+}
