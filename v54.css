@@ -578,6 +578,8 @@ nav{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}nav .ns
 .nl-cover.has-art{padding:0;background:#12233D;min-height:0;display:flex;align-items:center}
 .nl-cover.has-art img{width:100%;height:auto;object-fit:contain;aspect-ratio:16/9}
 .nl-hero{margin:22px 0 0}
+.nl-issue-cover-first .nl-hero{margin-top:clamp(20px,3vw,36px)}
+.nl-issue-cover-first .nl-issue-head{padding-top:22px}
 .nl-hero img,.nl-masthead img,.nl-prose figure.card img{width:100%;height:auto;border-radius:10px;background:#12233D}
 .nl-masthead{overflow:visible}
 .nl-masthead img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;object-position:center}
