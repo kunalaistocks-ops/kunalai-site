@@ -33,8 +33,8 @@ confidence: high
 why_it_matters: As AI assistants become more integrated into daily life, the ability
   to have natural conversations could make these tools more accessible and useful
   for a broader range of tasks and users.
-takeaway: Google DeepMind has introduced Gemini Live and Gemini Live Duplex, new versions
-  designed to enable more natural conversational experiences with AI.
+takeaway: Google DeepMind introduced Gemini Live and Gemini Live Duplex for more natural
+  conversations with AI.
 who_benefits: Readers who check the original source.
 who_bears_risk: Readers who act on a headline alone.
 what_is_unknown: The specific capabilities, availability timelines, and real-world

@@ -3,8 +3,8 @@ id: s-20261231-anthropic-lists-claude-opus-5-6-and-sonn
 canonical_slug: anthropic-lists-claude-opus-5-6-and-sonnet-5-6-aimed-at-coding-analysi
 headline: Anthropic lists Claude Opus 5.6 and Sonnet 5.6, aimed at coding, analysis
   and visual work
-dek: Anthropic's newsroom describes two new models. Opus 5.6 targets complex coding
-  and knowledge work, and Sonnet 5.6 targets everyday reports, reviews and bug fixes.
+dek: Anthropic lists Opus 5.6 for complex coding and knowledge work, and Sonnet 5.6
+  for everyday reports, reviews and bug fixes.
 published_at_ist: '2026-12-31T07:49:19+05:30'
 updated_at: '2026-12-31T07:49:19+05:30'
 author_id: kunal-mukherjee
@@ -30,9 +30,8 @@ confidence: medium
 why_it_matters: People who use AI for coding, reports, reviews and analysis may have
   new options. Anthropic positions Opus 5.6 for complex work and Sonnet 5.6 for everyday
   work. Those are the company's claims, and the listing gives no independent evidence.
-takeaway: Anthropic's own newsroom describes two new models, one for complex work
-  and one for everyday tasks. The claims are the company's, so test them on your own
-  work before changing anything.
+takeaway: Anthropic describes one model for complex work and one for everyday tasks.
+  Those are the company's claims, so test them on your own work first.
 who_benefits: Readers who check the original source.
 who_bears_risk: Readers who act on a headline alone.
 what_is_unknown: The source excerpt gives no benchmarks, pricing, availability details

@@ -23,9 +23,8 @@ id: s-rbi-unauthorised
 canonical_slug: rbi-unauthorised-transaction-liability-is-not-deposit-insurance
 headline: If money leaves your account without permission, RBI liability rules apply.
   Deposit insurance does not.
-dek: The Reserve Bank’s 2017 directions limit customer liability in unauthorised electronic
-  transactions. The outcome depends on fault and on how quickly the customer tells
-  the bank.
+dek: The Reserve Bank’s 2017 directions limit customer liability for unauthorised
+  electronic transactions. The outcome depends on fault and how quickly the customer tells the bank.
 published_at_ist: '2017-07-06T09:00:00+05:30'
 updated_at: '2026-12-30T07:30:00+05:30'
 type: explainer
