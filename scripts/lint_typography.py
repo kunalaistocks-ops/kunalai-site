@@ -96,7 +96,8 @@ def main() -> int:
         if token not in type_css:
             problems.append(f"type.css: missing {token}")
     for path in iter_files():
-        if path.name == "lint_typography.py":
+        if path.name in {"lint_typography.py", "editorial.css"}:
+            # editorial.css is Kunal's prototype stylesheet, copied verbatim.
             continue
         text = path.read_text(encoding="utf-8", errors="replace")
         problems.extend(check_text(path, text))

@@ -1,51 +1,39 @@
 (function () {
   "use strict";
-  var header = document.querySelector(".site-header");
-  var menuBtn = document.querySelector(".menu-button");
-  if (header && menuBtn) {
+  var menuBtn = document.getElementById("menuBtn");
+  var menu = document.getElementById("menu");
+  if (menuBtn && menu) {
     menuBtn.addEventListener("click", function () {
-      var open = !header.classList.contains("is-open");
-      header.classList.toggle("is-open", open);
+      var open = menu.classList.toggle("open");
       menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
     });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && header.classList.contains("is-open")) {
-        header.classList.remove("is-open");
-        menuBtn.setAttribute("aria-expanded", "false");
-        menuBtn.focus();
-      }
-    });
   }
 
-  function bindFilters(root) {
-    if (!root) return;
-    var buttons = root.querySelectorAll("[data-filter]");
-    var items = root.querySelectorAll("[data-beat], [data-lens]");
-    buttons.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
-        var key = btn.getAttribute("data-filter");
-        var val = btn.getAttribute("data-value");
-        items.forEach(function (item) {
-          var show = val === "all" || item.getAttribute("data-" + key) === val;
-          item.classList.toggle("hidden", !show);
-        });
-        if (window.kaiTrack) window.kaiTrack("filter", { item: val });
-      });
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest && e.target.closest("[data-filter]");
+    if (!btn) return;
+    var row = btn.parentElement;
+    row.querySelectorAll("[data-filter]").forEach(function (item) {
+      item.classList.toggle("active", item === btn);
     });
-  }
-  document.querySelectorAll("[data-filter-root]").forEach(bindFilters);
+    var value = btn.getAttribute("data-filter");
+    var list = document.getElementById("storyList");
+    if (!list) return;
+    list.querySelectorAll("[data-lens]").forEach(function (card) {
+      var show = value === "all" || card.getAttribute("data-lens") === value;
+      card.classList.toggle("hidden", !show);
+    });
+  });
 
   var task = document.getElementById("task");
-  var taskResult = document.getElementById("taskResult");
-  if (task && taskResult) {
-    var showTask = function () {
+  var result = document.getElementById("taskResult");
+  if (task && result) {
+    var show = function () {
       var n = Number(task.value);
-      var zone = n < 4 ? "Hand it off" : n < 7 ? "Team up" : "Hold it yourself";
-      taskResult.textContent = n + "/10 · " + zone;
+      result.textContent = n + "/10 · " + (n < 4 ? "Hand off" : n < 7 ? "Team up with AI" : "Hold it yourself");
     };
-    task.addEventListener("change", showTask);
-    showTask();
+    task.addEventListener("change", show);
+    show();
   }
 
   var toolSearch = document.getElementById("toolSearch");
@@ -54,9 +42,9 @@
     toolSearch.addEventListener("input", function () {
       var q = toolSearch.value.trim().toLowerCase();
       var shown = 0;
-      toolList.querySelectorAll("[data-tool]").forEach(function (item) {
-        var match = !q || item.getAttribute("data-tool").indexOf(q) !== -1;
-        item.classList.toggle("hidden", !match);
+      toolList.querySelectorAll(".tool").forEach(function (tool) {
+        var match = !q || tool.textContent.toLowerCase().indexOf(q) !== -1;
+        tool.classList.toggle("hidden", !match);
         if (match) shown += 1;
       });
       var empty = toolList.querySelector(".tool-empty");
@@ -71,12 +59,19 @@
     });
   }
 
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest("a");
-    if (!a || !window.kaiTrack) return;
-    if (a.hasAttribute("data-lead")) window.kaiTrack("lead_story", { item: a.getAttribute("href") });
-    if (a.hasAttribute("data-beat-link")) window.kaiTrack("beat_archive", { item: a.getAttribute("href") });
-    if (a.hasAttribute("data-newsletter")) window.kaiTrack("newsletter_signup", { item: a.getAttribute("href") });
-    if (a.hostname && a.hostname !== location.hostname) window.kaiTrack("source_click", { item: a.hostname });
-  });
+  var searchInput = document.getElementById("searchInput");
+  var searchResults = document.getElementById("searchResults");
+  var indexNode = document.getElementById("searchIndex");
+  if (searchInput && searchResults && indexNode) {
+    var index = JSON.parse(indexNode.textContent || "[]");
+    var run = function () {
+      var q = searchInput.value.trim().toLowerCase();
+      var hits = index.filter(function (item) {
+        return !q || (item.title + " " + item.desc + " " + item.kind).toLowerCase().indexOf(q) !== -1;
+      });
+      searchResults.innerHTML = hits.length ? hits.map(function (item) { return item.html; }).join("") : "<p>No matching content.</p>";
+    };
+    searchInput.addEventListener("input", run);
+    run();
+  }
 })();
