@@ -1,3 +1,4 @@
+@import url("/type.css");
 /* Shared fundamentals. Loaded last so it corrects every template. */
 :root { --tap: 44px; }
 
@@ -15,7 +16,7 @@ p, li, label, .cs, .lede, .job p, .win, .prompt, .hint, .cardsub, .prose p {
 }
 @media (max-width: 760px) {
   p, li, .cs, .lede, .job p, .win, .prompt, .cardsub, .prose p, .studio p {
-    font-size: 16px !important;
+    font-size: var(--fs-body)!important;
     line-height: 1.6 !important;
   }
   body > header:not(:has(.wrap)),

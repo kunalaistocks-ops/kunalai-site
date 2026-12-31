@@ -1,0 +1,517 @@
+{
+  "date": "2026-12-30",
+  "generated_at_ist": "2026-12-30T11:17:58+05:30",
+  "note": "Rule-scored watch-desk candidates for the morning bot. No model key is required.",
+  "feed_errors": [
+    {
+      "feed": "pib",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "feed": "decoder",
+      "error": "HTTP Error 503: Service Unavailable"
+    }
+  ],
+  "candidates": [
+    {
+      "headline": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
+      "source_name": "The Verge AI",
+      "published_date": "2026-12-29T17:44:41-05:00",
+      "beat_guess": "life-trust",
+      "lens_guess": "opportunity",
+      "rule_score": 79,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "Claude’s office suite is a logical step toward workplace slopification",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
+      "source_name": "The Verge AI",
+      "published_date": "2026-12-29T08:00:00-05:00",
+      "beat_guess": "life-trust",
+      "lens_guess": "opportunity",
+      "rule_score": 79,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "AI’s gift to workers in 2027 could be more security holes to patch",
+      "source_url": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
+      "source_name": "TechCrunch AI",
+      "published_date": "Mon, 28 Dec 2026 22:30:28 +0000",
+      "beat_guess": "brands-business",
+      "lens_guess": "caution",
+      "rule_score": 79,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+      "source_url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+      "source_name": "Google DeepMind blog",
+      "published_date": "Wed, 16 Dec 2026 20:03:38 +0000",
+      "beat_guess": "life-trust",
+      "lens_guess": "opportunity",
+      "rule_score": 78,
+      "evidence_grade_guess": "A"
+    },
+    {
+      "headline": "Advancing frontier cyber defense with Gemini Titanium",
+      "source_url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+      "source_name": "Google DeepMind blog",
+      "published_date": "Wed, 16 Dec 2026 16:00:35 +0000",
+      "beat_guess": "life-trust",
+      "lens_guess": "caution",
+      "rule_score": 78,
+      "evidence_grade_guess": "A"
+    },
+    {
+      "headline": "PlayStation has been training AI on your personal data for months",
+      "source_url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
+      "source_name": "The Verge AI",
+      "published_date": "2026-12-29T08:57:14-05:00",
+      "beat_guess": "life-trust",
+      "lens_guess": "caution",
+      "rule_score": 78,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "The Most Dangerous People on the Internet in 2026",
+      "source_url": "https://www.wired.com/story/the-most-dangerous-people-on-the-internet-in-2026/",
+      "source_name": "WIRED AI",
+      "published_date": "Mon, 28 Dec 2026 10:00:00 +0000",
+      "beat_guess": "life-trust",
+      "lens_guess": "opportunity",
+      "rule_score": 78,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "Newsroom \\ Anthropic",
+      "source_url": "https://www.anthropic.com/news",
+      "source_name": "Anthropic newsroom",
+      "published_date": "",
+      "beat_guess": "brands-business",
+      "lens_guess": "opportunity",
+      "rule_score": 75,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "Animating worlds",
+      "source_url": "https://openai.com/index/animating-worlds",
+      "source_name": "OpenAI news",
+      "published_date": "Wed, 23 Dec 2026 00:00:00 GMT",
+      "beat_guess": "brands-business",
+      "lens_guess": "opportunity",
+      "rule_score": 73,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "An update on OpenAI’s approach to safety cases",
+      "source_url": "https://openai.com/index/openai-safety-cases-update",
+      "source_name": "OpenAI news",
+      "published_date": "Tue, 22 Dec 2026 12:00:00 GMT",
+      "beat_guess": "brands-business",
+      "lens_guess": "opportunity",
+      "rule_score": 73,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "Opening an OpenAI Office in Canada",
+      "source_url": "https://openai.com/index/opening-an-openai-office-in-canada",
+      "source_name": "OpenAI news",
+      "published_date": "Tue, 22 Dec 2026 00:00:00 GMT",
+      "beat_guess": "brands-business",
+      "lens_guess": "opportunity",
+      "rule_score": 73,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "GPT-Ada helps physicists make progress on decades-old problems",
+      "source_url": "https://openai.com/index/gpt-ada-physics",
+      "source_name": "OpenAI news",
+      "published_date": "Mon, 21 Dec 2026 06:00:00 GMT",
+      "beat_guess": "brands-business",
+      "lens_guess": "opportunity",
+      "rule_score": 73,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "What artists taught us about creative tools in 2026",
+      "source_url": "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/",
+      "source_name": "Google AI / Gemini updates",
+      "published_date": "Thu, 17 Dec 2026 14:00:00 +0000",
+      "beat_guess": "life-trust",
+      "lens_guess": "opportunity",
+      "rule_score": 73,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "How Gemini 4 is helping scientists accelerate their research",
+      "source_url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
+      "source_name": "Google DeepMind blog",
+      "published_date": "Tue, 15 Dec 2026 17:53:30 +0000",
+      "beat_guess": "life-trust",
+      "lens_guess": "opportunity",
+      "rule_score": 73,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "A guide to Congress’ big plans for Big Tech",
+      "source_url": "https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers",
+      "source_name": "The Verge AI",
+      "published_date": "2026-12-29T08:00:00-05:00",
+      "beat_guess": "life-trust",
+      "lens_guess": "opportunity",
+      "rule_score": 73,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "You’ll Need to Update Your Phone More Often Now",
+      "source_url": "https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now/",
+      "source_name": "WIRED AI",
+      "published_date": "Sat, 26 Dec 2026 10:00:00 +0000",
+      "beat_guess": "life-trust",
+      "lens_guess": "opportunity",
+      "rule_score": 73,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
+      "source_url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
+      "source_name": "TechCrunch AI",
+      "published_date": "Wed, 30 Dec 2026 00:02:26 +0000",
+      "beat_guess": "brands-business",
+      "lens_guess": "opportunity",
+      "rule_score": 73,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "AI will get cheaper to use, and pricier to build, in 2027",
+      "source_url": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/",
+      "source_name": "TechCrunch AI",
+      "published_date": "Tue, 29 Dec 2026 15:45:00 +0000",
+      "beat_guess": "brands-business",
+      "lens_guess": "opportunity",
+      "rule_score": 73,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "Can a word-guessing game keep AI under control?",
+      "source_url": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
+      "source_name": "TechCrunch AI",
+      "published_date": "Mon, 28 Dec 2026 21:27:00 +0000",
+      "beat_guess": "brands-business",
+      "lens_guess": "opportunity",
+      "rule_score": 73,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "Try the new Google Finance app on iOS for real-time market data and instant insights.",
+      "source_url": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/",
+      "source_name": "Google AI / Gemini updates",
+      "published_date": "Thu, 17 Dec 2026 17:00:00 +0000",
+      "beat_guess": "life-trust",
+      "lens_guess": "opportunity",
+      "rule_score": 72,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "Get Ready for AI in Your Brain",
+      "source_url": "https://www.wired.com/story/expired-tired-wired-brain-computer-interfaces-ai/",
+      "source_name": "WIRED AI",
+      "published_date": "Tue, 29 Dec 2026 11:00:00 +0000",
+      "beat_guess": "life-trust",
+      "lens_guess": "opportunity",
+      "rule_score": 72,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "A Sonnet for Another Machine",
+      "source_url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "source_name": "OpenAI news",
+      "published_date": "Wed, 23 Dec 2026 00:00:00 GMT",
+      "beat_guess": "brands-business",
+      "lens_guess": "opportunity",
+      "rule_score": 71,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "source_url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "source_name": "OpenAI news",
+      "published_date": "Tue, 22 Dec 2026 19:00:00 GMT",
+      "beat_guess": "brands-business",
+      "lens_guess": "opportunity",
+      "rule_score": 71,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "Introducing OpenAI Voyager",
+      "source_url": "https://openai.com/index/voyager",
+      "source_name": "OpenAI news",
+      "published_date": "Mon, 21 Dec 2026 14:00:00 GMT",
+      "beat_guess": "brands-business",
+      "lens_guess": "opportunity",
+      "rule_score": 71,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "The next generation of game development",
+      "source_url": "https://openai.com/index/next-generation-game-development",
+      "source_name": "OpenAI news",
+      "published_date": "Mon, 21 Dec 2026 05:44:00 GMT",
+      "beat_guess": "brands-business",
+      "lens_guess": "opportunity",
+      "rule_score": 71,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "60 of our biggest announcements in 2026",
+      "source_url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+      "source_name": "Google AI / Gemini updates",
+      "published_date": "Tue, 29 Dec 2026 15:00:00 +0000",
+      "beat_guess": "life-trust",
+      "lens_guess": "opportunity",
+      "rule_score": 71,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "The latest AI news we announced in December 2026",
+      "source_url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+      "source_name": "Google AI / Gemini updates",
+      "published_date": "Tue, 29 Dec 2026 15:00:00 +0000",
+      "beat_guess": "life-trust",
+      "lens_guess": "opportunity",
+      "rule_score": 71,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "6 ways to stick to your 2027 resolutions with Search",
+      "source_url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+      "source_name": "Google AI / Gemini updates",
+      "published_date": "Mon, 28 Dec 2026 16:00:00 +0000",
+      "beat_guess": "life-trust",
+      "lens_guess": "opportunity",
+      "rule_score": 71,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "70 of our most helpful tips and prompts of 2026",
+      "source_url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+      "source_name": "Google AI / Gemini updates",
+      "published_date": "Mon, 21 Dec 2026 16:00:00 +0000",
+      "beat_guess": "life-trust",
+      "lens_guess": "opportunity",
+      "rule_score": 71,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
+      "source_url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
+      "source_name": "Google AI / Gemini updates",
+      "published_date": "Fri, 18 Dec 2026 16:00:00 +0000",
+      "beat_guess": "life-trust",
+      "lens_guess": "opportunity",
+      "rule_score": 71,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "Introducing EmbeddingGemma for Biomedicine",
+      "source_url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+      "source_name": "Google AI / Gemini updates",
+      "published_date": "Thu, 17 Dec 2026 17:00:00 +0000",
+      "beat_guess": "life-trust",
+      "lens_guess": "opportunity",
+      "rule_score": 71,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "December 2026",
+      "source_url": "https://docs.perplexity.ai/docs/resources/changelog#december-2026",
+      "source_name": "Perplexity changelog",
+      "published_date": "Tue, 29 Dec 2026 23:14:28 GMT",
+      "beat_guess": "brands-business",
+      "lens_guess": "opportunity",
+      "rule_score": 71,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "Dedicated cryptanalysis safeguards for Gemini",
+      "source_url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "source_name": "Google DeepMind blog",
+      "published_date": "Sun, 27 Dec 2026 14:50:31 +0000",
+      "beat_guess": "life-trust",
+      "lens_guess": "opportunity",
+      "rule_score": 71,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "Bringing real-time security oversight to AI agents",
+      "source_url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      "source_name": "Google DeepMind blog",
+      "published_date": "Tue, 22 Dec 2026 14:02:46 +0000",
+      "beat_guess": "life-trust",
+      "lens_guess": "caution",
+      "rule_score": 71,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "Lyria 4: Evolving music generation into co-production",
+      "source_url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+      "source_name": "Google DeepMind blog",
+      "published_date": "Tue, 15 Dec 2026 18:01:30 +0000",
+      "beat_guess": "life-trust",
+      "lens_guess": "opportunity",
+      "rule_score": 71,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "Gemini Decision 2: A frontier decision model",
+      "source_url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+      "source_name": "Google DeepMind blog",
+      "published_date": "Tue, 15 Dec 2026 09:55:26 +0000",
+      "beat_guess": "life-trust",
+      "lens_guess": "opportunity",
+      "rule_score": 71,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "Easing power grid congestion",
+      "source_url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+      "source_name": "Google DeepMind blog",
+      "published_date": "Fri, 11 Dec 2026 14:59:34 +0000",
+      "beat_guess": "life-trust",
+      "lens_guess": "opportunity",
+      "rule_score": 71,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "Anthropic removes Claude feature that silently scanned your devices",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+      "source_name": "The Verge AI",
+      "published_date": "2026-12-29T06:11:29-05:00",
+      "beat_guess": "life-trust",
+      "lens_guess": "opportunity",
+      "rule_score": 71,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "Trump refuses to sign tougher AI export control bill — but will let it become law",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
+      "source_name": "The Verge AI",
+      "published_date": "2026-12-28T10:13:10-05:00",
+      "beat_guess": "life-trust",
+      "lens_guess": "opportunity",
+      "rule_score": 71,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "I’m ready to hand my inbox over to AI",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents",
+      "source_name": "The Verge AI",
+      "published_date": "2026-12-28T08:00:00-05:00",
+      "beat_guess": "life-trust",
+      "lens_guess": "opportunity",
+      "rule_score": 71,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "The year AI broke our faith in the written world",
+      "source_url": "https://www.theverge.com/tech/1062023/pangram-ai-writing-2026",
+      "source_name": "The Verge AI",
+      "published_date": "2026-12-28T07:30:00-05:00",
+      "beat_guess": "life-trust",
+      "lens_guess": "opportunity",
+      "rule_score": 71,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "The Worst Hacks of 2026",
+      "source_url": "https://www.wired.com/story/the-worst-hacks-of-2026/",
+      "source_name": "WIRED AI",
+      "published_date": "Tue, 29 Dec 2026 10:00:00 +0000",
+      "beat_guess": "life-trust",
+      "lens_guess": "opportunity",
+      "rule_score": 71,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "Math Drama Is Officially the Sexiest Drama",
+      "source_url": "https://www.wired.com/story/expired-tired-wired-ai-has-made-math-spicy/",
+      "source_name": "WIRED AI",
+      "published_date": "Mon, 28 Dec 2026 11:00:00 +0000",
+      "beat_guess": "life-trust",
+      "lens_guess": "opportunity",
+      "rule_score": 71,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "Vibe Printing Is the Future of Manufacturing",
+      "source_url": "https://www.wired.com/story/expired-tired-wired-ai-home-manufacturing/",
+      "source_name": "WIRED AI",
+      "published_date": "Sun, 27 Dec 2026 11:00:00 +0000",
+      "beat_guess": "life-trust",
+      "lens_guess": "opportunity",
+      "rule_score": 71,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "It’s Official. I’m a Widget Guy Now",
+      "source_url": "https://www.wired.com/story/its-official-im-a-widget-guy-now-anthropic-claude/",
+      "source_name": "WIRED AI",
+      "published_date": "Sun, 27 Dec 2026 10:30:00 +0000",
+      "beat_guess": "life-trust",
+      "lens_guess": "opportunity",
+      "rule_score": 71,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "Google Gemini AI Gems Are Becoming Skills—and They’re Free for Everyone to Use",
+      "source_url": "https://www.wired.com/story/google-gemini-ai-gems-are-becoming-skills-and-theyre-free-for-everyone-to-use/",
+      "source_name": "WIRED AI",
+      "published_date": "Sat, 26 Dec 2026 10:30:00 +0000",
+      "beat_guess": "life-trust",
+      "lens_guess": "opportunity",
+      "rule_score": 71,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "We dug, we pestered, we published: our favorite scoops of 2026",
+      "source_url": "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/",
+      "source_name": "TechCrunch AI",
+      "published_date": "Tue, 29 Dec 2026 23:23:56 +0000",
+      "beat_guess": "brands-business",
+      "lens_guess": "opportunity",
+      "rule_score": 71,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "XPeng CEO says humanoid robots could become more profitable than its cars",
+      "source_url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
+      "source_name": "TechCrunch AI",
+      "published_date": "Tue, 29 Dec 2026 20:15:00 +0000",
+      "beat_guess": "brands-business",
+      "lens_guess": "opportunity",
+      "rule_score": 71,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "Nvidia’s biggest startup bets since 2023, from AI labs to robots",
+      "source_url": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/",
+      "source_name": "TechCrunch AI",
+      "published_date": "Tue, 29 Dec 2026 16:05:00 +0000",
+      "beat_guess": "brands-business",
+      "lens_guess": "opportunity",
+      "rule_score": 71,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
+      "source_url": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
+      "source_name": "TechCrunch AI",
+      "published_date": "Mon, 28 Dec 2026 20:33:01 +0000",
+      "beat_guess": "brands-business",
+      "lens_guess": "opportunity",
+      "rule_score": 71,
+      "evidence_grade_guess": "B"
+    }
+  ]
+}

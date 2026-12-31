@@ -35,7 +35,8 @@ jobs:
         timeout-minutes: 12
         continue-on-error: true
         run: |
-          python -m pip install --disable-pip-version-check feedparser==6.0.11 markdown==3.7
+          python -m pip install --disable-pip-version-check feedparser==6.0.11 markdown==3.7 pyyaml==6.0.2
+          python scripts/newsroom.py --dry-run
           python scripts/build.py
 
       - name: Serve the built site

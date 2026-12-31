@@ -1,0 +1,103 @@
+{
+  "started": "2026-12-31T07:43:30.984516+05:30",
+  "dry_run": true,
+  "raw_signals": 100,
+  "unique_signals": 50,
+  "feed_errors": [
+    {
+      "feed": "pib",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ],
+  "shortlist": [
+    {
+      "title": "AI Agents Are Destroying Online Privacy in Entirely New Ways",
+      "url": "https://www.wired.com/story/expired-tired-wired-ai-agents-privacy/",
+      "grade": "B",
+      "score": 80,
+      "decision": "dry-run-shortlist"
+    },
+    {
+      "title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
+      "grade": "B",
+      "score": 79,
+      "decision": "dry-run-shortlist"
+    },
+    {
+      "title": "Claude’s office suite is a logical step toward workplace slopification",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
+      "grade": "B",
+      "score": 79,
+      "decision": "dry-run-shortlist"
+    },
+    {
+      "title": "AI’s gift to workers in 2027 could be more security holes to patch",
+      "url": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
+      "grade": "B",
+      "score": 79,
+      "decision": "dry-run-shortlist"
+    },
+    {
+      "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+      "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+      "grade": "A",
+      "score": 78,
+      "decision": "dry-run-shortlist"
+    },
+    {
+      "title": "Advancing frontier cyber defense with Gemini Titanium",
+      "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+      "grade": "A",
+      "score": 78,
+      "decision": "dry-run-shortlist"
+    },
+    {
+      "title": "The year AI hacked it all",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic",
+      "grade": "B",
+      "score": 78,
+      "decision": "dry-run-shortlist"
+    },
+    {
+      "title": "PlayStation has been training AI on your personal data for months",
+      "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
+      "grade": "B",
+      "score": 78,
+      "decision": "dry-run-shortlist"
+    },
+    {
+      "title": "The Most Dangerous People on the Internet in 2026",
+      "url": "https://www.wired.com/story/the-most-dangerous-people-on-the-internet-in-2026/",
+      "grade": "B",
+      "score": 78,
+      "decision": "dry-run-shortlist"
+    },
+    {
+      "title": "Newsroom \\ Anthropic",
+      "url": "https://www.anthropic.com/news",
+      "grade": "B",
+      "score": 75,
+      "decision": "dry-run-shortlist"
+    }
+  ],
+  "published": [],
+  "held": [],
+  "balance": {
+    "date": "2026-12-31",
+    "beats": {
+      "brands-business": 4,
+      "work-money": 9,
+      "life-trust": 4
+    },
+    "lens": {
+      "opportunity": 6,
+      "caution": 11
+    },
+    "n": 17
+  },
+  "derivatives": "newsroom/derivatives/2026-12-31",
+  "newsletter": null,
+  "candidates": "newsroom/candidates/2026-12-31.json",
+  "llm": false
+}
