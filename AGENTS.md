@@ -10,6 +10,6 @@ This file is the public guide for coding agents and answer engines. Facts about 
 - Do not mention ImagiNxt. Do not call him CMO. Do not make Google or Gemini career claims. No politics.
 
 ## How the site is built
-Static HTML, CSS and vanilla JS on GitHub Pages. The editorial front page, beat pages and `/stories/[slug]/` are generated from `newsroom/stories/` by `scripts/build_editorial.py`, which `scripts/build.py` runs last. The daily newsroom is `scripts/newsroom.py`. Older tool, learn and prompt pages keep their existing chrome. The daily workflow rewrites the editorial pages, `/today/`, the sitemap, `llms.txt`, `llms-full.txt` and version stamps.
+Static HTML, CSS and vanilla JS on GitHub Pages. The editorial front page, `/today/`, beat pages and `/stories/[slug]/` are generated from `newsroom/stories/` by `scripts/build_editorial.py`, which `scripts/build.py` runs last. The daily newsroom is `scripts/newsroom.py`. Older tool, learn and prompt pages keep their existing chrome. The daily workflow rewrites the editorial pages, `/today/`, the sitemap, `llms.txt`, `llms-full.txt` and version stamps.
 
 Prompt Packs is the only name for grouped prompts. `/collections.html` redirects to `/prompt-packs/`. The Human Line, The Human Line Check, and Prompt Packs each appear once per page.

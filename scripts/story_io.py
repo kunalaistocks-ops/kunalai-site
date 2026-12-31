@@ -28,7 +28,7 @@ REQUIRED = [
 ]
 TYPES = {"analysis", "signal", "explainer", "test", "opinion"}
 BEATS = {"work-money", "brands-business", "life-trust"}
-LENSES = {"opportunity", "caution"}
+LENSES = {"opportunity", "caution", "risk"}
 STATUSES = {"draft", "review", "published", "held"}
 GRADES = {"A", "B", "C"}
 HIGH_STAKES = re.compile(
@@ -42,6 +42,11 @@ BANNED = [
     "jobs are gone",
     "ai can steal your entire bank balance",
     "your savings are only insured",
+]
+NAMING = [
+    (re.compile(r"\bMiko\b"), "name Emotix, never Miko"),
+    (re.compile(r"ImagiNxt", re.I), "do not mention ImagiNxt"),
+    (re.compile(r"What the AI(?!\s*!\?)", re.I), "newsletter name is What the AI!?"),
 ]
 
 
@@ -65,11 +70,143 @@ def dump_story(meta: dict, body: str) -> str:
     return f"---\n{dumped}\n---\n\n{body.rstrip()}\n"
 
 
+PROPER_WORDS = {
+    "ai": "AI",
+    "wired": "WIRED",
+    "ilo": "ILO",
+    "dicgc": "DICGC",
+    "rbi": "RBI",
+    "sbi": "SBI",
+    "hai": "HAI",
+    "phd": "PhD",
+    "indiaai": "IndiaAI",
+    "iab": "IAB",
+    "playstation": "PlayStation",
+    "deepmind": "DeepMind",
+    "gemini": "Gemini",
+    "claude": "Claude",
+    "anthropic": "Anthropic",
+    "sonnet": "Sonnet",
+    "opus": "Opus",
+    "sony": "Sony",
+    "meta": "Meta",
+    "microsoft": "Microsoft",
+    "stanford": "Stanford",
+    "google": "Google",
+    "india": "India",
+    "indian": "Indian",
+    "kantar": "Kantar",
+    "titanium": "Titanium",
+    "duplex": "Duplex",
+}
+PROPER_PHRASES = [
+    ("safe and trusted ai", "Safe and Trusted AI"),
+    ("work trend index", "Work Trend Index"),
+    ("state bank of india", "State Bank of India"),
+    ("gemini live duplex", "Gemini Live Duplex"),
+    ("gemini live", "Gemini Live"),
+    ("gemini titanium", "Gemini Titanium"),
+    ("ai index", "AI Index"),
+]
+
+
+def sentence_case(text: str) -> str:
+    """Sentence-case a headline while keeping proper nouns and acronyms."""
+    raw = str(text or "").strip()
+    if not raw:
+        return raw
+    protected = raw
+    holders = []
+    for phrase, canonical in PROPER_PHRASES:
+        pattern = re.compile(re.escape(phrase), re.I)
+        def keep(match, canonical=canonical):
+            holders.append(canonical)
+            return f"\x00{len(holders) - 1}\x00"
+        protected = pattern.sub(keep, protected)
+    parts = re.findall(r"\x00\d+\x00|[A-Za-z0-9]+(?:['’][A-Za-z]+)?|[^A-Za-z0-9\x00]+", protected)
+    out = []
+    cap_next = True
+    for part in parts:
+        held = re.fullmatch(r"\x00(\d+)\x00", part)
+        if held:
+            word = holders[int(held.group(1))]
+            if cap_next:
+                word = word[:1].upper() + word[1:]
+            out.append(word)
+            cap_next = False
+            continue
+        if not re.match(r"[A-Za-z0-9]", part):
+            out.append(part)
+            if re.search(r"[.?!]", part):
+                cap_next = True
+            continue
+        suffix = ""
+        base = part
+        poss = re.search(r"['’]s$", part)
+        if poss:
+            suffix = part[poss.start():]
+            base = part[:poss.start()]
+        key = base.lower()
+        if key in PROPER_WORDS:
+            word = PROPER_WORDS[key]
+        elif base.isupper() and len(base) > 1:
+            word = base
+        elif cap_next:
+            word = base[:1].upper() + base[1:].lower()
+        else:
+            word = base.lower()
+        out.append(word + suffix)
+        cap_next = False
+    return "".join(out)
+
+
+def lens_key(story: dict) -> str:
+    lens = str(story.get("lens") or "")
+    if lens == "risk":
+        return "caution"
+    return lens
+
+
+def card_fields(story: dict) -> dict:
+    """Map inbox aliases onto the fields the story cards and pages render."""
+    claims = story.get("fact_claims") or []
+    what = story.get("what_it_means") or story.get("impact") or story.get("takeaway") or story.get("dek") or ""
+    fact = story.get("fact") or (claims[0] if claims else "") or story.get("dek") or ""
+    why = story.get("why") or story.get("why_it_matters") or ""
+    action = story.get("action") or story.get("takeaway") or ""
+    refreshed = story.get("refreshed_at") or story.get("updated_at") or story.get("published_at_ist") or ""
+    return {
+        "what_it_means": str(what),
+        "fact": str(fact),
+        "why": str(why),
+        "action": str(action),
+        "refreshed_at": str(refreshed),
+        "lens": lens_key(story),
+    }
+
+
+def normalize_story(story: dict) -> dict:
+    fields = card_fields(story)
+    story["lens"] = fields["lens"] or story.get("lens")
+    story["what_it_means"] = fields["what_it_means"]
+    story["fact"] = fields["fact"]
+    story["why"] = fields["why"]
+    story["action"] = fields["action"]
+    story["refreshed_at"] = fields["refreshed_at"]
+    if not story.get("why_it_matters"):
+        story["why_it_matters"] = fields["why"]
+    if not story.get("takeaway"):
+        story["takeaway"] = fields["action"]
+    if story.get("headline"):
+        story["headline"] = sentence_case(story["headline"])
+    return story
+
+
 def load_story(path: Path) -> dict:
     meta, body = parse_front_matter(path.read_text(encoding="utf-8"))
     meta["_body"] = body
     meta["_path"] = str(path)
-    return meta
+    return normalize_story(meta)
 
 
 def load_stories(folder: Path | None = None, status: str | None = None) -> list[dict]:
@@ -122,6 +259,16 @@ def validate_story(story: dict) -> list[str]:
     for phrase in BANNED:
         if phrase in text:
             errors.append(f"banned framing: {phrase}")
+    named = " ".join([
+        str(story.get("headline") or ""),
+        str(story.get("dek") or ""),
+        str(story.get("_body") or ""),
+        str(story.get("takeaway") or ""),
+        str(story.get("what_it_means") or ""),
+    ])
+    for pattern, note in NAMING:
+        if pattern.search(named):
+            errors.append(note)
     return errors
 
 
