@@ -171,12 +171,23 @@ def article_ld(it, slug):
         "author": {"@id": SITE + "/#kunal"},
         "publisher": {"@id": SITE + "/#kunal"},
         "isPartOf": {"@id": SITE + "/what-the-ai/#newsletter"},
-        "image": SITE + "/og-image.png",
+        "image": public_image(it),
     }
     return ld_script(data)
 
 
-def shell(title, desc, canonical, body, page, date_label, extra_head=""):
+def public_image(it):
+    raw = (it.get("og_image") or it.get("cover") or "").strip()
+    if not raw:
+        return SITE + "/og-image.png"
+    if raw.startswith("http://") or raw.startswith("https://"):
+        return raw
+    if not raw.startswith("/"):
+        raw = "/" + raw.lstrip("./")
+    return SITE + raw
+
+
+def shell(title, desc, canonical, body, page, date_label, extra_head="", og_image=""):
     nav = [
         ("/today/", "Today", "today"),
         ("/human-line.html", "The Human Line", "human-line"),
@@ -246,7 +257,7 @@ def shell(title, desc, canonical, body, page, date_label, extra_head=""):
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{E(canonical)}">
-<meta property="og:image" content="{SITE}/og-image.png">
+<meta property="og:image" content="{E(og_image or (SITE + "/og-image.png"))}">
 <meta property="og:type" content="website">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="What the AI!?" href="/feed.xml">
@@ -683,6 +694,7 @@ def render_static(edition, issues):
                 "newsletter",
                 date_label,
                 extra_head=article_ld(it, slug),
+                og_image=public_image(it),
             ),
         )
 

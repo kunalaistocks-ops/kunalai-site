@@ -469,11 +469,11 @@ def newsletter_archive():
             meta = text.split("---", 2)[1]
             for line in meta.splitlines():
                 if line.startswith("title:"):
-                    title = line.split(":", 1)[1].strip()
+                    title = line.split(":", 1)[1].strip().strip('"')
                 if line.startswith("date:"):
                     date = line.split(":", 1)[1].strip()
                 if line.startswith("summary:"):
-                    summary = line.split(":", 1)[1].strip()
+                    summary = line.split(":", 1)[1].strip().strip('"')
         issues.append({"title": title, "date": date, "summary": summary, "slug": path.stem})
     issues.sort(key=lambda i: i["date"], reverse=True)
     rows = []

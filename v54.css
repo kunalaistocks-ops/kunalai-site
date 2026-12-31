@@ -559,6 +559,7 @@ nav{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}nav .ns
 }
 @media (min-width: 760px) {
   .nl-feature-card{grid-template-columns:minmax(220px,280px) 1fr;align-items:stretch}
+  .nl-feature-card:has(.has-art){grid-template-columns:minmax(280px,420px) 1fr}
   .nl-feature-copy{padding:28px 28px 28px 8px;display:flex;flex-direction:column;justify-content:center}
   .nl-arch{grid-template-columns:64px 1fr;gap:18px;padding:22px 0}
   .nl-pager{grid-template-columns:1fr 1fr}
@@ -570,7 +571,29 @@ nav{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}nav .ns
   .nl-cover.lg{min-height:180px}
   .nl-prose p,.nl-prose li{font-size:var(--fs-body)}
   .nl-prose h2.nl-h{font-size:var(--fs-title-3);grid-template-columns:34px 1fr}
+  .nl-hero,.nl-masthead,.nl-prose figure.card{margin-left:0;margin-right:0}
+  .nl-note{padding:14px 14px 14px 16px}
+  .nl-pull blockquote{font-size:var(--fs-title-3)}
 }
+.nl-cover.has-art{padding:0;background:#12233D;min-height:0;display:flex;align-items:center}
+.nl-cover.has-art img{width:100%;height:auto;object-fit:contain;aspect-ratio:16/9}
+.nl-hero{margin:22px 0 0}
+.nl-issue-cover-first .nl-hero{margin-top:clamp(20px,3vw,36px)}
+.nl-issue-cover-first .nl-issue-head{padding-top:22px}
+.nl-hero img,.nl-masthead img,.nl-prose figure.card img{width:100%;height:auto;border-radius:10px;background:#12233D}
+.nl-masthead{overflow:visible}
+.nl-masthead img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;object-position:center}
+.nl-masthead,.nl-prose figure.card{margin:22px 0 8px}
+.nl-prose figure.card{margin:8px 0 22px}
+.nl-prose hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+.nl-cite{margin-top:10px;color:var(--mute);font-size:var(--fs-small);line-height:1.5}
+.nl-cite a{color:var(--forest)}
+.nl-note{margin-top:14px;padding:14px 16px 14px 18px;border-radius:0 10px 10px 0;background:#F3EEE6}
+.nl-means{border-left:4px solid #12233D}
+.nl-watch{border-left:4px solid #E8622C}
+.nl-note strong{color:#12233D}
+.nl-watch strong{color:#E8622C}
+.nl-prose h2.nl-h .nl-hn{color:#E8622C}
 
 /* Key Developments: same v5.4 pills, borders and type as Discover */
 .key-developments{padding-top:39px}
