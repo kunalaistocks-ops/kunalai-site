@@ -28,7 +28,7 @@ REQUIRED = [
 ]
 TYPES = {"analysis", "signal", "explainer", "test", "opinion"}
 BEATS = {"work-money", "brands-business", "life-trust"}
-LENSES = {"opportunity", "caution"}
+LENSES = {"opportunity", "caution", "risk"}
 STATUSES = {"draft", "review", "published", "held"}
 GRADES = {"A", "B", "C"}
 HIGH_STAKES = re.compile(
@@ -42,6 +42,11 @@ BANNED = [
     "jobs are gone",
     "ai can steal your entire bank balance",
     "your savings are only insured",
+]
+NAMING = [
+    (re.compile(r"\bMiko\b"), "name Emotix, never Miko"),
+    (re.compile(r"ImagiNxt", re.I), "do not mention ImagiNxt"),
+    (re.compile(r"What the AI(?!\s*!\?)", re.I), "newsletter name is What the AI!?"),
 ]
 
 
@@ -65,11 +70,51 @@ def dump_story(meta: dict, body: str) -> str:
     return f"---\n{dumped}\n---\n\n{body.rstrip()}\n"
 
 
+def lens_key(story: dict) -> str:
+    lens = str(story.get("lens") or "")
+    if lens == "risk":
+        return "caution"
+    return lens
+
+
+def card_fields(story: dict) -> dict:
+    """Map inbox aliases onto the fields the story cards and pages render."""
+    claims = story.get("fact_claims") or []
+    what = story.get("what_it_means") or story.get("impact") or story.get("takeaway") or story.get("dek") or ""
+    fact = story.get("fact") or (claims[0] if claims else "") or story.get("dek") or ""
+    why = story.get("why") or story.get("why_it_matters") or ""
+    action = story.get("action") or story.get("takeaway") or ""
+    refreshed = story.get("refreshed_at") or story.get("updated_at") or story.get("published_at_ist") or ""
+    return {
+        "what_it_means": str(what),
+        "fact": str(fact),
+        "why": str(why),
+        "action": str(action),
+        "refreshed_at": str(refreshed),
+        "lens": lens_key(story),
+    }
+
+
+def normalize_story(story: dict) -> dict:
+    fields = card_fields(story)
+    story["lens"] = fields["lens"] or story.get("lens")
+    story["what_it_means"] = fields["what_it_means"]
+    story["fact"] = fields["fact"]
+    story["why"] = fields["why"]
+    story["action"] = fields["action"]
+    story["refreshed_at"] = fields["refreshed_at"]
+    if not story.get("why_it_matters"):
+        story["why_it_matters"] = fields["why"]
+    if not story.get("takeaway"):
+        story["takeaway"] = fields["action"]
+    return story
+
+
 def load_story(path: Path) -> dict:
     meta, body = parse_front_matter(path.read_text(encoding="utf-8"))
     meta["_body"] = body
     meta["_path"] = str(path)
-    return meta
+    return normalize_story(meta)
 
 
 def load_stories(folder: Path | None = None, status: str | None = None) -> list[dict]:
@@ -122,6 +167,16 @@ def validate_story(story: dict) -> list[str]:
     for phrase in BANNED:
         if phrase in text:
             errors.append(f"banned framing: {phrase}")
+    named = " ".join([
+        str(story.get("headline") or ""),
+        str(story.get("dek") or ""),
+        str(story.get("_body") or ""),
+        str(story.get("takeaway") or ""),
+        str(story.get("what_it_means") or ""),
+    ])
+    for pattern, note in NAMING:
+        if pattern.search(named):
+            errors.append(note)
     return errors
 
 

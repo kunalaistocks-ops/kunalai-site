@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from story_io import (  # noqa: E402
-    all_corrections, load_corrections, published_stories, story_url,
+    all_corrections, card_fields, load_corrections, published_stories, story_url,
 )
 
 SITE = "https://kunalai.in"
@@ -24,8 +24,9 @@ BIO = (
     "What the AI!? on practical AI for non-technical managers, and created The Human Line by Kunal Mukherjee."
 )
 STRAP = "AI is changing the world. Understand what it means for yours."
+BRIEF = "Understand the change. Decide what to do with it."
 PROMISE = "AI is changing the world. We explain what matters, what it means for you, and what you can do about it."
-FUNCTIONAL = "The few AI developments that matter, interpreted through jobs, money, businesses, marketing and daily life."
+FUNCTIONAL = "Independent, human-led AI journalism and practical ideas for people, brands and businesses. By Kunal Mukherjee, Mumbai."
 PERSON_LD = {
     "@context": "https://schema.org",
     "@graph": [
@@ -52,7 +53,7 @@ PERSON_LD = {
             "@id": "https://kunalai.in/#site",
             "url": "https://kunalai.in/",
             "name": "kunalai.in",
-            "description": STRAP,
+            "description": BRIEF,
             "inLanguage": "en-IN",
             "publisher": {"@id": "https://kunalai.in/#kunal"},
             "author": {"@id": "https://kunalai.in/#kunal"},
@@ -60,18 +61,41 @@ PERSON_LD = {
     ],
 }
 NAV = [
-    ("Work & Money", "/work-money/", "work-money"),
-    ("Brands & Business", "/brands-business/", "brands-business"),
-    ("Life & Trust", "/life-trust/", "life-trust"),
+    ("Today in AI", "/today/", "today"),
+    ("Work & money", "/work-money/", "work-money"),
+    ("Brands & business", "/brands-business/", "brands-business"),
+    ("Life & trust", "/life-trust/", "life-trust"),
     ("Tools", "/tools/", "tools"),
-    ("Newsletter", "/newsletter/", "newsletter"),
+    ("The Human Line", "/human-line.html", "human-line"),
+    ("About Kunal", "/about/", "about"),
 ]
 BEAT_LABEL = {
-    "work-money": "Work & Money",
-    "brands-business": "Brands & Business",
-    "life-trust": "Life & Trust",
+    "work-money": "Work & money",
+    "brands-business": "Brands & business",
+    "life-trust": "Life & trust",
 }
-LENS_LABEL = {"opportunity": "Opportunity", "caution": "Measured caution"}
+BEAT_DEK = {
+    "work-money": "Your career, your skills, your income. How AI changes the work you do.",
+    "brands-business": "How AI changes marketing, consumer behaviour, growth and the way companies compete.",
+    "life-trust": "What AI means for your family, learning, creativity, privacy and everyday decisions.",
+}
+LENS_LABEL = {"opportunity": "Opportunity", "caution": "Risk & trust"}
+TOOLS = [
+    ("Brain Gym", "/brain-gym/", "Thinking", "Train your thinking, not just your prompting."),
+    ("Work Wrapped", "/work-wrapped/", "Career", "Prepare for your next appraisal with a structured reflection."),
+    ("Andaaz Se", "/family-cookbook/", "Family", "Preserve family recipes and the stories behind them."),
+    ("Price of Laziness", "/learn/price-of-laziness/", "Money", "Understand the hidden cost of quick-commerce habits."),
+    ("Learn by doing", "/learn/", "Learning", "Real tasks at work and home, plus a prompting course."),
+    ("Prompt library", "/explore.html", "Prompts", "Find a starting prompt for everyday tasks."),
+    ("The Human Line", "/human-line.html", "Decisions", "Decide what AI should take on and what stays with a person."),
+    ("All free tools", "/built/", "Tools", "Explore the complete existing collection."),
+]
+HUMAN_TASKS = [
+    ("Notes from an internal meeting", 0),
+    ("First-pass competitor research", 2),
+    ("Writing the campaign brief", 6),
+    ("Writing performance reviews", 9),
+]
 
 
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
@@ -154,6 +178,7 @@ def shell(title, description, canonical, body, current="", extra_ld=None, og_typ
 <meta property="og:image" content="https://kunalai.in/og-image.png">
 <meta property="og:type" content="{E(og_type)}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="kunalai.in stories" href="/stories.xml">
 <link rel="alternate" type="application/rss+xml" title="What the AI!?" href="/feed.xml">
 <link rel="author" href="https://kunalai.in/about/">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Guide for AI assistants">
@@ -175,22 +200,33 @@ def shell(title, description, canonical, body, current="", extra_ld=None, og_typ
     </nav>
   </div>
 </header>
+<div class="brief"><div class="wrap"><span class="brief-kicker">The AI Brief</span><span>{E(BRIEF)}</span><a href="/today/">Latest edition</a></div></div>
 <div class="strap"><div class="wrap"><p class="strap-line">AI is changing the world.</p><p class="strap-line strap-line-2">Understand what it means for yours.</p></div></div>
 <main id="main">
 {body}
 </main>
-<footer class="site-footer"><div class="wrap">
-  <p>{E(FUNCTIONAL)}</p>
-  <div class="links">
+<footer class="site-footer"><div class="wrap footer-grid">
+  <div>
+    <a class="logo" href="/">kunalai<span>.in</span></a>
+    <p>{E(FUNCTIONAL)}</p>
+  </div>
+  <div>
+    <h2>Explore</h2>
+    <a href="/today/">Today’s edition</a>
+    <a href="/newsletter/">What the AI!?</a>
+    <a href="/tools/">Free tools and learning</a>
+    <a href="/human-line.html">The Human Line by Kunal Mukherjee</a>
+  </div>
+  <div>
+    <h2>Connect</h2>
+    <a href="/about/">About Kunal</a>
+    <a href="https://www.linkedin.com/in/kunal--mukherjee/" rel="noopener">LinkedIn</a>
+    <a href="https://www.instagram.com/whattheai2027/" rel="noopener">Instagram</a>
+    <a href="https://www.youtube.com/@whattheai2027" rel="noopener">YouTube</a>
     <a href="/standards/">Standards</a>
     <a href="/corrections/">Corrections</a>
-    <a href="/about/">About Kunal</a>
-    <a href="/conversations/">Conversations</a>
-    <a href="/learn/">Learn</a>
-    <a href="/tools/">Tools</a>
     <a href="/privacy.html">Privacy</a>
   </div>
-  <p>What the AI!? by Kunal Mukherjee. The Human Line by Kunal Mukherjee.</p>
 </div></footer>
 <script src="/editorial.js" defer></script>
 <script src="/kai-analytics.js" defer></script>
@@ -205,148 +241,254 @@ def write(path: Path, text: str):
 
 
 def pick_lead(stories):
-    leads = [s for s in stories if s.get("homepage_lead")]
-    if leads:
-        return leads[0]
-    analyses = [s for s in stories if s.get("type") == "analysis"]
-    return (analyses or stories)[0]
+    newest_day = str(stories[0].get("published_at_ist") or "")[:10]
+    current = [s for s in stories if str(s.get("published_at_ist") or "")[:10] == newest_day] or stories
+    leads = [s for s in current if s.get("homepage_lead")]
+    return (leads or current)[0]
+
+
+def read_minutes(story):
+    words = len(re.findall(r"\w+", str(story.get("_body") or "")))
+    return max(1, round(words / 200) or 1)
+
+
+def lens_tag(story):
+    fields = card_fields(story)
+    lens = fields["lens"]
+    beat = BEAT_LABEL.get(story.get("beat"), story.get("beat") or "")
+    return f'<span class="lens {E(lens)}">{E(LENS_LABEL.get(lens, lens))} · {E(beat)}</span>'
+
+
+def story_meta(story):
+    fields = card_fields(story)
+    return (
+        f'{time_html(story.get("published_at_ist"))} · {read_minutes(story)} min'
+        f' · Refreshed {time_html(fields["refreshed_at"])}'
+    )
 
 
 def card(story, show_thumb=True):
+    fields = card_fields(story)
     beat = story.get("beat")
-    lens = story.get("lens")
-    stat = story.get("proof_stat") or LENS_LABEL.get(lens, "")
-    thumb = ""
-    if show_thumb:
-        thumb = f'<div class="thumb"><span>{E(BEAT_LABEL.get(beat, beat))}</span><b>{E(stat)}</b></div>'
+    lens = fields["lens"]
     return f"""<article class="card" data-beat="{E(beat)}" data-lens="{E(lens)}">
-{thumb}
-<span class="pill {E(lens)}">{E(LENS_LABEL.get(lens, lens))}</span>
-<span class="pill">{E(BEAT_LABEL.get(beat, beat))}</span>
+{lens_tag(story)}
 <h3><a href="{story_url(story)}">{E(story['headline'])}</a></h3>
-<p class="meta">Published {time_html(story.get('published_at_ist'))} · Updated {time_html(story.get('updated_at'), with_time=True)}</p>
-<p>{E(story.get('takeaway') or story.get('dek') or '')}</p>
+<p>{E(story.get('dek') or '')}</p>
+<p class="means"><b>What it means:</b> {E(fields['what_it_means'])}</p>
+<p class="meta">{story_meta(story)}</p>
+<a class="go" href="{story_url(story)}">Read the analysis</a>
 </article>"""
+
+
+def newsletter_issues(limit=None):
+    issues = []
+    for path in sorted((ROOT / "newsletter").glob("*.md")):
+        if path.name.startswith("_"):
+            continue
+        text = path.read_text(encoding="utf-8")
+        title, date, summary = path.stem, "", ""
+        if text.startswith("---"):
+            for line in text.split("---", 2)[1].splitlines():
+                if line.startswith("title:"):
+                    title = line.split(":", 1)[1].strip()
+                elif line.startswith("date:"):
+                    date = line.split(":", 1)[1].strip()
+                elif line.startswith("summary:"):
+                    summary = line.split(":", 1)[1].strip()
+        issues.append({"title": title, "date": date, "summary": summary, "slug": path.stem})
+    issues.sort(key=lambda i: i["date"], reverse=True)
+    return issues[:limit] if limit else issues
+
+
+def news_band():
+    rows = []
+    for issue in newsletter_issues(3):
+        rows.append(
+            f'<div class="issue"><small>{E(nice_date(issue["date"]))}</small>'
+            f'<a href="/newsletter/{E(issue["slug"])}.html">{E(issue["title"])}</a>'
+            f'<p>{E(issue["summary"])}</p></div>'
+        )
+    return f"""<section class="wrap section">
+  <div class="news-band">
+    <div>
+      <p class="kicker">Every Saturday · Kunal Mukherjee</p>
+      <h2>What the AI!?</h2>
+      <p>One idea worth thinking about. What changed, why it matters, and what you can do about it.</p>
+      <p class="band-actions"><a class="btn" href="/newsletter/#subscribe" data-newsletter>Explore the newsletter</a>
+      <a class="btn secondary" href="https://vadersasaint.substack.com/" data-newsletter rel="noopener">Get it by email</a></p>
+    </div>
+    <div class="issue-list">{''.join(rows)}</div>
+  </div>
+</section>"""
+
+
+def tool_cards(tools=None):
+    items = tools or TOOLS
+    return "".join(
+        f'<a class="tool" href="{E(url)}" data-tool="{E((name + " " + group + " " + desc).lower())}">'
+        f'<span class="lens">{E(group)}</span><h3>{E(name)}</h3><p>{E(desc)}</p>'
+        f'<span class="go">Explore</span></a>'
+        for name, url, group, desc in items
+    )
+
+
+def human_block():
+    options = "".join(
+        f'<option value="{score}"{" selected" if score == 6 else ""}>{E(name)}</option>'
+        for name, score in HUMAN_TASKS
+    )
+    return f"""<section class="wrap section">
+  <div class="human">
+    <div>
+      <p class="kicker">Framework</p>
+      <h2>Draw the line.</h2>
+      <p>AI can do the work. You still own the call. The Human Line by Kunal Mukherjee is a decision framework for automation, partnership and human responsibility.</p>
+      <p><a class="go" href="/human-line.html">Open the framework</a></p>
+    </div>
+    <div>
+      <label for="task">Where should AI stop and you start?</label>
+      <select id="task">{options}</select>
+      <div class="scale" aria-hidden="true"><span>0–3 · Hand it off</span><span>4–6 · Team up</span><span>7–10 · Hold it yourself</span></div>
+      <p class="result" id="taskResult"></p>
+      <p class="meta">Scores come from the published framework. Spend, hiring, pricing, legal and public statements always need a named person.</p>
+    </div>
+  </div>
+</section>"""
+
+
+def lens_filters(label):
+    return f"""<div class="chips" role="group" aria-label="{E(label)}">
+    <button type="button" data-filter="lens" data-value="all" aria-pressed="true">All perspectives</button>
+    <button type="button" data-filter="lens" data-value="opportunity" aria-pressed="false">Opportunity</button>
+    <button type="button" data-filter="lens" data-value="caution" aria-pressed="false">Risk &amp; trust</button>
+  </div>"""
 
 
 def homepage(stories):
     lead = pick_lead(stories)
-    preferred = [
-        "ilo-one-in-four-workers-genai-exposure",
-        "ai-generated-advertising-trust-gap-disclosure",
-        "family-scam-response-plan-verify-before-you-pay",
-    ]
-    by_slug = {s["canonical_slug"]: s for s in stories}
-    top3 = [by_slug[slug] for slug in preferred if slug in by_slug and slug != lead["canonical_slug"]]
-    if len(top3) < 3:
-        for story in stories:
-            if story["id"] != lead["id"] and story not in top3:
-                top3.append(story)
-            if len(top3) == 3:
-                break
-    brands = [s for s in stories if s.get("beat") == "brands-business"][:3]
-    rest = [s for s in stories if s.get("beat") in {"work-money", "life-trust"} and s["id"] != lead["id"]][:3]
-    said = next((s for s in stories if s.get("quote_exact")), lead)
-    proof_stat = lead.get("proof_stat") or "₹5L"
-    proof_label = lead.get("proof_label") or "Proof point"
-    proof_note = lead.get("proof_note") or lead.get("takeaway")
-    today = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).date()
-    body = f"""
-<section class="wrap lead" aria-labelledby="lead-h">
-  <div class="lead-copy">
-    <p class="kicker">Worth your attention</p>
-    <p class="meta">{nice_date(today.isoformat())} · Daily edition</p>
-    <h1 id="lead-h"><a href="{story_url(lead)}" data-lead>{E(lead['headline'])}</a></h1>
-    <p class="lead-dek">{E(lead['dek'])}</p>
-    <div class="takeaway"><b>What you can do:</b> {E(lead['takeaway'])}</div>
-    <p><a class="btn" href="{story_url(lead)}" data-lead>Read the analysis</a></p>
-  </div>
-  <aside class="proof" aria-label="Proof point">
+    rest = [s for s in stories if s["id"] != lead["id"]]
+    stack = rest[:3]
+    sides = rest[3:6] or rest[:3]
+    fields = card_fields(lead)
+    proof_stat = lead.get("proof_stat") or ""
+    proof_label = lead.get("proof_label") or "What it means"
+    proof_note = lead.get("proof_note") or fields["what_it_means"]
+    today = dt.datetime.now(IST).date()
+    topics = "".join(
+        f'<a class="topic" href="/{beat}/" data-beat-link><h3>{E(BEAT_LABEL[beat])}</h3>'
+        f'<p>{E(BEAT_DEK[beat])}</p><strong>Explore {E(BEAT_LABEL[beat].lower())}</strong></a>'
+        for beat in ("work-money", "brands-business", "life-trust")
+    )
+    stack_html = "".join(
+        f'<a class="stack-story" href="{story_url(story)}">{lens_tag(story)}'
+        f'<h3>{E(story["headline"])}</h3><span class="meta">{story_meta(story)}</span></a>'
+        for story in stack
+    )
+    proof = ""
+    if proof_stat:
+        proof = f"""<aside class="proof" aria-label="Proof point">
     <div class="label">{E(proof_label)}</div>
     <div class="stat">{E(proof_stat)}</div>
     <small>{E(proof_note)}</small>
-  </aside>
-  <div class="steps" aria-hidden="true"><span>1 See</span><span>2 Understand</span><span>3 Act</span><span>4 Explore</span></div>
-</section>
-<section class="wrap section" data-filter-root>
-  <div class="section-head"><h2>What else matters</h2><p class="filter-note">One takeaway on every card.</p></div>
-  <div class="chips" role="group" aria-label="Filter by beat">
-    <button type="button" data-filter="beat" data-value="all" aria-pressed="true">All</button>
-    <button type="button" data-filter="beat" data-value="work-money" aria-pressed="false">Work &amp; money</button>
-    <button type="button" data-filter="beat" data-value="brands-business" aria-pressed="false">Brands &amp; business</button>
-    <button type="button" data-filter="beat" data-value="life-trust" aria-pressed="false">Life &amp; trust</button>
+  </aside>"""
+    body = f"""
+<section class="wrap lead" aria-labelledby="lead-h">
+  <div class="lead-copy">
+    <p class="kicker">Today in AI</p>
+    <p class="meta">{nice_date(today.isoformat())} · Daily edition</p>
+    {lens_tag(lead)}
+    <h1 id="lead-h"><a href="{story_url(lead)}" data-lead>{E(lead['headline'])}</a></h1>
+    <p class="lead-dek">{E(lead['dek'])}</p>
+    <div class="takeaway"><b>What it means:</b> {E(fields['what_it_means'])}</div>
+    <p class="meta">{story_meta(lead)}</p>
+    <p><a class="btn" href="{story_url(lead)}" data-lead>Read the analysis</a></p>
   </div>
-  <div class="cards">{''.join(card(s) for s in top3)}</div>
+  {proof}
+  <div class="story-stack">{stack_html}</div>
 </section>
 <section class="wrap section">
-  <h2>What someone said</h2>
-  <div class="said">
-    <blockquote>“{E(said.get('quote_exact') or said.get('dek'))}”</blockquote>
-    <div>
-      <p class="meta">{E(said.get('attribution') or 'Source')} · {nice_date(said.get('source_pubdate'))}</p>
-      <p>{E(said.get('why_it_matters'))}</p>
-      <p><a href="{(said.get('original_source_urls') or ['#'])[0]}" rel="noopener">Original source</a> · <a href="{story_url(said)}">Our note</a></p>
-    </div>
-  </div>
+  <div class="section-head"><h2>What matters to you?</h2></div>
+  <div class="topic-grid">{topics}</div>
 </section>
 <section class="wrap section" data-filter-root>
-  <div class="section-head"><h2>Brands &amp; Business</h2><a href="/brands-business/" data-beat-link>Beat archive</a></div>
-  <div class="chips" role="group" aria-label="Filter Brands and Business by lens">
-    <button type="button" data-filter="lens" data-value="all" aria-pressed="true">All</button>
-    <button type="button" data-filter="lens" data-value="opportunity" aria-pressed="false">Opportunity</button>
-    <button type="button" data-filter="lens" data-value="caution" aria-pressed="false">Measured caution</button>
-  </div>
-  <div class="beat-row">{''.join(card(s, False) for s in brands)}</div>
+  <div class="section-head"><h2>Two sides of the AI story</h2><a href="/today/" data-beat-link>All stories</a></div>
+  {lens_filters("Filter stories by lens")}
+  <div class="cards">{''.join(card(s) for s in sides)}</div>
 </section>
-<section class="wrap section" data-filter-root>
-  <div class="section-head"><h2>Work, Money &amp; Life</h2><a href="/work-money/" data-beat-link>Work &amp; Money</a> · <a href="/life-trust/" data-beat-link>Life &amp; Trust</a></div>
-  <div class="chips" role="group" aria-label="Filter Work, Money and Life by lens">
-    <button type="button" data-filter="lens" data-value="all" aria-pressed="true">All</button>
-    <button type="button" data-filter="lens" data-value="opportunity" aria-pressed="false">Opportunity</button>
-    <button type="button" data-filter="lens" data-value="caution" aria-pressed="false">Measured caution</button>
-  </div>
-  <div class="beat-row">{''.join(card(s, False) for s in rest)}</div>
+{news_band()}
+<section class="wrap section">
+  <div class="section-head"><h2>Don’t just read about AI. Use it.</h2><a href="/tools/">All free tools</a></div>
+  <div class="toolgrid">{tool_cards(TOOLS[:4])}</div>
+  <p class="band-actions"><a class="btn secondary" href="/learn/">Learn by doing</a><a class="btn secondary" href="/explore.html">Find a prompt</a></p>
 </section>
-<section class="wrap newsletter" id="newsletter">
+{human_block()}
+<section class="wrap section about-mini">
   <div>
-    <p class="kicker">WHAT THE AI!?</p>
-    <h2>One important idea every Saturday</h2>
-    <p>The week’s changes, explained with a human point of view.</p>
+    <p class="kicker">About the author</p>
+    <h2>Media, business and a human point of view.</h2>
+    <p>{E(BIO)}</p>
+    <p>He has 22 years across media, technology, AI, and startup ecosystems.</p>
+    <p><a class="go" href="/about/">More about Kunal</a></p>
   </div>
-  <a class="btn" href="/newsletter/#subscribe" data-newsletter>See the newsletter</a>
+  <div class="brandline"><span>TAM Media Research</span><span>Zoom TV</span><span>UTV</span><span>Disney</span><span>GIFT City</span><span>Emotix</span></div>
 </section>
-<p class="wrap tools-link"><a href="/tools/">A few useful tools</a> · <a href="/learn/">Learn</a></p>
 """
     write(ROOT / "index.html", shell(
-        f"{STRAP} | kunalai.in",
-        PROMISE,
+        "The AI Brief | kunalai.in",
+        BRIEF,
         f"{SITE}/",
         body,
         current="home",
     ))
 
 
+def today_page(stories):
+    body = f"""
+<section class="wrap beat-hero">
+  <p class="kicker">The AI Brief</p>
+  <h1>Today in AI</h1>
+  <p class="dek">The developments that matter, with what happened, why it matters, and what you can do.</p>
+</section>
+<section class="wrap section" data-filter-root>
+  {lens_filters("Filter today’s stories by lens")}
+  <div class="cards">{''.join(card(s) for s in stories)}</div>
+</section>
+{news_band()}
+"""
+    write(ROOT / "today" / "index.html", shell(
+        "Today in AI | kunalai.in",
+        "Today in AI: the developments that matter, with a human interpretation and a practical next step.",
+        f"{SITE}/today/",
+        body,
+        current="today",
+    ))
+
+
 def beat_page(stories, beat, title, dek):
     items = [s for s in stories if s.get("beat") == beat]
     evergreen = [s for s in items if s.get("evergreen")]
+    latest = items[0] if items else None
+    latest_html = card(latest) if latest else "<p>Stories will appear here as they are published.</p>"
     body = f"""
 <section class="wrap beat-hero">
-  <p class="kicker">{E(title)}</p>
+  <p class="kicker">Explore AI</p>
   <h1>{E(title)}</h1>
   <p class="dek">{E(dek)}</p>
 </section>
+<section class="wrap section">
+  <div class="section-head"><h2>Latest story</h2></div>
+  <div class="cards cards-one">{latest_html}</div>
+</section>
 <section class="wrap section" data-filter-root>
-  <div class="chips" role="group" aria-label="Filter by lens">
-    <button type="button" data-filter="lens" data-value="all" aria-pressed="true">All</button>
-    <button type="button" data-filter="lens" data-value="opportunity" aria-pressed="false">Opportunity</button>
-    <button type="button" data-filter="lens" data-value="caution" aria-pressed="false">Measured caution</button>
-  </div>
-  <div class="cards">{''.join(card(s) for s in items)}</div>
+  {lens_filters("Filter by lens")}
+  <div class="cards">{''.join(card(s) for s in items if not latest or s["id"] != latest["id"])}</div>
 </section>
 <section class="wrap section">
   <h2>Evergreen guides</h2>
   <div class="cards">{''.join(card(s, False) for s in evergreen) or '<p>Guides will appear here as they are published.</p>'}</div>
 </section>
+{news_band()}
 """
     write(ROOT / beat / "index.html", shell(f"{title} | kunalai.in", dek, f"{SITE}/{beat}/", body, current=beat))
 
@@ -382,15 +524,23 @@ def story_page(story):
         "image": story.get("og_image") or f"{SITE}/og-image.png",
         "isAccessibleForFree": True,
     }
+    fields = card_fields(story)
     body = f"""
 <article class="wrap article">
-  <p class="kicker">{E(BEAT_LABEL.get(story.get('beat'), ''))} · {E(story.get('type'))}</p>
+  <p class="kicker">{E(BEAT_LABEL.get(story.get('beat'), ''))}</p>
   <div class="measure">
+    {lens_tag(story)}
     <h1>{E(story['headline'])}</h1>
     <p class="dek">{E(story['dek'])}</p>
-    <p class="meta">Published {time_html(story.get('published_at_ist'))} · Updated {time_html(story.get('updated_at'), with_time=True)} · Kunal Mukherjee · Evidence grade {E(grade)}</p>
+    <p class="meta">{story_meta(story)} · Kunal Mukherjee · Evidence grade {E(grade)}</p>
     <p class="meta">{E(grade_note)}</p>
-    <p><span class="pill {E(story.get('lens'))}">{E(LENS_LABEL.get(story.get('lens'), ''))}</span> <span class="pill">{E(BEAT_LABEL.get(story.get('beat'), ''))}</span></p>
+    <div class="takeaway"><b>What this means for you</b><p>{E(fields['what_it_means'])}</p></div>
+    <h2>What happened</h2>
+    <p>{E(fields['fact'])}</p>
+    <h2>Why it matters</h2>
+    <p>{E(fields['why'])}</p>
+    <h2>What you can do</h2>
+    <p>{E(fields['action'])}</p>
     {md_to_html(story.get('_body') or '')}
     <h2>Evidence grade</h2>
     <p>Grade {E(grade)}. {E(grade_note)}</p>
@@ -399,6 +549,8 @@ def story_page(story):
     <h2 id="corrections">Corrections</h2>
     {corr_html}
     <p class="meta">Seen a mistake? Write to <a href="mailto:kunalai.in@gmail.com?subject=Correction">kunalai.in@gmail.com</a>. Every fix is listed on <a href="/corrections/">Corrections</a>.</p>
+    <p class="band-actions"><a class="btn" href="/newsletter/#subscribe" data-newsletter>Get the Saturday newsletter</a>
+    <a class="btn secondary" href="/{E(story.get('beat'))}/">More {E(BEAT_LABEL.get(story.get('beat'), ''))}</a></p>
   </div>
 </article>
 """
@@ -505,23 +657,25 @@ def newsletter_archive():
 
 
 def tools_page():
-    body = """
+    body = f"""
 <section class="wrap beat-hero">
-  <h1>Tools</h1>
-  <p class="dek">A short list of useful tools and prompts. The full library stays available, without crowding the front page.</p>
+  <p class="kicker">Practical AI</p>
+  <h1>Tools and learning</h1>
+  <p class="dek">Free resources for work and daily life. Search, or pick a task.</p>
 </section>
 <section class="wrap section">
-  <div class="cards">
-    <article class="card"><h3><a href="/human-line.html">The Human Line by Kunal Mukherjee</a></h3><p>Decide what AI should do, what a person should do, and where they work together.</p></article>
-    <article class="card"><h3><a href="/check.html">The Human Line Check</a></h3><p>A short check for a team’s human and AI responsibilities.</p></article>
-    <article class="card"><h3><a href="/job-score.html">Score your job</a></h3><p>Map tasks, not just a job title.</p></article>
-    <article class="card"><h3><a href="/tools.html">All free tools</a></h3><p>The existing tools directory, kept at its current address as well.</p></article>
-    <article class="card"><h3><a href="/learn/">Learn</a></h3><p>Hands-on practice on work you already have to do.</p></article>
-    <article class="card"><h3><a href="/prompt-packs/">Prompt Packs</a></h3><p>Grouped prompts for real tasks.</p></article>
-  </div>
+  <div class="searchbar"><label class="skip" for="toolSearch">Find a tool</label><input id="toolSearch" type="search" placeholder="Find a tool, task or prompt" aria-label="Find a tool"></div>
+  <div class="toolgrid" id="toolList">{tool_cards()}</div>
 </section>
+{human_block()}
 """
-    write(ROOT / "tools" / "index.html", shell("Tools | kunalai.in", "Useful tools and prompts.", f"{SITE}/tools/", body, current="tools"))
+    write(ROOT / "tools" / "index.html", shell(
+        "Tools and learning | kunalai.in",
+        "Free tools and learning from kunalai.in, including Brain Gym, Work Wrapped and the prompt library.",
+        f"{SITE}/tools/",
+        body,
+        current="tools",
+    ))
 
 
 def about_page():
@@ -552,7 +706,7 @@ def about_page():
   <p><a href="/contact/">Work with Kunal</a></p>
 </section>
 """
-    write(ROOT / "about" / "index.html", shell("About Kunal Mukherjee | kunalai.in", BIO, f"{SITE}/about/", body))
+    write(ROOT / "about" / "index.html", shell("About Kunal Mukherjee | kunalai.in", BIO, f"{SITE}/about/", body, current="about"))
 
 
 def standards_page():
@@ -619,7 +773,7 @@ def update_sitemap(stories):
     urls = [
         "/", "/work-money/", "/brands-business/", "/life-trust/", "/conversations/",
         "/newsletter/", "/tools/", "/learn/", "/about/", "/standards/", "/corrections/",
-        "/tools.html", "/today/",
+        "/tools.html", "/today/", "/human-line.html", "/brain-gym/", "/built/",
     ]
     urls += [story_url(s) for s in stories]
     for path in sorted((ROOT / "newsletter").glob("*.html")):
@@ -649,8 +803,9 @@ def update_feed(stories):
         pub = published.strftime("%a, %d %b %Y %H:%M:%S %z") if published else ""
         display = (
             f"{story.get('dek') or ''} "
+            f"What it means: {card_fields(story)['what_it_means']} "
             f"Published {nice_date(story.get('published_at_ist'))}. "
-            f"Updated {nice_datetime(story.get('updated_at'))}."
+            f"Refreshed {nice_date(card_fields(story)['refreshed_at'])}."
         )
         items.append(
             f"<item><title>{E(story['headline'])}</title><link>{E(link)}</link>"
@@ -660,7 +815,7 @@ def update_feed(stories):
     write(ROOT / "stories.xml",
           '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
           f"<title>kunalai.in stories</title><link>{SITE}/</link>"
-          "<description>AI is changing the world. Understand what it means for yours.</description>"
+          f"<description>{E(BRIEF)}</description>"
           f"{''.join(items)}</channel></rss>\n")
 
 
@@ -668,7 +823,9 @@ def update_llms(stories):
     lines = [
         "# kunalai.in",
         "",
-        f"> {STRAP}",
+        f"> {BRIEF}",
+        "",
+        STRAP,
         "",
         PROMISE,
         "",
@@ -680,9 +837,11 @@ def update_llms(stories):
         "",
         "## Key pages",
         f"- [Home]({SITE}/)",
-        f"- [Work & Money]({SITE}/work-money/)",
-        f"- [Brands & Business]({SITE}/brands-business/)",
-        f"- [Life & Trust]({SITE}/life-trust/)",
+        f"- [Today in AI]({SITE}/today/)",
+        f"- [Work and money]({SITE}/work-money/)",
+        f"- [Brands and business]({SITE}/brands-business/)",
+        f"- [Life and trust]({SITE}/life-trust/)",
+        f"- [Tools and learning]({SITE}/tools/)",
         f"- [Newsletter]({SITE}/newsletter/)",
         f"- [Standards]({SITE}/standards/)",
         f"- [Corrections]({SITE}/corrections/)",
@@ -741,9 +900,10 @@ def build_editorial():
     if not stories:
         raise SystemExit("no published stories")
     homepage(stories)
-    beat_page(stories, "work-money", "Work & Money", "Jobs, income, savings, fraud and the skills worth building.")
-    beat_page(stories, "brands-business", "Brands & Business", "Marketing, products, search, commerce and the trust those systems depend on.")
-    beat_page(stories, "life-trust", "Life & Trust", "Family, privacy, safety, education and human capability.")
+    today_page(stories)
+    beat_page(stories, "work-money", "Work & money", BEAT_DEK["work-money"])
+    beat_page(stories, "brands-business", "Brands & business", BEAT_DEK["brands-business"])
+    beat_page(stories, "life-trust", "Life & trust", BEAT_DEK["life-trust"])
     for story in stories:
         story_page(story)
     conversations(stories)

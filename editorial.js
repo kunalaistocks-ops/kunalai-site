@@ -36,6 +36,41 @@
   }
   document.querySelectorAll("[data-filter-root]").forEach(bindFilters);
 
+  var task = document.getElementById("task");
+  var taskResult = document.getElementById("taskResult");
+  if (task && taskResult) {
+    var showTask = function () {
+      var n = Number(task.value);
+      var zone = n < 4 ? "Hand it off" : n < 7 ? "Team up" : "Hold it yourself";
+      taskResult.textContent = n + "/10 · " + zone;
+    };
+    task.addEventListener("change", showTask);
+    showTask();
+  }
+
+  var toolSearch = document.getElementById("toolSearch");
+  var toolList = document.getElementById("toolList");
+  if (toolSearch && toolList) {
+    toolSearch.addEventListener("input", function () {
+      var q = toolSearch.value.trim().toLowerCase();
+      var shown = 0;
+      toolList.querySelectorAll("[data-tool]").forEach(function (item) {
+        var match = !q || item.getAttribute("data-tool").indexOf(q) !== -1;
+        item.classList.toggle("hidden", !match);
+        if (match) shown += 1;
+      });
+      var empty = toolList.querySelector(".tool-empty");
+      if (!shown && !empty) {
+        empty = document.createElement("p");
+        empty.className = "tool-empty";
+        empty.textContent = "No matching tool. Try a different search.";
+        toolList.appendChild(empty);
+      } else if (shown && empty) {
+        empty.remove();
+      }
+    });
+  }
+
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a");
     if (!a || !window.kaiTrack) return;

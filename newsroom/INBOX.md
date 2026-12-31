@@ -9,6 +9,18 @@ The object uses the blueprint Story schema exactly, plus:
 - `body`: the article Markdown, with the sections The signal, What it changes, What to do, What we don't know, and Evidence.
 - `ledger`: source-ledger entries for the claims in that story.
 
+Card fields are filled from the story when the page is built. Send them when you have them. If a field is missing, the publisher maps the older names:
+
+- `what_it_means`, or `impact`, otherwise `takeaway`. Shown on the card as What it means.
+- `fact`, otherwise the first `fact_claims` item. Shown as What happened.
+- `why`, otherwise `why_it_matters`.
+- `action`, otherwise `takeaway`.
+- `lens`: `opportunity`, or `caution`. `risk` is accepted and stored as `caution`, and the card reads Risk & trust.
+- `beat`: `work-money`, `brands-business` or `life-trust`.
+- `refreshed_at`: set by the publisher to the time the story passed the gate. Cards and the RSS feed show that date.
+
+A story that fails the gate is held. If nothing passes, the site stays as it was. Naming rules still apply: Emotix, never Miko; no ImagiNxt; What the AI!?; The Human Line by Kunal Mukherjee.
+
 `status` should be `review` or `published`. The publisher sets `published` only after the gate passes.
 
 A source URL must return HTTP 200. A known bot-block such as 403 is noted and is not fatal. Any other failure holds the story.

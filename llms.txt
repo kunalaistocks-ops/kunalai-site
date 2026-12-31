@@ -1,10 +1,12 @@
 # kunalai.in
 
-> AI is changing the world. Understand what it means for yours.
+> Understand the change. Decide what to do with it.
+
+AI is changing the world. Understand what it means for yours.
 
 AI is changing the world. We explain what matters, what it means for you, and what you can do about it.
 
-The few AI developments that matter, interpreted through jobs, money, businesses, marketing and daily life.
+Independent, human-led AI journalism and practical ideas for people, brands and businesses. By Kunal Mukherjee, Mumbai.
 
 ## Who writes it
 Kunal Mukherjee is a Human + AI strategist and business builder in Mumbai, India. Built brands and businesses at Disney, UTV and Zoom TV. He writes the weekly newsletter What the AI!? on practical AI for non-technical managers, and created The Human Line by Kunal Mukherjee.
@@ -12,9 +14,11 @@ Kunal Mukherjee is a Human + AI strategist and business builder in Mumbai, India
 
 ## Key pages
 - [Home](https://kunalai.in/)
-- [Work & Money](https://kunalai.in/work-money/)
-- [Brands & Business](https://kunalai.in/brands-business/)
-- [Life & Trust](https://kunalai.in/life-trust/)
+- [Today in AI](https://kunalai.in/today/)
+- [Work and money](https://kunalai.in/work-money/)
+- [Brands and business](https://kunalai.in/brands-business/)
+- [Life and trust](https://kunalai.in/life-trust/)
+- [Tools and learning](https://kunalai.in/tools/)
 - [Newsletter](https://kunalai.in/newsletter/)
 - [Standards](https://kunalai.in/standards/)
 - [Corrections](https://kunalai.in/corrections/)

@@ -27,7 +27,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from story_io import (  # noqa: E402
     CORRECTIONS, HELD, IST, NEWSROOM, REQUIRED, STORIES, dump_story, fear_test,
-    is_high_stakes, load_stories, load_story, now_ist, published_stories, validate_story,
+    is_high_stakes, load_stories, load_story, normalize_story, now_ist, published_stories,
+    validate_story,
 )
 
 INBOX = NEWSROOM / "inbox"
@@ -508,7 +509,7 @@ def load_inbox_file(path: Path):
     story = data
     story["_body"] = body
     story["_path"] = str(path)
-    return story, ledger
+    return normalize_story(story), ledger
 
 
 def section_errors(story):
@@ -585,6 +586,8 @@ def publish_inbox(dry_run=False):
             report["held"].append(entry)
             continue
         story["status"] = "published"
+        story["refreshed_at"] = now_ist().isoformat(timespec="seconds")
+        story["updated_at"] = story.get("updated_at") or story["refreshed_at"]
         story.pop("_path", None)
         write_story(story, STORIES)
         if ledger:
