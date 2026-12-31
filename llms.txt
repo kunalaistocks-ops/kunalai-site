@@ -22,6 +22,7 @@ Kunal Mukherjee is a Human + AI strategist and business builder in Mumbai, India
 
 ## Latest stories
 - [From 1 January 2027, small digital fraud losses can get partial compensation](https://kunalai.in/stories/from-1-january-small-digital-fraud-losses-can-get-partial-compensation/)
+- [Managers trust employees less when AI helps write their work](https://kunalai.in/stories/managers-trust-employees-less-when-ai-helps-write-their-work/)
 - [Delhi High Court orders ₹10,000 costs over an unchecked AI-drafted petition](https://kunalai.in/stories/delhi-high-court-orders-rs-10000-costs-over-unchecked-ai-drafted-petition/)
 - [UK regulator tells people never to share bank passwords with AI agents](https://kunalai.in/stories/uk-regulator-tells-people-never-to-share-bank-passwords-with-ai-agents/)
 - [Anthropic launches Claude Opus 5.6 and Sonnet 5.6 at the same prices as before](https://kunalai.in/stories/anthropic-lists-claude-opus-5-6-and-sonnet-5-6-aimed-at-coding-analysi/)
@@ -40,7 +41,6 @@ Kunal Mukherjee is a Human + AI strategist and business builder in Mumbai, India
 - [Microsoft’s 2026 Work Trend Index asks whether organisations can use the agency AI leaves behind.](https://kunalai.in/stories/microsoft-work-trend-index-2026-human-agency/)
 - [AI exposure scores are early signals. The ILO says they are not forecasts of job losses.](https://kunalai.in/stories/ilo-ai-exposure-indicators-are-not-job-loss-forecasts/)
 - [Stanford HAI’s 2026 AI Index says capability is racing ahead of our ability to manage it.](https://kunalai.in/stories/stanford-hai-2026-capability-preparedness-gap/)
-- [Younger consumers want AI images and video disclosed. Fewer than half of advertisers always do it.](https://kunalai.in/stories/younger-consumers-want-ai-ads-disclosed/)
 
 Framework: The Human Line by Kunal Mukherjee.
 Newsletter: What the AI!? by Kunal Mukherjee.
