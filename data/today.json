@@ -1,47 +1,47 @@
 {
  "whats": {
-  "Safe digital space must respect citizens' privacy, freedom: Vaishnaw": "India's digital policy now requires respect for privacy and citizen freedom alongside safety, setting expectations for how platforms must operate.",
-  "Indian startup funding remains flat at $12.9 Bn in 2026 as AI overtakes fintech, IPOs hit record 21": "AI startups are growing faster than fintech ones in India, signalling where investors see the next wave of opportunity and job creation.",
-  "Banks face cyberattack storm in December, yet 123456 remains India's favourite password - how to make yours foolproof": "Weak passwords put your company at real risk when cyberattacks are rising, so password strength has become a urgent business security issue.",
-  "Google AI breach stokes fears of stolen code used as cyberattacks": "When AI code is stolen, attackers may use it to find security holes in the AI systems your company relies on, increasing your vulnerability.",
-  "Google reports Gemini model code theft in cyberattack: Here's what happened": "Major tech firms are losing sensitive AI code to hackers, raising questions about how well companies protect their most valuable intellectual property."
+  "Safe digital space must respect citizens' privacy, freedom: Vaishnaw": "India's digital policy now prioritizes citizen privacy and freedom alongside safety. Managers must prepare systems to meet stricter privacy standards.",
+  "Fintech, AI Corner Nearly 40% Of India’s Startup Funding In 2026": "AI and fintech startups dominate funding, signaling where investor money flows. Teams should understand AI's growing role in their industry's future.",
+  "The Evolution of Enterprise AI and AI Agents | Pradeep Gulipalli| Tiger Analytics | ET": "Enterprise AI and AI agents are evolving rapidly. Managers need to track how these tools will reshape workflows and decision-making in their organizations.",
+  "AI chatbots respond instantly, but are they resolving customer complaints?": "Fast chatbot replies do not always solve real complaints. Managers should measure resolution, not just response speed, when deploying customer AI tools.",
+  "How far could AI go in 2027? Microsoft AI CEO shares outlook": "AI capabilities may accelerate beyond current expectations in 2027. Teams should plan for rapid change and stay alert to new opportunities and risks."
  },
  "term": {
-  "term": "Cyberattack",
-  "def": "When someone breaks into a computer system or network without permission to steal data, damage files, or disrupt service. Companies and banks are frequent targets."
+  "term": "AI Accountability",
+  "def": "The responsibility of AI companies to explain and fix harm caused by their systems. It answers the question: who is liable when an AI makes a costly mistake?"
  },
  "prompt": {
   "for": "Leadership",
-  "prompt": "List five ways our company can reduce cyberattack risk in [your industry]. Focus on steps we can take this quarter without major spending."
+  "prompt": "Draft a brief policy on how our team will document and report AI tool mistakes, including [type of mistake] and [who gets notified]. Keep it under one page."
  },
  "quiz": [
   {
-   "q": "Business Standard reports that Google Gemini model code was stolen in a cyberattack recently.",
+   "q": "Inc42 reports that fintech and AI startups together captured nearly 40 percent of India's startup funding in 2026.",
    "a": true,
-   "why": "This was confirmed in the December 30 headlines about Google facing a code theft incident through a cyberattack."
+   "why": "Inc42's headline states this directly, showing investor confidence in these sectors."
   },
   {
-   "q": "LiveMint reports that most Indians still use weak passwords like 123456 despite rising cyberattacks.",
-   "a": true,
-   "why": "The headline explicitly states that 123456 remains India's favourite password even as banks face a cyberattack storm in December."
-  },
-  {
-   "q": "AI tools can completely prevent all cyberattacks if you use them correctly.",
+   "q": "AI chatbots always resolve customer complaints faster than human agents.",
    "a": false,
-   "why": "No tool prevents all attacks. AI helps detect threats faster, but human error and new attack methods still cause breaches."
+   "why": "Business Standard Tech's headline questions whether instant responses actually solve problems. Speed and resolution are not the same thing."
   },
   {
-   "q": "Data breaches only happen at large tech companies, not at Indian news outlets or startups.",
-   "a": false,
-   "why": "The headlines show breaches at Indian Express and other organisations of all sizes. No company is too small to be targeted."
-  },
-  {
-   "q": "Changing your password often makes it harder for hackers to break in.",
+   "q": "LiveMint reports that Microsoft AI CEO Mustafa Suleyman warned AI could surpass human capabilities by end-2027.",
    "a": true,
-   "why": "Frequent password changes limit the window in which a stolen password remains useful to attackers, reducing breach risk."
+   "why": "LiveMint's headline directly states this prediction from the Microsoft AI leader."
+  },
+  {
+   "q": "AI tools can only help with technical work, not creative or strategic decisions.",
+   "a": false,
+   "why": "Managers across industries now use AI for strategy, writing, design and planning. AI serves many business functions beyond coding."
+  },
+  {
+   "q": "Privacy concerns with AI agents represent a completely new problem that did not exist with older AI systems.",
+   "a": false,
+   "why": "Privacy has always been central to AI. Agents may create new ways to threaten it, but privacy risk itself is well-established."
   }
  ],
  "source": "ai",
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "model": "claude-haiku-4-5"
 }

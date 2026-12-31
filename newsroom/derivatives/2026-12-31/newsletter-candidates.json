@@ -1,17 +1,17 @@
 [
   {
-    "story_id": "s-family-scam-plan",
-    "headline": "Build a family scam-response plan before an urgent payment request arrives.",
-    "takeaway": "Agree a family rule: no urgent transfer until a second person verifies the request on a known number."
+    "story_id": "s-20261231-anthropic-lists-claude-opus-5-6-and-sonn",
+    "headline": "Anthropic lists Claude Opus 5.6 and Sonnet 5.6, aimed at coding, analysis and visual work",
+    "takeaway": "Anthropic's own newsroom describes two new models, one for complex work and one for everyday tasks. The claims are the company's, so test them on your own work before changing anything."
   },
   {
-    "story_id": "s-deepmind-safeguards-signal",
-    "headline": "DeepMind is limiting Gemini’s use for breaking widely used cryptography.",
-    "takeaway": "If your team uses Gemini for security work, check which requests are now refused and keep defensive tasks on an approved path."
+    "story_id": "s-20261231-sony-confirms-playstation-account-data-h",
+    "headline": "Sony Confirms PlayStation Account Data Has Been Used to Train AI Systems",
+    "takeaway": "Check your PlayStation privacy settings and review the updated policy notification Sony sent on December 26th."
   },
   {
-    "story_id": "s-2026-12-27-encryption-deposits",
-    "headline": "AI is raising new encryption questions. Do you know how your bank deposits are protected?",
-    "takeaway": "Check that your bank is on the DICGC insured list, and keep the bank’s official fraud-reporting channel separate from deposit insurance."
+    "story_id": "s-20261231-google-deepmind-publishes-a-post-on-gemi",
+    "headline": "Google DeepMind publishes a post on Gemini Titanium and frontier cyber defense",
+    "takeaway": "Treat this as a signal to watch, not a conclusion. Read Google DeepMind's post directly before drawing any view on what Gemini Titanium does."
   }
 ]

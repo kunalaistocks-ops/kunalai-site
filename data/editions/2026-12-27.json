@@ -162,6 +162,34 @@
   "number": null,
   "media": [
    {
+    "alt": "A large glass office building on a street corner with palm trees and traffic lights",
+    "caption": "OpenAI’s headquarters at 1515 Third Street, San Francisco, in June 2025.",
+    "credit": "Photo: Coolcaesar, cropped",
+    "focus": "50% 62%",
+    "licence": "CC BY 4.0",
+    "poster": null,
+    "source_url": "https://commons.wikimedia.org/wiki/File:1515_Third_Street.jpg",
+    "type": "image",
+    "url": "/media/src/openai-hq.jpg",
+    "files": [
+     [
+      480,
+      320,
+      "/media/30677647e950-480.webp"
+     ],
+     [
+      800,
+      534,
+      "/media/30677647e950-800.webp"
+     ],
+     [
+      1274,
+      850,
+      "/media/30677647e950-1274.webp"
+     ]
+    ]
+   },
+   {
     "alt": "A beginner lesson from OpenAI Academy",
     "caption": "A free lesson from OpenAI Academy, which already teaches the public.",
     "credit": "OpenAI",
@@ -318,6 +346,34 @@
    "steps": null,
    "number": null,
    "media": [
+    {
+     "alt": "Rows of empty red seats facing the chair in the Rajya Sabha chamber",
+     "caption": "The Rajya Sabha chamber in the new Parliament building, in May 2023. The reply was given in this House.",
+     "credit": "Photo: Ministry of Parliamentary Affairs, cropped",
+     "focus": "50% 45%",
+     "licence": "GODL-India",
+     "poster": null,
+     "source_url": "https://commons.wikimedia.org/wiki/File:New_Rajya_Sabha_chamber_in_the_New_Parliament_building.jpg",
+     "type": "image",
+     "url": "/media/src/rajya-sabha-chamber.jpg",
+     "files": [
+      [
+       480,
+       320,
+       "/media/354850c17955-480.webp"
+      ],
+      [
+       800,
+       533,
+       "/media/354850c17955-800.webp"
+      ],
+      [
+       1200,
+       799,
+       "/media/354850c17955-1200.webp"
+      ]
+     ]
+    },
     {
      "type": "chart"
     }
@@ -611,6 +667,34 @@
      "type": "chart"
     },
     {
+     "alt": "The tall Bombay Stock Exchange tower with its curved lower building in front",
+     "caption": "The Bombay Stock Exchange on Dalal Street, Mumbai, in January 2013. Straive has filed draft papers to list its shares.",
+     "credit": "Photo: BSEINDIA",
+     "focus": "50% 40%",
+     "licence": "CC BY-SA 3.0",
+     "poster": null,
+     "source_url": "https://commons.wikimedia.org/wiki/File:BSE_building_at_Dalal_Street.JPG",
+     "type": "image",
+     "url": "/media/src/bse.jpg",
+     "files": [
+      [
+       480,
+       320,
+       "/media/2765201cc2da-480.webp"
+      ],
+      [
+       800,
+       533,
+       "/media/2765201cc2da-800.webp"
+      ],
+      [
+       1280,
+       853,
+       "/media/2765201cc2da-1280.webp"
+      ]
+     ]
+    },
+    {
      "alt": "A company film from Straive",
      "caption": "The company’s own film about what it does.",
      "credit": "Straive",
@@ -756,7 +840,31 @@
    "figure": null,
    "steps": null,
    "number": null,
-   "media": [],
+   "media": [
+    {
+     "alt": "The State Bank of India tower in Mumbai with the bank’s round blue sign, behind palm trees",
+     "caption": "State Bank of India’s Corporate Centre in Mumbai, in December 2019. The bank is one of the four named in the report.",
+     "credit": "Photo: Ganesh Dhamodkar/Wikimedia Commons, cropped",
+     "focus": "50% 22%",
+     "licence": "CC BY-SA 4.0",
+     "poster": null,
+     "source_url": "https://commons.wikimedia.org/wiki/File:State_Bank_of_India_Corporate_Centre_Mumbai.jpg",
+     "type": "image",
+     "url": "/media/src/sbi-mumbai.jpg",
+     "files": [
+      [
+       480,
+       408,
+       "/media/4c0a5dc68c71-480.webp"
+      ],
+      [
+       682,
+       580,
+       "/media/4c0a5dc68c71-682.webp"
+      ]
+     ]
+    }
+   ],
    "disclosure": null,
    "event_id": "EV-52d62d641d",
    "approved": true,
@@ -874,6 +982,34 @@
    "steps": null,
    "number": null,
    "media": [
+    {
+     "alt": "A long classroom blackboard covered in handwritten equations",
+     "caption": "A mathematics blackboard in a school in Thiès, Senegal, in August 2014.",
+     "credit": "Photo: GastelEtzwane, cropped",
+     "focus": "60% 50%",
+     "licence": "CC BY-SA 4.0",
+     "poster": null,
+     "source_url": "https://commons.wikimedia.org/wiki/File:Tableau_noir_avec_maths_%C3%A0_Thi%C3%A8s_-_01.jpg",
+     "type": "image",
+     "url": "/media/src/blackboard.jpg",
+     "files": [
+      [
+       480,
+       224,
+       "/media/68472067119d-480.webp"
+      ],
+      [
+       800,
+       373,
+       "/media/68472067119d-800.webp"
+      ],
+      [
+       1180,
+       550,
+       "/media/68472067119d-1180.webp"
+      ]
+     ]
+    },
     {
      "alt": "A panel discussion on AI and mathematics",
      "caption": "Related viewing: a 2026 panel on AI and mathematics. The two professors in this story are not its makers.",
@@ -1014,6 +1150,34 @@
    "number": null,
    "media": [
     {
+     "alt": "Anand Mahindra seated on a panel, speaking, with a microphone in front",
+     "caption": "Anand Mahindra at the World Economic Forum in Davos, in January 2013.",
+     "credit": "Photo: World Economic Forum, swiss-image.ch, Remy Steinegger, cropped",
+     "focus": "50% 28%",
+     "licence": "CC BY-SA 2.0",
+     "poster": null,
+     "source_url": "https://commons.wikimedia.org/wiki/File:Anand_G._Mahindra_World_Economic_Forum_2013.jpg",
+     "type": "image",
+     "url": "/media/src/anand-mahindra-2013.jpg",
+     "files": [
+      [
+       480,
+       320,
+       "/media/4adbcc25b307-480.webp"
+      ],
+      [
+       800,
+       534,
+       "/media/4adbcc25b307-800.webp"
+      ],
+      [
+       1030,
+       687,
+       "/media/4adbcc25b307-1030.webp"
+      ]
+     ]
+    },
+    {
      "alt": "An earlier keynote by Anand Mahindra",
      "caption": "An earlier talk, not the 2027 New Year message.",
      "credit": "Tech Mahindra",
@@ -1099,7 +1263,31 @@
    "figure": null,
    "steps": null,
    "number": null,
-   "media": [],
+   "media": [
+    {
+     "alt": "The Reserve Bank of India’s stone building on a busy Mumbai street with taxis",
+     "caption": "The Reserve Bank of India in Mumbai, in November 2019. It wrote the new compensation rule.",
+     "credit": "Photo: Sailko, cropped",
+     "focus": "42% 40%",
+     "licence": "CC BY 3.0",
+     "poster": null,
+     "source_url": "https://commons.wikimedia.org/wiki/File:Mumbai,_reserve_bank_of_india_01.jpg",
+     "type": "image",
+     "url": "/media/src/rbi-mumbai.jpg",
+     "files": [
+      [
+       480,
+       301,
+       "/media/ee152a58af62-480.webp"
+      ],
+      [
+       800,
+       502,
+       "/media/ee152a58af62-800.webp"
+      ]
+     ]
+    }
+   ],
    "disclosure": null,
    "event_id": "EV-b03c4906d9",
    "approved": true,
@@ -1170,7 +1358,31 @@
    "figure": null,
    "steps": null,
    "number": null,
-   "media": [],
+   "media": [
+    {
+     "alt": "Two hands typing a WhatsApp message on a phone",
+     "caption": "Typing a WhatsApp message, in October 2015.",
+     "credit": "Photo: Helar Lukats",
+     "focus": "45% 50%",
+     "licence": "CC BY-SA 4.0",
+     "poster": null,
+     "source_url": "https://commons.wikimedia.org/wiki/File:Whatsapp_texting.jpg",
+     "type": "image",
+     "url": "/media/src/whatsapp.jpg",
+     "files": [
+      [
+       480,
+       268,
+       "/media/752fcc5e016d-480.webp"
+      ],
+      [
+       800,
+       447,
+       "/media/752fcc5e016d-800.webp"
+      ]
+     ]
+    }
+   ],
    "disclosure": null,
    "event_id": "EV-a28f63e6ad",
    "approved": true,
@@ -1234,7 +1446,31 @@
    "figure": null,
    "steps": null,
    "number": null,
-   "media": [],
+   "media": [
+    {
+     "alt": "An HDFC Bank branch with a blue sign and parked scooters",
+     "caption": "An HDFC Bank branch in Enchakkal, Kerala, in April 2025.",
+     "credit": "Photo: Athulvis, cropped",
+     "focus": "45% 40%",
+     "licence": "CC BY-SA 4.0",
+     "poster": null,
+     "source_url": "https://commons.wikimedia.org/wiki/File:HDFC_Bank_Enchakkal_branch.jpg",
+     "type": "image",
+     "url": "/media/src/hdfc-bank-branch.jpg",
+     "files": [
+      [
+       480,
+       306,
+       "/media/e74ea3e716b5-480.webp"
+      ],
+      [
+       800,
+       510,
+       "/media/e74ea3e716b5-800.webp"
+      ]
+     ]
+    }
+   ],
    "disclosure": null,
    "event_id": "EV-b1c2191e39",
    "approved": true,
@@ -1460,7 +1696,31 @@
    "figure": null,
    "steps": null,
    "number": null,
-   "media": [],
+   "media": [
+    {
+     "alt": "A glass pyramid building on the Infosys campus in Bengaluru, seen from above",
+     "caption": "The glass pyramid at the Infosys campus in Bengaluru, in December 2011.",
+     "credit": "Photo: Vinu Thomas",
+     "focus": "50% 50%",
+     "licence": "CC BY-SA 2.0",
+     "poster": null,
+     "source_url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Glass_Pyramid_at_the_Infosys_Campus.jpg",
+     "type": "image",
+     "url": "/media/src/infosys-pyramid.jpg",
+     "files": [
+      [
+       480,
+       320,
+       "/media/6807530b2aaf-480.webp"
+      ],
+      [
+       800,
+       533,
+       "/media/6807530b2aaf-800.webp"
+      ]
+     ]
+    }
+   ],
    "disclosure": null,
    "event_id": "EV-2ce463a2ba",
    "approved": true,
@@ -1588,7 +1848,31 @@
    "figure": null,
    "steps": null,
    "number": null,
-   "media": [],
+   "media": [
+    {
+     "alt": "The brick and concrete library at IIT Kanpur beside a pool with fountains",
+     "caption": "The P. K. Kelkar Library at IIT Kanpur, in January 2012.",
+     "credit": "Photo: Lalujbad, cropped",
+     "focus": "30% 45%",
+     "licence": "CC BY-SA 3.0",
+     "poster": null,
+     "source_url": "https://commons.wikimedia.org/wiki/File:P.K.kelkar_library_iit_kanpur.jpg",
+     "type": "image",
+     "url": "/media/src/iit-kanpur-library.jpg",
+     "files": [
+      [
+       480,
+       320,
+       "/media/c992622beea8-480.webp"
+      ],
+      [
+       800,
+       534,
+       "/media/c992622beea8-800.webp"
+      ]
+     ]
+    }
+   ],
    "disclosure": null,
    "event_id": "EV-3c010880b7",
    "approved": true,
@@ -1723,7 +2007,31 @@
    "figure": null,
    "steps": null,
    "number": null,
-   "media": [],
+   "media": [
+    {
+     "alt": "The Pioneer Building, a grey wooden office building on a street corner in San Francisco",
+     "caption": "The Pioneer Building in San Francisco, which housed OpenAI’s offices when this photo was taken in July 2019.",
+     "credit": "Photo: HaeB",
+     "focus": "50% 50%",
+     "licence": "CC BY-SA 4.0",
+     "poster": null,
+     "source_url": "https://commons.wikimedia.org/wiki/File:Pioneer_Building,_San_Francisco_(2019)_-1.jpg",
+     "type": "image",
+     "url": "/media/src/pioneer-building.jpg",
+     "files": [
+      [
+       480,
+       241,
+       "/media/40b32d073ba4-480.webp"
+      ],
+      [
+       800,
+       401,
+       "/media/40b32d073ba4-800.webp"
+      ]
+     ]
+    }
+   ],
    "disclosure": null,
    "event_id": "EV-4b082c8b13",
    "approved": true,
