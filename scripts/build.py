@@ -531,9 +531,13 @@ def parse_issue(path):
     text = strip_tags(body_html)
     summary = meta.get("summary") or (text[:180].rsplit(" ", 1)[0] + "...")
     words = len(text.split())
+    issue = meta.get("issue", "").strip()
     return {"title": title, "date": date, "slug": slug, "summary": summary,
             "linkedin": meta.get("linkedin", ""), "html": body_html, "topic": meta.get("topic", ""),
             "takeaways": meta.get("takeaways", ""),
+            "cover": meta.get("cover", ""), "masthead": meta.get("masthead", ""),
+            "og_image": meta.get("og_image", ""),
+            "issue": int(issue) if issue.isdigit() else None,
             "minutes": max(1, round(words / 220))}
 
 
@@ -656,6 +660,9 @@ def load_issues():
     issues.sort(key=lambda x: x["date"])
     for n, it in enumerate(issues, 1):
         it["no"] = n
+    for it in issues:
+        if it.get("issue"):
+            it["no"] = int(it["issue"])
     issues.reverse()
     return issues
 

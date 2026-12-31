@@ -29,6 +29,15 @@ def issue_href(it):
     return f"/newsletter/{slug}.html" if slug else (it.get("external") or "/what-the-ai/")
 
 
+def public_src(path):
+    path = (path or "").strip()
+    if not path:
+        return ""
+    if path.startswith(("http://", "https://", "/")):
+        return path
+    return "/" + path.lstrip("./")
+
+
 def nice_day(d):
     return f"{d.day} {d.strftime('%B %Y')}"
 
@@ -82,6 +91,16 @@ def enhance_html(body):
         body,
         flags=re.S,
     )
+    body = re.sub(
+        r"<p><strong>What it means:</strong>",
+        r'<p class="nl-note nl-means"><strong>What it means:</strong>',
+        body,
+    )
+    body = re.sub(
+        r"<p><strong>What to watch in 2027:</strong>",
+        r'<p class="nl-note nl-watch"><strong>What to watch in 2027:</strong>',
+        body,
+    )
     body = re.sub(r"<pre>", '<pre class="nl-prompt">', body)
     return body
 
@@ -102,6 +121,13 @@ def cover_visual(it, large=False):
     no = int(it.get("no") or 0)
     topic = E(clean_text(it.get("topic") or "What the AI!?"))
     cls = "nl-cover lg" if large else "nl-cover"
+    cover = public_src(it.get("cover") or "")
+    if cover:
+        return (
+            f'<div class="{cls} has-art">'
+            f'<img src="{E(cover)}" alt="" width="1920" height="1080">'
+            f"</div>"
+        )
     return (
         f'<div class="{cls}" aria-hidden="true">'
         f'<span class="nl-cover-k">Issue</span>'
@@ -182,6 +208,21 @@ def render_issue(it, issues):
             f'<a href="{E(src)}" target="_blank" rel="noopener">LinkedIn</a>'
             f' and <a href="{SUBSTACK}" target="_blank" rel="noopener">Substack</a>.</p>'
         )
+    cover = public_src(it.get("cover") or "")
+    hero = ""
+    if cover:
+        alt = E(clean_text(it.get("title") or "What the AI!?"))
+        hero = (
+            f'<div class="w"><figure class="nl-hero">'
+            f'<img src="{E(cover)}" alt="{alt}" width="1920" height="1080" fetchpriority="high">'
+            f"</figure></div>\n"
+        )
+        body = re.sub(
+            r"<p><em>([^<]*<a\b.*?)</em></p>",
+            r'<p class="nl-cite"><em>\1</em></p>',
+            body,
+            flags=re.S,
+        )
 
     def pager(item, label):
         if not item:
@@ -202,7 +243,7 @@ def render_issue(it, issues):
 <p class="deck">{E(clean_text(it.get("summary") or ""))}</p>
 <p class="nl-meta"><span>Kunal Mukherjee</span><span>{E(nice_day(it["date"]))}</span><span>{minutes_of(it)} min read</span></p>
 </header>
-<div class="w nl-read">
+{hero}<div class="w nl-read">
 <aside class="nl-thirty" aria-labelledby="in30">
 <p class="nl-kicker" id="in30">In 30 seconds</p>
 <ol>{takes}</ol>
