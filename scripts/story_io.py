@@ -6,6 +6,7 @@ import datetime as dt
 import json
 import re
 from pathlib import Path
+from urllib.parse import urlparse
 
 import yaml
 
@@ -98,6 +99,28 @@ PROPER_WORDS = {
     "kantar": "Kantar",
     "titanium": "Titanium",
     "duplex": "Duplex",
+    "fca": "FCA",
+    "uk": "UK",
+    "delhi": "Delhi",
+    "january": "January",
+    "february": "February",
+    "march": "March",
+    "april": "April",
+    "may": "May",
+    "june": "June",
+    "july": "July",
+    "august": "August",
+    "september": "September",
+    "october": "October",
+    "november": "November",
+    "december": "December",
+    "monday": "Monday",
+    "tuesday": "Tuesday",
+    "wednesday": "Wednesday",
+    "thursday": "Thursday",
+    "friday": "Friday",
+    "saturday": "Saturday",
+    "sunday": "Sunday",
 }
 PROPER_PHRASES = [
     ("safe and trusted ai", "Safe and Trusted AI"),
@@ -107,6 +130,13 @@ PROPER_PHRASES = [
     ("gemini live", "Gemini Live"),
     ("gemini titanium", "Gemini Titanium"),
     ("ai index", "AI Index"),
+    ("delhi high court", "Delhi High Court"),
+    ("high court", "High Court"),
+    ("supreme court", "Supreme Court"),
+    ("united kingdom", "United Kingdom"),
+    ("united states", "United States"),
+    ("financial conduct authority", "Financial Conduct Authority"),
+    ("reserve bank of india", "Reserve Bank of India"),
 ]
 
 
@@ -226,7 +256,19 @@ def load_stories(folder: Path | None = None, status: str | None = None) -> list[
 
 
 def published_stories() -> list[dict]:
-    return [s for s in load_stories(STORIES) if s.get("status") == "published"]
+    stories = [s for s in load_stories(STORIES) if s.get("status") == "published"]
+
+    def sort_key(story):
+        stamp = str(story.get("published_at_ist") or "")
+        order = story.get("edition_order")
+        try:
+            order_n = int(order)
+        except (TypeError, ValueError):
+            order_n = 999
+        return (stamp[:10], -order_n, stamp)
+
+    stories.sort(key=sort_key, reverse=True)
+    return stories
 
 
 def validate_story(story: dict) -> list[str]:
@@ -269,7 +311,57 @@ def validate_story(story: dict) -> list[str]:
     for pattern, note in NAMING:
         if pattern.search(named):
             errors.append(note)
+    errors.extend(standing_rule_errors(story))
     return errors
+
+
+def source_domain(url: str) -> str:
+    host = (urlparse(str(url or "")).hostname or "").lower()
+    return host[4:] if host.startswith("www.") else host
+
+
+def standing_rule_errors(story: dict) -> list[str]:
+    """Kunal's standing publish rules. A failure holds the story."""
+    errors = []
+    action = str(story.get("action") or story.get("takeaway") or "").strip()
+    if not action:
+        errors.append("missing reader action: one thing you can do today")
+    updates = story.get("updates_checked")
+    if not isinstance(updates, dict) or not str(updates.get("date") or "").strip() or not str(updates.get("note") or "").strip():
+        errors.append("updates and corrections were not checked")
+    ledger = story.get("ledger")
+    if ledger is None:
+        ledger = story.get("_ledger")
+    if not isinstance(ledger, list) or not ledger:
+        errors.append("missing ledger")
+        return errors
+    domains = set()
+    official = False
+    for url in story.get("original_source_urls") or []:
+        domain = source_domain(url)
+        if domain:
+            domains.add(domain)
+    for entry in ledger:
+        if not isinstance(entry, dict):
+            errors.append("ledger entry is not an object")
+            continue
+        if entry.get("full_text_read") is not True:
+            errors.append("ledger source was not recorded as fully read")
+        if entry.get("official") is True:
+            official = True
+        domain = source_domain(entry.get("source_url"))
+        if domain:
+            domains.add(domain)
+        for url in entry.get("corroboration") or []:
+            domain = source_domain(url)
+            if domain:
+                domains.add(domain)
+    source_type = str(story.get("source_type") or "").lower()
+    if "primary" in source_type:
+        official = True
+    if len(domains) < 2 and not official:
+        errors.append("needs two independent source domains, or one official or primary source")
+    return list(dict.fromkeys(errors))
 
 
 def is_high_stakes(story: dict) -> bool:

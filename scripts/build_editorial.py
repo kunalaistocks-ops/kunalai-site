@@ -626,6 +626,14 @@ def corrections_page():
     write(ROOT / "corrections" / "index.html", shell("Corrections | kunalai.in", "Corrections log for kunalai.in.", f"{SITE}/corrections/", body))
 
 
+STORY_REDIRECTS = {
+    "google-deepmind-publishes-a-post-on-gemini-titanium-and-frontier-cyber": "/today/",
+    "wired-warns-ai-agents-could-raise-new-privacy-risks-beyond-targeted-ad": "/today/",
+    "google-deepmind-releases-gemini-live-and-gemini-live-duplex-for-natura": "/today/",
+    "sony-confirms-playstation-account-data-has-been-used-to-train-ai-syste": "/stories/sony-playstation-policy-allows-ai-training-on-account-data/",
+}
+
+
 def redirects():
     pairs = [
         (ROOT / "what-the-ai" / "index.html", f"{SITE}/newsletter/", "/newsletter/", "What the AI!?"),
@@ -635,6 +643,10 @@ def redirects():
     ]
     for path, canonical, target, title in pairs:
         write(path, redirect_page(canonical, target, title))
+    for slug, target in STORY_REDIRECTS.items():
+        title = "This story has moved"
+        write(ROOT / "stories" / slug / "index.html", redirect_page(f"{SITE}{target}", target, title))
+        write(ROOT / "stories" / f"{slug}.html", redirect_page(f"{SITE}{target}", target, title))
 
 
 def update_sitemap(stories):
@@ -648,6 +660,8 @@ def update_sitemap(stories):
         if path.name != "index.html":
             urls.append(f"/newsletter/{path.name}")
     for path in sorted((ROOT / "stories").glob("*.html")):
+        if path.stem in STORY_REDIRECTS:
+            continue
         urls.append(f"/stories/{path.name}")
     today = dt.date.today().isoformat()
     body = "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>" for u in urls)

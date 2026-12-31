@@ -1,0 +1,185 @@
+{
+  "checked": [
+    {
+      "file": "newsroom/inbox/2026-12-31/anthropic-lists-claude-opus-5-6-and-sonnet-5-6-aimed-at-coding-analysi.json",
+      "slug": "anthropic-lists-claude-opus-5-6-and-sonnet-5-6-aimed-at-coding-analysi",
+      "reasons": [],
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "status": 200,
+          "ok": true,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "file": "newsroom/inbox/2026-12-31/claude-adds-a-document-and-slide-builder-raising-questions-about-workp.json",
+      "slug": "claude-adds-a-document-and-slide-builder-raising-questions-about-workp",
+      "reasons": [],
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/16923645-get-started-with-claude-docs",
+          "status": 200,
+          "ok": true,
+          "note": ""
+        },
+        {
+          "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+          "status": 200,
+          "ok": true,
+          "note": ""
+        },
+        {
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
+          "status": 200,
+          "ok": true,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "file": "newsroom/inbox/2026-12-31/delhi-high-court-orders-rs-10000-costs-over-unchecked-ai-drafted-petition.json",
+      "slug": "delhi-high-court-orders-rs-10000-costs-over-unchecked-ai-drafted-petition",
+      "reasons": [],
+      "sources": [
+        {
+          "url": "https://www.barandbench.com/news/delhi-high-court-slaps-10000-costs-on-lawyer-for-filing-ai-generated-petition",
+          "status": 200,
+          "ok": true,
+          "note": ""
+        },
+        {
+          "url": "https://lawchakra.in/wp-content/uploads/2026/12/delhi-hc-ashok-kumar-v-ndmc-ai-petition-costs-order.pdf",
+          "status": 200,
+          "ok": true,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "file": "newsroom/inbox/2026-12-31/from-1-january-small-digital-fraud-losses-can-get-partial-compensation.json",
+      "slug": "from-1-january-small-digital-fraud-losses-can-get-partial-compensation",
+      "reasons": [],
+      "sources": [
+        {
+          "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543",
+          "status": 200,
+          "ok": true,
+          "note": ""
+        },
+        {
+          "url": "https://www.businesstoday.in/industry/banks/story/lost-money-to-online-fraud-you-can-get-up-to-rs25000-from-banks-from-january-1-2027-check-rules-576253-2026-12-29",
+          "status": 200,
+          "ok": true,
+          "note": ""
+        },
+        {
+          "url": "https://english.mathrubhumi.com/news/money/rbi-digital-fraud-compensation-rules-january-2027-dig3wdjn",
+          "status": 200,
+          "ok": true,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "file": "newsroom/inbox/2026-12-31/managers-trust-employees-less-when-ai-helps-write-their-work.json",
+      "slug": "managers-trust-employees-less-when-ai-helps-write-their-work",
+      "reasons": [
+        "ledger source was not recorded as fully read"
+      ],
+      "sources": [
+        {
+          "url": "https://www.psypost.org/supervisors-trust-employees-far-less-when-they-use-ai-even-if-the-bosses-use-ai-themselves/",
+          "status": 200,
+          "ok": true,
+          "note": ""
+        },
+        {
+          "url": "https://doi.org/10.1016/j.leaqua.2026.102004",
+          "status": 200,
+          "ok": true,
+          "note": ""
+        },
+        {
+          "url": "https://phys.org/news/2026-11-chatgpt-boss.html",
+          "status": 200,
+          "ok": true,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "file": "newsroom/inbox/2026-12-31/meta-s-ai-chief-predicts-ai-will-obviously-surpass-human-ability.json",
+      "slug": "meta-s-ai-chief-predicts-ai-will-obviously-surpass-human-ability",
+      "reasons": [],
+      "sources": [
+        {
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
+          "status": 200,
+          "ok": true,
+          "note": ""
+        },
+        {
+          "url": "https://www.cnn.com/2026/12/30/business/meta-ai-chief-alexandr-wang-apology-hnk",
+          "status": 200,
+          "ok": true,
+          "note": ""
+        },
+        {
+          "url": "https://www.macrumors.com/2026/12/30/meta-ai-chief-ai-comments/",
+          "status": 200,
+          "ok": true,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "file": "newsroom/inbox/2026-12-31/sony-playstation-policy-allows-ai-training-on-account-data.json",
+      "slug": "sony-playstation-policy-allows-ai-training-on-account-data",
+      "reasons": [],
+      "sources": [
+        {
+          "url": "https://www.pcgamer.com/software/ai/sony-updates-playstation-privacy-policy-allowing-it-to-develop-and-train-ai-on-users-data-with-no-way-to-opt-out/",
+          "status": 200,
+          "ok": true,
+          "note": ""
+        },
+        {
+          "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
+          "status": 200,
+          "ok": true,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "file": "newsroom/inbox/2026-12-31/uk-regulator-tells-people-never-to-share-bank-passwords-with-ai-agents.json",
+      "slug": "uk-regulator-tells-people-never-to-share-bank-passwords-with-ai-agents",
+      "reasons": [],
+      "sources": [
+        {
+          "url": "https://www.fca.org.uk/news/press-releases/fca-urges-consumers-stay-control-ai-agents-invest-their-behalf",
+          "status": 200,
+          "ok": true,
+          "note": ""
+        },
+        {
+          "url": "https://www.reuters.com/legal/litigation/uk-watchdog-tells-consumers-not-share-bank-details-with-ai-agents-2026-12-29/",
+          "status": 401,
+          "ok": true,
+          "note": "bot-block, not fatal"
+        },
+        {
+          "url": "https://www.aljazeera.com/news/2026/12/29/uk-watchdog-warns-consumers-against-sharing-bank-logins-with-ai-agents",
+          "status": 200,
+          "ok": true,
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "published": [],
+  "held": [],
+  "site_changed": false
+}

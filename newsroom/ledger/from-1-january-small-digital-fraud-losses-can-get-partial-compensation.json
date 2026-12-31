@@ -1,0 +1,19 @@
+{
+  "story_id": "s-20261231-rbi-digital-fraud-compensation",
+  "entries": [
+    {
+      "claim": "A bona fide individual victim with a gross loss of up to ₹50,000 from a fraudulent EBT covered under paragraph 76N is compensated 85 per cent of the net loss or ₹25,000, whichever is less, once in a lifetime, if reported to the portal or 1930 and to the bank within five calendar days.",
+      "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543",
+      "source_name": "Reserve Bank of India",
+      "published_date": "2026-06-24",
+      "scope": "Paragraph 76T. Applies to transactions on or after 1 January 2027. Linked to customer-negligence cases under paragraph 76N.",
+      "corroboration": [
+        "https://www.businesstoday.in/industry/banks/story/lost-money-to-online-fraud-you-can-get-up-to-rs25000-from-banks-from-january-1-2027-check-rules-576253-2026-12-29",
+        "https://english.mathrubhumi.com/news/money/rbi-digital-fraud-compensation-rules-january-2027-dig3wdjn"
+      ],
+      "evidence_grade": "A",
+      "full_text_read": true,
+      "official": true
+    }
+  ]
+}

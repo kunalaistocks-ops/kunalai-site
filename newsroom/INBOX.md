@@ -25,6 +25,33 @@ A story that fails the gate is held. If nothing passes, the site stays as it was
 
 A source URL must return HTTP 200. A known bot-block such as 403 is noted and is not fatal. Any other failure holds the story.
 
+## Standing publish rules
+
+A story is held, with the reason, unless all of these are true:
+
+- It has at least two independent source domains in `original_source_urls` or the ledger, or at least one source flagged `official: true` on a ledger entry, or a `source_type` that includes `primary`.
+- It has a non-empty reader action: one thing the reader can do today. Use `action`, or `takeaway` if `action` is absent.
+- Every ledger entry has `full_text_read: true`, recording that the full article or document was read.
+- The story has `updates_checked`, an object with a `date` and a `note`, recording that later updates or corrections were checked.
+
+Example ledger flags:
+
+```json
+{
+  "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543",
+  "source_name": "Reserve Bank of India",
+  "official": true,
+  "full_text_read": true
+}
+```
+
+```json
+"updates_checked": {
+  "date": "2027-01-01",
+  "note": "Checked the cited sources for a later update or correction."
+}
+```
+
 ## Complete example
 
 This example is the verified launch story on Gemini safeguards and DICGC deposit insurance. Save it as `newsroom/inbox/2026-12-30/ai-encryption-questions-bank-deposit-protection.json`.

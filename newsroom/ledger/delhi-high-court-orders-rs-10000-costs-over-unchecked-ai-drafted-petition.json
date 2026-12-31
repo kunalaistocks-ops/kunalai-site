@@ -1,0 +1,18 @@
+{
+  "story_id": "s-20261231-delhi-hc-ai-petition-costs",
+  "entries": [
+    {
+      "claim": "The Delhi High Court imposed costs of Rs. 10,000 on the counsel for the petitioner, payable to the NDMC within two weeks, after finding the synopsis and list of dates appeared to be prepared using AI software without supervision or verification.",
+      "source_url": "https://lawchakra.in/wp-content/uploads/2026/12/delhi-hc-ashok-kumar-v-ndmc-ai-petition-costs-order.pdf",
+      "source_name": "Delhi High Court order (copy hosted by Law Chakra)",
+      "published_date": "2026-12-22",
+      "scope": "W.P.(C) 19071/2026, decided 22 December 2026.",
+      "corroboration": [
+        "https://www.barandbench.com/news/delhi-high-court-slaps-10000-costs-on-lawyer-for-filing-ai-generated-petition"
+      ],
+      "evidence_grade": "A",
+      "full_text_read": true,
+      "official": true
+    }
+  ]
+}

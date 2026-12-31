@@ -509,6 +509,7 @@ def load_inbox_file(path: Path):
     story = data
     story["_body"] = body
     story["_path"] = str(path)
+    story["ledger"] = ledger
     return normalize_story(story), ledger
 
 
@@ -589,6 +590,7 @@ def publish_inbox(dry_run=False):
         story["refreshed_at"] = now_ist().isoformat(timespec="seconds")
         story["updated_at"] = story.get("updated_at") or story["refreshed_at"]
         story.pop("_path", None)
+        story.pop("ledger", None)
         write_story(story, STORIES)
         if ledger:
             ledger_dir = NEWSROOM / "ledger"
