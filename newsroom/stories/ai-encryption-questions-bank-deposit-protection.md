@@ -29,9 +29,8 @@ id: s-2026-12-27-encryption-deposits
 canonical_slug: ai-encryption-questions-bank-deposit-protection
 headline: AI is raising new encryption questions. Do you know how your bank deposits
   are protected?
-dek: Google DeepMind announced Gemini safeguards on 27 December 2026. That is not
-  evidence of a bank breach. India’s deposit insurance rules are worth understanding
-  before you need them.
+dek: DeepMind announced Gemini safeguards on 27 December 2026. That is not evidence
+  of a bank breach. India’s deposit insurance rules are worth knowing before you need them.
 published_at_ist: '2026-12-27T09:00:00+05:30'
 updated_at: '2026-12-30T07:30:00+05:30'
 type: analysis

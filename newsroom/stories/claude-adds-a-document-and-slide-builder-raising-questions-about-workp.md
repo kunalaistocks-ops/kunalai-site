@@ -30,9 +30,8 @@ confidence: medium
 why_it_matters: As AI chatbots add document and presentation tools, more workplace
   content may be drafted and shared with less human editing, changing what professional
   communication looks like day to day.
-takeaway: Claude's new office suite makes it easier to generate shareable work documents
-  without leaving the chat interface, but early use raises questions about the quality
-  of what gets produced.
+takeaway: Claude can now draft shareable documents and slides in the chat. Early use
+  raises questions about the quality of that workplace writing.
 who_benefits: Readers who check the original source.
 who_bears_risk: Readers who act on a headline alone.
 what_is_unknown: The source does not specify adoption numbers, pricing, or how Claude's

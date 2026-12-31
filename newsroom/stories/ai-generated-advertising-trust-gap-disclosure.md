@@ -23,9 +23,8 @@ illustrative: false
 id: s-iab-ai-ad-gap
 canonical_slug: ai-generated-advertising-trust-gap-disclosure
 headline: AI-generated advertising has a trust problem. What can brands do?
-dek: IAB’s January 2026 study found ad executives far more sure that younger consumers
-  like AI ads than those consumers actually are. Disclosure was one of the few levers
-  that helped.
+dek: IAB’s January 2026 study found ad executives more sure that younger consumers
+  like AI ads than those consumers are. Disclosure was one of the few things that helped.
 published_at_ist: '2026-01-15T09:00:00+05:30'
 updated_at: '2026-12-30T07:30:00+05:30'
 type: analysis

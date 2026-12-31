@@ -24,9 +24,8 @@ id: s-kantar-ai-visibility
 canonical_slug: marketers-invest-in-ai-visibility-consumers-still-cautious
 headline: Marketers are putting money into AI recommendations. Only 23% of consumers
   trust them.
-dek: Kantar’s Media Reactions 2026 study says a net 75% of marketers plan to increase
-  investment in AI assistants, while consumer trust in those recommendations stays
-  low.
+dek: Kantar’s Media Reactions 2026 study says a net 75% of marketers plan to spend
+  more on AI assistants, while consumer trust in those recommendations stays low.
 published_at_ist: '2026-10-02T09:00:00+05:30'
 updated_at: '2026-12-30T07:30:00+05:30'
 type: analysis

@@ -167,6 +167,13 @@ def write(path: Path, text: str):
     path.write_text(text, encoding="utf-8")
 
 
+ARROW = '<span class="arrow" aria-hidden="true">→</span>'
+
+
+def with_arrow(text):
+    return f"{E(text)} {ARROW}"
+
+
 def shell(title, description, canonical, body, current="", extra_ld=None, og_type="website", extra_script=""):
     nav = []
     for label, href, key in NAV:
@@ -201,7 +208,7 @@ def shell(title, description, canonical, body, current="", extra_ld=None, og_typ
 </head>
 <body>
 <header class="header"><div class="wrap"><a href="/" class="logo" aria-label="Kunal AI home">kunalai<span>.</span>in</a><nav class="nav" aria-label="Main navigation">{''.join(nav)}</nav><div class="right"><a class="iconbtn" href="/search/" aria-label="Search">{SEARCH_SVG}</a><a href="/newsletter/" class="cta">Subscribe</a><button class="iconbtn mobile" id="menuBtn" aria-label="Open menu" aria-expanded="false">{MENU_SVG}</button></div></div><nav id="menu" class="menu" aria-label="Mobile navigation"><a href="/today/">Today in AI</a><a href="/work-money/">Work &amp; money</a><a href="/brands-business/">Brands &amp; business</a><a href="/life-trust/">Life &amp; trust</a><a href="/tools/">Tools &amp; learning</a><a href="/human-line/">The Human Line</a><a href="/about/">About Kunal</a></nav></header>
-<div class="ticker"><div class="wrap"><span class="dot"></span><b>THE AI BRIEF</b><span>Understand the change. Decide what to do with it.</span><a class="link" href="/today/" style="margin-left:auto">Latest edition →</a></div></div>
+<div class="ticker"><div class="wrap"><span class="dot"></span><b>THE AI BRIEF</b><span>Understand the change. Decide what to do with it.</span><a class="link" href="/today/" style="margin-left:auto">Latest edition {ARROW}</a></div></div>
 <main id="app" class="wrap">
 {body}
 </main>
@@ -306,12 +313,12 @@ def article(story):
         f'<p>{E(story.get("dek") or "")}</p>'
         f'<p><b>What it means:</b> {E(fields["what_it_means"])}</p>'
         f'<div class="meta">{short_date(story.get("published_at_ist"))} · {read_minutes(story)} min</div>'
-        f'<a href="{story_url(story)}" class="go">Read the analysis →</a></article>'
+        f'<a href="{story_url(story)}" class="go">Read the analysis {ARROW}</a></article>'
     )
 
 
 def heading(title, link="", text=""):
-    extra = f'<a class="link" href="{link}">{E(text)} →</a>' if link else ""
+    extra = f'<a class="link" href="{link}">{with_arrow(text)}</a>' if link else ""
     return f'<div class="heading"><h2>{E(title)}</h2>{extra}</div>'
 
 
@@ -408,7 +415,7 @@ def homepage(stories):
             f'<strong>Explore {E(BEAT_TITLE[beat].lower())} →</strong></a>'
         )
     body = f"""<section class="masthead"><div><div class="eyebrow">AI. Through a human lens.</div><h1>AI is changing the world.<br><em>Understand yours.</em></h1></div><div><p>{E(PROMISE)}</p><div class="byline">By <a href="/about/"><b>Kunal Mukherjee</b></a> · Human + AI</div></div></section>
-<section class="section">{heading("The AI briefing", "/today/", "Read the edition")}<div class="feature"><article class="feature-main"><div class="art art-hero"><small>THE HUMAN QUESTION</small><div class="big">{cover}</div><div class="line"></div><div class="big" style="color:#f4aa8c">AI</div><small>WHAT CHANGES NEXT?</small></div><div class="feature-body">{tag(lead)}<a href="{story_url(lead)}"><h2>{E(lead["headline"])}</h2></a><p class="desc">{E(lead.get("dek") or "")}</p><div class="meta">{short_date(lead.get("published_at_ist"))} · {read_minutes(lead)} min</div><a href="{story_url(lead)}" class="link">What it means for you →</a></div></article><div class="story-stack">{''.join(stack_html)}</div></div></section>
+<section class="section">{heading("The AI briefing", "/today/", "Read the edition")}<div class="feature"><article class="feature-main"><div class="art art-hero"><small>THE HUMAN QUESTION</small><div class="big">{cover}</div><div class="line"></div><div class="big" style="color:#f4aa8c">AI</div><small>WHAT CHANGES NEXT?</small></div><div class="feature-body">{tag(lead)}<a href="{story_url(lead)}"><h2>{E(lead["headline"])}</h2></a><p class="desc">{E(lead.get("dek") or "")}</p><div class="meta">{short_date(lead.get("published_at_ist"))} · {read_minutes(lead)} min</div><a href="{story_url(lead)}" class="link">What it means for you {ARROW}</a></div></article><div class="story-stack">{''.join(stack_html)}</div></div></section>
 <section class="section">{heading("What matters to you?")}<div class="topic-grid">{''.join(topics)}</div></section>
 <section class="section">{heading("Two sides of the AI story", "/today/", "All stories")}{mount_list(sides)}</section>
 <section class="section">{news_band()}</section>

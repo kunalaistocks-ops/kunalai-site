@@ -23,8 +23,8 @@ id: s-msft-wti-2026
 canonical_slug: microsoft-work-trend-index-2026-human-agency
 headline: Microsoft’s 2026 Work Trend Index asks whether organisations can use the
   agency AI leaves behind.
-dek: The 5 May 2026 annual report is titled around agents, human agency and the opportunity
-  for every organisation. It is vendor research and should be read that way.
+dek: Microsoft’s 5 May 2026 Work Trend Index is about agents, human agency and the
+  opportunity for every organisation. It is vendor research and should be read that way.
 published_at_ist: '2026-05-05T09:00:00+05:30'
 updated_at: '2026-12-30T07:30:00+05:30'
 type: analysis
