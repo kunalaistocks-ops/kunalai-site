@@ -1,5 +1,5 @@
 ---
-title: "2027: The Red Line Year"
+title: "2027 Predictions: The Red Line Year"
 date: 2027-01-02
 issue: 19
 topic: 2027
