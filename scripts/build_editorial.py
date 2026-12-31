@@ -229,12 +229,65 @@ def lens_of(story):
     return card_fields(story)["lens"]
 
 
+INDIA_MARK = re.compile(
+    r"\b(india|indian|rbi|dicgc|sbi|meity|indiaai|mahindra|mumbai|delhi|"
+    r"bengaluru|bangalore|chennai|kolkata|hyderabad|pune|gift city)\b",
+    re.I,
+)
+SECURITY_MARK = re.compile(
+    r"\b(cyber|security|privacy|scam|scams|fraud|cryptograph\w*|cryptanalysis|"
+    r"encryption|vulnerabilit\w*|unauthori[sz]ed|defen[cs]e|safeguard\w*|"
+    r"breach|phishing|personal data|account data)\b",
+    re.I,
+)
+TRUST_MARK = re.compile(r"\b(trust|trusted|trusts)\b", re.I)
+SKILL_MARK = re.compile(
+    r"\b(skill|skills|leadership|training|academy|managers?|management)\b",
+    re.I,
+)
+QUESTION_MARK = re.compile(
+    r"\?|\b(question|questions|asks whether|accountability|regulat\w*|hiring|"
+    r"ethic\w*|governance|liability|disclos\w*)\b",
+    re.I,
+)
+LEARN_MARK = re.compile(
+    r"\b(math|maths|mathematics|learning|education|science|reasoning|ai index)\b",
+    re.I,
+)
+
+
+def story_text(story):
+    parts = [
+        story.get("headline"),
+        story.get("dek"),
+        story.get("subject"),
+        story.get("geography"),
+        story.get("subbeat"),
+    ]
+    return " ".join(str(part) for part in parts if part)
+
+
+def india_story(story, text):
+    geography = str(story.get("geography") or "")
+    return bool(re.search(r"\bindia\b", geography, re.I) or INDIA_MARK.search(text))
+
+
 def story_mark(story):
-    beat = story.get("beat")
-    lens = lens_of(story)
-    if lens == "opportunity":
-        return {"work-money": ("↗", "green"), "brands-business": ("A+", "green"), "life-trust": ("∑", "green")}.get(beat, ("↗", "green"))
-    return {"work-money": ("?", ""), "brands-business": ("IN", "green"), "life-trust": ("!", "dark")}.get(beat, ("!", "dark"))
+    """Pick a tile glyph from the story's meaning. IN is reserved for India."""
+    text = story_text(story)
+    if SECURITY_MARK.search(text):
+        return ("!", "dark")
+    if india_story(story, text):
+        return ("IN", "green")
+    if TRUST_MARK.search(text):
+        return ("!", "dark")
+    if SKILL_MARK.search(text):
+        return ("A+", "green")
+    if LEARN_MARK.search(str(story.get("headline") or "") + " " + str(story.get("subject") or "")):
+        return ("∑", "green")
+    if QUESTION_MARK.search(text):
+        return ("?", "")
+    return ("↗", "green")
 
 
 def tag(story):
