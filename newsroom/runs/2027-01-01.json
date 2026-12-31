@@ -1,0 +1,90 @@
+{
+  "started": "2027-01-01T00:11:04.274883+05:30",
+  "dry_run": false,
+  "raw_signals": 100,
+  "unique_signals": 50,
+  "feed_errors": [
+    {
+      "feed": "pib",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ],
+  "shortlist": [
+    {
+      "title": "AI Agents Are Destroying Online Privacy in Entirely New Ways",
+      "url": "https://www.wired.com/story/expired-tired-wired-ai-agents-privacy/",
+      "grade": "B",
+      "score": 80,
+      "decision": "held"
+    },
+    {
+      "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+      "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+      "grade": "A",
+      "score": 78,
+      "decision": "held"
+    },
+    {
+      "title": "Advancing frontier cyber defense with Gemini Titanium",
+      "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+      "grade": "A",
+      "score": 78,
+      "decision": "held"
+    },
+    {
+      "title": "Newsroom \\ Anthropic",
+      "url": "https://www.anthropic.com/news",
+      "grade": "B",
+      "score": 75,
+      "decision": "held"
+    }
+  ],
+  "published": [],
+  "held": [
+    {
+      "id": "s-20270101-wired-flags-a-new-kind-of-privacy-risk-w",
+      "reasons": [
+        "updates and corrections were not checked",
+        "missing ledger"
+      ]
+    },
+    {
+      "id": "s-20270101-google-deepmind-introduces-gemini-live-1",
+      "reasons": [
+        "updates and corrections were not checked",
+        "missing ledger"
+      ]
+    },
+    {
+      "id": "s-20270101-google-deepmind-introduces-gemini-titani",
+      "reasons": [
+        "updates and corrections were not checked",
+        "missing ledger"
+      ]
+    },
+    {
+      "id": "s-20270101-anthropic-releases-claude-opus-5-6-and-c",
+      "reasons": [
+        "updates and corrections were not checked",
+        "missing ledger"
+      ]
+    }
+  ],
+  "balance": {
+    "date": "2027-01-01",
+    "beats": {
+      "brands-business": 4,
+      "work-money": 13,
+      "life-trust": 7
+    },
+    "lens": {
+      "opportunity": 8,
+      "caution": 16
+    },
+    "n": 24
+  },
+  "derivatives": "newsroom/derivatives/2027-01-01",
+  "newsletter": null,
+  "candidates": "newsroom/candidates/2027-01-01.json",
+  "llm": true
+}

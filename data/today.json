@@ -1,47 +1,47 @@
 {
  "whats": {
-  "Safe digital space must respect citizens' privacy, freedom: Vaishnaw": "India's digital policy now prioritizes citizen privacy and freedom alongside safety. Managers must prepare systems to meet stricter privacy standards.",
-  "Fintech, AI Corner Nearly 40% Of India’s Startup Funding In 2026": "AI and fintech startups dominate funding, signaling where investor money flows. Teams should understand AI's growing role in their industry's future.",
-  "The Evolution of Enterprise AI and AI Agents | Pradeep Gulipalli| Tiger Analytics | ET": "Enterprise AI and AI agents are evolving rapidly. Managers need to track how these tools will reshape workflows and decision-making in their organizations.",
-  "AI chatbots respond instantly, but are they resolving customer complaints?": "Fast chatbot replies do not always solve real complaints. Managers should measure resolution, not just response speed, when deploying customer AI tools.",
-  "How far could AI go in 2027? Microsoft AI CEO shares outlook": "AI capabilities may accelerate beyond current expectations in 2027. Teams should plan for rapid change and stay alert to new opportunities and risks."
+  "AI and jobs in 2027: What Microsoft, OpenAI and Nvidia chiefs predict": "Chiefs of Microsoft, OpenAI and Nvidia have shared job predictions for 2027, so it is a good time to think about how roles in your team may change.",
+  "Google to remove Camera Coach AI feature from Pixel phones: What changes": "Google is removing the Camera Coach AI feature from Pixel phones, a reminder that AI features can change or vanish, so avoid building habits around just one.",
+  "From AI companions to smart home robots: Devices that could shape 2027": "AI companions and smart home robots may be devices to watch in 2027, so expect AI to show up in more everyday gadgets your team and customers use.",
+  "The AI graveyard: a running list of projects and startups that didn’t make it": "A running list of AI projects and startups that did not make it is a useful reminder to test any AI tool carefully before you depend on it.",
+  "Tradomate Raises $2.5 Mn To Build Broking Business": "Tradomate has raised $2.5 Mn to build a broking business, showing that investors are still putting money into young startups."
  },
  "term": {
-  "term": "AI Accountability",
-  "def": "The responsibility of AI companies to explain and fix harm caused by their systems. It answers the question: who is liable when an AI makes a costly mistake?"
+  "term": "Post-quantum cryptography",
+  "def": "A new kind of digital lock designed to stay safe even against future quantum computers, which could one day break many of the locks we use today."
  },
  "prompt": {
   "for": "Leadership",
-  "prompt": "Draft a brief policy on how our team will document and report AI tool mistakes, including [type of mistake] and [who gets notified]. Keep it under one page."
+  "prompt": "I manage a team of [number] people in [function]. List five tasks AI tools could take over this year, which tasks still need human judgment, and how I should explain this to my team."
  },
  "quiz": [
   {
-   "q": "Inc42 reports that fintech and AI startups together captured nearly 40 percent of India's startup funding in 2026.",
+   "q": "Business Standard Tech reports that Google is removing the Camera Coach AI feature from Pixel phones.",
    "a": true,
-   "why": "Inc42's headline states this directly, showing investor confidence in these sectors."
+   "why": "This is what the headline says. It is a reminder that AI features can be changed or taken away by the company that makes them."
   },
   {
-   "q": "AI chatbots always resolve customer complaints faster than human agents.",
-   "a": false,
-   "why": "Business Standard Tech's headline questions whether instant responses actually solve problems. Speed and resolution are not the same thing."
-  },
-  {
-   "q": "LiveMint reports that Microsoft AI CEO Mustafa Suleyman warned AI could surpass human capabilities by end-2027.",
+   "q": "Inc42 reports that fintech and AI together took nearly 40% of India's startup funding in 2026.",
    "a": true,
-   "why": "LiveMint's headline directly states this prediction from the Microsoft AI leader."
+   "why": "This restates the Inc42 headline. It shows how much investor money is now going into AI and related areas."
   },
   {
-   "q": "AI tools can only help with technical work, not creative or strategic decisions.",
+   "q": "AI tools always tell you when they are not sure about an answer.",
    "a": false,
-   "why": "Managers across industries now use AI for strategy, writing, design and planning. AI serves many business functions beyond coding."
+   "why": "AI tools can sound confident even when they are wrong. Always check important facts, numbers and names yourself."
   },
   {
-   "q": "Privacy concerns with AI agents represent a completely new problem that did not exist with older AI systems.",
+   "q": "An AI tool understands your words the same way a human colleague does.",
    "a": false,
-   "why": "Privacy has always been central to AI. Agents may create new ways to threaten it, but privacy risk itself is well-established."
+   "why": "AI tools find patterns in huge amounts of text and predict useful replies. That can look like understanding, but it works very differently from a person."
+  },
+  {
+   "q": "The clearer and more specific your request, the better the answer from an AI tool usually is.",
+   "a": true,
+   "why": "AI tools work from what you give them. Adding your goal, your audience and the format you want usually improves the result."
   }
  ],
  "source": "ai",
- "date": "2026-12-31",
- "model": "claude-haiku-4-5"
+ "date": "2027-01-01",
+ "model": "claude-sonnet-5-5"
 }
