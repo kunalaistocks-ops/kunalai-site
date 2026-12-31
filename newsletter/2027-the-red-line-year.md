@@ -11,7 +11,7 @@ summary: "Fifteen things the people building AI, and the people warning about it
 takeaways: Fifteen things to know about 2027, in the words of the people shaping it. | A red line is the point you refuse to cross. | One question for each area: jobs, power, science, kids, and money.
 ---
 
-<figure class="nl-masthead"><img src="/images/newsletter/issue-19/masthead.webp" alt="What the AI!? Issue #19, Saturday 2 January 2027. The Human Line by Kunal Mukherjee. Draw the line." width="1920" height="480"></figure>
+<figure class="nl-masthead"><img src="/images/newsletter/issue-19/masthead.webp" alt="What the AI!? Issue #19 masthead: 2027 Predictions: The Red Line Year" width="1600" height="900"></figure>
 
 Happy New Year to you and your family. Thank you for reading What the AI!? through 2026.
 
