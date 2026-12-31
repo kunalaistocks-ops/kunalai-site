@@ -1391,4 +1391,4 @@ A site by Kunal Mukherjee that makes it easy for brand marketers to understand G
 - [AI does not level the playing field. It widens the gap](https://kunalai.in/newsletter/ai-does-not-level-the-playing-field-it-widens-the-gap.html) (2025-12-02): Prompt copiers, tool tourists and quiet operators. Four AI workflows every marketer should master, and why India could become the capital of AI-led marketing.
 - [You're overthinking AI. Here's what actually matters](https://kunalai.in/newsletter/you-re-overthinking-ai-here-s-what-actually-matters.html) (2025-11-18): AI won't steal your job, it will steal your excuses. Why judgement, not output, is your real edge, plus a Chief of Staff prompt and five underrated tools.
 
-Last updated: 2026-12-30
+Last updated: 2026-12-31

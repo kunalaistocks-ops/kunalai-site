@@ -298,13 +298,6 @@
   "s": "the latest ai news we announced in december 2026 curved arc highlighting frontier & creative models above cards for gemini titanium, nano banana 3, and lyria 4 on light blue. google ai google / gemini"
  },
  {
-  "u": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
-  "t": "Dedicated cryptanalysis safeguards for Gemini",
-  "k": "Key Developments",
-  "d": "Google DeepMind · 27 December 2026",
-  "s": "dedicated cryptanalysis safeguards for gemini google deepmind published this official update: dedicated cryptanalysis safeguards for gemini. google deepmind google / gemini"
- },
- {
   "u": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
   "t": "How we got Gemini back to the frontier",
   "k": "Key Developments",
@@ -333,25 +326,32 @@
   "s": "a new fund to help scientists validate ai-generated ideas google deepmind published this official update: a new fund to help scientists validate ai-generated ideas. google deepmind google / gemini"
  },
  {
-  "u": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
-  "t": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
-  "k": "Key Developments",
-  "d": "Google DeepMind · 17 December 2026",
-  "s": "pushing the frontier of natural conversations with gemini live 1 and gemini live duplex 1 google deepmind published this official update: pushing the frontier of natural conversations with gemini live 1 and gemini live duplex 1. google deepmind google / gemini"
- },
- {
-  "u": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+  "u": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
   "t": "Advancing frontier cyber defense with Gemini Titanium",
   "k": "Key Developments",
-  "d": "Google DeepMind · 16 December 2026",
-  "s": "advancing frontier cyber defense with gemini titanium google deepmind published this official update: advancing frontier cyber defense with gemini titanium. google deepmind google / gemini"
+  "d": "Google AI · 16 December 2026",
+  "s": "advancing frontier cyber defense with gemini titanium gemini titanium logo on a metallic blue background google ai google / gemini"
+ },
+ {
+  "u": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+  "t": "How Gemini 4 is helping scientists accelerate their research",
+  "k": "Key Developments",
+  "d": "Google AI · 15 December 2026",
+  "s": "how gemini 4 is helping scientists accelerate their research abstract 3d digital art featuring a complex composition of translucent frosted glass ribbons, blue molecular geometric lattice structures, thin gold rods, and smooth spheres arranged on a stone pedestal against a. google ai google / gemini"
+ },
+ {
+  "u": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
+  "t": "How scientists really use AI, according to new data",
+  "k": "Key Developments",
+  "d": "Google AI · 15 December 2026",
+  "s": "how scientists really use ai, according to new data dark blue graphic with a glowing mesh of connected dots and the text “google ai & economy. ai in science: early insights.” google ai google / gemini"
  },
  {
   "u": "https://docs.perplexity.ai/docs/resources/changelog#december-2026",
-  "t": "Orchestrator API: \"5m\" cache lifetime on Anthropic models, and \"30m\" deprecated there",
+  "t": "Orchestrator API: Create Response accepts request bodies up to 499 MiB",
   "k": "Key Developments",
-  "d": "Perplexity · 30 December 2026",
-  "s": "orchestrator api: \"5m\" cache lifetime on anthropic models, and \"30m\" deprecated there on /chat/completions and /responses , anthropic models now accept prompt_cache_options.ttl set to \"5m\" , the same as leaving ttl out. anthropic models have no 30-minute cache, so \"30m\" on them is deprecated and. perplexity xai, meta & frontier labs"
+  "d": "Perplexity · 31 December 2026",
+  "s": "orchestrator api: create response accepts request bodies up to 499 mib the request body for create response can now be up to 499 mib (523,239,424 bytes). the limit was 128 mib. the limit covers the whole body, including inline base64 data such as images. create chat completion and. perplexity xai, meta & frontier labs"
  },
  {
   "u": "https://mistral.ai/news/mistral-discovery/",

@@ -1602,7 +1602,7 @@
   ]
  },
  "key_developments": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "tabs": {
    "openai": {
     "id": "openai",
@@ -1774,20 +1774,11 @@
       "date_label": "29 December 2026"
      },
      {
-      "title": "Dedicated cryptanalysis safeguards for Gemini",
-      "summary": "Google DeepMind published this official update: Dedicated cryptanalysis safeguards for Gemini.",
-      "link": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
-      "lab": "Google DeepMind",
-      "source": "Google DeepMind",
-      "when": "2026-12-27T20:20:31+05:30",
-      "date_label": "27 December 2026"
-     },
-     {
       "title": "How we got Gemini back to the frontier",
       "summary": "Google DeepMind published this official update: How we got Gemini back to the frontier.",
       "link": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
       "lab": "Google DeepMind",
-      "source": "Google DeepMind on Google Blog",
+      "source": "Google DeepMind",
       "when": "2026-12-23T00:50:00+05:30",
       "date_label": "23 December 2026"
      },
@@ -1796,7 +1787,7 @@
       "summary": "Google DeepMind built a security oversight agent that cuts prompt injections by nearly 3x on Gemini. Read the full post for details.",
       "link": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/",
       "lab": "Google DeepMind",
-      "source": "Google DeepMind on Google Blog",
+      "source": "Google DeepMind",
       "when": "2026-12-22T20:00:00+05:30",
       "date_label": "22 December 2026"
      },
@@ -1814,27 +1805,36 @@
       "summary": "Google DeepMind published this official update: A new fund to help scientists validate AI-generated ideas.",
       "link": "https://blog.google/company-news/outreach-and-initiatives/google-org/research-activation-fund/",
       "lab": "Google DeepMind",
-      "source": "Google DeepMind on Google Blog",
+      "source": "Google DeepMind",
       "when": "2026-12-17T22:30:00+05:30",
       "date_label": "17 December 2026"
      },
      {
-      "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
-      "summary": "Google DeepMind published this official update: Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1.",
-      "link": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
-      "lab": "Google DeepMind",
-      "source": "Google DeepMind",
-      "when": "2026-12-17T01:33:38+05:30",
-      "date_label": "17 December 2026"
+      "title": "Advancing frontier cyber defense with Gemini Titanium",
+      "summary": "Gemini Titanium logo on a metallic blue background",
+      "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "lab": "Google AI",
+      "source": "Google AI Blog",
+      "when": "2026-12-16T21:30:00+05:30",
+      "date_label": "16 December 2026"
      },
      {
-      "title": "Advancing frontier cyber defense with Gemini Titanium",
-      "summary": "Google DeepMind published this official update: Advancing frontier cyber defense with Gemini Titanium.",
-      "link": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
-      "lab": "Google DeepMind",
-      "source": "Google DeepMind",
-      "when": "2026-12-16T21:30:35+05:30",
-      "date_label": "16 December 2026"
+      "title": "How Gemini 4 is helping scientists accelerate their research",
+      "summary": "Abstract 3D digital art featuring a complex composition of translucent frosted glass ribbons, blue molecular geometric lattice structures, thin gold rods, and smooth spheres arranged on a stone pedestal against a.",
+      "link": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+      "lab": "Google AI",
+      "source": "Google AI Blog",
+      "when": "2026-12-15T23:00:00+05:30",
+      "date_label": "15 December 2026"
+     },
+     {
+      "title": "How scientists really use AI, according to new data",
+      "summary": "Dark blue graphic with a glowing mesh of connected dots and the text “Google AI & Economy. AI in Science: Early insights.”",
+      "link": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
+      "lab": "Google AI",
+      "source": "Google AI Blog",
+      "when": "2026-12-15T20:30:00+05:30",
+      "date_label": "15 December 2026"
      }
     ]
    },
@@ -1843,13 +1843,13 @@
     "label": "xAI, Meta & Frontier Labs",
     "items": [
      {
-      "title": "Orchestrator API: \"5m\" cache lifetime on Anthropic models, and \"30m\" deprecated there",
-      "summary": "On /chat/completions and /responses , Anthropic models now accept prompt_cache_options.ttl set to \"5m\" , the same as leaving ttl out. Anthropic models have no 30-minute cache, so \"30m\" on them is deprecated and.",
+      "title": "Orchestrator API: Create Response accepts request bodies up to 499 MiB",
+      "summary": "The request body for Create Response can now be up to 499 MiB (523,239,424 bytes). The limit was 128 MiB. The limit covers the whole body, including inline base64 data such as images. Create Chat Completion and.",
       "link": "https://docs.perplexity.ai/docs/resources/changelog#december-2026",
       "lab": "Perplexity",
       "source": "Perplexity changelog",
-      "when": "2026-12-30T04:44:28+05:30",
-      "date_label": "30 December 2026"
+      "when": "2026-12-31T02:52:06+05:30",
+      "date_label": "31 December 2026"
      },
      {
       "title": "Mistral Discovery: Frontier AI in the hands of scientists",
@@ -1968,9 +1968,9 @@
      },
      {
       "name": "Google DeepMind",
-      "url": "https://deepmind.google/blog/rss.xml",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/rss/",
       "status": 200,
-      "items": 100
+      "items": 20
      },
      {
       "name": "Google DeepMind on Google Blog",

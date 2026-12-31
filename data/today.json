@@ -1,47 +1,47 @@
 {
  "whats": {
-  "Nothing enters new market segment with Phone 4c launch in India: Details": "A new phone model entering the Indian market shifts competition and means you may need to rethink your tech buying decisions for the team.",
-  "AI-driven cyber threats make urgent encryption upgrades critical, warn Salesforce CEO Marc Benioff": "Cyber experts are warning that your company's data protection needs urgent upgrades because AI makes hacking faster and smarter than before.",
-  "How Karan Jain is building Carrum into a profitable fleet management business": "A fleet management startup shows how AI tools can cut costs and boost profit in logistics work, a model worth watching for your operations.",
-  "‘We are the ninjas’: AWS’ Asa Kalavade on why FDE is the hottest job in AI": "Tech leaders say data engineer roles are now highly sought jobs in AI, meaning you may face stiff competition when hiring for these critical skills.",
-  "UK watchdog tells consumers not to share bank details with AI agents": "Financial regulators are warning customers to guard their bank details from AI agents, signaling that your company must train staff on data safety risks."
+  "Safe digital space must respect citizens' privacy, freedom: Vaishnaw": "India's digital policy now requires respect for privacy and citizen freedom alongside safety, setting expectations for how platforms must operate.",
+  "Indian startup funding remains flat at $12.9 Bn in 2026 as AI overtakes fintech, IPOs hit record 21": "AI startups are growing faster than fintech ones in India, signalling where investors see the next wave of opportunity and job creation.",
+  "Banks face cyberattack storm in December, yet 123456 remains India's favourite password - how to make yours foolproof": "Weak passwords put your company at real risk when cyberattacks are rising, so password strength has become a urgent business security issue.",
+  "Google AI breach stokes fears of stolen code used as cyberattacks": "When AI code is stolen, attackers may use it to find security holes in the AI systems your company relies on, increasing your vulnerability.",
+  "Google reports Gemini model code theft in cyberattack: Here's what happened": "Major tech firms are losing sensitive AI code to hackers, raising questions about how well companies protect their most valuable intellectual property."
  },
  "term": {
-  "term": "Encryption upgrade",
-  "def": "Making your data protection systems stronger to defend against new AI-powered attacks. As hackers use AI to find weak points, companies must move to harder-to-break encryption codes before trouble hits."
+  "term": "Cyberattack",
+  "def": "When someone breaks into a computer system or network without permission to steal data, damage files, or disrupt service. Companies and banks are frequent targets."
  },
  "prompt": {
-  "for": "Operations",
-  "prompt": "List the top [number] systems in our company that need stronger encryption. For each one, explain what data it holds and why hackers might target it."
+  "for": "Leadership",
+  "prompt": "List five ways our company can reduce cyberattack risk in [your industry]. Focus on steps we can take this quarter without major spending."
  },
  "quiz": [
   {
-   "q": "LiveMint Tech reports that Salesforce CEO Marc Benioff warned encryption upgrades are urgent due to AI-driven cyber threats.",
+   "q": "Business Standard reports that Google Gemini model code was stolen in a cyberattack recently.",
    "a": true,
-   "why": "This fact comes directly from the headline, which states that Benioff made this warning about AI-powered threats and encryption needs."
+   "why": "This was confirmed in the December 30 headlines about Google facing a code theft incident through a cyberattack."
   },
   {
-   "q": "AI tools can think and feel emotions just like humans do.",
+   "q": "LiveMint reports that most Indians still use weak passwords like 123456 despite rising cyberattacks.",
+   "a": true,
+   "why": "The headline explicitly states that 123456 remains India's favourite password even as banks face a cyberattack storm in December."
+  },
+  {
+   "q": "AI tools can completely prevent all cyberattacks if you use them correctly.",
    "a": false,
-   "why": "This is a common myth. AI systems are powerful pattern-matchers, but they do not have consciousness, emotions, or inner experiences. They process data and produce outputs based on training."
+   "why": "No tool prevents all attacks. AI helps detect threats faster, but human error and new attack methods still cause breaches."
   },
   {
-   "q": "LiveMint Tech reports that the UK watchdog told consumers not to share bank details with AI agents.",
-   "a": true,
-   "why": "This fact matches the headline exactly, which shows regulators are warning the public about data risks when using AI tools with sensitive information."
-  },
-  {
-   "q": "AI tools will eventually replace all human jobs within the next five years.",
+   "q": "Data breaches only happen at large tech companies, not at Indian news outlets or startups.",
    "a": false,
-   "why": "This common fear overstates AI's current pace and flexibility. AI handles specific tasks well but cannot do all human work. History shows new tools create new roles even as some jobs shift."
+   "why": "The headlines show breaches at Indian Express and other organisations of all sizes. No company is too small to be targeted."
   },
   {
-   "q": "Stronger encryption makes it harder for AI-powered attacks to steal data from your systems.",
+   "q": "Changing your password often makes it harder for hackers to break in.",
    "a": true,
-   "why": "Better encryption protects data by making it unreadable without the right key, which slows down even AI-driven theft attempts and reduces the value of stolen information."
+   "why": "Frequent password changes limit the window in which a stolen password remains useful to attackers, reducing breach risk."
   }
  ],
  "source": "ai",
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "model": "claude-haiku-4-5"
 }
