@@ -1,6 +1,6 @@
 {
   "date": "2027-01-01",
-  "generated_at_ist": "2027-01-01T00:18:21+05:30",
+  "generated_at_ist": "2027-01-01T07:50:53+05:30",
   "note": "Rule-scored watch-desk candidates for the morning bot. No model key is required.",
   "feed_errors": [
     {
@@ -36,16 +36,6 @@
       "published_date": "2026-12-29T08:00:00-05:00",
       "beat_guess": "life-trust",
       "lens_guess": "opportunity",
-      "rule_score": 79,
-      "evidence_grade_guess": "B"
-    },
-    {
-      "headline": "AI’s gift to workers in 2027 could be more security holes to patch",
-      "source_url": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
-      "source_name": "TechCrunch AI",
-      "published_date": "Mon, 28 Dec 2026 22:30:28 +0000",
-      "beat_guess": "brands-business",
-      "lens_guess": "caution",
       "rule_score": 79,
       "evidence_grade_guess": "B"
     },
@@ -234,16 +224,6 @@
       "source_url": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/",
       "source_name": "TechCrunch AI",
       "published_date": "Tue, 29 Dec 2026 15:45:00 +0000",
-      "beat_guess": "brands-business",
-      "lens_guess": "opportunity",
-      "rule_score": 73,
-      "evidence_grade_guess": "B"
-    },
-    {
-      "headline": "Can a word-guessing game keep AI under control?",
-      "source_url": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
-      "source_name": "TechCrunch AI",
-      "published_date": "Mon, 28 Dec 2026 21:27:00 +0000",
       "beat_guess": "brands-business",
       "lens_guess": "opportunity",
       "rule_score": 73,
@@ -475,6 +455,26 @@
       "source_name": "WIRED AI",
       "published_date": "Sun, 27 Dec 2026 11:00:00 +0000",
       "beat_guess": "life-trust",
+      "lens_guess": "opportunity",
+      "rule_score": 71,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "AI is coming up with math that even experts find strange",
+      "source_url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
+      "source_name": "TechCrunch AI",
+      "published_date": "Thu, 31 Dec 2026 19:27:58 +0000",
+      "beat_guess": "brands-business",
+      "lens_guess": "opportunity",
+      "rule_score": 71,
+      "evidence_grade_guess": "B"
+    },
+    {
+      "headline": "The AI graveyard: a running list of projects and startups that didn’t make it",
+      "source_url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+      "source_name": "TechCrunch AI",
+      "published_date": "Thu, 31 Dec 2026 18:30:00 +0000",
+      "beat_guess": "brands-business",
       "lens_guess": "opportunity",
       "rule_score": 71,
       "evidence_grade_guess": "B"

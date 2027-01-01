@@ -1,45 +1,109 @@
 {
   "checked": [
     {
-      "file": "newsroom/inbox/2026-12-31/managers-trust-employees-less-when-ai-helps-write-their-work.json",
-      "slug": "managers-trust-employees-less-when-ai-helps-write-their-work",
+      "file": "newsroom/inbox/2027-01-01/anthropic-ended-claude-desktop-device-check-how-to-update.json",
+      "slug": "anthropic-ended-claude-desktop-device-check-how-to-update",
       "reasons": [],
       "sources": [
         {
-          "url": "https://www.psypost.org/supervisors-trust-employees-far-less-when-they-use-ai-even-if-the-bosses-use-ai-themselves/",
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
           "status": 200,
           "ok": true,
           "note": ""
         },
         {
-          "url": "https://m.economictimes.com/science/using-chatgpt-at-work-could-make-your-boss-trust-you-less-even-if-you-deliver-better-results-study-of-managers-warns/articleshow/135726831.cms",
+          "url": "https://www.medianama.com/2026/12/223-anthropic-device-check-claude-users/",
+          "status": 403,
+          "ok": true,
+          "note": "bot-block, not fatal"
+        },
+        {
+          "url": "https://www.digitaltrends.com/computing/anthropic-claude-desktop-class-action-lawsuit/",
           "status": 200,
           "ok": true,
           "note": ""
         },
         {
-          "url": "https://www.earth.com/science/using-ai-at-work-can-change-how-much-your-boss-trusts-you/",
-          "status": 200,
-          "ok": true,
-          "note": ""
-        },
-        {
-          "url": "https://doi.org/10.1016/j.leaqua.2026.102004",
-          "status": 200,
-          "ok": true,
-          "note": ""
-        },
-        {
-          "url": "https://phys.org/news/2026-11-chatgpt-boss.html",
+          "url": "https://www.theguardian.com/technology/2026/dec/29/anthropic-fraud-prevention-test-ai-users-data-scan",
           "status": 200,
           "ok": true,
           "note": ""
         }
       ]
+    },
+    {
+      "file": "newsroom/inbox/2027-01-01/california-ai-ads-and-customer-service-rules-2027.json",
+      "slug": "california-ai-ads-and-customer-service-rules-2027",
+      "reasons": [],
+      "sources": [
+        {
+          "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB1050",
+          "status": 403,
+          "ok": true,
+          "note": "bot-block, not fatal"
+        },
+        {
+          "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1609",
+          "status": 403,
+          "ok": true,
+          "note": "bot-block, not fatal"
+        },
+        {
+          "url": "https://www.independent.co.uk/news/world/americas/california-ai-customer-service-law-b3110280.html",
+          "status": 200,
+          "ok": true,
+          "note": ""
+        },
+        {
+          "url": "https://www.jdsupra.com/legalnews/california-s-new-synthetic-performer-8357954/",
+          "status": 202,
+          "ok": true,
+          "note": ""
+        },
+        {
+          "url": "https://innovateindia.mygov.in/online-safety/",
+          "status": 200,
+          "ok": true,
+          "note": ""
+        },
+        {
+          "url": "https://www.medianama.com/2026/12/223-ads-subscriptions-meity-online-safety-paid-content-disclosures/",
+          "status": 403,
+          "ok": true,
+          "note": "bot-block, not fatal"
+        }
+      ]
+    },
+    {
+      "file": "newsroom/inbox/2027-01-01/india-seeks-views-on-labelling-paid-content-and-ai.json",
+      "slug": "india-seeks-views-on-labelling-paid-content-and-ai",
+      "reasons": [],
+      "sources": [
+        {
+          "url": "https://innovateindia.mygov.in/online-safety/",
+          "status": 200,
+          "ok": true,
+          "note": ""
+        },
+        {
+          "url": "https://www.medianama.com/2026/12/223-ads-subscriptions-meity-online-safety-paid-content-disclosures/",
+          "status": 403,
+          "ok": true,
+          "note": "bot-block, not fatal"
+        },
+        {
+          "url": "https://www.medianama.com/2026/12/223-deepfakes-bots-scam-adverts-meity-online-safety/",
+          "status": 403,
+          "ok": true,
+          "note": "bot-block, not fatal"
+        }
+      ]
     }
   ],
   "published": [
-    "managers-trust-employees-less-when-ai-helps-write-their-work"
+    "anthropic-ended-claude-desktop-device-check-how-to-update",
+    "california-ai-ads-and-customer-service-rules-2027",
+    "india-seeks-views-on-labelling-paid-content-and-ai"
   ],
   "held": [],
   "site_changed": true

@@ -1,0 +1,50 @@
+{
+  "story_id": "s-20270101-claude-desktop-device-check",
+  "entries": [
+    {
+      "claim": "Anthropic ended its device-checking test, says it did not collect chats or documents, and says it is deleting the data.",
+      "source_url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "source_name": "Anthropic",
+      "published_date": "2026-12-29",
+      "scope": "Company statement about personal Claude accounts.",
+      "corroboration": [
+        "https://www.medianama.com/2026/12/223-anthropic-device-check-claude-users/",
+        "https://www.theguardian.com/technology/2026/dec/29/anthropic-fraud-prevention-test-ai-users-data-scan"
+      ],
+      "evidence_grade": "A",
+      "full_text_read": true
+    },
+    {
+      "claim": "MediaNama asked how many Indian users were included and sought comment from Anthropic and CERT-In.",
+      "source_url": "https://www.medianama.com/2026/12/223-anthropic-device-check-claude-users/",
+      "source_name": "MediaNama",
+      "published_date": "2026-12-31",
+      "scope": "Indian context and open questions.",
+      "corroboration": [],
+      "evidence_grade": "A",
+      "full_text_read": true
+    },
+    {
+      "claim": "Two customers filed a proposed class action against Anthropic on 30 December 2026.",
+      "source_url": "https://www.digitaltrends.com/computing/anthropic-claude-desktop-class-action-lawsuit/",
+      "source_name": "Digital Trends",
+      "published_date": "2026-12-31",
+      "scope": "Report of plaintiffs' allegations.",
+      "corroboration": [],
+      "evidence_grade": "B",
+      "full_text_read": true
+    },
+    {
+      "claim": "Independent researchers found the tool; Anthropic subsequently turned it off.",
+      "source_url": "https://www.theguardian.com/technology/2026/dec/29/anthropic-fraud-prevention-test-ai-users-data-scan",
+      "source_name": "The Guardian",
+      "published_date": "2026-12-29",
+      "scope": "Independent report.",
+      "corroboration": [
+        "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+      ],
+      "evidence_grade": "A",
+      "full_text_read": true
+    }
+  ]
+}

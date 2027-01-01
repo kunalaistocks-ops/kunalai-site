@@ -198,7 +198,7 @@
       "role": "primary",
       "title": "Newsroom \\ Anthropic",
       "url": "https://www.anthropic.com/news",
-      "summary": "Newsroom \\ Anthropic Skip to main content News Research Policy Commitments Company Try Claude News Latest news December 31, 2026 Announcements Dec 21, 2026 Introducing Claude Opus 5.6 and Claude Sonnet 5.6 More intelligent models for coding, analysis, and visual work. Claude Opus 5.6 brings new depth to complex coding, knowledge work, and interactive artifacts, and Claude Sonnet 5.6 delivers higher quality to everyday reports, reviews, and bug fixes. Science Dec 17, 2026 Introducing Claude Conje",
+      "summary": "Newsroom \\ Anthropic Skip to main content News Research Policy Commitments Company Try Claude News Latest news January 1, 2027 Announcements Dec 21, 2026 Introducing Claude Opus 5.6 and Claude Sonnet 5.6 More intelligent models for coding, analysis, and visual work. Claude Opus 5.6 brings new depth to complex coding, knowledge work, and interactive artifacts, and Claude Sonnet 5.6 delivers higher quality to everyday reports, reviews, and bug fixes. Science Dec 17, 2026 Introducing Claude Conject",
       "published": "",
       "beat_hint": "brands-business",
       "corroboration": [],
@@ -213,7 +213,7 @@
         "total": 75
       },
       "claim": "Newsroom \\ Anthropic",
-      "scope": "Newsroom \\ Anthropic Skip to main content News Research Policy Commitments Company Try Claude News Latest news December 31, 2026 Announcements Dec 21, 2026 Introducing Claude Opus 5.6 and Claude Sonnet 5.6 More intelligent models for coding",
+      "scope": "Newsroom \\ Anthropic Skip to main content News Research Policy Commitments Company Try Claude News Latest news January 1, 2027 Announcements Dec 21, 2026 Introducing Claude Opus 5.6 and Claude Sonnet 5.6 More intelligent models for coding, ",
       "decision": "duplicate-of-published"
     },
     {
@@ -1016,6 +1016,54 @@
       "feed": "techcrunch",
       "source": "TechCrunch AI",
       "role": "news",
+      "title": "AI is coming up with math that even experts find strange",
+      "url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
+      "summary": "AI may be coming up with ideas of its own now, including a strange new kind of math.",
+      "published": "Thu, 31 Dec 2026 19:27:58 +0000",
+      "beat_hint": "brands-business",
+      "corroboration": [],
+      "grade": "B",
+      "score": {
+        "human": 16,
+        "evidence": 18,
+        "novelty": 12,
+        "action": 16,
+        "share": 6,
+        "lens": 3,
+        "total": 71
+      },
+      "claim": "AI is coming up with math that even experts find strange",
+      "scope": "AI may be coming up with ideas of its own now, including a strange new kind of math.",
+      "decision": "below-threshold"
+    },
+    {
+      "feed": "techcrunch",
+      "source": "TechCrunch AI",
+      "role": "news",
+      "title": "The AI graveyard: a running list of projects and startups that didn’t make it",
+      "url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+      "summary": "From Apple's repeatedly delayed Siri AI to OpenAI's messy \"super app\" launch, here's a look at the AI projects that shut down or missed expectations.",
+      "published": "Thu, 31 Dec 2026 18:30:00 +0000",
+      "beat_hint": "brands-business",
+      "corroboration": [],
+      "grade": "B",
+      "score": {
+        "human": 16,
+        "evidence": 18,
+        "novelty": 12,
+        "action": 16,
+        "share": 6,
+        "lens": 3,
+        "total": 71
+      },
+      "claim": "The AI graveyard: a running list of projects and startups that didn’t make it",
+      "scope": "From Apple's repeatedly delayed Siri AI to OpenAI's messy \"super app\" launch, here's a look at the AI projects that shut down or missed expectations.",
+      "decision": "below-threshold"
+    },
+    {
+      "feed": "techcrunch",
+      "source": "TechCrunch AI",
+      "role": "news",
       "title": "How to get the AI pop-ups in your Google Docs to go away",
       "url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
       "summary": "Here's what you need to do to get those pesky \"write with Gemini\" pop-ups to go away.",
@@ -1154,54 +1202,6 @@
       },
       "claim": "AI will get cheaper to use, and pricier to build, in 2027",
       "scope": "AI investors and founders predict cheaper intelligence, infrastructure consolidation, and pressure on frontier labs’ pricing power in 2027, reshaping how AI companies compete and where investors place their next bets.",
-      "decision": "below-threshold"
-    },
-    {
-      "feed": "techcrunch",
-      "source": "TechCrunch AI",
-      "role": "news",
-      "title": "AI’s gift to workers in 2027 could be more security holes to patch",
-      "url": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
-      "summary": "AI hasn't brought a job apocalypse yet, but it's squeezing junior programmers while creating construction work and, potentially, more demand for people to defend against cyber threats.",
-      "published": "Mon, 28 Dec 2026 22:30:28 +0000",
-      "beat_hint": "brands-business",
-      "corroboration": [],
-      "grade": "B",
-      "score": {
-        "human": 21,
-        "evidence": 18,
-        "novelty": 12,
-        "action": 16,
-        "share": 8,
-        "lens": 4,
-        "total": 79
-      },
-      "claim": "AI’s gift to workers in 2027 could be more security holes to patch",
-      "scope": "AI hasn't brought a job apocalypse yet, but it's squeezing junior programmers while creating construction work and, potentially, more demand for people to defend against cyber threats.",
-      "decision": "duplicate-of-published"
-    },
-    {
-      "feed": "techcrunch",
-      "source": "TechCrunch AI",
-      "role": "news",
-      "title": "Can a word-guessing game keep AI under control?",
-      "url": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
-      "summary": "Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds.",
-      "published": "Mon, 28 Dec 2026 21:27:00 +0000",
-      "beat_hint": "brands-business",
-      "corroboration": [],
-      "grade": "B",
-      "score": {
-        "human": 16,
-        "evidence": 18,
-        "novelty": 12,
-        "action": 18,
-        "share": 6,
-        "lens": 3,
-        "total": 73
-      },
-      "claim": "Can a word-guessing game keep AI under control?",
-      "scope": "Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds.",
       "decision": "below-threshold"
     }
   ],

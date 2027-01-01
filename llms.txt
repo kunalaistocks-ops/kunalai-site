@@ -21,6 +21,9 @@ Kunal Mukherjee is a Human + AI strategist and business builder in Mumbai, India
 - [About](https://kunalai.in/about/)
 
 ## Latest stories
+- [California requires more transparency from AI adverts and customer-service chatbots](https://kunalai.in/stories/california-ai-ads-and-customer-service-rules-2027/)
+- [India seeks views on labelling paid content, bots and AI](https://kunalai.in/stories/india-seeks-views-on-labelling-paid-content-and-ai/)
+- [Anthropic ended its Claude device check. What should users do now?](https://kunalai.in/stories/anthropic-ended-claude-desktop-device-check-how-to-update/)
 - [From 1 January 2027, small digital fraud losses can get partial compensation](https://kunalai.in/stories/from-1-january-small-digital-fraud-losses-can-get-partial-compensation/)
 - [Managers trust employees less when AI helps write their work](https://kunalai.in/stories/managers-trust-employees-less-when-ai-helps-write-their-work/)
 - [Delhi High Court orders ₹10,000 costs over an unchecked AI-drafted petition](https://kunalai.in/stories/delhi-high-court-orders-rs-10000-costs-over-unchecked-ai-drafted-petition/)
@@ -38,9 +41,6 @@ Kunal Mukherjee is a Human + AI strategist and business builder in Mumbai, India
 - [Most consumers already use AI assistants. Only 32% use them to research brands.](https://kunalai.in/stories/only-32-percent-use-ai-assistants-to-research-brands/)
 - [Marketers are putting money into AI recommendations. Only 23% of consumers trust them.](https://kunalai.in/stories/marketers-invest-in-ai-visibility-consumers-still-cautious/)
 - [India’s IndiaAI mission is funding Safe and Trusted AI projects. Outcomes still need checking.](https://kunalai.in/stories/indiaai-safe-and-trusted-ai-projects/)
-- [Microsoft’s 2026 Work Trend Index asks whether organisations can use the agency AI leaves behind.](https://kunalai.in/stories/microsoft-work-trend-index-2026-human-agency/)
-- [AI exposure scores are early signals. The ILO says they are not forecasts of job losses.](https://kunalai.in/stories/ilo-ai-exposure-indicators-are-not-job-loss-forecasts/)
-- [Stanford HAI’s 2026 AI Index says capability is racing ahead of our ability to manage it.](https://kunalai.in/stories/stanford-hai-2026-capability-preparedness-gap/)
 
 Framework: The Human Line by Kunal Mukherjee.
 Newsletter: What the AI!? by Kunal Mukherjee.
