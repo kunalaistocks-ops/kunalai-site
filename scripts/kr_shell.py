@@ -79,7 +79,7 @@ def kind_of(rel):
         return "built"
     if rel == "prompt-packs/index.html":
         return "lib"
-    if rel in ("the-human-line/index.html", "collections.html", "collections/index.html"):
+    if rel in ("the-human-line/index.html", "collections.html", "collections/index.html", "learn/ai-safety/index.html"):
         return None
     if "/" not in rel or rel.startswith("kai/"):
         if rel.startswith(("prompt-", "collection-", "kai/")) or rel in (
