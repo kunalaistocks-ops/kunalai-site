@@ -15,6 +15,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from story_io import (  # noqa: E402
     all_corrections, card_fields, load_corrections, published_stories, story_url,
 )
+import media  # noqa: E402
+from story_images import attach_story_images  # noqa: E402
 
 SITE = "https://kunalai.in"
 E = html.escape
@@ -304,16 +306,40 @@ def tag(story):
     return f'<span class="tag{worry}">{E(LENS_LABEL.get(lens, lens))} · {E(kind)}</span>'
 
 
-def article(story):
+def photo_of(story):
+    photo = media.first_photo(story)
+    return photo if photo and photo.get("files") else None
+
+
+def card_photo(story, eager=False):
+    photo = photo_of(story)
+    if not photo:
+        return ""
+    load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
+    files = photo["files"]
+    big = files[-1]
+    srcset = ", ".join(f"{path} {width}w" for width, height, path in files)
+    credit = media.credit(photo)
+    return (
+        f'<a class="card-photo" href="{story_url(story)}" tabindex="-1" aria-hidden="true">'
+        f'<img src="{files[0][2]}" srcset="{srcset}" sizes="(min-width:1000px) 370px, (min-width:680px) 46vw, 100vw" '
+        f'width="{big[0]}" height="{big[1]}" alt="{E(story["headline"])}" {load}></a>'
+        f'<p class="card-credit">{credit}</p>'
+    )
+
+
+def article(story, eager=False):
     fields = card_fields(story)
     lens = "risk" if lens_of(story) != "opportunity" else "opportunity"
+    photo = card_photo(story, eager)
     return (
-        f'<article class="card" data-lens="{lens}">{tag(story)}'
+        f'<article class="card{" has-photo" if photo else ""}" data-lens="{lens}">{photo}'
+        f'<div class="card-copy">{tag(story)}'
         f'<a href="{story_url(story)}"><h3>{E(story["headline"])}</h3></a>'
         f'<p>{E(story.get("dek") or "")}</p>'
         f'<p><b>What it means:</b> {E(fields["what_it_means"])}</p>'
         f'<div class="meta">{short_date(story.get("published_at_ist"))} · {read_minutes(story)} min</div>'
-        f'<a href="{story_url(story)}" class="go">Read the analysis {ARROW}</a></article>'
+        f'<a href="{story_url(story)}" class="go">Read the analysis {ARROW}</a></div></article>'
     )
 
 
@@ -388,7 +414,8 @@ def filter_controls():
 
 
 def mount_list(stories):
-    return filter_controls() + '<div id="storyList" class="grid">' + "".join(article(s) for s in stories) + "</div>"
+    cards = "".join(article(story, eager=index == 0) for index, story in enumerate(stories))
+    return filter_controls() + '<div id="storyList" class="grid">' + cards + "</div>"
 
 
 def homepage(stories):
@@ -401,10 +428,19 @@ def homepage(stories):
     for story in stack:
         icon, tone = story_mark(story)
         tone_class = f" {tone}" if tone else ""
+        photo = photo_of(story)
+        if photo:
+            files = photo["files"]
+            thumb = (
+                f'<span class="miniart miniart-photo"><img src="{files[0][2]}" srcset="{files[-1][2]} {files[-1][0]}w" '
+                f'width="{files[-1][0]}" height="{files[-1][1]}" alt="" loading="lazy" decoding="async"></span>'
+            )
+        else:
+            thumb = f'<div class="miniart{tone_class}">{icon}</div>'
         stack_html.append(
             f'<a class="stack-story" href="{story_url(story)}"><div>{tag(story)}'
             f'<h3>{E(story["headline"])}</h3><div class="meta">{read_minutes(story)} min · Analysis</div></div>'
-            f'<div class="miniart{tone_class}">{icon}</div></a>'
+            f'{thumb}</a>'
         )
     topics = []
     marks = ["↗", "◎", "♡"]
@@ -414,8 +450,22 @@ def homepage(stories):
             f'<h3>{E(BEAT_TITLE[beat])}</h3><p>{E(BEAT_DEK[beat])}</p>'
             f'<strong>Explore {E(BEAT_TITLE[beat].lower())} →</strong></a>'
         )
+    lead_photo = photo_of(lead)
+    if lead_photo:
+        files = lead_photo["files"]
+        big = files[-1]
+        srcset = ", ".join(f"{path} {width}w" for width, height, path in files)
+        hero = (
+            f'<a class="art art-hero art-photo" href="{story_url(lead)}" tabindex="-1" aria-hidden="true">'
+            f'<img src="{files[0][2]}" srcset="{srcset}" sizes="(min-width:900px) 520px, 100vw" '
+            f'width="{big[0]}" height="{big[1]}" alt="{E(lead["headline"])}" fetchpriority="high"></a>'
+        )
+        lead_credit = f'<p class="card-credit">{media.credit(lead_photo)}</p>'
+    else:
+        hero = f'<div class="art art-hero"><small>THE HUMAN QUESTION</small><div class="big">{cover}</div><div class="line"></div><div class="big" style="color:#f4aa8c">AI</div><small>WHAT CHANGES NEXT?</small></div>'
+        lead_credit = ""
     body = f"""<section class="masthead"><div><div class="eyebrow">AI. Through a human lens.</div><h1>AI is changing the world.<br><em>Understand yours.</em></h1></div><div><p>{E(PROMISE)}</p><div class="byline">By <a href="/about/"><b>Kunal Mukherjee</b></a> · Human + AI</div></div></section>
-<section class="section">{heading("The AI briefing", "/today/", "Read the edition")}<div class="feature"><article class="feature-main"><div class="art art-hero"><small>THE HUMAN QUESTION</small><div class="big">{cover}</div><div class="line"></div><div class="big" style="color:#f4aa8c">AI</div><small>WHAT CHANGES NEXT?</small></div><div class="feature-body">{tag(lead)}<a href="{story_url(lead)}"><h2>{E(lead["headline"])}</h2></a><p class="desc">{E(lead.get("dek") or "")}</p><div class="meta">{short_date(lead.get("published_at_ist"))} · {read_minutes(lead)} min</div><a href="{story_url(lead)}" class="link">What it means for you {ARROW}</a></div></article><div class="story-stack">{''.join(stack_html)}</div></div></section>
+<section class="section">{heading("The AI briefing", "/today/", "Read the edition")}<div class="feature"><article class="feature-main">{hero}<div class="feature-body">{tag(lead)}<a href="{story_url(lead)}"><h2>{E(lead["headline"])}</h2></a><p class="desc">{E(lead.get("dek") or "")}</p><div class="meta">{short_date(lead.get("published_at_ist"))} · {read_minutes(lead)} min</div>{lead_credit}<a href="{story_url(lead)}" class="link">What it means for you {ARROW}</a></div></article><div class="story-stack">{''.join(stack_html)}</div></div></section>
 <section class="section">{heading("What matters to you?")}<div class="topic-grid">{''.join(topics)}</div></section>
 <section class="section">{heading("Two sides of the AI story", "/today/", "All stories")}{mount_list(sides)}</section>
 <section class="section">{news_band()}</section>
@@ -467,7 +517,8 @@ def story_page(story, stories):
     )
     related = [s for s in stories if s["id"] != story["id"]][:2]
     beat = story.get("beat") or "life-trust"
-    body = pagehead(label, story["headline"], story.get("dek") or "") + f"""<div class="reading"><div class="meta">Kunal Mukherjee · {short_date(story.get("published_at_ist"))} · {read_minutes(story)} min</div><div class="callout"><b>What this means for you</b><p>{E(fields["what_it_means"])}</p></div><h2>What happened</h2><p>{E(fields["fact"])}</p><h2>Why it matters</h2><p>{E(fields["why"])}</p><h2>What you can do</h2><p>{E(fields["action"])}</p>{md_to_html(story.get("_body") or "")}<h2>Sources</h2><ol>{sources}</ol><p><a class="link" href="/today/">View original edition and sources ↗</a></p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px"><a class="cta" href="/newsletter/">Get the Saturday newsletter</a><a class="secondary" href="/{E(beat)}/">More {E(BEAT_TITLE.get(beat, ""))}</a></div><h2>Read next</h2><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))">{''.join(article(s) for s in related)}</div></div>"""
+    picture = media.big_photo(story)
+    body = pagehead(label, story["headline"], story.get("dek") or "") + f"""<div class="reading"><div class="meta">Kunal Mukherjee · {short_date(story.get("published_at_ist"))} · {read_minutes(story)} min</div>{picture}<div class="callout"><b>What this means for you</b><p>{E(fields["what_it_means"])}</p></div><h2>What happened</h2><p>{E(fields["fact"])}</p><h2>Why it matters</h2><p>{E(fields["why"])}</p><h2>What you can do</h2><p>{E(fields["action"])}</p>{md_to_html(story.get("_body") or "")}<h2>Sources</h2><ol>{sources}</ol><p><a class="link" href="/today/">View original edition and sources ↗</a></p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px"><a class="cta" href="/newsletter/">Get the Saturday newsletter</a><a class="secondary" href="/{E(beat)}/">More {E(BEAT_TITLE.get(beat, ""))}</a></div><h2>Read next</h2><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))">{''.join(article(s) for s in related)}</div></div>"""
     ld = {
         "@type": "NewsArticle",
         "headline": story["headline"],
@@ -762,6 +813,7 @@ def saturday_from_stories(stories):
 
 def build_editorial():
     stories = published_stories()
+    attach_story_images(stories)
     saturday_from_stories(stories)
     if not stories:
         raise SystemExit("no published stories")
