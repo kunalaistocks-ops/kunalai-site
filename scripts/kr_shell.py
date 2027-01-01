@@ -329,9 +329,19 @@ def refresh_shared(page, rel):
     page = re.sub(r'<footer class="kn-footer">[\s\S]*?</footer>', lambda m: footer_html(rel), page)
     page = re.sub(r'<nav class="kn-guide-more"[\s\S]*?</nav><!--KRMORE-->', lambda m: guide_more_html(rel), page)
     page = GUIDE_LEGAL_RE.sub(lambda m: guide_legal_span(rel), page)
-    if rel in FEEDBACK and "<!--KRFB-->" not in page:
+    if rel in FEEDBACK and 'data-kr-feedback="' in page:
+        if "<!--KRFB-->" not in page:
+            page = page.replace(
+                '<script defer src="/kai-feedback.js?v=' + JS_VERSION + '"></script>',
+                '<script defer src="/kai-feedback.js?v=' + JS_VERSION + '"></script><!--KRFB-->',
+                1,
+            )
+        page = re.sub(r"/kai-feedback\.js\?v=[0-9a-z]+", "/kai-feedback.js?v=" + JS_VERSION, page)
+    elif rel in FEEDBACK and "<!--KRFB-->" not in page:
         block = feedback_html(*FEEDBACK[rel])
         anchor = '<nav class="kn-guide-more"' if '<nav class="kn-guide-more"' in page else '<footer class="kn-footer">'
+        if anchor not in page:
+            anchor = '<footer class="footer">'
         if anchor not in page:
             raise SystemExit("no feedback anchor in " + rel)
         page = page.replace(anchor, block + anchor, 1)

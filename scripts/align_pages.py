@@ -52,12 +52,87 @@ def ensure_head(text: str) -> str:
     return text
 
 
-def ensure_scripts(text: str) -> str:
-    if "/editorial.js" not in text:
-        text = text.replace("</body>", '<script src="/editorial.js" defer></script>\n</body>', 1)
-    if "/kai-analytics.js" not in text:
-        text = text.replace("</body>", '<script src="/kai-analytics.js" defer></script>\n</body>', 1)
+def body_close_at(text: str) -> int:
+    """Index of the document's closing body tag, ignoring the same text inside scripts."""
+    return text.lower().rfind("</body>")
+
+
+def insert_before_body_close(text: str, snippet: str) -> str:
+    end = body_close_at(text)
+    if end < 0:
+        return text
+    return text[:end] + snippet + text[end:]
+
+
+SCRIPT_RE = re.compile(r"<script\b[^>]*>[\s\S]*?</script>", re.I)
+
+
+def mask_scripts(text: str) -> tuple[str, list[str]]:
+    held: list[str] = []
+
+    def hold(match: re.Match) -> str:
+        held.append(match.group(0))
+        return f"<!--SCRIPT_HOLD_{len(held) - 1}-->"
+
+    return SCRIPT_RE.sub(hold, text), held
+
+
+def unmask_scripts(text: str, held: list[str]) -> str:
+    for i, block in enumerate(held):
+        text = text.replace(f"<!--SCRIPT_HOLD_{i}-->", block)
     return text
+
+
+def page_loads(text: str, src: str) -> bool:
+    return re.search(r"<script\b[^>]*\bsrc=[\"'][^\"']*" + re.escape(src), text, re.I) is not None
+
+
+def ensure_scripts(text: str) -> str:
+    if body_close_at(text) < 0:
+        return text
+    if not page_loads(text, "editorial.js"):
+        text = insert_before_body_close(text, '<script src="/editorial.js" defer></script>\n')
+    if not page_loads(text, "kai-analytics.js"):
+        text = insert_before_body_close(text, '<script src="/kai-analytics.js" defer></script>\n')
+    return text
+
+
+def keep_app_mount(text: str) -> str:
+    """Learn by doing renders into #app. Renaming that id to main must keep the mount."""
+    if 'id="app"' in text:
+        return text
+    if "$('#app')" not in text and '$("#app")' not in text:
+        return text
+    return re.sub(
+        r"(<main\b[^>]*>)",
+        r'\1<div id="app"></div>',
+        text,
+        count=1,
+        flags=re.I,
+    )
+
+
+def dedupe_feedback(text: str) -> str:
+    """Keep one 'Was this useful?' block. A second copy repeats the same ids."""
+    marker = '<section class="kr-fb"'
+    first = text.find(marker)
+    if first < 0:
+        return text
+    second = text.find(marker, first + len(marker))
+    if second < 0:
+        return text
+    # Drop the earlier copy and the feedback script that belongs to it.
+    end = text.find("</section>", first)
+    if end < 0:
+        return text
+    end += len("</section>")
+    script = '<script defer src="/kai-feedback.js'
+    if text.startswith(script, end) or text[end:].lstrip().startswith(script):
+        script_at = text.find(script, end)
+        script_end = text.find("</script>", script_at)
+        if script_at != -1 and script_end != -1 and script_at < second:
+            end = script_end + len("</script>")
+    return text[:first] + text[end:].lstrip("\n")
 
 
 def mark_body(text: str) -> str:
@@ -140,7 +215,7 @@ def restamp(text: str, rel: str) -> str:
     if FOOTER_RE.search(text):
         text = FOOTER_RE.sub(chrome_footer, text, count=1)
     else:
-        text = text.replace("</body>", chrome_footer + "</body>", 1)
+        text = insert_before_body_close(text, chrome_footer)
     text = re.sub(r'<footer class="(?:kn-footer|site|ft)"[\s\S]*?</footer>', "", text)
     main = MAIN_RE.search(text)
     if main:
@@ -159,11 +234,11 @@ def restamp(text: str, rel: str) -> str:
     text = re.sub(r'<a class="skip" href="#main">Skip to content</a>\s*', "", text)
     text = mark_body(text)
     text = ensure_head(text)
-    text = ensure_scripts(text)
-    text = ensure_jsonld(text)
     text = fix_ticker(text)
     if "<main" in text and 'id="main"' not in text.split("<main", 1)[1][:180]:
-        text = text.replace("<main", '<main id="main"', 1)
+        text = re.sub(r"<main\b([^>]*)\sid=\"app\"", r'<main\1 id="main"', text, count=1, flags=re.I)
+        if 'id="main"' not in text.split("<main", 1)[1][:180]:
+            text = text.replace("<main", '<main id="main"', 1)
     text = fold_after_main(text)
     text = ensure_h1(text)
     return text
@@ -172,9 +247,8 @@ def restamp(text: str, rel: str) -> str:
 def align_html(text: str, rel: str) -> str:
     if is_redirect(text):
         return text
+    # Card and prompt templates live inside scripts, so those string fixes run first.
     text = fix_nested_cards(text)
-    text = text.replace('<dialog id="menu"', '<dialog id="menuDialog"')
-    text = text.replace('class="filterrow" aria-label=', 'class="filterrow" role="group" aria-label=')
     text = text.replace(
         '<button class="card-open" type="button" data-open="${c.id}" aria-label="${esc(V(c.t))}">',
         '<button class="card-open" type="button" data-open="${c.id}">',
@@ -183,11 +257,21 @@ def align_html(text: str, rel: str) -> str:
         '`<div class="mk">${esc(c.s)}</div><h3>${esc(V(c.t))}</h3>',
         '`<div class="mk">${esc(c.s)}</div><h1>${esc(V(c.t))}</h1>',
     )
+    text, held = mask_scripts(text)
+    text = _align_masked(text, rel)
+    text = unmask_scripts(text, held)
+    text = ensure_scripts(text)
+    text = ensure_jsonld(text)
+    return keep_app_mount(text)
+
+
+def _align_masked(text: str, rel: str) -> str:
+    text = dedupe_feedback(text)
+    text = text.replace('<dialog id="menu"', '<dialog id="menuDialog"')
+    text = text.replace('class="filterrow" aria-label=', 'class="filterrow" role="group" aria-label=')
     if already_editorial(text):
         text = fix_ticker(text)
         text = ensure_head(text)
-        text = ensure_scripts(text)
-        text = ensure_jsonld(text)
         text = text.replace('aria-label="Kunal AI home"', 'aria-label="kunalai.in home"')
         text = re.sub(
             r'<a class="skip" href="#main">Skip to content</a>(<header class="header">)',
@@ -197,7 +281,9 @@ def align_html(text: str, rel: str) -> str:
         )
         text = text.replace('<h3>Explore</h3>', '<p class="fh">Explore</p>').replace('<h3>Connect</h3>', '<p class="fh">Connect</p>')
         if "<main" in text and 'id="main"' not in text.split("<main", 1)[1][:180]:
-            text = text.replace("<main", '<main id="main"', 1)
+            text = re.sub(r"<main\b([^>]*)\sid=\"app\"", r'<main\1 id="main"', text, count=1, flags=re.I)
+            if 'id="main"' not in text.split("<main", 1)[1][:180]:
+                text = text.replace("<main", '<main id="main"', 1)
         text = text.replace('href="#app"', 'href="#main"')
         text = fold_after_main(text)
         text = ensure_h1(text)
