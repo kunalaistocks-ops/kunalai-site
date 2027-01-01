@@ -4192,8 +4192,8 @@
   "sha": "e943c429571a46f05dd21d80d0757bc6ee52bb23"
  },
  "learn/index.html": {
-  "date": "2026-12-30",
-  "sha": "b7e604c42d131b392ec71b39056422ca465dd327"
+  "date": "2027-01-01",
+  "sha": "406fc60db51dacc7e007a0aae49a1cdd733df5a8"
  },
  "learn/mental-maths/index.html": {
   "date": "2026-12-30",
@@ -4684,8 +4684,8 @@
   "sha": "8a4236b2ffb4717a51ede2674da4f220460cbd60"
  },
  "tools.html": {
-  "date": "2026-12-30",
-  "sha": "99e168804b7eeb3e78a0003405b17c3ab8f3d375"
+  "date": "2027-01-01",
+  "sha": "de507caced1728179d769b9bec5ee7c83b3774bf"
  },
  "what-the-ai/index.html": {
   "date": "2026-12-31",
@@ -4702,5 +4702,9 @@
  "work.html": {
   "date": "2026-12-30",
   "sha": "2fc4245d216e911104acc222bfe2e0b3c519a2d4"
+ },
+ "learn/ai-safety/index.html": {
+  "date": "2027-01-01",
+  "sha": "028b9caaf9b9900818e031779398e46c17639911"
  }
 }

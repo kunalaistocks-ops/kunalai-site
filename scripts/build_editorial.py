@@ -724,6 +724,7 @@ def update_llms(stories):
         f"- [Brands and business]({SITE}/brands-business/)",
         f"- [Life and trust]({SITE}/life-trust/)",
         f"- [Tools and learning]({SITE}/tools/)",
+        f"- [How to save yourself in an AI world]({SITE}/learn/ai-safety/): a free 10-minute AI safety check with two prompts.",
         f"- [Newsletter]({SITE}/newsletter/)",
         f"- [About]({SITE}/about/)",
         "",

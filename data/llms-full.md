@@ -1259,6 +1259,8 @@ A free, permanent thinking tool at https://kunalai.in/brain-gym/ by Kunal Mukher
 
 ## Learn by doing (source: https://kunalai.in/learn/)
 
+New: [How to save yourself in an AI world](https://kunalai.in/learn/ai-safety/), a free 10-minute AI safety check with two prompts. No sign-up required.
+
 New: [Is AI making you a better parent?](https://kunalai.in/learn/mental-maths/), a free prompt that turns a child's study mistakes into short, personalised practice, plus a Mental Maths playground for kids. No sign-up required.
 
 New: [The Buffett Check](https://kunalai.in/learn/think-like-buffett/), a free prompt that applies Warren Buffett's principles to your money decision. Also new: [Raise a Curious Kid with AI](https://kunalai.in/learn/plan-a-kids-video-journey/), two free AI prompts that turn video time with a child into a curated adventure.
