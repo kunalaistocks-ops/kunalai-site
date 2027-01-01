@@ -1,19 +1,11 @@
 {
   "date": "2027-01-01",
-  "generated_at_ist": "2027-01-01T12:46:45+05:30",
+  "generated_at_ist": "2027-01-01T14:14:44+05:30",
   "note": "Rule-scored watch-desk candidates for the morning bot. No model key is required.",
   "feed_errors": [
     {
       "feed": "pib",
       "error": "HTTP Error 403: Forbidden"
-    },
-    {
-      "feed": "decoder",
-      "error": "HTTP Error 503: Service Unavailable"
-    },
-    {
-      "feed": "nopriors",
-      "error": "HTTP Error 503: Service Unavailable"
     }
   ],
   "candidates": [
