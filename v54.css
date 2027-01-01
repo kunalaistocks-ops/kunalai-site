@@ -590,10 +590,11 @@ nav{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}nav .ns
 .nl-cite a{color:var(--forest)}
 .nl-note{margin-top:14px;padding:14px 16px 14px 18px;border-radius:0 10px 10px 0;background:#F3EEE6}
 .nl-means{border-left:4px solid #12233D}
-.nl-watch{border-left:4px solid #E8622C}
+.nl-watch{border-left:4px solid #a82e20}
 .nl-note strong{color:#12233D}
-.nl-watch strong{color:#E8622C}
-.nl-prose h2.nl-h .nl-hn{color:#E8622C}
+.nl-watch strong{color:#a82e20}
+.nl-prose h2.nl-h .nl-hn{color:#a82e20}
+.wm{min-height:44px;display:inline-flex;align-items:center}
 
 /* Key Developments: same v5.4 pills, borders and type as Discover */
 .key-developments{padding-top:39px}
