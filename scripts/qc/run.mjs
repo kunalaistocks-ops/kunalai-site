@@ -60,10 +60,17 @@ for (const pageSpec of spec.pages) {
       if (metrics.overflow) mark(row, "overflow", false, "mobile overflow");
     }
 
+    await page.evaluate(async () => {
+      const pending = document.getAnimations().filter((anim) => anim.playState === "running" || anim.playState === "pending");
+      await Promise.race([
+        Promise.all(pending.map((anim) => anim.finished.catch(() => {}))),
+        new Promise((resolve) => setTimeout(resolve, 1500)),
+      ]);
+    });
     const axe = await new AxeBuilder({ page }).analyze();
-    const serious = axe.violations.filter((v) => v.impact === "serious" || v.impact === "critical" || true);
-    if (width === 1280) mark(row, "axe", axe.violations.length === 0, axe.violations.map((v) => v.id).join(", "));
-    else if (axe.violations.length) mark(row, "axe", false, "mobile " + axe.violations.map((v) => v.id).join(", "));
+    const axeNote = axe.violations.map((v) => `${v.id} ${v.nodes[0]?.target?.join(" ") || ""}`.trim()).join(", ");
+    if (width === 1280) mark(row, "axe", axe.violations.length === 0, axeNote);
+    else if (axe.violations.length) mark(row, "axe", false, "mobile " + axeNote);
 
     const sections = page.locator("header.header, .ticker, main section, main .pagehead, footer.footer");
     const count = await sections.count();
