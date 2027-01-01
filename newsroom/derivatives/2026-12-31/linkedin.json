@@ -1,0 +1,23 @@
+[
+  {
+    "story_id": "s-20261231-anthropic-lists-claude-opus-5-6-and-sonn",
+    "angle": "People who use AI for coding, reports, reviews and analysis may have new options. Anthropic positions Opus 5.6 for complex work and Sonnet 5.6 for everyday work. Those are the company's claims, and the listing gives no independent evidence.",
+    "question": "Anthropic describes one model for complex work and one for everyday tasks. Those are the company's claims, so test them on your own work first.",
+    "channel": "Kunal Mukherjee LinkedIn",
+    "note": "Draft angle only. Do not post from this pipeline."
+  },
+  {
+    "story_id": "s-20261231-sony-confirms-playstation-account-data-h",
+    "angle": "Users were not informed in real time that their account data was being used for AI training, raising questions about transparency in how gaming platforms handle personal data.",
+    "question": "Check your PlayStation privacy settings and review the updated policy notification Sony sent on December 26th.",
+    "channel": "Kunal Mukherjee LinkedIn",
+    "note": "Draft angle only. Do not post from this pipeline."
+  },
+  {
+    "story_id": "s-20261231-google-deepmind-publishes-a-post-on-gemi",
+    "angle": "A major AI lab has put cyber defense in the title of a Gemini-branded announcement. Security and business teams may want to know what it covers, but the substance is not yet confirmed from our source.",
+    "question": "Treat this as a signal to watch, not a conclusion. Read Google DeepMind's post directly before drawing any view on what Gemini Titanium does.",
+    "channel": "Kunal Mukherjee LinkedIn",
+    "note": "Draft angle only. Do not post from this pipeline."
+  }
+]

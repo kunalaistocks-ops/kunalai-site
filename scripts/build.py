@@ -5,13 +5,13 @@ Daily build for kunalai.in
 Runs every morning via GitHub Actions (see .github/workflows/daily.yml).
 It rewrites the marked blocks inside index.html when those markers are present,
 so the published page is plain HTML that search engines and AI assistants can read.
-The homepage is now the prompt library and has no markers; the daily edition
-is written only into /today/.
+The homepage is Discover. The daily edition also writes Today in AI, story
+pages and the search index.
 
 What it does:
   1. Stamps today's date (IST) as the edition date.
   2. Pulls fresh AI headlines from the feeds in site.config.json
-     (headline, source and link only; never article text).
+     and reads what the publisher itself offers (feed summary, and the page where robots.txt allows it).
   3. Picks today's term, prompt and quiz from data/daily.json.
   4. Turns every newsletter/*.md file into its own page and an archive list.
   5. Rebuilds sitemap.xml and feed.xml (RSS of the newsletter).
@@ -21,10 +21,13 @@ headlines stay on the page.
 """
 import datetime as dt
 import html
+import importlib
+import importlib.util
 import json
 import os
 import re
 import socket
+import subprocess
 import sys
 import urllib.request
 from pathlib import Path
@@ -35,6 +38,21 @@ IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 NOW = dt.datetime.now(IST)
 TODAY = NOW.date()
 socket.setdefaulttimeout(20)
+
+
+def fetch_picture_library():
+    """On GitHub the robot's install line does not name the picture library, so the build asks for it once.
+    It never stops the build: without it photos are left out and everything else is published."""
+    if os.environ.get("GITHUB_ACTIONS") != "true" or importlib.util.find_spec("PIL"):
+        return
+    for _ in range(2):
+        if subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "--disable-pip-version-check", "pillow"]).returncode == 0:
+            importlib.invalidate_caches()
+            return
+    print("::warning::the picture library did not install; photos are left out of this build")
+
+
+fetch_picture_library()
 
 try:
     import feedparser
@@ -78,14 +96,14 @@ def fetch_news():
         print("feedparser missing; skipping news", file=sys.stderr)
         return []
     items, seen = [], set()
-    cutoff = NOW - dt.timedelta(days=3)
+    cutoff = NOW - dt.timedelta(days=4)
     for feed in CFG["news_feeds"]:
         try:
             parsed = feedparser.parse(feed["url"], agent="kunalai.in daily build")
         except Exception as e:  # noqa
             print(f"feed failed: {feed['name']}: {e}", file=sys.stderr)
             continue
-        for en in parsed.entries[:25]:
+        for en in parsed.entries[:40]:
           try:
             title = strip_tags(en.get("title", ""))
             link = en.get("link", "")
@@ -110,26 +128,74 @@ def fetch_news():
                 continue
             seen.add(key)
             items.append({"title": title, "link": link, "source": source,
-                          "when": when, "region": feed.get("region", "World")})
+                          "summary": strip_tags(en.get("summary", ""))[:1500],
+                          "when": when, "region": feed.get("region", "World"),
+                          "set": feed.get("set", "world")})
           except Exception as e:  # noqa
             print(f"skipped one item from {feed['name']}: {e}", file=sys.stderr)
     items.sort(key=lambda x: x["when"], reverse=True)
+    return rank_news(items)
+
+
+SIGNAL_WORDS = {
+    "work": ("job", "jobs", "hiring", "career", "worker", "employee", "layoff", "skill", "office", "manager", "workplace"),
+    "business": ("business", "company", "startup", "market", "brand", "enterprise", "ceo", "industry", "ipo"),
+    "life": ("phone", "school", "family", "child", "privacy", "health", "price", "bank", "hospital", "student"),
+    "ai": ("ai", "artificial intelligence", "chatgpt", "openai", "model", "llm", "robot", "chip", "nvidia"),
+}
+
+
+def _tokens(title):
+    return {t for t in re.findall(r"[a-z0-9]+", (title or "").lower()) if len(t) > 2}
+
+
+def _similar(a, b):
+    ta, tb = _tokens(a), _tokens(b)
+    if not ta or not tb:
+        return 0
+    return len(ta & tb) / len(ta | tb)
+
+
+def score_item(item):
+    blob = f"{item.get('title', '')} {item.get('source', '')}".lower()
+    score = 0
+    if any(w in blob for w in SIGNAL_WORDS["ai"]):
+        score += 4
+    if any(w in blob for w in SIGNAL_WORDS["work"]):
+        score += 3
+    if any(w in blob for w in SIGNAL_WORDS["business"]):
+        score += 3
+    if any(w in blob for w in SIGNAL_WORDS["life"]):
+        score += 3
+    if item.get("region") == "India" or "india" in blob:
+        score += 3
+    if item.get("set") == "competition":
+        score += 2
+    age_h = max(0, (NOW - item["when"]).total_seconds() / 3600)
+    score += max(0, 6 - age_h / 8)
+    return score
+
+
+def rank_news(items):
+    limit, per_max = CFG.get("news_count", 24), CFG.get("news_max_per_source", 3)
+    ranked = sorted(items, key=lambda x: (score_item(x), x["when"]), reverse=True)
     picked, per = [], {}
-    limit, per_max = CFG.get("news_count", 8), CFG.get("news_max_per_source", 2)
-    # Make sure India gets at least two slots
+    india_min = min(8, limit)
     for want_india in (True, False):
-        for it in items:
+        for it in ranked:
             if len(picked) >= limit:
                 break
             if it in picked:
                 continue
-            if want_india and (it["region"] != "India" or sum(p["region"] == "India" for p in picked) >= 2):
+            if any(_similar(it["title"], p["title"]) >= 0.55 for p in picked):
+                continue
+            if want_india and (it.get("region") != "India" or sum(p.get("region") == "India" for p in picked) >= india_min):
                 continue
             if per.get(it["source"], 0) >= per_max:
                 continue
             per[it["source"]] = per.get(it["source"], 0) + 1
             picked.append(it)
-    picked.sort(key=lambda x: x["when"], reverse=True)
+    picked.sort(key=lambda x: (score_item(x), x["when"]), reverse=True)
     return picked
 
 
@@ -465,8 +531,13 @@ def parse_issue(path):
     text = strip_tags(body_html)
     summary = meta.get("summary") or (text[:180].rsplit(" ", 1)[0] + "...")
     words = len(text.split())
+    issue = meta.get("issue", "").strip()
     return {"title": title, "date": date, "slug": slug, "summary": summary,
             "linkedin": meta.get("linkedin", ""), "html": body_html, "topic": meta.get("topic", ""),
+            "takeaways": meta.get("takeaways", ""),
+            "cover": meta.get("cover", ""), "masthead": meta.get("masthead", ""),
+            "og_image": meta.get("og_image", ""),
+            "issue": int(issue) if issue.isdigit() else None,
             "minutes": max(1, round(words / 220))}
 
 
@@ -511,7 +582,7 @@ def title_from_url(url):
         parts = parts[:-1]
     if parts[-2:] == ["kunal", "mukherjee"]:
         parts = parts[:-2]
-    caps = {"ai": "AI", "hr": "HR", "cfo": "CFO", "ceo": "CEO", "cmo": "CMO", "cxo": "CXO",
+    caps = {"ai": "AI", "hr": "HR", "cfo": "CFO", "ceo": "CEO", "cmo": "marketing", "cxo": "CXO",
             "llm": "LLM", "llms": "LLMs", "genai": "GenAI", "india": "India", "indian": "Indian"}
     words = [caps.get(w.lower(), w) for w in parts if w]
     text = " ".join(words).strip() or "What the AI!? issue"
@@ -567,7 +638,14 @@ def load_issues():
     (ROOT / "newsletter").mkdir(exist_ok=True)
     issues = [parse_issue(p) for p in sorted((ROOT / "newsletter").glob("*.md"))
               if not p.name.startswith("_")]
-    issues += load_links()
+    seen = {(i.get("linkedin") or "").rstrip("/") for i in issues if i.get("linkedin")}
+    seen |= {(i.get("title") or "").strip().lower() for i in issues}
+    for link_issue in load_links():
+        url = (link_issue.get("external") or "").rstrip("/")
+        title = (link_issue.get("title") or "").strip().lower()
+        if url in seen or title in seen:
+            continue
+        issues.append(link_issue)
     if CFG.get("newsletter_rss") and feedparser:
         try:
             for en in feedparser.parse(CFG["newsletter_rss"]).entries[:30]:
@@ -582,6 +660,9 @@ def load_issues():
     issues.sort(key=lambda x: x["date"])
     for n, it in enumerate(issues, 1):
         it["no"] = n
+    for it in issues:
+        if it.get("issue"):
+            it["no"] = int(it["issue"])
     issues.reverse()
     return issues
 
@@ -632,7 +713,7 @@ def render_more(issues):
     out += [card(i) for i in more]
     out.append("</div>")
     if len(issues) > 7:
-        out.append(f'<a class="s102 nl-allbtn" href="/newsletter/">See all {len(issues)} issues ↗</a>')
+        out.append(f'<a class="s102 nl-allbtn" href="/what-the-ai/">See all {len(issues)} issues ↗</a>')
     out.append("</div>")
     return "".join(out)
 
@@ -702,6 +783,7 @@ PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/type.css">
 <link rel="stylesheet" href="/styles.css">
 <script type="application/ld+json">{ld}</script>
 </head>
@@ -709,7 +791,7 @@ PAGE = """<!doctype html>
 <div class="s1">
 <header class="s6"><div class="s7">
 <a href="/" class="s8"><span class="s9">KM</span><span class="s10">Kunal Mukherjee</span></a>
-<nav aria-label="Main" class="mainnav s11"><a href="/today/" class="s12">Today</a><a href="/check/" class="s12">The Check</a><a href="/learn/" class="s12">Learn <span class="nav-free">FREE</span></a><a href="/jobs/" class="s12">Your job</a><a href="/newsletter/" class="s12" aria-current="page">Newsletter</a></nav>
+<nav aria-label="Main" class="mainnav s11"><a href="/today/" class="s12">Today</a><a href="/check/" class="s12">The Check</a><a href="/learn/" class="s12">Learn <span class="nav-free">FREE</span></a><a href="/jobs/" class="s12">Your job</a><a href="/what-the-ai/" class="s12" aria-current="page">Newsletter</a></nav>
 </div></header>
 <main class="art">
 {body}
@@ -746,64 +828,85 @@ def page_common():
 
 
 def write_issue_pages(issues):
+    """Issue HTML is written later by the v5.4 magazine renderer.
+
+    Markdown files dropped in newsletter/ become local issues in load_issues(),
+    then v54_build.render_static() turns each one into the reading template.
+    """
     outdir = ROOT / "newsletter"
     outdir.mkdir(exist_ok=True)
-    local = [i for i in issues if i.get("slug")]
-    for idx, it in enumerate(local):
-        url = f"{SITE}/newsletter/{it['slug']}.html"
-        prev_ = local[idx + 1] if idx + 1 < len(local) else None
-        next_ = local[idx - 1] if idx > 0 else None
-        nav = '<nav class="issue-nav">'
-        if prev_:
-            nav += f'<a href="/newsletter/{prev_["slug"]}.html">Previous: {E(prev_["title"])}</a>'
-        if next_:
-            nav += f'<a href="/newsletter/{next_["slug"]}.html">Next: {E(next_["title"])}</a>'
-        nav += "</nav>"
-        orig = (f'<p class="orig">Also published on <a href="{E(it["linkedin"])}">LinkedIn</a>.</p>'
-                if it.get("linkedin") else "")
-        body = (f'<p class="s14"><a href="/newsletter/">WHAT THE AI!?</a> · '
-                f'{it["date"].day} {it["date"].strftime("%B %Y").upper()} · {it["minutes"]} MIN READ</p>'
-                f'<h1 class="art-h">{E(it["title"])}</h1>'
-                f'<p class="art-by">By Kunal Mukherjee</p>'
-                f'<div class="prose">{it["html"]}</div>{orig}{nav}')
-        ld = jsonld([{"@type": "Article", "@id": url + "#article", "headline": it["title"],
-                      "description": it["summary"], "datePublished": it["date"].isoformat(),
-                      "author": {"@id": SITE + "/#kunal"}, "publisher": {"@id": SITE + "/#kunal"},
-                      "isPartOf": {"@id": SITE + "/#site"}, "inLanguage": "en-IN",
-                      "mainEntityOfPage": url, "image": SITE + "/og-image.png"},
-                     breadcrumbs([("What the AI!?", f"{SITE}/newsletter/"), (it["title"], url)])])
-        (outdir / f"{it['slug']}.html").write_text(stamp_assets(PAGE, asset_versions()).format(
-            title=E(it["title"]), desc=E(it["summary"]), url=url, body=body, ld=ld, ogtype="article",
-            **page_common()), encoding="utf-8")
-    # Full archive page, grouped by year
+    # /newsletter/ is retired. /what-the-ai/ is the single authoritative archive.
+    # GitHub Pages cannot send a 301, so this stub is the strongest redirect available:
+    # canonical + meta refresh + script, and noindex so only /what-the-ai/ is indexed.
+    (outdir / "index.html").write_text(REDIRECT_STUB.format(site=SITE, title="What the AI!? by Kunal Mukherjee"), encoding="utf-8")
+
+
+REDIRECT_STUB = """<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<title>{title}</title>
+<link rel="canonical" href="{site}/what-the-ai/">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="refresh" content="0; url=/what-the-ai/">
+<script>location.replace("/what-the-ai/" + location.hash);</script>
+<link rel="stylesheet" href="/type.css">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<p>The What the AI!? by Kunal Mukherjee archive lives at <a href="/what-the-ai/">kunalai.in/what-the-ai/</a>.</p>
+</body>
+</html>
+"""
+
+
+def render_issue_groups(issues):
     years = {}
     for i in issues:
         years.setdefault(i["date"].year, []).append(i)
-    groups = "".join(f'<h2 class="nl-year">{y}</h2><div class="nl-cards">'
-                     + "".join(card(i, with_summary=True) for i in items) + "</div>"
-                     for y, items in years.items())
-    sub = CFG.get("linkedin_newsletter_url") or CFG["linkedin_profile"]
-    body = ('<p class="s14">THE NEWSLETTER</p><h1 class="art-h">What the AI!?</h1>'
-            f'<p class="art-by">Every week: one task, one verdict on where the line sits, one tested tool, one thing to try on Monday. {len(issues)} issues so far, newest first. '
-            f'<a href="{E(sub)}" target="_blank" rel="noopener">Subscribe on LinkedIn ↗</a></p>'
-            + (groups or '<p>New issues will appear here.</p>'))
-    arch_url = f"{SITE}/newsletter/"
-    arch_desc = ("Every issue of What the AI!? by Kunal Mukherjee, Human + AI Strategist. Every week: one task, "
-                 "one verdict on where the line sits, one tested tool, one thing to try on Monday.")
-    arch_ld = jsonld([
-        {"@type": "CollectionPage", "@id": arch_url + "#webpage", "url": arch_url,
-         "name": "All issues: What the AI!? by Kunal Mukherjee", "description": arch_desc, "inLanguage": "en-IN",
+    return "".join(f'<h2 class="nl-year">{y}</h2><div class="nl-cards">'
+                   + "".join(card(i, with_summary=True) for i in items) + "</div>"
+                   for y, items in years.items())
+
+
+def what_the_ai_ld(issues):
+    """Collection page for /what-the-ai/. The Person is only referenced by @id."""
+    url = f"{SITE}/what-the-ai/"
+    desc = ("What the AI!? by Kunal Mukherjee, Human + AI strategist and business builder. "
+            "AI should make humans more capable, not merely more efficient. "
+            "Every week: one task, one verdict on where the line sits, one tested tool, one thing to try on Monday.")
+    graph = [
+        {"@type": "CollectionPage", "@id": url + "#webpage", "url": url,
+         "name": "What the AI!? by Kunal Mukherjee", "description": desc, "inLanguage": "en-IN",
          "isPartOf": {"@id": SITE + "/#site"}, "author": {"@id": SITE + "/#kunal"},
-         "breadcrumb": {"@id": arch_url + "#breadcrumb"}, "mainEntity": {"@id": arch_url + "#issues"}},
-        {"@type": "ItemList", "@id": arch_url + "#issues", "name": "What the AI!? issues", "numberOfItems": len(issues),
+         "about": {"@id": url + "#newsletter"}, "breadcrumb": {"@id": url + "#breadcrumb"},
+         "mainEntity": {"@id": url + "#issues"}},
+        {"@type": "Periodical", "@id": url + "#newsletter", "name": "What the AI!?",
+         "alternateName": "What the AI!? by Kunal Mukherjee", "url": url, "description": desc,
+         "inLanguage": "en-IN", "author": {"@id": SITE + "/#kunal"},
+         "publisher": {"@id": SITE + "/#kunal"},
+         "sameAs": ["https://vadersasaint.substack.com",
+                    CFG.get("linkedin_newsletter_url") or CFG["linkedin_profile"]]},
+        {"@type": "ItemList", "@id": url + "#issues", "name": "What the AI!? issues",
+         "numberOfItems": len(issues),
          "itemListElement": [{"@type": "ListItem", "position": n + 1, "name": i["title"],
                               "url": i.get("external") or f"{SITE}/newsletter/{i['slug']}.html"}
                              for n, i in enumerate(issues)]},
-        breadcrumbs([("What the AI!?", arch_url)])])
-    (outdir / "index.html").write_text(stamp_assets(PAGE, asset_versions()).format(
-        title="All issues", desc=E(arch_desc), ogtype="website",
-        url=arch_url, body=body, ld=arch_ld, **page_common())
-        .replace('<main class="art">', '<main class="art art-wide">'), encoding="utf-8")
+        breadcrumbs([("What the AI!?", url)])]
+    return '<script type="application/ld+json">' + jsonld(graph) + '</script>'
+
+
+def write_what_the_ai(issues):
+    """Refresh the issue list on the canonical archive. The philosophy copy stays in the page."""
+    path = ROOT / "what-the-ai" / "index.html"
+    if not path.exists():
+        print("warning: what-the-ai/index.html missing", file=sys.stderr)
+        return
+    page = path.read_text(encoding="utf-8")
+    page = replace_block(page, "WTAI_COUNT", str(len(issues)), quiet=True)
+    page = replace_block(page, "WTAI_ISSUES", render_issue_groups(issues), quiet=True)
+    page = replace_block(page, "WTAI_LD", what_the_ai_ld(issues), quiet=True)
+    path.write_text(page, encoding="utf-8")
 
 
 def write_feed(issues):
@@ -824,18 +927,29 @@ def write_feed(issues):
 
 
 LASTMOD_FILE = ROOT / "data" / "lastmod.json"
-SITEMAP_PAGES = [("/", "index.html"), ("/today/", "today/index.html"), ("/jobs/", "jobs/index.html"),
+SITEMAP_PAGES = [("/", "index.html"), ("/today/", "today/index.html"),
+                 ("/for-you.html", "for-you.html"), ("/work.html", "work.html"), ("/tools.html", "tools.html"),
+                 ("/prompts.html", "prompts.html"),
+                 ("/job-score.html", "job-score.html"),
                  ("/explore/", "explore/index.html"), ("/explore/perspectives/", "explore/perspectives/index.html"),
                  ("/explore/what-to-study/", "explore/what-to-study/index.html"), ("/explore/people/", "explore/people/index.html"),
                  ("/explore/reads/", "explore/reads/index.html"),
-                 ("/about/", "about/index.html"), ("/human-line/", "human-line/index.html"),
-                 ("/check/", "check/index.html"), ("/learn/", "learn/index.html"), ("/brain-gym/", "brain-gym/index.html"),
+                 ("/about/", "about/index.html"), ("/contact/", "contact/index.html"),
+                 ("/human-line.html", "human-line.html"),
+                 ("/what-the-ai/", "what-the-ai/index.html"),
+                 ("/check.html", "check.html"), ("/learn/", "learn/index.html"), ("/brain-gym.html", "brain-gym.html"),
                  ("/built/", "built/index.html"),
                  ("/learn/price-of-laziness/", "learn/price-of-laziness/index.html"),
-                 ("/learn/think-like-buffett/", "learn/think-like-buffett/index.html"),
-                 ("/learn/ai-safety/", "learn/ai-safety/index.html"),
                  ("/learn/plan-a-kids-video-journey/", "learn/plan-a-kids-video-journey/index.html"),
-                 ("/newsletter/", "newsletter/index.html"), ("/privacy.html", "privacy.html")]
+                 ("/learn/andaaz-se/", "learn/andaaz-se/index.html"),
+                 ("/learn/mental-maths/", "learn/mental-maths/index.html"),
+                 ("/learn/mental-maths/play/", "learn/mental-maths/play/index.html"),
+                 ("/family-cookbook/", "family-cookbook/index.html"), ("/work-wrapped.html", "work-wrapped.html"),
+                 ("/buffett.html", "buffett.html"),
+                 ("/privacy.html", "privacy.html"),
+                 ("/standards.html", "standards.html"), ("/next-24-months.html", "next-24-months.html"),
+                 ("/conversations.html", "conversations.html")]
+SITEMAP_PAGES = [(u, f) for u, f in SITEMAP_PAGES if (ROOT / f).exists() or f in ("standards.html", "contact/index.html")]
 
 
 def page_lastmod(rel, known):
@@ -853,20 +967,34 @@ def page_lastmod(rel, known):
     return dt.date.fromisoformat(known[rel]["date"])
 
 
+def slugify_issue(it):
+    s = re.sub(r"[^a-z0-9]+", "-", (it.get("title") or "issue").lower()).strip("-")
+    return (s[:60] or "issue")
+
+
 def write_sitemap(issues):
     try:
         known = json.loads(LASTMOD_FILE.read_text(encoding="utf-8"))
     except Exception:  # noqa
         known = {}
     # Prompt library pages live beside the older routes. products.html is not published.
-    library = [("/explore.html", "explore.html"), ("/about.html", "about.html"),
-               ("/prompt-packs/", "prompt-packs/index.html"), ("/favourites.html", "favourites.html")]
+    library = [("/explore.html", "explore.html"),
+               ("/prompt-packs/", "prompt-packs/index.html")]
     library += [(f"/{p.name}", p.name) for p in sorted(ROOT.glob("collection-*.html"))]
     library += [(f"/{p.name}", p.name) for p in sorted(ROOT.glob("prompt-*.html"))]
     library += [(f"/kai/{p.name}", f"kai/{p.name}") for p in sorted((ROOT / "kai").glob("KAI-*.html"))]
     urls = [(SITE + path, page_lastmod(rel, known)) for path, rel in SITEMAP_PAGES + library]
     LASTMOD_FILE.write_text(json.dumps(known, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     urls += [(f"{SITE}/newsletter/{i['slug']}.html", i["date"]) for i in issues if i.get("slug")]
+    urls += [(f"{SITE}/newsletter/{slugify_issue(i)}.html", i["date"]) for i in issues if not i.get("slug")]
+    for story in sorted((ROOT / "stories").glob("*.html")):
+        rel = f"stories/{story.name}"
+        if "x-retired" in story.read_text(encoding="utf-8"):
+            continue
+        urls.append((f"{SITE}/{rel}", page_lastmod(rel, known)))
+    for page in sorted((ROOT / "today").glob("20*.html")):
+        urls.append((f"{SITE}/today/{page.name}", dt.date.fromisoformat(page.stem)))
+    LASTMOD_FILE.write_text(json.dumps(known, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     body = "".join(f"<url><loc>{u}</loc><lastmod>{d.isoformat()}</lastmod></url>" for u, d in urls)
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -942,19 +1070,22 @@ def apply_site_shell():
 
 
 def main():
-    # Today's edition lives on /today/. The homepage is the prompt library unless it still has BUILD markers.
+    # Today's edition is written to Discover, Today in AI and the story pages.
     page_path = ROOT / "index.html"
     page = page_path.read_text(encoding="utf-8")
     today_path = ROOT / "today" / "index.html"
     tpage = today_path.read_text(encoding="utf-8") if today_path.exists() else ""
+    if tpage and "<!--BUILD:" not in tpage:
+        tpage = ""
     stamp = E(nice_date(TODAY).replace(",", "").upper())
 
     news = fetch_news()
     if news:
         note = E(render_newsnote(resolve_links(news)))
-        tpage = replace_block(tpage, "NEWSNOTE", note)
-        tpage = replace_block(tpage, "NEWS", render_news(news))
-        tpage = replace_block(tpage, "NEWSTIME", E(f"UPDATED {NOW.strftime('%-I:%M %p')} IST"))
+        if tpage:
+            tpage = replace_block(tpage, "NEWSNOTE", note)
+            tpage = replace_block(tpage, "NEWS", render_news(news))
+            tpage = replace_block(tpage, "NEWSTIME", E(f"UPDATED {NOW.strftime('%-I:%M %p')} IST"))
     else:
         print("no fresh news; keeping previous headlines", file=sys.stderr)
 
@@ -963,44 +1094,58 @@ def main():
         # The prompt-library homepage has no TOP3 marker. Don't warn, and don't rewrite it.
         if "<!--BUILD:TOP3-->" in page:
             page = replace_block(page, "TOP3", render_top3(news, picks.get("whats", {})))
-        tpage = replace_block(tpage, "TOP5", render_top5(news, picks.get("whats", {})), quiet=True)
-        tpage = replace_block(tpage, "EDITIONLD", render_edition_ld(news, picks))
+        if tpage:
+            tpage = replace_block(tpage, "TOP5", render_top5(news, picks.get("whats", {})), quiet=True)
+            tpage = replace_block(tpage, "EDITIONLD", render_edition_ld(news, picks))
     if "<!--BUILD:T3DATE-->" in page:
         page = replace_block(page, "T3DATE", stamp)
-    tpage = replace_block(tpage, "DATE", stamp)
-    tpage = replace_block(tpage, "T5DATE", stamp, quiet=True)
-    tpage = replace_block(tpage, "TERM", render_term(picks["term"]))
-    tpage = replace_block(tpage, "PROMPT", render_prompt(picks["prompt"]))
-    tpage = replace_block(tpage, "QUIZ", render_quiz(picks["quiz"], picks["source"]))
+    if tpage:
+        tpage = replace_block(tpage, "DATE", stamp)
+        tpage = replace_block(tpage, "T5DATE", stamp, quiet=True)
+        tpage = replace_block(tpage, "TERM", render_term(picks["term"]))
+        tpage = replace_block(tpage, "PROMPT", render_prompt(picks["prompt"]))
+        tpage = replace_block(tpage, "QUIZ", render_quiz(picks["quiz"], picks["source"]))
 
     issues = load_issues()
     versions = asset_versions()
     if "<!--BUILD:" in page:
         page = replace_block(page, "NEWSLETTER", render_archive(issues))
-        page = replace_block(page, "NLALL", f'<a class="nl-all" href="/newsletter/">All {len(issues)} issues →</a>' if issues else "")
+        page = replace_block(page, "NLALL", f'<a class="nl-all" href="/what-the-ai/">All {len(issues)} issues →</a>' if issues else "")
         page_path.write_text(stamp_assets(page, versions), encoding="utf-8")
     else:
-        print("homepage has no daily markers; leaving the prompt library index.html unchanged")
+        print("homepage has no daily markers; Discover is written by the v5.4 edition builder")
     if tpage:
         today_path.write_text(stamp_assets(tpage, versions), encoding="utf-8")
-    for extra in ["privacy.html", "404.html", "about/index.html", "human-line/index.html", "check/index.html", "jobs/index.html",
+    for extra in ["privacy.html", "about/index.html", "what-the-ai/index.html",
                   "explore/index.html", "explore/perspectives/index.html", "explore/what-to-study/index.html",
                   "explore/people/index.html", "explore/reads/index.html"]:
         f = ROOT / extra
         if f.exists():
             f.write_text(stamp_assets(f.read_text(encoding="utf-8"), versions), encoding="utf-8")
     write_issue_pages(issues)
+    write_what_the_ai(issues)
     apply_site_shell()
     write_feed(issues)
     write_llms_full(issues)
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from v54_build import build_v54
+    from key_developments import collect_key_developments
+    if news:
+        resolve_links(news)
+        from read_sources import read_articles
+        read_articles(news)
+    developments = collect_key_developments(TODAY)
+    build_v54(news, picks, issues, TODAY, developments)
     write_sitemap(issues)
     print(f"built {TODAY}: {len(news)} headlines, {len(issues)} newsletter issues, daily picks from {picks['source']}")
+    from build_editorial import build_editorial
+    build_editorial()
 
 
 # ---- Type scale guard (Nov 2026): pages may only use the var(--fs-*) tokens defined in styles.css.
 # Any px/em font-size written into a page's inline styles is snapped to the nearest token.
 def _fs_token(px):
-    for lim, t in ((14.5, "xs"), (15.5, "sm"), (17.9, "base"), (22.4, "md"), (28, "lg"), (35, "xl"), (43.7, "2xl"), (54, "3xl")):
+    for lim, t in ((14.4, "meta"), (15.6, "small"), (19.4, "body"), (23.0, "title-3"), (30.5, "title-2"), (42.0, "title-1")):
         if px <= lim: return t
     return "display"
 

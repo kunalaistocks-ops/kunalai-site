@@ -1,0 +1,29 @@
+[
+  {
+    "slot": 1,
+    "story_id": "s-20261231-anthropic-lists-claude-opus-5-6-and-sonn",
+    "hook": "Anthropic lists Claude Opus 5.6 and Sonnet 5.6, aimed at coding, analysis and visual work",
+    "payoff": "Anthropic describes one model for complex work and one for everyday tasks. Those are the company's claims, so test them on your own work first.",
+    "seconds": 30,
+    "channel": "WHAT THE AI!? Instagram",
+    "note": "Draft brief only. Do not post from this pipeline."
+  },
+  {
+    "slot": 2,
+    "story_id": "s-20261231-sony-confirms-playstation-account-data-h",
+    "hook": "Sony confirms PlayStation account data has been used to train AI systems",
+    "payoff": "Check your PlayStation privacy settings and review the updated policy notification Sony sent on December 26th.",
+    "seconds": 30,
+    "channel": "WHAT THE AI!? Instagram",
+    "note": "Draft brief only. Do not post from this pipeline."
+  },
+  {
+    "slot": 3,
+    "story_id": "s-20261231-google-deepmind-publishes-a-post-on-gemi",
+    "hook": "Google DeepMind publishes a post on Gemini Titanium and frontier cyber defense",
+    "payoff": "Treat this as a signal to watch, not a conclusion. Read Google DeepMind's post directly before drawing any view on what Gemini Titanium does.",
+    "seconds": 30,
+    "channel": "WHAT THE AI!? Instagram",
+    "note": "Draft brief only. Do not post from this pipeline."
+  }
+]

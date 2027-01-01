@@ -1,0 +1,98 @@
+{
+  "tools": {
+    "title": "Free Tools",
+    "file": "tools.html"
+  },
+  "human-line": {
+    "title": "The Human Line by Kunal Mukherjee",
+    "file": "human-line.html"
+  },
+  "job-score": {
+    "title": "Score your job",
+    "file": "job-score.html"
+  },
+  "check": {
+    "title": "The Human Line Check",
+    "file": "check.html"
+  },
+  "work-wrapped": {
+    "title": "Work Wrapped",
+    "file": "work-wrapped.html"
+  },
+  "brain-gym": {
+    "title": "The 10-Minute Brain Gym",
+    "file": "brain-gym.html"
+  },
+  "buffett": {
+    "title": "The Buffett Check",
+    "file": "buffett.html"
+  },
+  "course": {
+    "title": "Prompting in 20 steps",
+    "file": "course.html"
+  },
+  "learn": {
+    "title": "Learn",
+    "file": "learn.html"
+  },
+  "learn-work": {
+    "title": "Tasks at work",
+    "file": "learn-work.html"
+  },
+  "learn-life": {
+    "title": "Tasks at home",
+    "file": "learn-life.html"
+  },
+  "prompts": {
+    "title": "Prompts",
+    "file": "prompts.html"
+  },
+  "work": {
+    "title": "Future of Work",
+    "file": "work.html"
+  },
+  "pack-0": {
+    "title": "Thoughtful gifts prompts",
+    "file": "pack-0.html"
+  },
+  "pack-1": {
+    "title": "Family and memories prompts",
+    "file": "pack-1.html"
+  },
+  "pack-2": {
+    "title": "Food and family meals prompts",
+    "file": "pack-2.html"
+  },
+  "pack-3": {
+    "title": "Weekends and travel prompts",
+    "file": "pack-3.html"
+  },
+  "pack-4": {
+    "title": "Money and smart buying prompts",
+    "file": "pack-4.html"
+  },
+  "pack-5": {
+    "title": "Work and careers prompts",
+    "file": "pack-5.html"
+  },
+  "pack-6": {
+    "title": "Business and freelancing prompts",
+    "file": "pack-6.html"
+  },
+  "pack-7": {
+    "title": "Celebrations prompts",
+    "file": "pack-7.html"
+  },
+  "pack-8": {
+    "title": "Home prompts",
+    "file": "pack-8.html"
+  },
+  "pack-9": {
+    "title": "School and growing up prompts",
+    "file": "pack-9.html"
+  },
+  "pack-10": {
+    "title": "Creativity and learning prompts",
+    "file": "pack-10.html"
+  }
+}

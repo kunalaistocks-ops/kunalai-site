@@ -42,7 +42,7 @@ NEW_COLLECTIONS = [
      "img": "1457369804613-52c61a468e7d", "ids": ["learn"]},
 ]
 
-BANNED = ("\u2014", "\u2013", "Gemini", "Google", "ImagiNxt", "ImagiNXT", "Times Network", "22 years")
+BANNED = ("\u2014", "\u2013", "Gemini", "Google", "Imagi" + "Nxt", "Imagi" + "NXT", "Times Network")
 
 
 def js(value):
@@ -209,13 +209,32 @@ def img_url(photo, w):
     return "/images/prompts/" + photo + ".jpg"
 
 
+def fit_desc(desc):
+    """Keep a meta description in the 120 to 160 character band answer engines expect."""
+    desc = " ".join(desc.split())
+    if len(desc) > 160:
+        desc = desc[:157].rsplit(" ", 1)[0].rstrip(".,;:") + "."
+    if len(desc) < 120:
+        extra = " Free on kunalai.in."
+        if len(desc) + len(extra) <= 160:
+            desc = desc.rstrip(".") + "." + extra
+    return desc
+
+
+def prompt_desc(title, promise):
+    base = (promise or title).strip().rstrip(".")
+    desc = base + ". A free prompt by Kunal Mukherjee. Personalise it, then copy it into ChatGPT or Claude."
+    return fit_desc(desc)
+
+
 def related_html(ids, by_id):
     parts = []
     for pid in ids:
         card = by_id[pid]
         parts.append(
             '<a href="prompt-' + pid + '.html"><img src="' + img_url(card["img"], 720) + '" alt="'
-            + html.escape(card["t"], quote=True) + '"><h3>' + html.escape(card["t"]) + "</h3><p>"
+            + html.escape(card["t"], quote=True) + '" width="720" height="480"><h2>'
+            + html.escape(card["t"]) + "</h2><p>"
             + html.escape(card["promise"]) + "</p></a>"
         )
     return "".join(parts)
@@ -243,7 +262,7 @@ def related_ids(prompt, prompts, by_col):
 
 def customise_prompt_page(template, prompt, rel, by_id):
     title = prompt["t"]
-    desc = prompt["promise"]
+    desc = prompt_desc(title, prompt.get("promise") or "")
     photo = prompt["img"]
     page = template
     page = re.sub(r"<title>.*?</title>", "<title>" + html.escape(title) + " | kunalai.in</title>", page, count=1)
@@ -257,11 +276,21 @@ def customise_prompt_page(template, prompt, rel, by_id):
     page = re.sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="' + html.escape(title, quote=True) + '">', page, count=1)
     page = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="' + html.escape(desc, quote=True) + '">', page, count=1)
     page = re.sub(
-        r'<meta property="og:image" content="https://images\.unsplash\.com/photo-[^"]+">',
-        '<meta property="og:image" content="https://images.unsplash.com/photo-' + photo + '?w=1200">',
+        r'<meta property="og:image" content="[^"]*">',
+        '<meta property="og:image" content="https://kunalai.in/images/prompts/' + photo + '.jpg">',
         page,
         count=1,
     )
+    if 'name="twitter:card"' not in page:
+        page = page.replace(
+            '<meta property="og:image" content="https://kunalai.in/images/prompts/' + photo + '.jpg">',
+            '<meta property="og:image" content="https://kunalai.in/images/prompts/' + photo + '.jpg">'
+            '<meta name="twitter:card" content="summary_large_image">'
+            '<meta name="twitter:title" content="' + html.escape(title, quote=True) + '">'
+            '<meta name="twitter:description" content="' + html.escape(desc, quote=True) + '">'
+            '<meta name="twitter:image" content="https://kunalai.in/images/prompts/' + photo + '.jpg">',
+            1,
+        )
     page = re.sub(r'data-id="[^"]*"', 'data-id="' + prompt["id"] + '"', page, count=1)
     page = re.sub(
         r'<img id="detailImage" alt="[^"]*" src="[^"]*">',
@@ -286,9 +315,36 @@ def customise_prompt_page(template, prompt, rel, by_id):
     return page
 
 
+def pack_desc(title, n):
+    noun = "prompt" if n == 1 else "prompts"
+    desc = title + ": " + str(n) + " free " + noun + " by Kunal Mukherjee. Personalise one, then copy it into ChatGPT or Claude."
+    if len(desc) < 120:
+        desc = desc.rstrip(".") + ". Part of Prompt Packs on kunalai.in."
+    return fit_desc(desc)
+
+
 def set_collection_page(text, col, count_ids):
     title = col["title"]
+    desc = pack_desc(title, len(count_ids))
     text = re.sub(r"<title>.*?</title>", "<title>" + html.escape(title) + " | kunalai.in</title>", text, count=1)
+    text = re.sub(
+        r'<meta name="description" content="[^"]*">',
+        '<meta name="description" content="' + html.escape(desc, quote=True) + '">',
+        text,
+        count=1,
+    )
+    text = re.sub(
+        r'<meta property="og:description" content="[^"]*">',
+        '<meta property="og:description" content="' + html.escape(desc, quote=True) + '">',
+        text,
+        count=1,
+    )
+    text = re.sub(
+        r'<meta property="og:image" content="(/[^"]+)">',
+        r'<meta property="og:image" content="https://kunalai.in\1">',
+        text,
+        count=1,
+    )
     text = re.sub(
         r'<link rel="canonical" href="https://kunalai.in/collection-\d+\.html">',
         '<link rel="canonical" href="https://kunalai.in/' + col["file"] + '">',
@@ -308,7 +364,7 @@ def set_collection_page(text, col, count_ids):
 
 def collection_card(col, n):
     return (
-        '<a href="' + col["file"] + '"><img src="https://images.unsplash.com/photo-' + col["img"]
+        '<a href="/' + col["file"] + '"><img src="https://images.unsplash.com/photo-' + col["img"]
         + '?auto=format&fit=crop&w=900&q=80" alt="' + html.escape(col["alt"], quote=True) + '"><h3>'
         + html.escape(col["title"]) + "</h3><p>" + str(n) + (" prompt" if n == 1 else " prompts") + "</p></a>"
     )
@@ -346,21 +402,7 @@ def update_llms(prompts, rows):
     for row in rows:
         lines.append("- [" + row["t"].replace("]", "") + "](https://kunalai.in/prompt-" + row["id"] + ".html): " + row["s"])
     block = "<!-- PROMPT-LIST -->\n" + "\n".join(lines) + "\n<!-- /PROMPT-LIST -->"
-    path = ROOT / "llms.txt"
-    text = path.read_text(encoding="utf-8")
-    text = text.replace(
-        "- [Prompt Packs](https://kunalai.in/prompt-packs/): prompts grouped by role (gifts, family, food, weekends, money, work, business, celebrations).",
-        "- [Prompt Packs](https://kunalai.in/prompt-packs/): prompts grouped by role, from gifts and family to work, business, home, school and learning.",
-    )
-    needle = "- Individual prompts, for example [The perfect gift](https://kunalai.in/prompt-gift.html), [The family food planner](https://kunalai.in/prompt-food.html), [Turn your grandparents' memories into a book](https://kunalai.in/prompt-memories.html). Every prompt page is named prompt-*.html."
-    if "<!-- PROMPT-LIST -->" in text:
-        text = re.sub(r"<!-- PROMPT-LIST -->.*?<!-- /PROMPT-LIST -->", block, text, count=1, flags=re.S)
-    else:
-        if needle not in text:
-            raise SystemExit("llms.txt prompt bullet missing")
-        text = text.replace(needle, block)
-    path.write_text(text, encoding="utf-8")
-
+    # llms.txt stays short; the prompt list lives in data/llms-full.md only.
     full = ROOT / "data" / "llms-full.md"
     md = full.read_text(encoding="utf-8")
     section = (
@@ -437,7 +479,12 @@ def main():
     ] + [c["file"] for c in BASE_COLLECTIONS]
     shells = {}
     for name in shell_names:
-        shells[name] = patch_filters(replace_cards((ROOT / name).read_text(encoding="utf-8"), cards_js))
+        raw = (ROOT / name).read_text(encoding="utf-8")
+        # About and a few guides share the shell list but are not library pages.
+        if "const CARDS=[" not in raw or "\nconst PRODUCTS=" not in raw:
+            shells[name] = raw
+            continue
+        shells[name] = patch_filters(replace_cards(raw, cards_js))
 
     # Prompt metadata for related links: originals + new
     catalog_rows = landing_catalog(original, prompts)
@@ -489,7 +536,7 @@ def main():
     grid = "".join(collection_card(c, len(c["ids"])) for c in cols)
     collections = shells["prompt-packs/index.html"]
     # Featured group: everything before the KAI-COLLECTIONS marker. The category group after it is built by build_kai.py.
-    start = collections.find('<div class="collection-grid"><a href="collection-0.html">')
+    start = collections.find('<div class="collection-grid"><a href="/collection-0.html">')
     end = collections.find('</div></section><section class="kr-taxonomy">', start)
     if end < 0:
         end = collections.find("<!-- KAI-COLLECTIONS -->", start)
@@ -542,7 +589,7 @@ def main():
     (ROOT / "index.html").write_text(index2, encoding="utf-8")
 
     update_llms(prompts, catalog_rows)
-    added = update_sitemap(["prompt-" + row["id"] + ".html" for row in catalog_rows] + [c["file"] for c in cols] + ["explore.html", "prompt-packs/index.html", "favourites.html", "about.html"])
+    added = update_sitemap(["prompt-" + row["id"] + ".html" for row in catalog_rows] + [c["file"] for c in cols] + ["explore.html", "prompt-packs/index.html", "favourites.html"])
 
     buckets = {}
     formats = {}

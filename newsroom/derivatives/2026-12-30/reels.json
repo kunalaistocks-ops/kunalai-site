@@ -1,0 +1,29 @@
+[
+  {
+    "slot": 1,
+    "story_id": "s-family-scam-plan",
+    "hook": "Build a family scam-response plan before an urgent payment request arrives.",
+    "payoff": "Agree a family rule: no urgent transfer until a second person verifies the request on a known number.",
+    "seconds": 30,
+    "channel": "WHAT THE AI!? Instagram",
+    "note": "Draft brief only. Do not post from this pipeline."
+  },
+  {
+    "slot": 2,
+    "story_id": "s-deepmind-safeguards-signal",
+    "hook": "DeepMind is limiting Gemini’s use for breaking widely used cryptography.",
+    "payoff": "If your team uses Gemini for security work, check which requests are now refused and keep defensive tasks on an approved path.",
+    "seconds": 30,
+    "channel": "WHAT THE AI!? Instagram",
+    "note": "Draft brief only. Do not post from this pipeline."
+  },
+  {
+    "slot": 3,
+    "story_id": "s-2026-12-27-encryption-deposits",
+    "hook": "AI is raising new encryption questions. Do you know how your bank deposits are protected?",
+    "payoff": "Check that your bank is on the DICGC insured list, and keep the bank’s official fraud-reporting channel separate from deposit insurance.",
+    "seconds": 30,
+    "channel": "WHAT THE AI!? Instagram",
+    "note": "Draft brief only. Do not post from this pipeline."
+  }
+]

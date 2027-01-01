@@ -1,0 +1,109 @@
+{
+  "careers": {
+    "file": "/assets/fallbacks/careers.jpg",
+    "source_url": "https://live.staticflickr.com/8440/7814438708_4da1da833f_b.jpg",
+    "foreign_landing_url": "https://www.flickr.com/photos/48837722@N04/7814438708",
+    "creator": "Much Ramblings",
+    "license": "by",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "title": "Office Workers on the Bridge",
+    "provider": "flickr",
+    "width": 1024,
+    "height": 402
+  },
+  "business": {
+    "file": "/assets/fallbacks/business.jpg",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Modern_Office_Building_in_Brussels.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "foreign_landing_url": "https://commons.wikimedia.org/wiki/File:Modern_Office_Building_in_Brussels.jpg",
+    "creator": "<a href=\"//commons.wikimedia.org/wiki/User:Ahmed_Abouaiana\" title=\"User:Ahmed Abouaiana\">Ahmed Abouaiana</a>",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "title": "Modern Office Building in Brussels.jpg",
+    "provider": "wikimedia",
+    "width": 1200,
+    "height": 1600
+  },
+  "family": {
+    "file": "/assets/fallbacks/family.jpg",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/4/46/A_FARMER%27S_FAMILY_IN_THEIR_LIVING_ROOM_AT_NAHALAL._%D7%9E%D7%A9%D7%A4%D7%97%D7%94_%D7%9E%D7%9E%D7%95%D7%A9%D7%91_%D7%A0%D7%94%D7%9C%D7%9C_%D7%91%D7%A1%D7%9C%D7%95%D7%9F_%D7%91%D7%99%D7%AA%D7%9D.D29-073.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "foreign_landing_url": "https://commons.wikimedia.org/wiki/File:A_FARMER%27S_FAMILY_IN_THEIR_LIVING_ROOM_AT_NAHALAL._%D7%9E%D7%A9%D7%A4%D7%97%D7%94_%D7%9E%D7%9E%D7%95%D7%A9%D7%91_%D7%A0%D7%94%D7%9C%D7%9C_%D7%91%D7%A1%D7%9C%D7%95%D7%9F_%D7%91%D7%99%D7%AA%D7%9D.D29-073.jpg",
+    "creator": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Zoltan_Kluger\" class=\"extiw\" title=\"w:en:Zoltan Kluger\"><span title=\"photographer\">Zoltan Kluger</span></a></bdi>",
+    "license": "Public domain",
+    "license_url": null,
+    "title": "A FARMER'S FAMILY IN THEIR LIVING ROOM AT NAHALAL. \u05de\u05e9\u05e4\u05d7\u05d4 \u05de\u05de\u05d5\u05e9\u05d1 \u05e0\u05d4\u05dc\u05dc \u05d1\u05e1\u05dc\u05d5\u05df \u05d1\u05d9\u05ea\u05dd.D29-073.jpg",
+    "provider": "wikimedia",
+    "width": 3072,
+    "height": 2048
+  },
+  "money": {
+    "file": "/assets/fallbacks/money.jpg",
+    "source_url": "/assets/discovery/img-02.jpg",
+    "creator": "kunalai.in archive",
+    "license": "site archive",
+    "title": "money",
+    "provider": "local-fallback"
+  },
+  "chip": {
+    "file": "/assets/fallbacks/chip.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Intel_8742_153056995.jpg?width=1400",
+    "title": "Intel_8742_153056995.jpg",
+    "provider": "wikimedia",
+    "license": "see commons"
+  },
+  "robot": {
+    "file": "/assets/fallbacks/robot.jpg",
+    "source_url": "/assets/discovery/img-04.jpg",
+    "creator": "kunalai.in archive",
+    "license": "site archive",
+    "title": "robot",
+    "provider": "local-fallback"
+  },
+  "india": {
+    "file": "/assets/fallbacks/india.jpg",
+    "source_url": "/assets/discovery/img-05.jpg",
+    "creator": "kunalai.in archive",
+    "license": "site archive",
+    "title": "india",
+    "provider": "local-fallback"
+  },
+  "hospital": {
+    "file": "/assets/fallbacks/hospital.jpg",
+    "source_url": "/assets/discovery/img-06.jpg",
+    "creator": "kunalai.in archive",
+    "license": "site archive",
+    "title": "hospital",
+    "provider": "local-fallback"
+  },
+  "classroom": {
+    "file": "/assets/fallbacks/classroom.jpg",
+    "source_url": "/assets/discovery/img-07.jpg",
+    "creator": "kunalai.in archive",
+    "license": "site archive",
+    "title": "classroom",
+    "provider": "local-fallback"
+  },
+  "finance": {
+    "file": "/assets/fallbacks/finance.jpg",
+    "source_url": "/assets/discovery/img-02.jpg",
+    "creator": "kunalai.in archive",
+    "license": "site archive",
+    "title": "finance",
+    "provider": "local-fallback"
+  },
+  "factory": {
+    "file": "/assets/fallbacks/factory.jpg",
+    "source_url": "/assets/discovery/img-03.jpg",
+    "creator": "kunalai.in archive",
+    "license": "site archive",
+    "title": "factory",
+    "provider": "local-fallback"
+  },
+  "phone": {
+    "file": "/assets/fallbacks/phone.jpg",
+    "source_url": "/assets/discovery/img-04.jpg",
+    "creator": "kunalai.in archive",
+    "license": "site archive",
+    "title": "phone",
+    "provider": "local-fallback"
+  }
+}

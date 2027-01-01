@@ -1,0 +1,58 @@
+{
+  "story_id": "s-20261231-managers-trust-ai-assisted-work",
+  "entries": [
+    {
+      "claim": "PsyPost's report covers the six studies, the trust figures, the narrower gap when company policy encouraged AI use, career evaluations and the study's limitations.",
+      "source_url": "https://www.psypost.org/supervisors-trust-employees-far-less-when-they-use-ai-even-if-the-bosses-use-ai-themselves/",
+      "source_name": "PsyPost",
+      "published_date": "2026-12-28",
+      "scope": "Full article read, including the lead author's comments and limitations. Average effects.",
+      "corroboration": [
+        "https://m.economictimes.com/science/using-chatgpt-at-work-could-make-your-boss-trust-you-less-even-if-you-deliver-better-results-study-of-managers-warns/articleshow/135726831.cms",
+        "https://www.earth.com/science/using-ai-at-work-can-change-how-much-your-boss-trusts-you/",
+        "https://phys.org/news/2026-11-chatgpt-boss.html"
+      ],
+      "evidence_grade": "A",
+      "full_text_read": true
+    },
+    {
+      "claim": "Managers were less likely to trust employees who used AI; when organisations encouraged AI use, the difference was no longer statistically significant.",
+      "source_url": "https://m.economictimes.com/science/using-chatgpt-at-work-could-make-your-boss-trust-you-less-even-if-you-deliver-better-results-study-of-managers-warns/articleshow/135726831.cms",
+      "source_name": "The Economic Times",
+      "published_date": "2026-11-11",
+      "scope": "Full article read. Independent of PsyPost; cites the university release and quotes the paper.",
+      "corroboration": [
+        "https://www.psypost.org/supervisors-trust-employees-far-less-when-they-use-ai-even-if-the-bosses-use-ai-themselves/",
+        "https://www.earth.com/science/using-ai-at-work-can-change-how-much-your-boss-trusts-you/"
+      ],
+      "evidence_grade": "A",
+      "full_text_read": true
+    },
+    {
+      "claim": "Study 1 trust was 68 per cent for human writers, 24 per cent for AI users and 11 per cent for copied work; in Study 2, encouraging AI use narrowed the gap to 58 per cent versus 47 per cent. Lower trust was linked to worse evaluations.",
+      "source_url": "https://www.earth.com/science/using-ai-at-work-can-change-how-much-your-boss-trusts-you/",
+      "source_name": "Earth.com",
+      "published_date": "2026-12-18",
+      "scope": "Full article read. Separate report on the same study, published before PsyPost's article.",
+      "corroboration": [
+        "https://www.psypost.org/supervisors-trust-employees-far-less-when-they-use-ai-even-if-the-bosses-use-ai-themselves/",
+        "https://m.economictimes.com/science/using-chatgpt-at-work-could-make-your-boss-trust-you-less-even-if-you-deliver-better-results-study-of-managers-warns/articleshow/135726831.cms"
+      ],
+      "evidence_grade": "A",
+      "full_text_read": true
+    },
+    {
+      "claim": "Hebrew University described the main findings, the effect of encouraging AI use and the risk of employees concealing AI use.",
+      "source_url": "https://phys.org/news/2026-11-chatgpt-boss.html",
+      "source_name": "Phys.org (Hebrew University of Jerusalem release)",
+      "published_date": "2026-11-04",
+      "scope": "Full university release read. This is the researchers' own institution and is not independent of the study.",
+      "corroboration": [
+        "https://www.psypost.org/supervisors-trust-employees-far-less-when-they-use-ai-even-if-the-bosses-use-ai-themselves/",
+        "https://m.economictimes.com/science/using-chatgpt-at-work-could-make-your-boss-trust-you-less-even-if-you-deliver-better-results-study-of-managers-warns/articleshow/135726831.cms"
+      ],
+      "evidence_grade": "A",
+      "full_text_read": true
+    }
+  ]
+}
