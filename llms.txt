@@ -17,6 +17,7 @@ Kunal Mukherjee is a Human + AI strategist and business builder in Mumbai, India
 - [Brands and business](https://kunalai.in/brands-business/)
 - [Life and trust](https://kunalai.in/life-trust/)
 - [Tools and learning](https://kunalai.in/tools/)
+- [How to save yourself in an AI world](https://kunalai.in/learn/ai-safety/): a free 10-minute AI safety check with two prompts.
 - [Newsletter](https://kunalai.in/newsletter/)
 - [About](https://kunalai.in/about/)
 
