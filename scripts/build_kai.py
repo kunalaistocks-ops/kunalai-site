@@ -156,7 +156,7 @@ LABELS = {
     "time, budget, location and relevant preferences": "Constraints",
 }
 
-BANNED = ("\u2014", "\u2013", "Gemini", "Google", "CMO", "Times Network", "22 years")
+BANNED = ("\u2014", "\u2013", "Gemini", "Google", "CMO", "Times Network")
 
 
 def slug(name):
@@ -258,8 +258,12 @@ def write_pages(prompts):
             )
         payload = json.dumps({"prompt": item["prompt"]}, ensure_ascii=False)
         title = html.escape(item["title"])
-        desc = html.escape(item["subcategory"] + ". " + item["title"], quote=True)
-        page = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} | kunalai.in</title><link rel="canonical" href="https://kunalai.in/kai/{pid}.html"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="description" content="{desc}"><meta property="og:type" content="website"><meta property="og:site_name" content="kunalai.in"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="https://kunalai.in/kai/{pid}.html"><meta property="og:image" content="https://kunalai.in/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800" rel="stylesheet"><link rel="stylesheet" href="kai.css"><link rel="stylesheet" href="/site.css"></head><body>{header}<main class="detail"><div class="mimg"><img src="/images/kai/{img}.webp" alt="{alt}"></div><div><div class="mk">{sub}</div><h1>{title}</h1>{fields}{guard}<div class="phead"><b>Your prompt</b></div><div class="prompt" id="pbox"></div><div class="cta"><button class="btn" id="copy" type="button">Copy prompt</button><a href="#" data-ai="gpt">Open in ChatGPT</a><a href="#" data-ai="claude">Open in Claude</a></div><p class="hint">Fill the fields and the prompt updates. Empty fields stay as placeholders.</p></div></main><section class="related"><h2>You might also like</h2><div class="collection-grid">{related}</div></section>{footer}<script type="application/json" id="kai-data">{payload}</script><script src="page.js"></script></body></html>""".format(
+        raw_desc = item["subcategory"] + ". " + item["title"]
+        raw_desc = raw_desc.rstrip(".") + ". A free prompt by Kunal Mukherjee. Copy it into ChatGPT or Claude."
+        if len(raw_desc) > 160:
+            raw_desc = raw_desc[:157].rsplit(" ", 1)[0].rstrip(".,;:") + "."
+        desc = html.escape(raw_desc, quote=True)
+        page = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} | kunalai.in</title><link rel="canonical" href="https://kunalai.in/kai/{pid}.html"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="description" content="{desc}"><link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800" rel="stylesheet"><link rel="stylesheet" href="kai.css"><link rel="stylesheet" href="/site.css"></head><body>{header}<main class="detail"><div class="mimg"><img src="/images/kai/{img}.webp" alt="{alt}"></div><div><div class="mk">{sub}</div><h1>{title}</h1>{fields}{guard}<div class="phead"><b>Your prompt</b></div><div class="prompt" id="pbox"></div><div class="cta"><button class="btn" id="copy" type="button">Copy prompt</button><a href="#" data-ai="gpt">Open in ChatGPT</a><a href="#" data-ai="claude">Open in Claude</a></div><p class="hint">Fill the fields and the prompt updates. Empty fields stay as placeholders.</p></div></main><section class="related"><h2>You might also like</h2><div class="collection-grid">{related}</div></section>{footer}<script type="application/json" id="kai-data">{payload}</script><script src="page.js"></script></body></html>""".format(
             title=title,
             pid=item["id"],
             desc=desc,
@@ -359,7 +363,7 @@ def write_collections(prompts, hands):
                     + html.escape(card["t"]) + "</h3><p>" + html.escape(card["s"]) + "</p></a>"
                 )
             hand_html = '<h2>From the original library</h2><div class="collection-grid">' + "".join(bits) + "</div>"
-        page = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} | kunalai.in</title><link rel="canonical" href="https://kunalai.in/collection-{num}.html"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="description" content="{n} prompts for {title}."><meta property="og:type" content="website"><meta property="og:site_name" content="kunalai.in"><meta property="og:title" content="{title}"><meta property="og:description" content="{n} prompts for {title}."><meta property="og:url" content="https://kunalai.in/collection-{num}.html"><meta property="og:image" content="https://kunalai.in/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800" rel="stylesheet"><link rel="stylesheet" href="kai/kai.css"><link rel="stylesheet" href="/site.css"></head><body>{header}<main class="wrap page"><h1>{title}</h1><p class="lead">{n} prompts. The original library is listed first, then each subcategory.</p>{hand}<h2>Subcategories</h2><div class="collection-grid">{subs}</div></main>{footer}</body></html>""".format(
+        page = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} | kunalai.in</title><link rel="canonical" href="https://kunalai.in/collection-{num}.html"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="description" content="{n} prompts for {title}."><link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800" rel="stylesheet"><link rel="stylesheet" href="kai/kai.css"><link rel="stylesheet" href="/site.css"></head><body>{header}<main class="wrap page"><h1>{title}</h1><p class="lead">{n} prompts. The original library is listed first, then each subcategory.</p>{hand}<h2>Subcategories</h2><div class="collection-grid">{subs}</div></main>{footer}</body></html>""".format(
             title=html.escape(name),
             num=num,
             n=f"{n:,}",
@@ -478,8 +482,8 @@ def patch_explore():
     extra = ".cats{justify-content:flex-start!important}.kai-sub{display:flex;align-items:center;gap:12px;padding:4px 0 14px;flex-wrap:wrap}.kai-sub select{height:42px;border-radius:999px;border:1px solid #d5ddd4;padding:0 14px;max-width:100%;background:#fff}.morewrap{display:flex;justify-content:center;padding:8px 0 48px}.morewrap .btn{height:48px;padding:0 22px;border-radius:999px;background:#173b29;color:#fff;font-weight:700}a.card{color:inherit}"
     if "kai-sub" not in text.split("id=\"polish\"")[-1][:2500]:
         text = text.replace(
-            "@media(max-width:760px){main.wrap.sect{padding:28px 20px 48px!important}.brand{font-size:23px}}\n</style>",
-            "@media(max-width:760px){main.wrap.sect{padding:28px 20px 48px!important}.brand{font-size:23px}}\n" + extra + "\n</style>",
+            "@media(max-width:760px){main.wrap.sect{padding:28px 20px 48px!important}.brand{font-size:var(--fs-title-3)}}\n</style>",
+            "@media(max-width:760px){main.wrap.sect{padding:28px 20px 48px!important}.brand{font-size:var(--fs-title-3)}}\n" + extra + "\n</style>",
             1,
         )
     path.write_text(text, encoding="utf-8")
@@ -490,12 +494,9 @@ def update_llms(prompts):
     for item in prompts:
         lines.append("- [" + item["title"].replace("]", "") + "](https://kunalai.in/kai/" + item["id"] + ".html): " + item["subcategory"])
     block = "<!-- KAI-LIST -->\n" + "\n".join(lines) + "\n<!-- /KAI-LIST -->"
-    path = ROOT / "llms.txt"
+    # The long prompt lists live in data/llms-full.md (published as llms-full.txt). llms.txt stays short.
+    path = ROOT / "data" / "llms-full.md"
     text = path.read_text(encoding="utf-8")
-    text = text.replace(
-        "- [Explore prompts](https://kunalai.in/explore.html): the full prompt library. This is not the field guide.",
-        "- [Explore prompts](https://kunalai.in/explore.html): 1,100 real-world prompts. Filter by 12 buckets and subcategory. This is not the field guide.",
-    )
     if "<!-- KAI-LIST -->" in text:
         text = re.sub(r"<!-- KAI-LIST -->.*?<!-- /KAI-LIST -->", block, text, count=1, flags=re.S)
     else:
@@ -504,7 +505,7 @@ def update_llms(prompts):
     summary = (
         "\n\n## The 1,000-prompt bank\n"
         "One thousand more prompts live at https://kunalai.in/kai/KAI-0001.html through https://kunalai.in/kai/KAI-1000.html. "
-        "They are grouped into 12 buckets. The full list is in llms.txt. The original 100 hand-built prompts stay at prompt-*.html.\n"
+        "They are grouped into 12 buckets. The full list is directly above. The original 100 hand-built prompts stay at prompt-*.html.\n"
     )
     for md_name in ("data/llms-full.md", "llms-full.txt"):
         md_path = ROOT / md_name

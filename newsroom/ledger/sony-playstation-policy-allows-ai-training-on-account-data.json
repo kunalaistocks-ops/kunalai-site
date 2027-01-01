@@ -1,0 +1,17 @@
+{
+  "story_id": "s-20261231-sony-confirms-playstation-account-data-h",
+  "entries": [
+    {
+      "claim": "Sony's updated PlayStation privacy policy allows use of personal information to develop AI tools, effective from 29 September 2026, and PC Gamer found no way to opt out.",
+      "source_url": "https://www.pcgamer.com/software/ai/sony-updates-playstation-privacy-policy-allowing-it-to-develop-and-train-ai-on-users-data-with-no-way-to-opt-out/",
+      "source_name": "PC Gamer",
+      "published_date": "2026-12-29",
+      "scope": "Policy permission, not confirmation of training.",
+      "corroboration": [
+        "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training"
+      ],
+      "evidence_grade": "A",
+      "full_text_read": true
+    }
+  ]
+}

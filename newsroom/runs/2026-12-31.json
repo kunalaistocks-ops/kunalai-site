@@ -1,0 +1,32 @@
+{
+  "started": "2026-12-31T22:34:48.316819+05:30",
+  "dry_run": false,
+  "raw_signals": 100,
+  "unique_signals": 50,
+  "feed_errors": [
+    {
+      "feed": "pib",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ],
+  "shortlist": [],
+  "published": [],
+  "held": [],
+  "balance": {
+    "date": "2026-12-31",
+    "beats": {
+      "brands-business": 5,
+      "work-money": 13,
+      "life-trust": 6
+    },
+    "lens": {
+      "opportunity": 8,
+      "caution": 16
+    },
+    "n": 24
+  },
+  "derivatives": "newsroom/derivatives/2026-12-31",
+  "newsletter": null,
+  "candidates": "newsroom/candidates/2026-12-31.json",
+  "llm": true
+}

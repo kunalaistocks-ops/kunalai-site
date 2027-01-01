@@ -1,0 +1,58 @@
+{
+  "checked": [
+    {
+      "file": "newsroom/inbox/2026-12-30/ai-encryption-questions-bank-deposit-protection.json",
+      "slug": "ai-encryption-questions-bank-deposit-protection",
+      "reasons": [],
+      "sources": [
+        {
+          "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+          "status": 200,
+          "ok": true,
+          "note": ""
+        },
+        {
+          "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+          "status": 200,
+          "ok": true,
+          "note": ""
+        },
+        {
+          "url": "https://dicgc.org.in/guide-to-deposit-insurance",
+          "status": 403,
+          "ok": true,
+          "note": "bot-block, not fatal"
+        },
+        {
+          "url": "https://www.dicgc.org.in/insured-banks",
+          "status": 403,
+          "ok": true,
+          "note": "bot-block, not fatal"
+        },
+        {
+          "url": "https://www.rbi.org.in/commonman/Upload/English/Notification/PDFs/NOTI1506072017.PDF",
+          "status": 200,
+          "ok": true,
+          "note": ""
+        },
+        {
+          "url": "https://www.cybercrime.gov.in/",
+          "status": 403,
+          "ok": true,
+          "note": "bot-block, not fatal"
+        },
+        {
+          "url": "https://sancharsaathi.gov.in/",
+          "status": 200,
+          "ok": true,
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "published": [
+    "ai-encryption-questions-bank-deposit-protection"
+  ],
+  "held": [],
+  "site_changed": true
+}

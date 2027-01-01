@@ -1,0 +1,22 @@
+{
+  "watch_desk": [
+    {"id": "openai", "name": "OpenAI news", "url": "https://openai.com/news/rss.xml", "kind": "rss", "role": "primary", "beat_hint": "brands-business"},
+    {"id": "anthropic", "name": "Anthropic newsroom", "url": "https://www.anthropic.com/news", "kind": "html", "role": "primary", "beat_hint": "brands-business"},
+    {"id": "gemini", "name": "Google AI / Gemini updates", "url": "https://blog.google/technology/ai/rss/", "kind": "rss", "role": "primary", "beat_hint": "life-trust"},
+    {"id": "perplexity", "name": "Perplexity changelog", "url": "https://docs.perplexity.ai/docs/resources/changelog/rss.xml", "kind": "rss", "role": "primary", "beat_hint": "brands-business"},
+    {"id": "deepmind", "name": "Google DeepMind blog", "url": "https://deepmind.google/blog/rss.xml", "kind": "rss", "role": "primary", "beat_hint": "life-trust"},
+    {"id": "verge", "name": "The Verge AI", "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", "kind": "rss", "role": "news", "beat_hint": "life-trust"},
+    {"id": "wired", "name": "WIRED AI", "url": "https://www.wired.com/feed/tag/ai/latest/rss", "kind": "rss", "role": "news", "beat_hint": "life-trust"},
+    {"id": "techcrunch", "name": "TechCrunch AI", "url": "https://techcrunch.com/category/artificial-intelligence/feed/", "kind": "rss", "role": "news", "beat_hint": "brands-business"},
+    {"id": "medianama", "name": "MediaNama", "url": "https://www.medianama.com/feed/", "kind": "rss", "role": "news", "beat_hint": "life-trust"},
+    {"id": "pib", "name": "PIB IndiaAI", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2289946&lang=1&reg=3", "kind": "html", "role": "primary", "beat_hint": "life-trust"},
+    {"id": "ilo", "name": "ILO news", "url": "https://www.ilo.org/resource/news", "kind": "html", "role": "primary", "beat_hint": "work-money"},
+    {"id": "hai", "name": "Stanford HAI", "url": "https://hai.stanford.edu/news", "kind": "html", "role": "primary", "beat_hint": "life-trust"},
+    {"id": "mollick", "name": "One Useful Thing", "url": "https://www.oneusefulthing.org/feed", "kind": "rss", "role": "analysis", "beat_hint": "work-money"},
+    {"id": "decoder", "name": "Decoder with Nilay Patel", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCYRwJnCWfBqFHEHrgc18FFw", "kind": "rss", "role": "conversation", "beat_hint": "brands-business"},
+    {"id": "nopriors", "name": "No Priors", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSI7h9hydQ40K5MJHnCrQvw", "kind": "rss", "role": "conversation", "beat_hint": "brands-business"},
+    {"id": "dwarkesh", "name": "Dwarkesh Podcast", "url": "https://www.dwarkeshpatel.com/feed", "kind": "rss", "role": "conversation", "beat_hint": "work-money"},
+    {"id": "smarterx", "name": "The Artificial Intelligence Show", "url": "https://podcast.smarterx.ai/", "kind": "html", "role": "conversation", "beat_hint": "brands-business"}
+  ],
+  "limits": {"min_signals": 30, "max_signals": 50, "shortlist": 75, "lead": 85}
+}

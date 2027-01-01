@@ -1,0 +1,38 @@
+{
+  "story_id": "s-20270101-india-paid-content-disclosure-consultation",
+  "entries": [
+    {
+      "claim": "The consultation accepts public comments from 24 December 2026 to 31 January 2027 through MyGov or email.",
+      "source_url": "https://innovateindia.mygov.in/online-safety/",
+      "source_name": "MyGov",
+      "published_date": "2026-12-24",
+      "scope": "Official consultation notice.",
+      "corroboration": [
+        "https://www.medianama.com/2026/12/223-ads-subscriptions-meity-online-safety-paid-content-disclosures/"
+      ],
+      "evidence_grade": "A",
+      "official": true,
+      "full_text_read": true
+    },
+    {
+      "claim": "Section 23 does not define consideration, leaving ambiguity across creator revenue models.",
+      "source_url": "https://www.medianama.com/2026/12/223-ads-subscriptions-meity-online-safety-paid-content-disclosures/",
+      "source_name": "MediaNama",
+      "published_date": "2026-12-31",
+      "scope": "Independent analysis.",
+      "corroboration": [],
+      "evidence_grade": "B",
+      "full_text_read": true
+    },
+    {
+      "claim": "The paper separately proposes duties on synthetic content and bot accounts.",
+      "source_url": "https://www.medianama.com/2026/12/223-deepfakes-bots-scam-adverts-meity-online-safety/",
+      "source_name": "MediaNama",
+      "published_date": "2026-12-30",
+      "scope": "Independent report.",
+      "corroboration": [],
+      "evidence_grade": "B",
+      "full_text_read": true
+    }
+  ]
+}

@@ -1,47 +1,47 @@
 {
  "whats": {
-  "Eon raises $250 mn at $7 bn valuation as enterprise AI business expands": "A huge new funding round shows investors expect enterprise AI tools to keep growing fast, a trend managers should watch.",
-  "India must move from consuming to creating AI, says NVIDIA director": "A call for India to build AI, not just use it, signals opportunity for local teams to create tools, not only adopt them.",
-  "How AI is reshaping the enterprise operating model": "Companies are rethinking how teams and processes are organised as AI changes daily operations, not just single tasks.",
-  "Bernie Sanders declares AI a ‘national emergency’ and calls upon Congress to ‘prevent a catastrophe for humanity’": "A prominent political voice calling AI a national emergency shows growing pressure for stronger rules around the technology.",
-  "Dell builds a context fabric for AI agents across business silos": "Linking data across departments helps AI tools give accurate answers instead of guessing from incomplete information."
+  "AI and jobs in 2027: What Microsoft, OpenAI and Nvidia chiefs predict": "Chiefs of Microsoft, OpenAI and Nvidia have shared job predictions for 2027, so it is a good time to think about how roles in your team may change.",
+  "Google to remove Camera Coach AI feature from Pixel phones: What changes": "Google is removing the Camera Coach AI feature from Pixel phones, a reminder that AI features can change or vanish, so avoid building habits around just one.",
+  "From AI companions to smart home robots: Devices that could shape 2027": "AI companions and smart home robots may be devices to watch in 2027, so expect AI to show up in more everyday gadgets your team and customers use.",
+  "The AI graveyard: a running list of projects and startups that didn’t make it": "A running list of AI projects and startups that did not make it is a useful reminder to test any AI tool carefully before you depend on it.",
+  "Tradomate Raises $2.5 Mn To Build Broking Business": "Tradomate has raised $2.5 Mn to build a broking business, showing that investors are still putting money into young startups."
  },
  "term": {
-  "term": "Context fabric",
-  "def": "A context fabric links data from different business systems so AI tools can see the full picture instead of isolated pieces. It helps AI give consistent, accurate answers across departments."
+  "term": "Post-quantum cryptography",
+  "def": "A new kind of digital lock designed to stay safe even against future quantum computers, which could one day break many of the locks we use today."
  },
  "prompt": {
-  "for": "Operations",
-  "prompt": "List the main data sources in [department or process] that an AI tool would need to see together to give one accurate, complete answer."
+  "for": "Leadership",
+  "prompt": "I manage a team of [number] people in [function]. List five tasks AI tools could take over this year, which tasks still need human judgment, and how I should explain this to my team."
  },
  "quiz": [
   {
-   "q": "Once an AI system is deployed, it no longer needs any human checking its work.",
+   "q": "Business Standard Tech reports that Google is removing the Camera Coach AI feature from Pixel phones.",
+   "a": true,
+   "why": "This is what the headline says. It is a reminder that AI features can be changed or taken away by the company that makes them."
+  },
+  {
+   "q": "Inc42 reports that fintech and AI together took nearly 40% of India's startup funding in 2026.",
+   "a": true,
+   "why": "This restates the Inc42 headline. It shows how much investor money is now going into AI and related areas."
+  },
+  {
+   "q": "AI tools always tell you when they are not sure about an answer.",
    "a": false,
-   "why": "AI systems can make mistakes or drift over time, so ongoing human review stays important for reliable results."
+   "why": "AI tools can sound confident even when they are wrong. Always check important facts, numbers and names yourself."
   },
   {
-   "q": "TechCrunch reports that Bernie Sanders called AI a national emergency and urged Congress to act to prevent a catastrophe.",
-   "a": true,
-   "why": "This is what TechCrunch's headline states about Sanders' public statement."
-  },
-  {
-   "q": "Bloomberg reports that AI is showing signs of disrupting banks' back office work in places like India.",
-   "a": true,
-   "why": "This matches Bloomberg's reported headline on AI's impact on bank back offices."
-  },
-  {
-   "q": "AI tools can only work with written text and cannot handle numbers, images or spreadsheets.",
+   "q": "An AI tool understands your words the same way a human colleague does.",
    "a": false,
-   "why": "Modern AI tools can process many formats including numbers, images, audio and spreadsheets, not just plain text."
+   "why": "AI tools find patterns in huge amounts of text and predict useful replies. That can look like understanding, but it works very differently from a person."
   },
   {
-   "q": "Large language models generate replies by predicting likely next words, not by truly understanding meaning like a human.",
+   "q": "The clearer and more specific your request, the better the answer from an AI tool usually is.",
    "a": true,
-   "why": "This is a well established fact about how these models work under the hood, even when answers sound thoughtful."
+   "why": "AI tools work from what you give them. Adding your goal, your audience and the format you want usually improves the result."
   }
  ],
  "source": "ai",
- "date": "2026-12-03",
- "model": "claude-sonnet-5"
+ "date": "2027-01-01",
+ "model": "claude-sonnet-5-5"
 }
