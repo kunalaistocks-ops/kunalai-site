@@ -177,49 +177,22 @@ def with_arrow(text):
 
 
 def shell(title, description, canonical, body, current="", extra_ld=None, og_type="website", extra_script=""):
-    nav = []
-    for label, href, key in NAV:
-        cur = ' aria-current="page"' if key == current else ""
-        nav.append(f'<a href="{href}"{cur}>{E(label)}</a>')
+    from editorial_chrome import document
+
     if extra_ld and "@graph" not in extra_ld:
         ld = {"@context": "https://schema.org", "@graph": PERSON_LD["@graph"] + [extra_ld]}
     else:
         ld = extra_ld or PERSON_LD
-    return f"""<!doctype html>
-<html lang="en-IN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light">
-<title>{E(title)}</title>
-<meta name="description" content="{E(description)}">
-<link rel="canonical" href="{E(canonical)}">
-<meta name="author" content="Kunal Mukherjee">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<meta property="og:title" content="{E(title)}">
-<meta property="og:description" content="{E(description)}">
-<meta property="og:url" content="{E(canonical)}">
-<meta property="og:image" content="https://kunalai.in/og-image.png">
-<meta property="og:type" content="{E(og_type)}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="alternate" type="application/rss+xml" title="kunalai.in stories" href="/stories.xml">
-<link rel="alternate" type="application/rss+xml" title="What the AI!?" href="/feed.xml">
-<link rel="alternate" type="text/plain" href="/llms.txt" title="Guide for AI assistants">
-<link rel="stylesheet" href="/editorial.css">
-<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-</head>
-<body>
-<header class="header"><div class="wrap"><a href="/" class="logo" aria-label="Kunal AI home">kunalai<span>.</span>in</a><nav class="nav" aria-label="Main navigation">{''.join(nav)}</nav><div class="right"><a class="iconbtn" href="/search/" aria-label="Search">{SEARCH_SVG}</a><a href="/newsletter/" class="cta">Subscribe</a><button class="iconbtn mobile" id="menuBtn" aria-label="Open menu" aria-expanded="false">{MENU_SVG}</button></div></div><nav id="menu" class="menu" aria-label="Mobile navigation"><a href="/today/">Today in AI</a><a href="/work-money/">Work &amp; money</a><a href="/brands-business/">Brands &amp; business</a><a href="/life-trust/">Life &amp; trust</a><a href="/tools/">Tools &amp; learning</a><a href="/human-line/">The Human Line</a><a href="/about/">About Kunal</a></nav></header>
-<div class="ticker"><div class="wrap"><span class="dot"></span><b>THE AI BRIEF</b><span>Understand the change. Decide what to do with it.</span><a class="link" href="/today/" style="margin-left:auto">Latest edition {ARROW}</a></div></div>
-<main id="app" class="wrap">
-{body}
-</main>
-<footer class="footer"><div class="wrap"><div><a class="logo" href="/">kunalai<span>.</span>in</a><p>{E(FUNCTIONAL)}</p></div><div><h3>Explore</h3><a href="/today/">Today's edition</a><a href="/newsletter/">WHAT THE AI!?</a><a href="/tools/">Free tools &amp; learning</a><a href="/human-line/">The Human Line</a></div><div><h3>Connect</h3><a href="/about/">About Kunal</a><a href="https://www.linkedin.com/in/kunal--mukherjee/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://www.instagram.com/whattheai2027/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.youtube.com/@whattheai2027" target="_blank" rel="noopener">YouTube ↗</a></div></div></footer>
-<script src="/editorial.js" defer></script>
-{extra_script}
-</body>
-</html>
-"""
+    return document(
+        title,
+        description,
+        canonical,
+        body,
+        current=current,
+        extra_script=extra_script,
+        og_type=og_type,
+        json_ld=json.dumps(ld, ensure_ascii=False),
+    )
 
 
 def pick_lead(stories):
@@ -352,11 +325,11 @@ def pagehead(label, title, desc):
     return f'<div class="pagehead"><div class="eyebrow">{E(label)}</div><h1>{E(title)}</h1><p>{E(desc)}</p></div>'
 
 
-def tool_cards(tools=None):
+def tool_cards(tools=None, title_tag="h3"):
     items = tools or TOOLS
     return "".join(
         f'<a class="tool" href="{E(url)}"><span class="tool-icon">{icon}</span>'
-        f'<span class="tag">{E(group)}</span><h3>{E(name)}</h3><p>{E(desc)}</p>'
+        f'<span class="tag">{E(group)}</span><{title_tag}>{E(name)}</{title_tag}><p>{E(desc)}</p>'
         f'<span class="link">Explore →</span></a>'
         for name, icon, url, group, desc in items
     )
@@ -406,7 +379,7 @@ def human_block():
 
 def filter_controls():
     return (
-        '<div class="filterrow" aria-label="Filter stories">'
+        '<div class="filterrow" role="group" aria-label="Filter stories">'
         '<button class="filter active" data-filter="all" type="button">All perspectives</button>'
         '<button class="filter" data-filter="opportunity" type="button">Opportunity</button>'
         '<button class="filter" data-filter="risk" type="button">Risk &amp; trust</button></div>'
@@ -478,7 +451,7 @@ def homepage(stories):
 def today_page(stories):
     body = (
         pagehead("The daily edition", "Today in AI", "The developments that matter, with a human interpretation.")
-        + '<section class="section">' + mount_list(stories) + "</section>"
+        + '<section class="section">' + heading("All stories") + mount_list(stories) + "</section>"
         + '<section class="section">' + news_band() + "</section>"
     )
     write(ROOT / "today" / "index.html", shell(
@@ -494,7 +467,7 @@ def beat_page(stories, beat):
     items = [s for s in stories if s.get("beat") == beat]
     body = (
         pagehead("Explore AI", BEAT_TITLE[beat], BEAT_DEK[beat])
-        + '<section class="section">' + mount_list(items) + "</section>"
+        + '<section class="section">' + heading("Stories") + mount_list(items) + "</section>"
         + '<section class="section">' + news_band() + "</section>"
     )
     write(ROOT / beat / "index.html", shell(
@@ -567,7 +540,7 @@ def conversations(stories):
             f'<a class="go" href="{story_url(story)}">Context →</a></article>'
         )
     body = pagehead("Conversations", "Conversations", "Important things people and institutions said, with the original source, date and context.")
-    body += '<section class="section"><div class="grid">' + ("".join(cards) or "<p>No attributed claims are published yet.</p>") + "</div></section>"
+    body += '<section class="section">' + heading("Attributed claims") + '<div class="grid">' + ("".join(cards) or "<p>No attributed claims are published yet.</p>") + "</div></section>"
     write(ROOT / "conversations" / "index.html", shell(
         "Conversations | kunalai.in",
         "Attributed claims with original sources, dates and context.",
@@ -598,7 +571,7 @@ def newsletter_archive():
 
 def tools_page():
     body = pagehead("Practical AI", "Tools & learning", "Free, useful resources to help you do better at work and in life. Search or pick a task.")
-    body += f'<section class="section"><div class="searchbar"><input id="toolSearch" placeholder="Find a tool, task or prompt…" aria-label="Find a tool"></div><div class="toolgrid" id="toolList">{tool_cards()}</div></section>'
+    body += f'<section class="section"><div class="searchbar"><input id="toolSearch" placeholder="Find a tool, task or prompt…" aria-label="Find a tool"></div><div class="toolgrid" id="toolList">{tool_cards(title_tag="h2")}</div></section>'
     body += f'<section class="section">{human_block()}</section>'
     write(ROOT / "tools" / "index.html", shell(
         "Tools & learning | kunalai.in",
@@ -609,25 +582,27 @@ def tools_page():
     ))
 
 
+HUMAN_LINE_BODY = """<div class="pagehead"><div class="eyebrow">Kunal Mukherjee’s framework</div><h1>The Human Line by Kunal Mukherjee</h1><p>A framework for deciding what AI should do, what people should do, and where they work together.</p></div>
+<form class="hl" id="hl"><div><h2>Score a task</h2><p><label for="task">The task (optional)</label></p><input class="in" type="text" id="task" autocomplete="off"><p><button type="button" class="secondary" data-ex="Writing the campaign brief|1|1|1|2|1">Fill in an example</button></p><fieldset><legend>Reversibility</legend><p>Can it be undone if it’s wrong?</p><div class="o3"><label><input type="radio" name="f0" value="0"><span>Easily</span></label><label><input type="radio" name="f0" value="1"><span>With some cost</span></label><label><input type="radio" name="f0" value="2"><span>Never</span></label></div></fieldset><fieldset><legend>Verification</legend><p>Can you check it quickly?</p><div class="o3"><label><input type="radio" name="f1" value="0"><span>In minutes</span></label><label><input type="radio" name="f1" value="1"><span>With effort</span></label><label><input type="radio" name="f1" value="2"><span>Hardly at all</span></label></div></fieldset><fieldset><legend>Confidentiality</legend><p>Is it sensitive?</p><div class="o3"><label><input type="radio" name="f2" value="0"><span>Public</span></label><label><input type="radio" name="f2" value="1"><span>Internal</span></label><label><input type="radio" name="f2" value="2"><span>Personal or client data</span></label></div></fieldset><fieldset><legend>Judgment</legend><p>Does it need taste?</p><div class="o3"><label><input type="radio" name="f3" value="0"><span>Follows rules</span></label><label><input type="radio" name="f3" value="1"><span>Some judgment</span></label><label><input type="radio" name="f3" value="2"><span>Brand or strategy</span></label></div></fieldset><fieldset><legend>Relationships</legend><p>Who is affected if it’s wrong?</p><div class="o3"><label><input type="radio" name="f4" value="0"><span>Nobody</span></label><label><input type="radio" name="f4" value="1"><span>Your team</span></label><label><input type="radio" name="f4" value="2"><span>A client, employee or your name</span></label></div></fieldset></div>
+<div class="ev rs" aria-live="polite"><p id="tot"></p><p id="zone"></p><p id="say"></p><div class="scale" aria-hidden="true"><div>0–3 · Hand off</div><div>4–6 · Team up</div><div>7–10 · Hold</div></div><p>One rule above the score: spend, hiring, pricing, legal and public statements always need a named person, whatever the score.</p></div></form>
+<section class="section"><h2>Eight common tasks, scored</h2><table class="hlt"><thead><tr><th scope="col">Task</th><th scope="col">Score</th><th scope="col">Decision</th></tr></thead><tbody><tr><th scope="row">Notes from an internal meeting</th><td>0</td><td>Hand it off</td></tr><tr><th scope="row">Resizing and reformatting campaign assets</th><td>1</td><td>Hand it off</td></tr><tr><th scope="row">First-pass competitor research</th><td>2</td><td>Hand it off</td></tr><tr><th scope="row">Notes from a board or leadership meeting</th><td>4</td><td>Team up</td></tr><tr><th scope="row">A campaign concept for a launch</th><td>6</td><td>Team up</td></tr><tr><th scope="row">Writing the campaign brief</th><td>6</td><td>Team up</td></tr><tr><th scope="row">Replying to an upset key client</th><td>7</td><td>Hold it yourself</td></tr><tr><th scope="row">Writing performance reviews</th><td>9</td><td>Hold it yourself</td></tr></tbody></table></section>
+<section class="section"><h2>Use it with a team</h2><p><a class="cta" href="/check.html">Check a whole team</a></p><ol><li>List ten tasks the team did last week.</li><li>Score each one. It takes about a minute per task.</li><li>Move one task across the line. Hand off a task scoring 0 to 3 that people still do by hand, or take back a 7 or higher that AI has been finishing.</li></ol></section>
+<div class="reading"><h2>Five factors</h2><p>Reversibility, verification, confidentiality, judgment and relationships. Each is scored 0–2.</p><p><b>Human accountability:</b> consequential decisions require explicit ownership even when a task receives a low score.</p></div>"""
+
+
 def human_page():
-    body = pagehead(
-        "Kunal Mukherjee’s framework",
-        "The Human Line",
-        "A decision framework for when to hand a task to AI, work together, or retain human control.",
-    )
-    body += f'<section class="section">{human_block()}</section>'
-    body += """<div class="reading"><h2>Five factors</h2><p>Reversibility, verification, confidentiality, judgment and relationships. Each is scored 0–2 in the existing framework. The demo above shows example scores rather than a complete diagnostic.</p><p><b>Human accountability:</b> consequential decisions require explicit ownership even when a task receives a low score.</p><a class="cta" href="/human-line.html">Open the full framework ↗</a></div>"""
     write(ROOT / "human-line" / "index.html", shell(
         "The Human Line by Kunal Mukherjee",
         "A decision framework for when to hand a task to AI, work together, or retain human control.",
         f"{SITE}/human-line/",
-        body,
+        HUMAN_LINE_BODY,
+        extra_script='<script src="/v54.js"></script>',
     ))
 
 
 def about_page():
-    body = pagehead("About the publisher", "Kunal Mukherjee", "Human + AI strategist, business builder and publisher of kunalai.in. Based in Mumbai.")
-    body += """<div class="reading"><h2>Why this site exists</h2><p>My belief is that AI should make people more capable, not simply make them faster. I explore the opportunities and the difficult questions AI creates for careers, businesses and families.</p><h2>Experience</h2><p>22 years across media, brands and businesses, including TAM Media Research, Zoom TV, UTV, Disney and GIFT City. MICA, 2004. VP Product and Go-to-Market at Emotix.</p><h2>What I publish</h2><p>What the AI!? is the weekly newsletter. The Human Line by Kunal Mukherjee is a framework for human judgment and AI. The site also publishes daily analysis, free tools, prompts and learning resources.</p><a class="secondary" href="/about/">Read the full biography ↗</a></div>"""
+    body = pagehead("About the publisher", "Kunal Mukherjee", BIO)
+    body += """<div class="reading"><p>He has 22 years across media, technology, AI, and startup ecosystems.</p><h2>Why this site exists</h2><p>My belief is that AI should make people more capable, not simply make them faster. I explore the opportunities and the difficult questions AI creates for careers, businesses and families.</p><h2>Career</h2><ul class="career"><li><time>2024</time><span><b>GIFT City</b> Head of Marketing (Jun 2024 to Oct 2024)</span></li><li><time>2023 to 2024</time><span><b>Ikonz Studios</b> Head of Business Development</span></li><li><time>2021 to 2023</time><span><b>Kool Kanya</b> Chief Operating Officer</span></li><li><time>2020 to 2021</time><span><b>MomsKnowBest</b> Co-founder</span></li><li><time>2018 to 2020</time><span><b>TotallyAwesome</b> Country Director, India</span></li><li><time>2017 to 2018</time><span><b>K&amp;U Designer Wear</b> Chief Operating Officer</span></li><li><time>2017</time><span><b>Emotix</b> VP Product and Go-to-Market</span></li><li><time>2013 to 2017</time><span><b>The Walt Disney Company (Disney Interactive)</b> Head of Brand Marketing and Business Development</span></li><li><time>2009 to 2013</time><span><b>UTV</b> Head of Marketing, then VP</span></li><li><time>2006 to 2009</time><span><b>Zoom TV</b> Head of Marketing</span></li><li><time>2004 to 2006</time><span><b>TAM Media Research</b> Group Brand Manager</span></li></ul><p>VP Product and Go-to-Market at Emotix. Career also includes UTV and Zoom TV. MICA, 2004.</p><p><a href="/contact/">Work with Kunal</a></p><h2>What I publish</h2><p>What the AI!? is the weekly newsletter. The Human Line by Kunal Mukherjee is a framework for human judgment and AI. The site also publishes daily analysis, free tools, prompts and learning resources.</p></div>"""
     write(ROOT / "about" / "index.html", shell("About Kunal Mukherjee | kunalai.in", BIO, f"{SITE}/about/", body))
 
 
@@ -647,12 +622,12 @@ def search_page(stories):
             "kind": group,
             "html": (
                 f'<a class="tool" href="{E(url)}"><span class="tool-icon">{icon}</span>'
-                f'<span class="tag">{E(group)}</span><h3>{E(name)}</h3><p>{E(desc)}</p>'
+                f'<span class="tag">{E(group)}</span><h2>{E(name)}</h2><p>{E(desc)}</p>'
                 f'<span class="link">Explore →</span></a>'
             ),
         })
     body = pagehead("Explore", "Search KunalAI", "Search the stories and tools on kunalai.in.")
-    body += '<section class="section"><div class="searchbar"><input id="searchInput" placeholder="Try jobs, brands, family, prompts…" aria-label="Search content" autofocus></div><div id="searchResults" class="grid"></div></section>'
+    body += '<section class="section">' + heading("Results") + '<div class="searchbar"><input id="searchInput" placeholder="Try jobs, brands, family, prompts…" aria-label="Search content" autofocus></div><div id="searchResults" class="grid"></div></section>'
     body += f'<script type="application/json" id="searchIndex">{json.dumps(items, ensure_ascii=False)}</script>'
     write(ROOT / "search" / "index.html", shell("Search | kunalai.in", "Search stories and tools on kunalai.in.", f"{SITE}/search/", body))
 

@@ -125,7 +125,7 @@ The DeepMind announcement does not say that any named Indian bank is vulnerable.
 - [TechCrunch: Google says it’s adding guardrails to prevent Gemini from weakening cryptography, 27 December 2026](https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/)
 - [DICGC: A guide to deposit insurance](https://dicgc.org.in/guide-to-deposit-insurance)
 - [DICGC: List of insured banks, updated 21 December 2026](https://www.dicgc.org.in/insured-banks)
-- [RBI: Customer protection — limiting liability in unauthorised electronic banking transactions, 6 July 2017](https://www.rbi.org.in/commonman/Upload/English/Notification/PDFs/NOTI1506072017.PDF)
+- [RBI: Customer protection, limiting liability in unauthorised electronic banking transactions, 6 July 2017](https://www.rbi.org.in/commonman/Upload/English/Notification/PDFs/NOTI1506072017.PDF)
 - [National Cyber Crime Reporting Portal](https://www.cybercrime.gov.in/)
 - [Sanchar Saathi: cyber-crime helpline 1930](https://sancharsaathi.gov.in/)
 """,

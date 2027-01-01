@@ -1,0 +1,30 @@
+{
+  "base": "http://127.0.0.1:8080",
+  "viewports": [1280, 390],
+  "pages": [
+    {"id": "home", "path": "/"},
+    {"id": "about", "path": "/about/"},
+    {"id": "human-line", "path": "/human-line/"},
+    {"id": "human-line-html", "path": "/human-line.html"},
+    {"id": "learn", "path": "/learn/"},
+    {"id": "learn-safety", "path": "/learn/ai-safety/"},
+    {"id": "explore", "path": "/explore.html"},
+    {"id": "prompt-packs", "path": "/prompt-packs/"},
+    {"id": "newsletter", "path": "/newsletter/"},
+    {"id": "newsletter-issue", "path": "/newsletter/your-ai-agent-has-a-landlord.html"},
+    {"id": "today", "path": "/today/"},
+    {"id": "story", "path": "/stories/california-ai-ads-and-customer-service-rules-2027/"},
+    {"id": "jobs", "path": "/job-score.html"},
+    {"id": "check", "path": "/check.html"},
+    {"id": "notfound", "path": "/404.html"},
+    {"id": "tools", "path": "/tools/"},
+    {"id": "search", "path": "/search/"},
+    {"id": "contact", "path": "/contact/"},
+    {"id": "privacy", "path": "/privacy.html"},
+    {"id": "brain-gym", "path": "/brain-gym/"},
+    {"id": "built", "path": "/built/"},
+    {"id": "kai", "path": "/kai/KAI-0001.html"},
+    {"id": "prompt", "path": "/prompt-birthday.html"},
+    {"id": "price", "path": "/learn/price-of-laziness/"}
+  ]
+}

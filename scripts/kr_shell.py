@@ -208,6 +208,13 @@ def head_inject(page, kind):
 
 
 def apply_shell(page, rel):
+    """Return page with the homepage header, ticker and footer. rel is the repo path."""
+    from align_pages import align_html
+
+    return align_html(page, rel)
+
+
+def _legacy_apply_shell(page, rel):
     """Return page with the shared head, header and footer. rel is the repo path."""
     kind = kind_of(rel)
     if kind is None:

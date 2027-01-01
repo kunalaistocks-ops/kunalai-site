@@ -1,0 +1,45 @@
+/* Inner pages sit in the homepage chrome. Tokens come from type.css. */
+.skip{position:absolute;left:-999px;top:0;background:var(--white);color:var(--ink);padding:8px 12px;z-index:20}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.skip:focus{left:8px;top:8px}
+body.aligned{background:var(--paper);color:var(--ink)}
+body.aligned .bar5,body.aligned dialog#menu,body.aligned .kn-header,body.aligned .kn-footer,body.aligned header.mh,body.aligned header.site,body.aligned header.top{display:none}
+body.aligned main{padding-top:28px;padding-bottom:48px}
+body.aligned main .w,body.aligned main .wrap{max-width:none;padding-left:0;padding-right:0}
+body.aligned .header .cta,body.aligned a.cta{color:var(--white);background:var(--accent)}
+.footer .fh{font-size:var(--fs-small);font-weight:700;margin-bottom:10px}
+.card-credit a{text-decoration:underline;color:var(--green)}
+body.aligned h1,body.aligned h2{font-family:var(--serif);letter-spacing:-.045em}
+body.aligned h1{font-size:var(--fs-display);line-height:var(--lh-display)}
+body.aligned .mbody h1{font-size:var(--fs-title-1);line-height:var(--lh-title)}
+body.aligned h2{font-size:var(--fs-title-1);line-height:var(--lh-title)}
+body.aligned h3{font-size:var(--fs-title-3);line-height:var(--lh-title)}
+body.aligned p,body.aligned li{font-size:var(--fs-body);line-height:var(--lh-body)}
+body.aligned a{color:inherit}
+body.aligned .bt,body.aligned .btn,body.aligned button.bt,body.aligned a.cta,body.aligned button.cta{min-height:44px}
+body.aligned .bt.p,body.aligned .btn.coral,body.aligned .sb{background:var(--accent);color:var(--white);border-color:var(--accent)}
+body.aligned .bt.o,body.aligned .secondary{border:1px solid var(--ink);background:transparent;color:var(--ink)}
+body.aligned input,body.aligned select,body.aligned textarea,body.aligned .in,body.aligned .field{border:1px solid var(--line);background:var(--white);color:var(--ink);min-height:44px;padding:10px 12px}
+body.aligned .card,body.aligned .tool,body.aligned .an,body.aligned .plan{background:var(--white);border:1px solid var(--line)}
+body.aligned .k,body.aligned .eyebrow,body.aligned .mk{color:var(--accent);font-size:var(--fs-meta);font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+body.aligned .deck,body.aligned .desc{color:var(--muted)}
+body.aligned .m{color:var(--muted)}
+body.aligned .ev .m,body.aligned .ev p{color:#f7f2e7}
+body.aligned .card .cs,body.aligned .cs{color:var(--ink)}
+body.aligned a[data-ai]{background:var(--white);color:var(--green);border:1px solid var(--line);padding:10px 12px}
+.career{list-style:none;padding:0;margin:12px 0 20px}
+.career li{display:grid;grid-template-columns:9.5rem 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.career time{color:var(--muted);font-size:var(--fs-small)}
+.hl fieldset{border:1px solid var(--line);background:var(--white);padding:14px;margin:0 0 12px}
+.hl legend{font-weight:700}
+.o3{display:flex;flex-wrap:wrap;gap:8px}
+.o3 label{display:inline-flex;align-items:center;gap:6px;min-height:44px;border:1px solid var(--line);padding:6px 10px;background:var(--white)}
+.hlt,.route-table{width:100%;border-collapse:collapse}
+.hlt th,.hlt td,.route-table th,.route-table td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.card-open{display:block;width:100%;text-align:left;padding:0;background:none;border:0;color:inherit}
+body.aligned .card{position:relative}
+body.aligned .card .heart{position:absolute;top:10px;right:10px;z-index:2;min-width:44px;min-height:44px}
+@media(max-width:680px){
+.career li{grid-template-columns:1fr}
+body.aligned .wrap{padding-left:18px;padding-right:18px}
+}

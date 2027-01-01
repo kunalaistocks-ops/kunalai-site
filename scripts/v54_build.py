@@ -188,6 +188,51 @@ def public_image(it):
 
 
 def shell(title, desc, canonical, body, page, date_label, extra_head="", og_image=""):
+    from editorial_chrome import current_for, document
+
+    current = {
+        "today": "today",
+        "story": "today",
+        "tools": "tools",
+        "learn": "tools",
+        "prompts": "tools",
+    }.get(page, "")
+    robots = "noindex, nofollow" if edn.preview() else "index, follow, max-image-preview:large"
+    if page == "404":
+        robots = "noindex, follow"
+    auto_ld = ""
+    if page in ("index", "about", "contact"):
+        auto_ld = person_site_ld()
+    elif page == "human-line":
+        auto_ld = human_line_ld()
+    head = (
+        '<link rel="stylesheet" href="/v54.css">'
+        '<link rel="stylesheet" href="/daily.css">'
+        '<script>document.documentElement.classList.add("js")</script>'
+        + extra_head
+    )
+    scripts = (
+        '<script src="/ix.js"></script>'
+        '<script src="/v54.js"></script>'
+        '<script src="/daily.js"></script>'
+    )
+    return document(
+        title,
+        desc,
+        canonical,
+        body,
+        current=current or current_for(page),
+        extra_head=head,
+        extra_script=scripts,
+        og_image=og_image,
+        robots=robots,
+        json_ld=auto_ld,
+        body_class="aligned",
+        main_class="wrap site-main",
+    )
+
+
+def _legacy_shell(title, desc, canonical, body, page, date_label, extra_head="", og_image=""):
     nav = [
         ("/today/", "Today", "today"),
         ("/human-line.html", "The Human Line", "human-line"),
@@ -854,8 +899,7 @@ def emit_v54_tools(edition):
         dest = "learn/index.html" if name == "learn" else ("tools.html" if name == "tools" else f"{name}.html")
         write(dest, shell(title, desc, SITE + canon, body, page, date_label))
     redirects = {
-        "human-line/index.html": "/human-line.html",
-        "the-human-line/index.html": "/human-line.html",
+        "the-human-line/index.html": "/human-line/",
         "jobs/index.html": "/job-score.html",
         "check/index.html": "/check.html",
         "brain-gym/index.html": "/brain-gym.html",

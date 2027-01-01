@@ -1,0 +1,17 @@
+{
+  "name": "kunalai-site-qc",
+  "private": true,
+  "description": "QC suite for kunalai.in",
+  "scripts": {
+    "qc": "node scripts/qc/run.mjs",
+    "qc:pages": "node scripts/qc/run.mjs --pages"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@lhci/cli": "^0.14.0",
+    "html-validate": "^9.0.0",
+    "lighthouse": "^12.2.1",
+    "linkinator": "^6.1.2",
+    "playwright": "^1.49.1"
+  }
+}

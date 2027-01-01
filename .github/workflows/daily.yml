@@ -53,6 +53,7 @@ on:
       - "newsroom/**"
       - "editorial.css"
       - "editorial.js"
+      - "align.css"
       - "type.css"
 
 permissions:
@@ -120,6 +121,8 @@ jobs:
         run: python scripts/build.py
       - name: Lint typography tokens
         run: python scripts/lint_typography.py
+      - name: House style
+        run: python scripts/lint_house.py
 
       - name: Save the update to the repository
         run: |

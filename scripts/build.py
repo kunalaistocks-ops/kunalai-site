@@ -1141,6 +1141,8 @@ def main():
     print(f"built {TODAY}: {len(news)} headlines, {len(issues)} newsletter issues, daily picks from {picks['source']}")
     from build_editorial import build_editorial
     build_editorial()
+    from align_pages import main as align_pages
+    align_pages()
 
 
 # ---- Type scale guard (Nov 2026): pages may only use the var(--fs-*) tokens defined in styles.css.
