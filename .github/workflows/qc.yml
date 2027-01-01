@@ -1,0 +1,59 @@
+name: QC
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install Python tools
+        run: pip install feedparser==6.0.11 markdown==3.7 pyyaml==6.0.2
+      - name: Build
+        run: python scripts/build.py
+      - name: Typography lint
+        run: python scripts/lint_typography.py
+      - name: House style
+        run: python scripts/lint_house.py
+      - name: Install Node QC tools
+        run: npm install
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+      - name: Serve the site
+        run: |
+          python -m http.server 8080 --bind 127.0.0.1 > /tmp/site-server.log 2>&1 &
+          for _ in 1 2 3 4 5 6 7 8 9 10; do
+            curl -fsS -o /dev/null http://127.0.0.1:8080/ && exit 0
+            sleep 1
+          done
+          exit 1
+      - name: Markup
+        run: npx html-validate "**/*.html"
+      - name: Links
+        run: npx linkinator http://127.0.0.1:8080/ --recurse --skip "^(?!http://127\\.0\\.0\\.1:8080)" --timeout 10000
+      - name: Pages, sections, axe
+        run: npm run qc
+      - name: Lighthouse page types
+        run: |
+          npx lhci autorun --collect.url=http://127.0.0.1:8080/ --collect.url=http://127.0.0.1:8080/about/ --collect.url=http://127.0.0.1:8080/today/ --collect.url=http://127.0.0.1:8080/learn/ --collect.url=http://127.0.0.1:8080/explore.html --collect.numberOfRuns=1 --assert.assertions.categories:accessibility=error --assert.assertions.categories:seo=warn --assert.assertions.categories:best-practices=warn --assert.assertions.categories:performance=warn
+      - name: Upload QC output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qc-output
+          path: qc-output/
+          if-no-files-found: warn
