@@ -1209,6 +1209,14 @@
     {
       "feed": "pib",
       "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "feed": "decoder",
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "feed": "nopriors",
+      "error": "HTTP Error 503: Service Unavailable"
     }
   ]
 }

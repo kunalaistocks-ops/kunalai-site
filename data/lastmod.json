@@ -4187,6 +4187,10 @@
   "date": "2026-12-30",
   "sha": "86d686cd978b70503a16105f24be115212f84ec0"
  },
+ "learn/ai-safety/index.html": {
+  "date": "2027-01-01",
+  "sha": "028b9caaf9b9900818e031779398e46c17639911"
+ },
  "learn/andaaz-se/index.html": {
   "date": "2026-12-30",
   "sha": "e943c429571a46f05dd21d80d0757bc6ee52bb23"
@@ -4681,7 +4685,7 @@
  },
  "today/index.html": {
   "date": "2027-01-01",
-  "sha": "8a4236b2ffb4717a51ede2674da4f220460cbd60"
+  "sha": "4a6becc29212f30744eec9698ebabfd52987d2c5"
  },
  "tools.html": {
   "date": "2027-01-01",
@@ -4702,9 +4706,5 @@
  "work.html": {
   "date": "2026-12-30",
   "sha": "2fc4245d216e911104acc222bfe2e0b3c519a2d4"
- },
- "learn/ai-safety/index.html": {
-  "date": "2027-01-01",
-  "sha": "028b9caaf9b9900818e031779398e46c17639911"
  }
 }
