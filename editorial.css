@@ -59,3 +59,9 @@ html{scroll-behavior:auto}
 .miniart{width:64px;height:64px;font-size:30px}
 .stack-story{grid-template-columns:1fr 64px}
 }
+
+/* Contrast and tap targets that the redesign still needs. */
+.human .eyebrow,.human .link{color:#a82e20}
+.logo,.nav a{min-height:44px;display:inline-flex;align-items:center}
+.footer a{display:flex;align-items:center;min-height:44px;margin-bottom:0}
+.reading a,.reading li{overflow-wrap:anywhere}
