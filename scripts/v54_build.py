@@ -259,6 +259,10 @@ def shell(title, desc, canonical, body, page, date_label, extra_head="", og_imag
 <meta property="og:url" content="{E(canonical)}">
 <meta property="og:image" content="{E(og_image or (SITE + "/og-image.png"))}">
 <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{E(title)}">
+<meta name="twitter:description" content="{E(desc)}">
+<meta name="twitter:image" content="{E(og_image or (SITE + "/og-image.png"))}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="What the AI!?" href="/feed.xml">
 <link rel="author" href="{SITE}/about/">

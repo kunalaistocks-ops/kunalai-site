@@ -334,6 +334,12 @@ def set_collection_page(text, col, count_ids):
         count=1,
     )
     text = re.sub(
+        r'<meta property="og:title" content="[^"]*">',
+        '<meta property="og:title" content="' + html.escape(title, quote=True) + '">',
+        text,
+        count=1,
+    )
+    text = re.sub(
         r'<meta property="og:description" content="[^"]*">',
         '<meta property="og:description" content="' + html.escape(desc, quote=True) + '">',
         text,
@@ -345,6 +351,24 @@ def set_collection_page(text, col, count_ids):
         text,
         count=1,
     )
+    if 'name="twitter:card"' not in text:
+        image = re.search(r'<meta property="og:image" content="([^"]+)">', text)
+        image_url = image.group(1) if image else "https://kunalai.in/og-image.png"
+        twitter = (
+            '<meta name="twitter:card" content="summary_large_image">'
+            '<meta name="twitter:title" content="' + html.escape(title, quote=True) + '">'
+            '<meta name="twitter:description" content="' + html.escape(desc, quote=True) + '">'
+            '<meta name="twitter:image" content="' + html.escape(image_url, quote=True) + '">'
+        )
+        if 'property="og:image"' in text:
+            text = re.sub(
+                r'(<meta property="og:image" content="[^"]*">)',
+                r'\1' + twitter,
+                text,
+                count=1,
+            )
+        else:
+            text = text.replace("</title>", "</title>" + twitter, 1)
     text = re.sub(
         r'<link rel="canonical" href="https://kunalai.in/collection-\d+\.html">',
         '<link rel="canonical" href="https://kunalai.in/' + col["file"] + '">',
