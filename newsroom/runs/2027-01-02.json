@@ -1,5 +1,5 @@
 {
-  "started": "2027-01-02T05:46:04.257270+05:30",
+  "started": "2027-01-02T13:36:53.500045+05:30",
   "dry_run": false,
   "raw_signals": 100,
   "unique_signals": 50,
@@ -9,46 +9,15 @@
       "error": "HTTP Error 403: Forbidden"
     }
   ],
-  "shortlist": [
-    {
-      "title": "How to regain control of your feed if you’re sticking with social media",
-      "url": "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/",
-      "grade": "B",
-      "score": 81,
-      "decision": "held"
-    },
-    {
-      "title": "Meet the new tech laws of 2027",
-      "url": "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027",
-      "grade": "B",
-      "score": 80,
-      "decision": "held"
-    }
-  ],
+  "shortlist": [],
   "published": [],
-  "held": [
-    {
-      "id": "s-20270102-tired-of-your-feed-but-not-ready-to-quit",
-      "reasons": [
-        "updates and corrections were not checked",
-        "missing ledger"
-      ]
-    },
-    {
-      "id": "s-20270102-new-state-tech-laws-take-effect-in-2027-",
-      "reasons": [
-        "high-stakes claim held: financial, health, legal or security stories publish only at grade A",
-        "updates and corrections were not checked",
-        "missing ledger"
-      ]
-    }
-  ],
+  "held": [],
   "balance": {
     "date": "2027-01-02",
     "beats": {
-      "brands-business": 6,
-      "work-money": 14,
-      "life-trust": 8
+      "brands-business": 7,
+      "work-money": 12,
+      "life-trust": 9
     },
     "lens": {
       "opportunity": 10,

@@ -674,7 +674,7 @@
       },
       "claim": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
       "scope": "Anthropic said it \"unintentionally\" sent Claude chat titles and location data to the third-party fraud prevention platform, Sift, for more than two years. In an update on Friday, Anthropic wrote that \"Sift doesn't need all this data, and we",
-      "decision": "below-threshold"
+      "decision": "duplicate-of-published"
     },
     {
       "feed": "verge",
@@ -698,7 +698,7 @@
       },
       "claim": "Meet the new tech laws of 2027",
       "scope": "As of today, AI and social media users in many states are living under new rules meant to limit online mental health hazards, rising energy costs, undisclosed AI deepfakes, and more. The laws include bans on algorithmic social media feeds f",
-      "decision": "held"
+      "decision": "duplicate-of-published"
     },
     {
       "feed": "verge",
@@ -1034,7 +1034,7 @@
       },
       "claim": "How to regain control of your feed if you’re sticking with social media",
       "scope": "Quitting social media is easier said than done. But, if you're tired of your feeds and aren't ready to give up social media altogether, you can take steps to reclaim your feed and make it work for you again.",
-      "decision": "held"
+      "decision": "duplicate-of-published"
     },
     {
       "feed": "techcrunch",

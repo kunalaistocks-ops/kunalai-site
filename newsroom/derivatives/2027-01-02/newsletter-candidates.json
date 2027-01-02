@@ -1,17 +1,17 @@
 [
   {
+    "story_id": "s-20270102-claude-chat-titles-sift",
+    "headline": "Claude sent chat titles to an outside company for over two years",
+    "takeaway": "Today, follow Anthropic's instructions: update Claude on iOS or Android to version 1.260709 or later, refresh any open Claude tabs and restart Claude Desktop, then review your phone's location permission for Claude."
+  },
+  {
+    "story_id": "s-20270102-gemini-flash-api-prices-double",
+    "headline": "Google doubles the price of two Gemini API models from January",
+    "takeaway": "Today, ask your developer, agency or software vendor whether any tool you pay for uses Gemini 3.8 Flash or Gemini 3.6 Flash through Google's paid API, and recalculate that tool's 2027 budget using the new rates."
+  },
+  {
     "story_id": "s-20270101-california-ai-ads-customer-service",
     "headline": "California requires more transparency from AI adverts and customer-service chatbots",
     "takeaway": "Today, open one AI-made advert and your own customer-service chatbot, or a brand's chatbot you use: check that the advert says when its performer or voice is synthetic, and try asking the chatbot for a person."
-  },
-  {
-    "story_id": "s-20270101-india-paid-content-disclosure-consultation",
-    "headline": "India seeks views on labelling paid content, bots and AI",
-    "takeaway": "Today, write down one question or example from your own work, such as whether a reader-funded newsletter would need a label, and prepare it as a comment to submit through MyGov by 31 January 2027."
-  },
-  {
-    "story_id": "s-20270101-claude-desktop-device-check",
-    "headline": "Anthropic ended its Claude device check. What should users do now?",
-    "takeaway": "Today, if you use Claude Desktop, update it to the latest version from Anthropic's official download page or your organisation's IT team, and update the Claude mobile app too."
   }
 ]
