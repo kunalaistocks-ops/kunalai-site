@@ -1,0 +1,48 @@
+{
+  "checked": [
+    {
+      "file": "newsroom/inbox/2027-01-02/claude-chat-titles-and-location-data-sent-to-sift.json",
+      "slug": "claude-chat-titles-and-location-data-sent-to-sift",
+      "reasons": [],
+      "sources": [
+        {
+          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+          "status": 200,
+          "ok": true,
+          "note": ""
+        },
+        {
+          "url": "https://x.com/AnthropicAI/status/2138823724597948788",
+          "status": 200,
+          "ok": true,
+          "note": ""
+        },
+        {
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+          "status": 200,
+          "ok": true,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "file": "newsroom/inbox/2027-01-02/gemini-flash-api-prices-double-from-1-january-2027.json",
+      "slug": "gemini-flash-api-prices-double-from-1-january-2027",
+      "reasons": [],
+      "sources": [
+        {
+          "url": "https://ai.google.dev/gemini-api/docs/pricing",
+          "status": 200,
+          "ok": true,
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "published": [
+    "claude-chat-titles-and-location-data-sent-to-sift",
+    "gemini-flash-api-prices-double-from-1-january-2027"
+  ],
+  "held": [],
+  "site_changed": true
+}

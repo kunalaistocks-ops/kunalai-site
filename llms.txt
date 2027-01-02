@@ -22,6 +22,8 @@ Kunal Mukherjee is a Human + AI strategist and business builder in Mumbai, India
 - [About](https://kunalai.in/about/)
 
 ## Latest stories
+- [Claude sent chat titles to an outside company for over two years](https://kunalai.in/stories/claude-chat-titles-and-location-data-sent-to-sift/)
+- [Google doubles the price of two Gemini API models from January](https://kunalai.in/stories/gemini-flash-api-prices-double-from-1-january-2027/)
 - [California requires more transparency from AI adverts and customer-service chatbots](https://kunalai.in/stories/california-ai-ads-and-customer-service-rules-2027/)
 - [India seeks views on labelling paid content, bots and AI](https://kunalai.in/stories/india-seeks-views-on-labelling-paid-content-and-ai/)
 - [Anthropic ended its Claude device check. What should users do now?](https://kunalai.in/stories/anthropic-ended-claude-desktop-device-check-how-to-update/)
@@ -40,8 +42,6 @@ Kunal Mukherjee is a Human + AI strategist and business builder in Mumbai, India
 - [State Bank of India is on DICGC’s insured-bank list. The ₹5 lakh limit still applies once, not once per branch.](https://kunalai.in/stories/state-bank-of-india-on-dicgc-insured-list/)
 - [₹5 lakh is a deposit-insurance limit, not a promise that every bank loss is covered.](https://kunalai.in/stories/dicgc-five-lakh-deposit-insurance-explained/)
 - [Most consumers already use AI assistants. Only 32% use them to research brands.](https://kunalai.in/stories/only-32-percent-use-ai-assistants-to-research-brands/)
-- [Marketers are putting money into AI recommendations. Only 23% of consumers trust them.](https://kunalai.in/stories/marketers-invest-in-ai-visibility-consumers-still-cautious/)
-- [India’s IndiaAI mission is funding Safe and Trusted AI projects. Outcomes still need checking.](https://kunalai.in/stories/indiaai-safe-and-trusted-ai-projects/)
 
 Framework: The Human Line by Kunal Mukherjee.
 Newsletter: What the AI!? by Kunal Mukherjee.

@@ -938,5 +938,25 @@
   "image_source": "openverse",
   "image_landing": "https://www.flickr.com/photos/92334668@N07/11368395403",
   "image_query": "modern office building"
+ },
+ "claude-chat-titles-and-location-data-sent-to-sift": {
+  "image": "/assets/daily/story-claude-chat-titles-and-location-data-sent-to-sift.jpg",
+  "image_remote": "https://live.staticflickr.com/5502/11368395403_c449432f15_b.jpg",
+  "image_alt": "modern office building",
+  "image_credit": "tec_estromberg",
+  "image_license": "by",
+  "image_source": "openverse",
+  "image_landing": "https://www.flickr.com/photos/92334668@N07/11368395403",
+  "image_query": "modern office building"
+ },
+ "gemini-flash-api-prices-double-from-1-january-2027": {
+  "image": "/assets/daily/story-gemini-flash-api-prices-double-from-1-january-2027.jpg",
+  "image_remote": "https://live.staticflickr.com/1523/23960091646_39ca22e489_b.jpg",
+  "image_alt": "Modern office building",
+  "image_credit": "prague.czech.photo",
+  "image_license": "by",
+  "image_source": "openverse",
+  "image_landing": "https://www.flickr.com/photos/99424477@N04/23960091646",
+  "image_query": "modern office building"
  }
 }

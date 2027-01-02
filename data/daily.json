@@ -1602,7 +1602,7 @@
   ]
  },
  "key_developments": {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "tabs": {
    "openai": {
     "id": "openai",
@@ -1619,7 +1619,7 @@
      },
      {
       "title": "A Sonnet for Another Machine",
-      "summary": "OpenAI studies unexpected creative and social behaviors in teams of AI agents and what this means for alignment and control.",
+      "summary": "OpenAI studies unexpected creative and social behaviors in teams of AI agents and what they mean for alignment and control.",
       "link": "https://openai.com/index/surprising-agent-behavior-in-eim1",
       "lab": "OpenAI",
       "source": "OpenAI News",
@@ -1628,7 +1628,7 @@
      },
      {
       "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
-      "summary": "ChatGPT for Financial Services now runs on GPT-6.3 Astra, with stronger financial reasoning, better search, company screening tools, and more financial data.",
+      "summary": "ChatGPT for Financial Services now runs on GPT-6.3 Astra, with stronger financial reasoning, better search, screening tools, and more financial data.",
       "link": "https://openai.com/index/chatgpt-financial-services-updates",
       "lab": "OpenAI",
       "source": "OpenAI News",
@@ -1655,7 +1655,7 @@
      },
      {
       "title": "Introducing OpenAI Voyager",
-      "summary": "OpenAI Voyager is a new program giving companies and researchers early access to major AI capability leaps to solve long standing problems.",
+      "summary": "OpenAI Voyager is a new program giving companies and researchers early access to major AI capability leaps to tackle longstanding problems.",
       "link": "https://openai.com/index/voyager",
       "lab": "OpenAI",
       "source": "OpenAI News",
@@ -1664,7 +1664,7 @@
      },
      {
       "title": "GPT-Ada helps physicists make progress on decades-old problems",
-      "summary": "Physicists used GPT-Ada to help model an accelerating universe and move closer to simulating the Standard Model in real time, described in two new preprints.",
+      "summary": "Two new preprints describe how GPT-Ada helped physicists model an accelerating universe and move closer to real-time Standard Model simulations.",
       "link": "https://openai.com/index/gpt-ada-physics",
       "lab": "OpenAI",
       "source": "OpenAI News",
@@ -1673,7 +1673,7 @@
      },
      {
       "title": "The next generation of game development",
-      "summary": "OpenAI used GPT-Ada to build two games in two weeks, adapting CRITTERZ with filmmakers and creating Bite Size Town from scratch.",
+      "summary": "OpenAI used GPT-Ada to build two games in two weeks, adapting CRITTERZ with its filmmakers and creating Bite Size Town from scratch.",
       "link": "https://openai.com/index/next-generation-game-development",
       "lab": "OpenAI",
       "source": "OpenAI News",
@@ -1688,7 +1688,7 @@
     "items": [
      {
       "title": "Tools for building a golden library for all of mathematics",
-      "summary": "Anthropic engineers worked with mathematicians to formalize quantum topology in Lean, with quantum topologist David Jordan sharing his hopes for the library in a guest post.",
+      "summary": "Anthropic engineers worked with mathematicians to formalize quantum topology in Lean. Quantum topologist David Jordan shares his hopes for the library in a guest post.",
       "link": "https://www.anthropic.com/research/tools-for-a-golden-library",
       "lab": "Anthropic",
       "source": "Anthropic Research",
@@ -1706,7 +1706,7 @@
      },
      {
       "title": "Will Claude discover dark matter? No, but it can help (a lot)",
-      "summary": "UC Berkeley physics professor Ben Safdi explains in a guest post how he and his team use Claude to support dark matter research.",
+      "summary": "UC Berkeley physics professor Ben Safdi explains in a guest post how he and collaborators use Claude to help in the search for dark matter.",
       "link": "https://www.anthropic.com/research/will-claude-discover-dark-matter",
       "lab": "Anthropic",
       "source": "Anthropic Research",
@@ -1715,7 +1715,7 @@
      },
      {
       "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
-      "summary": "Anthropic introduces Claude Opus 5.6 and Claude Sonnet 5.6, with Opus 5.6 improving complex coding and interactive artifacts, and Sonnet 5.6 raising quality for everyday tasks.",
+      "summary": "Anthropic introduces Claude Opus 5.6 and Claude Sonnet 5.6, with Opus 5.6 improving complex coding and interactive work, and Sonnet 5.6 raising everyday quality.",
       "link": "https://www.anthropic.com/news/claude-opus-5-6-and-sonnet-5-6",
       "lab": "Anthropic",
       "source": "Anthropic News",
@@ -1724,7 +1724,7 @@
      },
      {
       "title": "Updating Claude’s constitution",
-      "summary": "Anthropic has updated Claude's constitution, which outlines the character and behavior it aims for when training Claude.",
+      "summary": "Anthropic has updated Claude's constitution, which guides the character and behavior aimed for in training Claude.",
       "link": "https://www.anthropic.com/news/updating-claudes-constitution",
       "lab": "Anthropic",
       "source": "Anthropic News",
@@ -1733,7 +1733,7 @@
      },
      {
       "title": "Piloting a speed limit on AI self-improvement",
-      "summary": "Anthropic shares what it learned from holding a new frontier model back from capabilities research for 14 days as a test of self-improvement limits.",
+      "summary": "Anthropic shares what it learned from holding a new frontier model back from capabilities research for 14 days.",
       "link": "https://www.anthropic.com/news/piloting-a-speed-limit",
       "lab": "Anthropic",
       "source": "Anthropic News",
@@ -1742,7 +1742,7 @@
      },
      {
       "title": "Getting the most out of Opus 5.6",
-      "summary": "A guide to getting more out of Claude Opus 5.6, including handling bigger jobs, working from drawings and screenshots, and managing long runs.",
+      "summary": "Anthropic shows how to get more from Opus 5.6, including handling bigger jobs, working from drawings and screenshots, and managing long runs.",
       "link": "https://claude.dev/blog/getting-the-most-out-of-opus-5-6/",
       "lab": "Claude",
       "source": "Claude News",
@@ -1751,7 +1751,7 @@
      },
      {
       "title": "Turn ideas into physical objects with Claude 3D Builds",
-      "summary": "Claude 3D Builds, now in beta, lets users turn ideas into physical 3D models.",
+      "summary": "Claude 3D Builds, now in beta, lets users turn ideas into 3D models.",
       "link": "https://claude.com/resources/articles/claude-3d-builds",
       "lab": "Claude",
       "source": "Claude News",
@@ -1766,7 +1766,7 @@
     "items": [
      {
       "title": "The latest AI news we announced in December 2026",
-      "summary": "A roundup of Google AI news from December 2026, featuring Gemini Titanium, Nano Banana 3, and Lyria 4.",
+      "summary": "Google AI recaps its December 2026 announcements, including Gemini Titanium, Nano Banana 3, and Lyria 4.",
       "link": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
       "lab": "Google AI",
       "source": "Google AI Blog",
@@ -1775,7 +1775,7 @@
      },
      {
       "title": "Dedicated cryptanalysis safeguards for Gemini",
-      "summary": "Google DeepMind shares an update on dedicated cryptanalysis safeguards built for Gemini.",
+      "summary": "Google DeepMind introduces dedicated cryptanalysis safeguards for Gemini.",
       "link": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
       "lab": "Google DeepMind",
       "source": "Google DeepMind",
@@ -1811,7 +1811,7 @@
      },
      {
       "title": "A new fund to help scientists validate AI-generated ideas",
-      "summary": "Google DeepMind announces a new fund to help scientists validate AI-generated research ideas.",
+      "summary": "Google DeepMind launches a new fund to help scientists validate AI-generated research ideas.",
       "link": "https://blog.google/company-news/outreach-and-initiatives/google-org/research-activation-fund/",
       "lab": "Google DeepMind",
       "source": "Google DeepMind on Google Blog",
@@ -1820,7 +1820,7 @@
      },
      {
       "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
-      "summary": "Google DeepMind shares progress on natural conversation with Gemini Live 1 and Gemini Live Duplex 1.",
+      "summary": "Google DeepMind advances natural conversation with Gemini Live 1 and Gemini Live Duplex 1.",
       "link": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
       "lab": "Google DeepMind",
       "source": "Google DeepMind",
@@ -1829,7 +1829,7 @@
      },
      {
       "title": "Advancing frontier cyber defense with Gemini Titanium",
-      "summary": "Google DeepMind details how Gemini Titanium is advancing frontier cyber defense.",
+      "summary": "Google DeepMind advances frontier cyber defense with Gemini Titanium.",
       "link": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
       "lab": "Google DeepMind",
       "source": "Google DeepMind",
@@ -1853,7 +1853,7 @@
      },
      {
       "title": "Orchestrator API: Create Response accepts request bodies up to 499 MiB",
-      "summary": "Perplexity's Orchestrator API now accepts request bodies up to 499 MiB for Create Response, up from the previous 128 MiB limit, covering the full body including inline base64 data.",
+      "summary": "Perplexity's Create Response API now accepts request bodies up to 499 MiB, up from the previous 128 MiB limit.",
       "link": "https://docs.perplexity.ai/docs/resources/changelog#december-2026",
       "lab": "Perplexity",
       "source": "Perplexity changelog",
@@ -1862,7 +1862,7 @@
      },
      {
       "title": "Mistral Discovery: Frontier AI in the hands of scientists",
-      "summary": "Mistral launches Mistral Discovery, a new research team building open models, datasets, and tools for scientists in physics, chemistry, and mathematics.",
+      "summary": "Mistral launches Mistral Discovery, a new research team building open models, datasets, and tools with scientists in physics, chemistry, and mathematics.",
       "link": "https://mistral.ai/news/mistral-discovery/",
       "lab": "Mistral",
       "source": "Mistral News",
@@ -1871,7 +1871,7 @@
      },
      {
       "title": "Muse Network: Connect Your Muses and Get More Done Together",
-      "summary": "Meta's Muse Network lets your Muse coordinate with the Muses of people close to you to manage plans, projects, and follow-ups.",
+      "summary": "Meta's Muse Network lets your Muse coordinate with the Muses of people close to you to handle plans, projects, and follow-ups.",
       "link": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/",
       "lab": "Meta",
       "source": "Meta AI",
@@ -1889,7 +1889,7 @@
      },
      {
       "title": "Meta’s 2026 Highlights: Muse, AI Glasses, and Building a Positive AI Future",
-      "summary": "Meta recaps its 2026 highlights, including the launch of Muse, new AI glasses, AI infrastructure progress, and stronger protections for teens.",
+      "summary": "Meta recaps its 2026 highlights, including launching Muse, new AI glasses, AI infrastructure progress, and expanded teen protections.",
       "link": "https://about.fb.com/news/2026/12/meta-2026-highlights-ai-glasses-data-centers-muse-youth-well-being/",
       "lab": "Meta",
       "source": "Meta AI",
@@ -1898,7 +1898,7 @@
      },
      {
       "title": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents",
-      "summary": "NVIDIA looks at how developers combine frontier AI agents with NVIDIA Omniverse tools to turn simulation ideas into working applications.",
+      "summary": "NVIDIA looks at how developers combine frontier AI agents with NVIDIA Omniverse to turn simulation ideas into working applications.",
       "link": "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/",
       "lab": "NVIDIA",
       "source": "NVIDIA Blog",
@@ -1907,7 +1907,7 @@
      },
      {
       "title": "Mistral 5. Nano and Flash",
-      "summary": "Mistral shares an update introducing Mistral 5 Nano and Flash.",
+      "summary": "Mistral introduces Mistral 5 Nano and Flash.",
       "link": "https://mistral.ai/news/mistral-5/",
       "lab": "Mistral",
       "source": "Mistral News",

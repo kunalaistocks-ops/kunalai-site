@@ -1,0 +1,15 @@
+{
+  "story_id": "s-20270102-gemini-flash-api-prices-double",
+  "entries": [
+    {
+      "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "source_name": "Google Gemini API",
+      "published_date": "2027-01-01",
+      "claim": "Paid standard input and output prices for Gemini 3.8 Flash and Gemini 3.6 Flash doubled on 1 January 2027; free tiers remain free; Gemini 4 cache-write pricing changes on 12 January 2027.",
+      "scope": "Gemini Developer API pricing. The page shows no publication date; the date recorded is the effective date of the change. Does not establish changes to consumer subscriptions.",
+      "evidence_grade": "A",
+      "official": true,
+      "full_text_read": true
+    }
+  ]
+}

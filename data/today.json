@@ -1,47 +1,47 @@
 {
  "whats": {
-  "AI and jobs in 2027: What Microsoft, OpenAI and Nvidia chiefs predict": "Chiefs of Microsoft, OpenAI and Nvidia have shared job predictions for 2027, so it is a good time to think about how roles in your team may change.",
-  "Google to remove Camera Coach AI feature from Pixel phones: What changes": "Google is removing the Camera Coach AI feature from Pixel phones, a reminder that AI features can change or vanish, so avoid building habits around just one.",
-  "From AI companions to smart home robots: Devices that could shape 2027": "AI companions and smart home robots may be devices to watch in 2027, so expect AI to show up in more everyday gadgets your team and customers use.",
-  "The AI graveyard: a running list of projects and startups that didn’t make it": "A running list of AI projects and startups that did not make it is a useful reminder to test any AI tool carefully before you depend on it.",
-  "Tradomate Raises $2.5 Mn To Build Broking Business": "Tradomate has raised $2.5 Mn to build a broking business, showing that investors are still putting money into young startups."
+  "Apple may cover iPhone screen repairs linked to iOS 18 glitches: Report": "Apple may cover screen repairs for iOS 18 glitches, meaning you need a plan for customer support costs and liability when your software causes hardware damage.",
+  "China proposes strict AI controls to curb 'extreme risks' in draft law": "China is drafting strict AI controls, which will shape how your company builds or sells AI products if you work in that market.",
+  "Disclose WhatsApp designated officials' details: CIC directs Meity": "WhatsApp must disclose official details to India's information body, showing regulators are watching how tech companies handle transparency and accountability.",
+  "Zepto Raises ₹444 Cr In Glade Brook-Led Pre-IPO Placement": "Zepto's funding shows investor confidence in Indian startups, which affects your hiring and competition for tech talent in 2027.",
+  "Amid cyber threats, RBI starts hiring chiefs for AI, tech, information security": "India's central bank is hiring security leaders for AI and tech, signaling that cybersecurity expertise is now a top priority across the financial system."
  },
  "term": {
-  "term": "Post-quantum cryptography",
-  "def": "A new kind of digital lock designed to stay safe even against future quantum computers, which could one day break many of the locks we use today."
+  "term": "Data breach disclosure",
+  "def": "When a company tells you that someone accessed your private information without permission. Companies must do this quickly and clearly so you can protect yourself."
  },
  "prompt": {
   "for": "Leadership",
-  "prompt": "I manage a team of [number] people in [function]. List five tasks AI tools could take over this year, which tasks still need human judgment, and how I should explain this to my team."
+  "prompt": "Draft a brief message to our team explaining [what data was affected] and [what steps we're taking]. Keep it honest and reassuring without legal jargon."
  },
  "quiz": [
   {
-   "q": "Business Standard Tech reports that Google is removing the Camera Coach AI feature from Pixel phones.",
+   "q": "Anthropic recently sent chat and location data to a third party without planning to do so.",
    "a": true,
-   "why": "This is what the headline says. It is a reminder that AI features can be changed or taken away by the company that makes them."
+   "why": "The Verge reports that Anthropic unintentionally shared this data with a third party."
   },
   {
-   "q": "Inc42 reports that fintech and AI together took nearly 40% of India's startup funding in 2026.",
-   "a": true,
-   "why": "This restates the Inc42 headline. It shows how much investor money is now going into AI and related areas."
-  },
-  {
-   "q": "AI tools always tell you when they are not sure about an answer.",
+   "q": "AI tools always protect your privacy better than humans ever could.",
    "a": false,
-   "why": "AI tools can sound confident even when they are wrong. Always check important facts, numbers and names yourself."
+   "why": "This is a common myth. Recent breaches show AI systems can leak private data just like any other technology. The Verge reports that Plaud's AI recordings were potentially compromised."
   },
   {
-   "q": "An AI tool understands your words the same way a human colleague does.",
-   "a": false,
-   "why": "AI tools find patterns in huge amounts of text and predict useful replies. That can look like understanding, but it works very differently from a person."
-  },
-  {
-   "q": "The clearer and more specific your request, the better the answer from an AI tool usually is.",
+   "q": "New York's AI safety law requires developers to report critical incidents within 72 hours.",
    "a": true,
-   "why": "AI tools work from what you give them. Adding your goal, your audience and the format you want usually improves the result."
+   "why": "LiveMint reports this rule took effect and sets a clear timeline for reporting AI-related incidents to authorities."
+  },
+  {
+   "q": "Once you delete a message from an AI chat, it is always gone from company servers.",
+   "a": false,
+   "why": "This is a myth. Messages may be stored, backed up, or shared before deletion. Always assume sensitive data could be retained."
+  },
+  {
+   "q": "India's cybersecurity spending will rise in 2027 partly because of new data protection deadlines.",
+   "a": true,
+   "why": "LiveMint reports that DPDP compliance deadlines and AI cyber threats are accelerating India's cybersecurity investment in 2027."
   }
  ],
  "source": "ai",
- "date": "2027-01-01",
- "model": "claude-sonnet-5-5"
+ "date": "2027-01-02",
+ "model": "claude-haiku-4-5"
 }

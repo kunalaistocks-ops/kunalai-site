@@ -1,0 +1,38 @@
+{
+  "story_id": "s-20270102-claude-chat-titles-sift",
+  "entries": [
+    {
+      "source_url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+      "source_name": "Anthropic Claude Help Center",
+      "published_date": "2027-01-01",
+      "claim": "Anthropic unintentionally sent Claude chat, project and artifact titles, some page addresses and limited mobile location data to Sift; full conversations were not shared; Anthropic listed steps for users.",
+      "scope": "Anthropic's account of the data shared, affected products, deletion and user actions.",
+      "evidence_grade": "A",
+      "official": true,
+      "full_text_read": true,
+      "corroboration": [
+        "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift"
+      ]
+    },
+    {
+      "source_url": "https://x.com/AnthropicAI/status/2138823724597948788",
+      "source_name": "Anthropic on X",
+      "published_date": "2027-01-01",
+      "claim": "Rahul Patil apologised for two privacy incidents and slow communication, and promised privacy principles and audits.",
+      "scope": "Anthropic's apology and future commitments; the audits are not yet completed.",
+      "evidence_grade": "A",
+      "official": true,
+      "full_text_read": true
+    },
+    {
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+      "source_name": "The Verge",
+      "published_date": "2027-01-01",
+      "claim": "The Verge reported Anthropic's statement that it unintentionally sent Claude chat titles and location data to Sift.",
+      "scope": "Independent news report on the disclosure; relies mainly on Anthropic's statements.",
+      "evidence_grade": "A",
+      "official": false,
+      "full_text_read": true
+    }
+  ]
+}
