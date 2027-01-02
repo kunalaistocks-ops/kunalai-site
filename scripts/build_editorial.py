@@ -775,7 +775,7 @@ def saturday_from_stories(stories):
     chosen = week or stories[:6]
     lines = [
         "---",
-        f"title: What the AI!? — week of {today.isoformat()}",
+        f"title: What the AI!? for the week of {today.isoformat()}",
         f"date: {today.isoformat()}",
         "topic: Weekly",
         "summary: One important idea from the week's stories, with a human point of view.",

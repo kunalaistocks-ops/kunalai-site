@@ -403,7 +403,7 @@ def saturday_newsletter(day):
         return path
     lines = [
         "---",
-        f"title: What the AI!? — week of {day}",
+        f"title: What the AI!? for the week of {day}",
         f"date: {day}",
         "topic: Weekly",
         "summary: One important idea from the week's stories, with a human point of view.",
